@@ -78,6 +78,24 @@
     const canvas = document.getElementById('wrapped-canvas');
     if (!canvas || !NS.yearCard || !NS.csvParser) return;
 
+    const REAUTO_THEME_KEY = 'myautostats_reauto_theme';
+    const REAUTO_DARK_THEME_KEY = 'myautostats_reauto_dark_theme';
+
+    function isValidTheme(t) {
+      return t === 'wrapped' || t === 'dark' || t === 'porsche' || t === 'light';
+    }
+
+    let savedTheme = null;
+    let savedDarkTheme = null;
+    try {
+      savedTheme = localStorage.getItem(REAUTO_THEME_KEY);
+      savedDarkTheme = localStorage.getItem(REAUTO_DARK_THEME_KEY);
+    } catch (_) {}
+    const initialDarkTheme = (savedDarkTheme && savedDarkTheme !== 'light' && isValidTheme(savedDarkTheme))
+      ? savedDarkTheme
+      : 'wrapped';
+    const initialTheme = isValidTheme(savedTheme) ? savedTheme : initialDarkTheme;
+
     const lang = getLang();
     const isEn = lang === 'en';
     const state = {
@@ -86,7 +104,8 @@
       fileCount: 0,
       trips: buildFullYearDemoTrips(),
       preset: 'year',
-      theme: 'wrapped',
+      theme: initialTheme,
+      lastDarkTheme: initialTheme !== 'light' ? initialTheme : initialDarkTheme,
       layout: 'telemetry',
       stripMetric: 'liters',
       cardData: null
@@ -146,6 +165,42 @@
       document.querySelectorAll('[data-wrapped-preset]').forEach(b => {
         b.classList.toggle('on', b.dataset.wrappedPreset === state.preset);
       });
+    }
+
+    function syncThemePills() {
+      document.querySelectorAll('[data-wrapped-theme]').forEach(b => {
+        b.classList.toggle('on', b.dataset.wrappedTheme === state.theme);
+      });
+    }
+
+    function syncHtmlTheme() {
+      if (!document.documentElement) return;
+      document.documentElement.setAttribute('data-theme', state.theme === 'light' ? 'light' : 'dark');
+    }
+
+    function saveReautoTheme() {
+      try {
+        localStorage.setItem(REAUTO_THEME_KEY, state.theme);
+        localStorage.setItem(REAUTO_DARK_THEME_KEY, state.lastDarkTheme);
+      } catch (_) {}
+    }
+
+    function setCardTheme(nextTheme, opts) {
+      const options = opts || {};
+      const resolved = isValidTheme(nextTheme) ? nextTheme : 'wrapped';
+      if (resolved !== 'light') {
+        state.lastDarkTheme = resolved;
+      }
+      state.theme = resolved;
+      syncThemePills();
+      syncHtmlTheme();
+      if (options.persist !== false) {
+        saveReautoTheme();
+      }
+      if (options.render !== false) {
+        return render();
+      }
+      return Promise.resolve(true);
     }
 
     function scrollToGeneratedCard() {
@@ -393,9 +448,7 @@
 
     document.querySelectorAll('[data-wrapped-theme]').forEach(btn => {
       btn.addEventListener('click', async () => {
-        state.theme = btn.dataset.wrappedTheme;
-        document.querySelectorAll('[data-wrapped-theme]').forEach(b => b.classList.toggle('on', b === btn));
-        await render();
+        await setCardTheme(btn.dataset.wrappedTheme);
       });
     });
 
@@ -490,6 +543,24 @@
           await render({ autoFallback: true });
         }
       } catch (_) {}
+    }
+
+    syncThemePills();
+    syncHtmlTheme();
+
+    if (typeof MutationObserver !== 'undefined' && document.documentElement) {
+      const themeObserver = new MutationObserver(() => {
+        const htmlTheme = document.documentElement.getAttribute('data-theme');
+        if (htmlTheme === 'light' && state.theme !== 'light') {
+          setCardTheme('light');
+        } else if (htmlTheme === 'dark' && state.theme === 'light') {
+          setCardTheme(state.lastDarkTheme || 'wrapped');
+        }
+      });
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+      });
     }
 
     render();

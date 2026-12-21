@@ -1517,6 +1517,20 @@
     set('i-btn-add', t('btnAddFiles'));
     set('i-btn-exp', t('btnExport'));
     set('i-btn-help-upload-txt', t('btnHelpUpload'));
+    set('i-btn-support-top-txt', t('btnSupportTop'));
+    const supportTopBtn = document.getElementById('i-btn-support-top');
+    if (supportTopBtn) supportTopBtn.title = t('btnSupportTopTitle');
+    set('i-mob-support', t('btnSupportMob'));
+    set('i-footer-support-txt', t('btnSupportFull'));
+    set('yc-support-txt', t('btnSupportFull'));
+    set('i-support-badge', t('supportBadge'));
+    set('i-support-title', t('supportTitle'));
+    set('i-support-sub', t('supportSub'));
+    set('i-support-paypal-txt', t('btnSupportFull'));
+    const ovPaypalBtn = document.getElementById('ov-paypal-btn');
+    if (ovPaypalBtn) ovPaypalBtn.classList.toggle('paypal-btn-primary', getLang() === 'en');
+    const ovMubiSlot = document.getElementById('ov-mubi-slot');
+    if (ovMubiSlot) ovMubiSlot.setAttribute('aria-label', t('supportBadge'));
     const helpBtn = document.getElementById('i-btn-help');
     if (helpBtn) { helpBtn.title = t('btnHelp'); helpBtn.setAttribute('aria-label', t('btnHelp')); }
     const resetBtn = document.getElementById('i-btn-reset');

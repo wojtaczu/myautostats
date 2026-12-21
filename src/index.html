@@ -53,6 +53,10 @@
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
         <span id="i-btn-help-upload-txt">Instrukcja i prywatność</span>
       </a>
+      <a class="tbtn tbtn-support" id="i-btn-support-top" data-hint-key="supportBtn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer" title="Wesprzyj projekt · postaw litr paliwa (PayPal)" style="text-decoration:none">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
+        <span id="i-btn-support-top-txt">Wesprzyj</span>
+      </a>
       <button type="button" class="tbtn icon-only hints-toggle-btn on" data-hint-key="hintsToggle" data-onclick="Roadlytics.app.toggleHints()" aria-label="Włącz / wyłącz dymki podpowiedzi" aria-pressed="true" title="Włącz / wyłącz dymki podpowiedzi">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 8h.01"/><path d="M12 11v2"/></svg>
       </button>
@@ -387,6 +391,10 @@
           <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
           <span id="i-mob-help">Instrukcja</span>
         </a>
+        <a class="tbtn tbtn-support" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer" data-onclick="Roadlytics.app.closeMobileMenu()" style="text-decoration:none">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
+          <span id="i-mob-support">Wesprzyj projekt</span>
+        </a>
         <button type="button" class="tbtn danger-ghost" data-onclick="Roadlytics.app.closeMobileMenu(); Roadlytics.app.clearAllDatabase()">
           <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
           <span id="i-mob-reset">Wyczyść bazę</span>
@@ -526,12 +534,19 @@
       <!-- BUILD:APP_MUBI_SLOT --><aside class="mubi-card no-print" id="ov-mubi-slot" aria-label="Wsparcie projektu" style="display:none">
         <div class="mubi-card-body">
           <div class="mubi-head-line">
-            <span class="mubi-badge">Wsparcie projektu</span>
-            <span class="mubi-title">Paliwo policzone — porównaj OC/AC przez link polecający Mubi</span>
+            <span class="mubi-badge" id="i-support-badge">Wsparcie projektu</span>
+            <span class="mubi-title" id="i-support-title">Paliwo policzone — wesprzyj darmowy rozwój MyAutoStats</span>
           </div>
-          <div class="mubi-sub">Jako nowy klient możesz skorzystać z bonusu Mubi, a projekt MyAutoStats otrzyma wsparcie na utrzymanie serwera.</div>
+          <div class="mubi-sub" id="i-support-sub">Porównaj OC/AC przez link polecający Mubi (z bonusem dla nowych klientów) lub postaw autorowi symboliczny litr paliwa na PayPal.</div>
         </div>
-        <a class="mubi-btn" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">Sprawdź Mubi →</a>
+        <div class="mubi-actions">
+          <a class="mubi-btn" id="ov-mubi-btn" data-pl-only="true" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">Sprawdź Mubi →</a>
+          <a class="paypal-btn" id="ov-paypal-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
+            <span id="i-support-paypal-txt">Wesprzyj projekt · postaw litr paliwa</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </aside><!-- /BUILD:APP_MUBI_SLOT -->
 
       <div class="g2">
@@ -801,14 +816,19 @@
 </main>
 
 <footer class="site-footer no-print">
-  <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
+  <div class="footer-top-row">
+    <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
+    <a class="footer-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer">
+      <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
+      <span id="i-footer-support-txt">Wesprzyj projekt · postaw litr paliwa</span>
+      <span class="footer-ext" aria-hidden="true">↗</span>
+    </a>
+  </div>
   <div class="footer-links">
     <!-- BUILD:FOOTER_SITE_LINKS --><!-- /BUILD:FOOTER_SITE_LINKS -->
     <a href="mailto:info@myautostats.com"><span>info@myautostats.com</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
     <a href="https://www.linkedin.com/in/wlatacz" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="footer-ext" aria-hidden="true">↗</span></a>
-    <span class="footer-sep" aria-hidden="true">•</span>
-    <a href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><span>Support on PayPal</span><span class="footer-ext" aria-hidden="true">↗</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
     <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a>
   </div>
@@ -856,6 +876,11 @@
       </div>
     </div>
     <div class="yc-foot">
+      <a class="tbtn tbtn-support yc-support-btn" id="yc-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
+        <span id="yc-support-txt">Wesprzyj projekt · postaw litr paliwa</span>
+        <span aria-hidden="true">↗</span>
+      </a>
       <button type="button" class="tbtn primary" id="yc-download-btn" data-onclick="Roadlytics.app.downloadYearCardPNG()">
         <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span id="yc-download-txt">Pobierz PNG</span>

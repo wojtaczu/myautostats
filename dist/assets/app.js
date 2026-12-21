@@ -4210,6 +4210,13 @@ btnAddFiles: 'Dodaj CSV',
 btnExport: 'Eksportuj',
 btnHelp: 'Instrukcja',
 btnHelpUpload: 'Instrukcja i prywatność',
+btnSupportTop: 'Wesprzyj',
+btnSupportTopTitle: 'Wesprzyj projekt · postaw litr paliwa (PayPal)',
+btnSupportMob: 'Wesprzyj projekt',
+btnSupportFull: 'Wesprzyj projekt · postaw litr paliwa',
+supportBadge: 'Wsparcie projektu',
+supportTitle: 'Paliwo policzone — wesprzyj darmowy rozwój MyAutoStats',
+supportSub: 'Porównaj OC/AC przez link polecający Mubi (z bonusem dla nowych klientów) lub postaw autorowi symboliczny litr paliwa na PayPal.',
 btnReset: 'Wyczyść bazę',
 btnResetShort: 'Usuń CSV',
 btnMaskOff: 'Ukryj adresy',
@@ -4222,6 +4229,7 @@ hints: {
 dropz: { title: 'Wgraj pliki CSV', desc: 'Przeciągnij jeden lub kilka eksportów MyToyota naraz — duplikaty usuną się automatycznie, wszystko działa w 100% lokalnie.' },
 demo: { title: 'Tryb Demo', desc: 'Załaduje przykładowe przejazdy, aby przetestować wykresy, filtry i porównania bez wgrywania własnego pliku.' },
 helpUpload: { title: 'Instrukcja i prywatność', desc: 'Wyjaśnienie wszystkich metryk, sklejania postojów oraz gwarancja 100% lokalnego przetwarzania danych.' },
+supportBtn: { title: 'Wesprzyj projekt · postaw litr paliwa', desc: 'MyAutoStats działa w 100% za darmo i lokalnie. Dobrowolna wpłata na PayPal pomaga opłacić domenę, hosting i rozwój nowych marek.' },
 hintsToggle: { title: 'Dymki podpowiedzi', desc: 'Kliknij, aby włączyć lub wyłączyć dymki wyjaśniające funkcje serwisu (ustawienie zapisuje się lokalnie).' },
 brandBack: { title: 'Powrót do wgrywania CSV', desc: 'Przenosi na ekran startowy wgrywania plików. Twoje wgrane dane pozostają bezpiecznie zapisane w przeglądarce.' },
 tabOv: { title: 'Przegląd', desc: 'Główne wskaźniki KPI, ważone spalanie, wykresy miesięczne, sezony oraz najczęstsze trasy.' },
@@ -4479,6 +4487,13 @@ btnAddFiles: 'Add CSV',
 btnExport: 'Export',
 btnHelp: 'Guide',
 btnHelpUpload: 'Guide & privacy',
+btnSupportTop: 'Support',
+btnSupportTopTitle: 'Support project · buy a liter of fuel (PayPal)',
+btnSupportMob: 'Support project',
+btnSupportFull: 'Support project · buy a liter of fuel',
+supportBadge: 'Support the project',
+supportTitle: 'Fuel numbers ready — help keep MyAutoStats 100% free & local',
+supportSub: 'Zero ads in the cockpit, zero accounts, zero tracking of your CSV files. If this tool saved you time, you can fuel hosting and development on PayPal.',
 btnReset: 'Clear database',
 btnResetShort: 'Clear CSV',
 btnMaskOff: 'Hide addresses',
@@ -4491,6 +4506,7 @@ hints: {
 dropz: { title: 'Upload CSV files', desc: 'Drop one or multiple MyToyota exports at once — duplicates are removed automatically, 100% locally.' },
 demo: { title: 'Demo Mode', desc: 'Loads sample trip data so you can explore charts, filters, and comparisons without uploading a file.' },
 helpUpload: { title: 'Guide & Privacy', desc: 'Explanation of all telemetry metrics, stop stitching, and our 100% local processing guarantee.' },
+supportBtn: { title: 'Support project · buy a liter of fuel', desc: 'MyAutoStats is 100% free and runs locally in your browser. A voluntary PayPal tip helps cover domain, hosting, and new car-brand parsers.' },
 hintsToggle: { title: 'Feature Tooltips', desc: 'Click to toggle helpful UI tooltips on or off (preference is saved locally in your browser).' },
 brandBack: { title: 'Back to CSV Upload', desc: 'Returns to the start upload screen. Your imported files remain safely stored in your browser.' },
 tabOv: { title: 'Overview', desc: 'Key KPIs, distance-weighted fuel economy, monthly charts, seasons, and frequent corridors.' },
@@ -5522,7 +5538,7 @@ return;
 }
 renderKpiGrid(stats, lang);
 const mubiEl = document.getElementById('ov-mubi-slot');
-if (mubiEl) mubiEl.style.display = lang === 'pl' ? 'flex' : 'none';
+if (mubiEl) mubiEl.style.display = 'flex';
 renderMonthlySection(stats, lang);
 renderFuelAndSeasons(stats, lang);
 renderHoursAndDow(stats, lang);
@@ -8455,6 +8471,20 @@ set('i-global-drop-sub', getLang() === 'pl'
 set('i-btn-add', t('btnAddFiles'));
 set('i-btn-exp', t('btnExport'));
 set('i-btn-help-upload-txt', t('btnHelpUpload'));
+set('i-btn-support-top-txt', t('btnSupportTop'));
+const supportTopBtn = document.getElementById('i-btn-support-top');
+if (supportTopBtn) supportTopBtn.title = t('btnSupportTopTitle');
+set('i-mob-support', t('btnSupportMob'));
+set('i-footer-support-txt', t('btnSupportFull'));
+set('yc-support-txt', t('btnSupportFull'));
+set('i-support-badge', t('supportBadge'));
+set('i-support-title', t('supportTitle'));
+set('i-support-sub', t('supportSub'));
+set('i-support-paypal-txt', t('btnSupportFull'));
+const ovPaypalBtn = document.getElementById('ov-paypal-btn');
+if (ovPaypalBtn) ovPaypalBtn.classList.toggle('paypal-btn-primary', getLang() === 'en');
+const ovMubiSlot = document.getElementById('ov-mubi-slot');
+if (ovMubiSlot) ovMubiSlot.setAttribute('aria-label', t('supportBadge'));
 const helpBtn = document.getElementById('i-btn-help');
 if (helpBtn) { helpBtn.title = t('btnHelp'); helpBtn.setAttribute('aria-label', t('btnHelp')); }
 const resetBtn = document.getElementById('i-btn-reset');

@@ -689,7 +689,7 @@
 
     renderKpiGrid(stats, lang);
     const mubiEl = document.getElementById('ov-mubi-slot');
-    if (mubiEl) mubiEl.style.display = lang === 'pl' ? 'flex' : 'none';
+    if (mubiEl) mubiEl.style.display = 'flex';
     renderMonthlySection(stats, lang);
     renderFuelAndSeasons(stats, lang);
     renderHoursAndDow(stats, lang);

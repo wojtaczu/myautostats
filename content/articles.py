@@ -7052,6 +7052,10 @@ ABOUT_PAGES = {
 
 <h2>Przejrzystość finansowania</h2>
 <p>Korzystanie z kokpitu MyAutoStats oraz wszystkich raportów jest w 100% darmowe i nie wymaga rejestracji. Koszty domeny, hostingu i czasu poświęconego na rozwój pokrywane są z wyraźnie oznaczonych linków polecających, dobrowolnego wsparcia czytelników oraz reklam na wybranych stronach redakcyjnych (zgodnie z <a href="/pl/prywatnosc/">Polityką prywatności</a>).</p>
+<div class="support-callout">
+  <div class="support-callout-copy"><strong>Podoba Ci się MyAutoStats?</strong> Jeśli kokpit lub raporty spalania pomogły Ci lepiej zrozumieć koszty jazdy Twoim autem, możesz symbolicznie dorzucić się na utrzymanie projektu.</div>
+  <a class="paypal-btn paypal-btn-primary" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Wesprzyj projekt · postaw litr paliwa</span><span aria-hidden="true">↗</span></a>
+</div>
 """
     },
     "en": {
@@ -7081,6 +7085,10 @@ ABOUT_PAGES = {
 
 <h2>Funding &amp; Transparency</h2>
 <p>The MyAutoStats cockpit and all telemetry reports are 100% free with no login wall. Hosting, domain, and development costs are supported by clearly labeled editorial ads, voluntary reader support, and clearly disclosed referral links (see our <a href="/en/privacy/">Privacy Policy</a>).</p>
+<div class="support-callout">
+  <div class="support-callout-copy"><strong>Enjoying MyAutoStats?</strong> If the cockpit or telemetry studies helped you understand your real-world fuel economy, you can leave a voluntary tip to support hosting and new brand parsers.</div>
+  <a class="paypal-btn paypal-btn-primary" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Support project · buy a liter of fuel</span><span aria-hidden="true">↗</span></a>
+</div>
 """
     }
 }

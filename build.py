@@ -759,6 +759,17 @@ def render_editorial_shell(
     en_on = " on" if lang == "en" else ""
     body_cls_attr = f' class="{esc(body_class)}"' if body_class else ""
 
+    fuel_ico_svg = (
+        '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/>'
+        '<path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/>'
+        '<path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>'
+    )
+    support_short_lbl = "Wesprzyj" if lang == "pl" else "Support"
+    support_top_title = "Wesprzyj projekt · postaw litr paliwa (PayPal)" if lang == "pl" else "Support project · buy a liter of fuel (PayPal)"
+    support_full_lbl = "Wesprzyj projekt · postaw litr paliwa" if lang == "pl" else "Support project · buy a liter of fuel"
+
     mubi_footer = (
         '<a href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">'
         '<span>Porównaj OC/AC (Mubi · link polecający)</span><span class="footer-ext" aria-hidden="true">↗</span></a>'
@@ -810,6 +821,7 @@ def render_editorial_shell(
       <a href="{esc(wrapped_href)}" class="tbtn tbtn-wrapped" style="text-decoration:none">[re:auto]</a>
       <a href="{esc(hub_href)}" class="tbtn tbtn-blog" style="text-decoration:none">{esc(hub_lbl)}</a>
       <a href="{esc(faq_href)}" class="tbtn{faq_on}" style="text-decoration:none">FAQ</a>
+      <a href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer" class="tbtn tbtn-support" title="{esc(support_top_title)}" style="text-decoration:none">{fuel_ico_svg}<span>{esc(support_short_lbl)}</span></a>
       <a href="{esc(app_href)}" class="tbtn primary" style="text-decoration:none">{esc(open_app_lbl)} →</a>
       <button type="button" class="tbtn icon-only theme-toggle-btn" data-theme-toggle="1" aria-label="Toggle theme" title="{esc('Motyw jasny / ciemny' if lang == 'pl' else 'Light / dark theme')}">
         <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -828,7 +840,10 @@ def render_editorial_shell(
 </main>
 
 <footer class="site-footer">
-  <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
+  <div class="footer-top-row">
+    <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
+    <a class="footer-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer">{fuel_ico_svg}<span>{esc(support_full_lbl)}</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+  </div>
   <div class="footer-links">
     <a href="{esc(app_href)}"><span>MyAutoStats CSV</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
@@ -850,8 +865,6 @@ def render_editorial_shell(
     <a href="mailto:info@myautostats.com"><span>info@myautostats.com</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
     <a href="https://www.linkedin.com/in/wlatacz" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="footer-ext" aria-hidden="true">↗</span></a>
-    <span class="footer-sep" aria-hidden="true">•</span>
-    <a href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><span>Support on PayPal</span><span class="footer-ext" aria-hidden="true">↗</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
     <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a>
   </div>
@@ -983,10 +996,7 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
     articles_block = render_landing_articles_section(lang, 0 if is_root else depth)
     page = art_prev_pattern.sub(lambda _: articles_block, page)
 
-    if lang == "en":
-        page = app_mubi_pattern.sub("", page)
-    else:
-        page = app_mubi_pattern.sub(lambda m: m.group(1), page)
+    page = app_mubi_pattern.sub(lambda m: m.group(1), page)
 
     app_recent_block = render_app_recent_reports_section(lang, 0 if is_root else depth)
     page = app_recent_pattern.sub(lambda _: app_recent_block, page)
@@ -1032,6 +1042,24 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
             ('class="lang-btn on" data-lang="pl"', 'class="lang-btn" data-lang="pl"'),
             ('class="lang-btn" data-lang="en"', 'class="lang-btn on" data-lang="en"'),
             ('id="i-btn-help-upload-txt">Instrukcja i prywatność<', 'id="i-btn-help-upload-txt">Guide &amp; privacy<'),
+            ('title="Wesprzyj projekt · postaw litr paliwa (PayPal)"', 'title="Support project · buy a liter of fuel (PayPal)"'),
+            ('id="i-btn-support-top-txt">Wesprzyj<', 'id="i-btn-support-top-txt">Support<'),
+            ('id="i-mob-support">Wesprzyj projekt<', 'id="i-mob-support">Support project<'),
+            ('id="i-footer-support-txt">Wesprzyj projekt · postaw litr paliwa<', 'id="i-footer-support-txt">Support project · buy a liter of fuel<'),
+            ('id="yc-support-txt">Wesprzyj projekt · postaw litr paliwa<', 'id="yc-support-txt">Support project · buy a liter of fuel<'),
+            ('id="ov-mubi-slot" aria-label="Wsparcie projektu"', 'id="ov-mubi-slot" aria-label="Support the project"'),
+            ('id="i-support-badge">Wsparcie projektu<', 'id="i-support-badge">Support the project<'),
+            (
+                'id="i-support-title">Paliwo policzone — wesprzyj darmowy rozwój MyAutoStats<',
+                'id="i-support-title">Fuel numbers ready — help keep MyAutoStats 100% free &amp; local<'
+            ),
+            (
+                'id="i-support-sub">Porównaj OC/AC przez link polecający Mubi (z bonusem dla nowych klientów) lub postaw autorowi symboliczny litr paliwa na PayPal.<',
+                'id="i-support-sub">Zero ads in the cockpit, zero accounts, zero tracking of your CSV files. If this tool saved you time, you can fuel hosting and development on PayPal.<'
+            ),
+            ('class="mubi-btn" id="ov-mubi-btn" data-pl-only="true"', 'class="mubi-btn" id="ov-mubi-btn" data-pl-only="true" style="display:none"'),
+            ('class="paypal-btn" id="ov-paypal-btn"', 'class="paypal-btn paypal-btn-primary" id="ov-paypal-btn"'),
+            ('id="i-support-paypal-txt">Wesprzyj projekt · postaw litr paliwa<', 'id="i-support-paypal-txt">Support project · buy a liter of fuel<'),
             ('id="i-btn-reset-txt">Usuń CSV<', 'id="i-btn-reset-txt">Clear CSV<'),
             ('id="i-btn-back-cockpit" data-onclick="Roadlytics.app.showAppView()">Wróć do kokpitu →<', 'id="i-btn-back-cockpit" data-onclick="Roadlytics.app.showAppView()">Return to cockpit →<'),
             ('id="i-btn-clear-upload" data-onclick="Roadlytics.app.clearAllDatabase()">Wyczyść bazę<', 'id="i-btn-clear-upload" data-onclick="Roadlytics.app.clearAllDatabase()">Clear database<'),
@@ -1629,15 +1657,29 @@ def build_article_pages(cfg: dict) -> list[tuple[str, str, str]]:
           <a class="dbtn" href="{esc(app_href)}" style="text-decoration:none">{esc(cta_b)}</a>
         </div>
         {faq_html}
-        {"" if lang != "pl" else '''<aside class="mubi-card" aria-label="Wsparcie projektu">
+        {'''<aside class="mubi-card" aria-label="Wsparcie projektu">
           <div class="mubi-card-body">
             <div class="mubi-head-line">
               <span class="mubi-badge">Wsparcie projektu</span>
-              <span class="mubi-title">Paliwo policzone — porównaj OC/AC przez link polecający Mubi</span>
+              <span class="mubi-title">Paliwo policzone — wesprzyj darmowy rozwój MyAutoStats</span>
             </div>
-            <div class="mubi-sub">Jako nowy klient możesz skorzystać z bonusu Mubi, a projekt MyAutoStats otrzyma wsparcie na utrzymanie serwera.</div>
+            <div class="mubi-sub">Porównaj OC/AC przez link polecający Mubi (z bonusem dla nowych klientów) lub postaw autorowi symboliczny litr paliwa na PayPal.</div>
           </div>
-          <a class="mubi-btn" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">Sprawdź Mubi →</a>
+          <div class="mubi-actions">
+            <a class="mubi-btn" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">Sprawdź Mubi →</a>
+            <a class="paypal-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Wesprzyj projekt · postaw litr paliwa</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>''' if lang == "pl" else '''<aside class="mubi-card" aria-label="Support the project">
+          <div class="mubi-card-body">
+            <div class="mubi-head-line">
+              <span class="mubi-badge">Support the project</span>
+              <span class="mubi-title">Found this telemetry study useful?</span>
+            </div>
+            <div class="mubi-sub">MyAutoStats is an independent, 100% free project with no login walls. You can help cover hosting and new car-brand parsers on PayPal.</div>
+          </div>
+          <div class="mubi-actions">
+            <a class="paypal-btn paypal-btn-primary" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Support project · buy a liter of fuel</span><span aria-hidden="true">↗</span></a>
+          </div>
         </aside>'''}
         {render_article_tags_html(art, lang, 3)}
         <div class="author-box">{author_bio}</div>
@@ -2064,6 +2106,10 @@ def build_wrapped_pages(cfg: dict) -> list[tuple[str, str, str]]:
         <button type="button" class="wbtn-secondary" id="wrapped-btn-copy">{esc(w["btn_copy"])}</button>
         <button type="button" class="wbtn-secondary" id="wrapped-btn-share">{esc(w["btn_share"])}</button>
       </div>
+      <div class="wrapped-support-strip">
+        <span class="wrapped-support-text">{esc("Podoba Ci się karta? Projekt jest w 100% darmowy." if lang == "pl" else "Like your card? MyAutoStats is 100% free.")}</span>
+        <a class="wrapped-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>{esc("Wesprzyj projekt · postaw litr paliwa" if lang == "pl" else "Support project · buy a liter of fuel")}</span><span aria-hidden="true">↗</span></a>
+      </div>
     </div>
 
     <p class="wrapped-privacy-note">{esc(w["privacy_note"])}</p>
@@ -2191,6 +2237,7 @@ def build_404_page(cfg: dict) -> None:
       <a href="/pl/re-auto/" class="tbtn tbtn-wrapped" style="text-decoration:none"><span>[re:auto]</span></a>
       <a href="/pl/analizy/" class="tbtn tbtn-blog" style="text-decoration:none">Blog i raporty</a>
       <a href="/pl/faq/" class="tbtn" style="text-decoration:none">FAQ</a>
+      <a href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer" class="tbtn tbtn-support" title="Wesprzyj projekt · postaw litr paliwa (PayPal)" style="text-decoration:none"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Wesprzyj</span></a>
       <a href="/pl/" class="tbtn primary" style="text-decoration:none">Otwórz kokpit CSV →</a>
       <button type="button" class="tbtn icon-only theme-toggle-btn" data-theme-toggle="1" aria-label="Toggle theme" title="Motyw jasny / ciemny">
         <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -2216,7 +2263,10 @@ def build_404_page(cfg: dict) -> None:
 </main>
 
 <footer class="site-footer">
-  <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
+  <div class="footer-top-row">
+    <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
+    <a class="footer-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Wesprzyj projekt · postaw litr paliwa</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+  </div>
   <div class="footer-links">
     <a href="/pl/"><span>MyAutoStats CSV</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
