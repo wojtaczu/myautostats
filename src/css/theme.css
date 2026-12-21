@@ -1,0 +1,221 @@
+:root {
+  /* Typography tokens — unified two-font system: IBM Plex Sans (UI/headings) + JetBrains Mono (numbers/dates/tables) */
+  --font-serif: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Default LIGHT theme — Warm Paper (#EAE8E1 / #EFEDE6) & Warm Ink (#1C1917) + Terracotta (#C84B28) */
+  --bg: #EAE8E1;
+  --card: #EFEDE6;
+  --card-grad: #EFEDE6;
+  --card-solid: #EFEDE6;
+  --card2: #E3E0D7;
+  --surface-hover: rgba(28, 25, 23, .05);
+  --input-bg: #F5F3EE;
+  --glass-nav: #EAE8E1;
+  --glass-island: #EFEDE6;
+  --glass-shine: transparent;
+  --card-shadow: none;
+  --float-shadow: none;
+
+  --brd: rgba(28, 25, 23, .16);
+  --brd-strong: rgba(28, 25, 23, .32);
+  --bracket: rgba(28, 25, 23, .62);
+
+  --tx: #1C1917;
+  --tx2: #44403C;
+  --mu: #57534E;
+
+  /* Discreet support banner tokens */
+  --support-bg: #E3E0D7;
+  --support-brd: #A8A29E;
+
+  /* Brand & earth annotations (Brick Terracotta & Olive) */
+  --accent: #C84B28;
+  --accentdk: #A63B1E;
+  --accent-ink: #FAF9F6;
+  --accent-grad: #C84B28;
+  --accent-btn: #1C1917;
+  --accent-btn-hover: #332E2A;
+  --accent-soft: rgba(200, 75, 40, .10);
+  --accent-soft2: rgba(200, 75, 40, .16);
+  --accent-brd: rgba(200, 75, 40, .40);
+  --accent-glow: transparent;
+
+  --gold: #C84B28;
+  --gold-soft: rgba(200, 75, 40, .10);
+  --gold-brd: rgba(200, 75, 40, .34);
+
+  /* Semantic telemetry colors (earth-toned editorial register, WCAG-readable on #EFEDE6) */
+  --red: #C84B28;
+  --grn: #5F6E2A;
+  --ylw: #9A6416;
+  --blu: #355C70;
+  --pur: #645272;
+  --org: #C84B28;
+
+  /* 5-step discrete activity heatmap (ink-on-paper editorial scale) */
+  --hm-empty: rgba(28, 25, 23, .06);
+  --hm-1: rgba(95, 110, 42, .26);
+  --hm-2: rgba(95, 110, 42, .54);
+  --hm-3: rgba(200, 75, 40, .64);
+  --hm-4: #1C1917;
+}
+
+html[data-theme="dark"] {
+  /* Atmospheric Night (#090d13) & Network Night (#0d1418) + Cream (#f4f4e7) */
+  --bg: #090d13;
+  --card: #0d1418;
+  --card-grad: #0d1418;
+  --card-solid: #0d1418;
+  --card2: #121b21;
+  --surface-hover: rgba(244, 244, 231, .08);
+  --input-bg: rgba(244, 244, 231, .05);
+  --glass-nav: transparent;
+  --glass-island: rgba(18, 27, 33, .76);
+  --float-shadow: 0px 30px 60px -25px rgba(0, 0, 0, .70);
+
+  --brd: rgba(244, 244, 231, .14);
+  --brd-strong: rgba(244, 244, 231, .28);
+  --bracket: rgba(244, 244, 231, .52);
+
+  --tx: #f4f4e7;
+  --tx2: #c8c7bc;
+  --mu: #94938a;
+
+  --accent: #e06a45;
+  --accentdk: #bd4a28;
+  --accent-ink: #090d13;
+  --accent-btn: #f4f4e7;
+  --accent-btn-hover: #ffffff;
+  --accent-soft: rgba(224, 106, 69, .14);
+  --accent-soft2: rgba(224, 106, 69, .24);
+  --accent-brd: rgba(224, 106, 69, .42);
+
+  --gold: #e06a45;
+  --gold-soft: rgba(224, 106, 69, .14);
+  --gold-brd: rgba(224, 106, 69, .38);
+
+  --red: #e06a45;
+  --grn: #98a84b;
+  --ylw: #d89b3c;
+  --blu: #7ba3b8;
+  --pur: #a896b8;
+  --org: #e06a45;
+
+  --hm-empty: rgba(244, 244, 231, .06);
+  --hm-1: rgba(152, 168, 75, .28);
+  --hm-2: rgba(152, 168, 75, .56);
+  --hm-3: rgba(224, 106, 69, .70);
+  --hm-4: #f4f4e7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: light;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--tx);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: clip;
+  max-width: 100%;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse 60% 45% at 50% 25%, rgba(35, 70, 75, .18), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 88% 85%, rgba(85, 30, 40, .12), transparent 65%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tabular, .kval, .odo-tile, .bval, .mcdist, .cmp-stat-val, .rec-val, .season-fuel, .rkpi-val, .ksub, .kpi-short-split, .rtbl td, .data-table td, time {
+  font-variant-numeric: tabular-nums;
+}
+
+.ico {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: -2px;
+}
+
+.ico-sm {
+  width: 13px;
+  height: 13px;
+}
+
+.ico-lg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--brd-strong);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mu);
+}
+
+@keyframes up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sp {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes drawPath {
+  from { stroke-dashoffset: var(--path-len, 1200); }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

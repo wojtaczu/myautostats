@@ -1,0 +1,23 @@
+# FUNCTIONALITY MAP — MyAutoStats
+
+Kompletna mapa wszystkich istniejących funkcjonalności aplikacji wraz z ich implementacją, zależnościami i danymi wejściowymi/wyjściowymi.
+
+| Funkcjonalność | Implementacja (plik) | Zależności (moduły) | Przetwarzane dane | Zależne moduły / widoki | Duplikacje |
+|---|---|---|---|---|---|
+| **Import i parsowanie CSV** | `src/js/core/csv-parser.js` (`parseToyotaCSV`, `detectDelimiter`, `detectToyotaColumns`) | `NS.utils` (`parseNum`, `countDecimals`, `parseDate`, `parseAddress`) | Surowy tekst CSV MyToyota → tablica surowych tras | `app.js`, `compare.js`, `tests/test_core.js` | Brak |
+| **Scalanie i deduplikacja plików** | `src/js/core/merge.js` (`mergeFileRecords`, `compareFiles`) | Brak zewnętrznych | Wiele rekordów plików → unikalne trasy z wyższą precyzją + raport różnic | `app.js`, `views/compare.js`, `tests/test_core.js` | Brak |
+| **Sklejanie postojów** | `src/js/core/stitch.js` (`stitchTrips`, `isSameStopArea`) | Brak zewnętrznych | Surowe trasy + `stitchOptions` → sklejone trasy (`dms` = czysty czas jazdy, `stopMs` = postój) | `app.js`, `year-card.js`, `views/trips.js`, `tests/test_core.js` | Brak |
+| **Globalne filtry i wyszukiwarka** | `src/js/core/filters.js` (`applyGlobalFilters`, `buildSearchSuggestions`, `isFilterActive`) | `NS.utils` (`parseAddress`) | Sklejone trasy + `filterState` → przefiltrowane trasy + podpowiedzi | `app.js`, `tests/test_core.js` | Brak |
+| **Obliczanie statystyk** | `src/js/core/stats.js` (`computeStats`, `LEN_BUCKETS`, `SPD_BUCKETS`) | `NS.utils` (`placeLabel`) | Przefiltrowane trasy → KPI, miesięczne, godziny, dni, heatmapy, sezony, korytarze, rekordy | `app.js`, `views/overview.js`, `views/analytics.js`, `export.js` | Drobna duplikacja agregacji podzbioru w `trips.js` i `analytics.js` (`AUD-08`) |
+| **Eksporty (PDF, PNG 1200×740, 2× CSV, Schowek)** | `src/js/core/export.js`, `src/js/app.js` | `NS.utils` (`toISODate`, `formatTime`, `placeLabel`, `pluralTrips`) | `filteredTrips`, `activeStats`, `theme`, `lang`, `addressMode` | `app.js`, `tests/test_core.js` | Własny helper prostokątów Canvas niezależny od `year-card.js` |
+| **Roczna karta PNG (`MyAutoStats {rok}`)** | `src/js/core/year-card.js` (`YEAR_CARD_CONFIG`, `yearCard*`) | `NS.i18n` (fallback nazw miesięcy) | `stitchedTrips`, `filterState` (tylko daty + `hideShortMoves`), `lang`, `theme` → Canvas 1080×1350 + Web Share / Download / Copy | `app.js`, `tests/test_core.js` | Celowo odseparowana od `export.js` |
+| **Lokalna baza danych (IndexedDB)** | `src/js/storage/db.js` (`roadlytics_v2`) | Fallback w pamięci RAM | Pliki CSV (`files`) i ustawienia (`settings`) | `app.js` | Brak |
+| **Wielojęzyczność PL/EN i odmiana** | `src/js/i18n.js`, `src/js/core/utils.js` (`pluralTrips`), `year-card.js` (`yearCardPluralPl*`) | `NS.db` | Słownik PL/EN + odmiana `jazda/jazdy/jazd`, `doba/doby/dób`, `dzień/dni` | Wszystkie widoki, `app.js`, `export.js` | Brak |
+| **Motyw Jasny/Ciemny (kokpit + blog)** | `src/css/theme.css`, `src/js/app.js`, `build.py` (`theme-toggle.js`) | `localStorage` + `IndexedDB` | `html[data-theme="dark"|"light"]` | Cała aplikacja + podstrony SEO/Blog | Brak |
+| **Tryb prywatności (`Ukryj adresy`)** | `src/js/core/utils.js` (`placeLabel('masked')`, `maskFileName`), `app.js` | `NS.db` | Maskowanie ulic, numerów, kodów pocztowych i VIN (zostają miasta) | Wszystkie widoki, `export.js` | Brak |
+| **Tryb Demo** | `src/js/app.js` (`buildDemoCSV`, `loadDemoData`) | `csv-parser.js`, `app.js` | 8 miesięcy deterministycznych fikcyjnych tras w RAM | `app.js`, `year-card.js` | Brak |
+| **Zakładka 1: Przegląd** | `src/js/views/overview.js` | `NS.i18n`, `NS.utils`, `NS.ui` | Odometer, 5 KPI (Arc Gauge + sparklines), wykres miesięczny (Threshold Bar), sezony, godziny, dni, korytarze | `app.js` | Brak |
+| **Zakładka 2: Przejazdy i trasy** | `src/js/views/trips.js` | `NS.i18n`, `NS.utils`, `NS.ui` | Karty najczęstszych tras (SVG), filtr miasta, sortowana/paginowana tabela + widok kartowy mobile, rozwijanie sklejonych odcinków | `app.js` | Brak |
+| **Zakładka 3: Analizy** | `src/js/views/analytics.js` | `NS.i18n`, `NS.utils`, `NS.ui`, `NS.stats` | Koszyki długości/prędkości, Trend SVG (Crosshair), 2 heatmapy (5-stopniowe), 7 rekordów, panel drill-down | `app.js` | Brak |
+| **Zakładka 4: Pliki i porównanie** | `src/js/views/compare.js` | `NS.i18n`, `NS.utils`, `NS.merge`, `NS.csvParser` | Podsumowanie scalania, lista plików CSV, porównywarka 2 plików | `app.js` | Brak |
+| **Blog, SEO i generator statyczny** | `build.py`, `content/articles.py`, `src/css/blog.css` | `site_config.json`, `src/*` | Buduje `dist/myautostats.html` (offline) + `/pl/`, `/en/`, blog, prywatność, `sitemap.xml`, `.htaccess` | Deployment produkcyjny | Brak |

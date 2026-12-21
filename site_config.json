@@ -1,0 +1,9 @@
+{
+  "baseUrl": "https://myautostats.com",
+  "siteName": "MyAutoStats",
+  "author": "Wojciech Latacz",
+  "umamiWebsiteId": "a752c28b-d738-4d0b-bf54-947404e8ebf6",
+  "umamiScriptUrl": "https://cloud.umami.is/script.js",
+  "adsenseClientId": "ca-pub-6500847782092181",
+  "gtmId": "GTM-MB9KRK4Z"
+}

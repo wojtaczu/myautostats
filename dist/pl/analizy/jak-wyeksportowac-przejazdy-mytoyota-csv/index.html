@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://cdn.jsdelivr.net &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; https://cloud.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://partner.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com https://fundingchoicesmessages.google.com https://*.googlesyndication.com https://*.gstatic.com; font-src &#x27;self&#x27; https://fonts.gstatic.com data: https://*.gstatic.com; img-src &#x27;self&#x27; data: blob: https:; connect-src &#x27;self&#x27; https://cloud.umami.is https://api-gateway.umami.dev https://gateway.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; frame-src &#x27;self&#x27; https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://www.google.com https://*.google.com https://www.googletagmanager.com; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27; https:">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MB9KRK4Z');</script>
+<title>Eksport przejazdów MyToyota do CSV i Excela — MyAutoStats</title>
+<meta name="description" content="Instrukcja krok po kroku ze screenami jak pobrać plik CSV z MyToyota oraz audyt 1 655 wierszy: dlaczego 98,6% wspólnych tras różni się zaokrągleniem.">
+<meta name="google-adsense-account" content="ca-pub-6500847782092181">
+<link rel="canonical" href="https://myautostats.com/pl/analizy/jak-wyeksportowac-przejazdy-mytoyota-csv/">
+<link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/jak-wyeksportowac-przejazdy-mytoyota-csv/">
+<link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/how-to-export-mytoyota-trips-csv/">
+<link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/jak-wyeksportowac-przejazdy-mytoyota-csv/">
+<meta property="og:site_name" content="MyAutoStats">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-10-18">
+<meta property="article:modified_time" content="2026-11-12">
+<meta property="article:section" content="Poradnik i audyt CSV">
+<meta property="article:author" content="Wojciech Latacz">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Eksport przejazdów MyToyota do CSV i Excela — MyAutoStats">
+<meta property="og:description" content="Instrukcja krok po kroku ze screenami jak pobrać plik CSV z MyToyota oraz audyt 1 655 wierszy: dlaczego 98,6% wspólnych tras różni się zaokrągleniem.">
+<meta property="og:url" content="https://myautostats.com/pl/analizy/jak-wyeksportowac-przejazdy-mytoyota-csv/">
+<meta property="og:image" content="https://myautostats.com/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eksport przejazdów MyToyota do CSV i Excela — MyAutoStats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eksport przejazdów MyToyota do CSV i Excela — MyAutoStats">
+<meta name="twitter:description" content="Instrukcja krok po kroku ze screenami jak pobrać plik CSV z MyToyota oraz audyt 1 655 wierszy: dlaczego 98,6% wspólnych tras różni się zaokrągleniem.">
+<meta name="twitter:image" content="https://myautostats.com/assets/og-cover.png">
+<meta name="twitter:image:alt" content="Eksport przejazdów MyToyota do CSV i Excela — MyAutoStats">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Jak wyeksportować historię przejazdów z MyToyota do CSV / Excela i połączyć wiele miesięcy (Instrukcja + Audyt danych)", "description": "Instrukcja krok po kroku ze screenami jak pobrać plik CSV z MyToyota oraz audyt 1 655 wierszy: dlaczego 98,6% wspólnych tras różni się zaokrągleniem.", "image": "https://myautostats.com/assets/og-cover.png", "datePublished": "2026-10-18", "dateModified": "2026-11-12", "inLanguage": "pl", "wordCount": 839, "articleSection": "Poradnik i audyt CSV", "keywords": "MyToyota CSV, Poradnik CSV, Toyota Corolla Hybrid", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".art-h1", ".art-lead", ".key-findings"]}, "author": {"@type": "Person", "name": "Wojciech Latacz", "url": "https://latacz.online", "sameAs": ["https://www.linkedin.com/in/wlatacz"]}, "publisher": {"@type": "Organization", "name": "MyAutoStats", "url": "https://myautostats.com", "email": "info@myautostats.com"}, "mainEntityOfPage": "https://myautostats.com/pl/analizy/jak-wyeksportowac-przejazdy-mytoyota-csv/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Jak wyeksportować historię przejazdów z MyToyota do CSV / Excela i połączyć wiele miesięcy (Instrukcja + Audyt danych)", "description": "Instrukcja krok po kroku ze screenami jak pobrać plik CSV z MyToyota oraz audyt 1 655 wierszy: dlaczego 98,6% wspólnych tras różni się zaokrągleniem.", "url": "https://myautostats.com/pl/analizy/jak-wyeksportowac-przejazdy-mytoyota-csv/", "license": "https://creativecommons.org/licenses/by/4.0/", "temporalCoverage": "2025-06/2026-11", "inLanguage": "pl", "isAccessibleForFree": true, "creator": {"@type": "Person", "name": "Wojciech Latacz"}, "measurementTechnique": "Connected-Car Trip-by-Trip CSV Telemetry Aggregation (Distance-Weighted Fuel Consumption)"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kokpit CSV", "item": "https://myautostats.com/pl/"}, {"@type": "ListItem", "position": 2, "name": "Analizy", "item": "https://myautostats.com/pl/analizy/"}, {"@type": "ListItem", "position": 3, "name": "Jak wyeksportować historię przejazdów z MyToyota do CSV / Excela i połączyć wiele miesięcy (Instrukcja + Audyt danych)", "item": "https://myautostats.com/pl/analizy/jak-wyeksportowac-przejazdy-mytoyota-csv/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Dlaczego należy wybrać format Excel, a nie PDF podczas eksportu z MyToyota?", "acceptedAnswer": {"@type": "Answer", "text": "Opcja „Excel” w aplikacji MyToyota generuje ustrukturyzowany plik tekstowy .csv ze znacznikami czasu co do sekundy, dokładnym dystansem i spalaniem każdego przejazdu. Plik PDF zawiera jedynie spłaszczony wydruk bez możliwości filtrowania, sklejania postojów i łączenia wielu miesięcy."}}, {"@type": "Question", "name": "Czy mogę wrzucić do MyAutoStats kilka plików CSV z nakładającymi się datami?", "acceptedAnswer": {"@type": "Answer", "text": "Tak — to wręcz zalecane. W mojej próbie 3 nakładających się eksportów (1 655 wierszy) algorytm automatycznie odfiltrował 779 duplikatów i zachował wyższą, 2-miejscową precyzję dla 625 przejazdów."}}]}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="a752c28b-d738-4d0b-bf54-947404e8ebf6"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6500847782092181" crossorigin="anonymous"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231C1917'/%3E%3Cpath d='M16 42 A18 18 0 1 1 48 42' fill='none' stroke='%23C84B28' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M22 44 V26 L32 36 L42 26 V44' fill='none' stroke='%23EAE8E1' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='21' r='3.5' fill='%23C84B28'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gfonts-css" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../../../assets/style.css?v=a2c5eedc">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="../../../pl/" class="tbl" style="text-decoration:none">
+      <div class="tlogo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="22" height="22" fill="none">
+          <path d="M8 27 A13 13 0 1 1 32 27" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+          <path d="M12.5 29 V15.5 L20 23 L27.5 15.5 V29" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="12" r="2.8" fill="#bd4a28"/>
+        </svg>
+      </div>
+      <div class="tbl-text">
+        <div class="ttitle">MyAutoStats</div>
+        <div class="tsub">myautostats.com · info@myautostats.com</div>
+      </div>
+    </a>
+
+    <nav class="topbar-actions" aria-label="Nawigacja główna">
+      <a href="../../../pl/re-auto/" class="tbtn tbtn-wrapped" style="text-decoration:none">[re:auto]</a>
+      <a href="../../../pl/analizy/" class="tbtn tbtn-blog" style="text-decoration:none">Blog i raporty</a>
+      <a href="../../../pl/faq/" class="tbtn" style="text-decoration:none">FAQ</a>
+      <a href="../../../pl/" class="tbtn primary" style="text-decoration:none">Otwórz kokpit CSV →</a>
+      <button type="button" class="tbtn icon-only theme-toggle-btn" data-theme-toggle="1" aria-label="Toggle theme" title="Motyw jasny / ciemny">
+        <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <div class="lang-switch">
+        <a href="../../../pl/analizy/jak-wyeksportowac-przejazdy-mytoyota-csv/" class="lang-btn on" style="text-decoration:none">PL</a>
+        <a href="../../../en/insights/how-to-export-mytoyota-trips-csv/" class="lang-btn" style="text-decoration:none">EN</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="content-wrap">
+
+  <article class="article-layout article-layout--toc">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../pl/">Kokpit CSV</a>
+      <span>/</span>
+      <a href="../../../pl/analizy/">Analizy</a>
+    </nav>
+    <header class="art-header">
+      <div class="art-meta">
+        <span class="art-tag">Poradnik i audyt CSV</span>
+        <span class="report-badge-ig">RAPORT Z DANYCH PIERWOTNYCH</span>
+        <span>· 6 min czytania</span>
+      </div>
+      <h1 class="art-h1">Jak wyeksportować historię przejazdów z MyToyota do CSV / Excela i połączyć wiele miesięcy (Instrukcja + Audyt danych)</h1>
+      <p class="art-lead">Aplikacja MyToyota pozwala wyeksportować pełną historię przejazdów do pliku CSV, jednak opcja pobierania jest ukryta w module Przewodnika jazdy hybrydowej, a łączenie kilku plików w Excelu ujawnia zaskakujące różnice w zaokrągleniach i nazwach ulic. Poniżej znajdziesz instrukcję krok po kroku ze zrzutami ekranu oraz twardy audyt struktury plików.</p>
+      <div class="report-byline">
+        <span>Autor: <strong>Wojciech Łatacz</strong></span>
+        <span>·</span><span>Próba: <strong>Toyota Corolla Hybrid Kombi 2024 · 16 335,0 km · 728 tras (2025–2026)</strong></span>
+        <span>·</span>
+        <span>Aktualizacja: 2026-11-12</span>
+      </div>
+    </header>
+    <details class="toc-mobile">
+      <summary class="toc-mobile-sum">Spis treści · 5 sekcji</summary>
+      <nav aria-label="W tym artykule">
+        <ol class="toc-list">
+          <li><a href="#jak-wyeksportowac-plik-csv-z-aplikacji">1. Jak wyeksportować plik CSV z aplikacji MyToyota krok po kroku</a></li>
+          <li><a href="#audyt-3-nakladajacych-sie-plikow-csv">2. Audyt 3 nakładających się plików CSV: duplikaty i zaokrąglenia</a></li>
+          <li><a href="#specyfikacja-7-kolumn-surowego-pliku-csv">3. Specyfikacja 7 kolumn surowego pliku CSV z MyToyota</a></li>
+          <li><a href="#bezpieczenstwo-danych-adresy-domowe-i-numer">4. Bezpieczeństwo danych: adresy domowe i numer VIN</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+    </details>
+    <div class="article-body-grid">
+      <div class="prose">
+        
+<div class="report-kpis">
+  <div class="rkpi">
+    <span class="rkpi-lbl">Zbadane eksporty CSV</span>
+    <span class="rkpi-val" style="color:var(--accent)">1 655</span>
+    <span class="rkpi-sub">wierszy → 876 unikalnych jazd</span>
+  </div>
+  <div class="rkpi">
+    <span class="rkpi-lbl">Różnice zaokrągleń</span>
+    <span class="rkpi-val" style="color:var(--gold)">98,6%</span>
+    <span class="rkpi-sub">417 z 423 wspólnych wierszy</span>
+  </div>
+  <div class="rkpi">
+    <span class="rkpi-lbl">Odzyskana precyzja</span>
+    <span class="rkpi-val" style="color:var(--grn)">625</span>
+    <span class="rkpi-sub">tras z dokładnością 0,01</span>
+  </div>
+  <div class="rkpi">
+    <span class="rkpi-lbl">Zmiany opisów ulic</span>
+    <span class="rkpi-val" style="color:var(--tx)">97</span>
+    <span class="rkpi-sub">aktualizacji geokodowania</span>
+  </div>
+</div>
+
+<h2 id="jak-wyeksportowac-plik-csv-z-aplikacji">1. Jak wyeksportować plik CSV z aplikacji MyToyota krok po kroku<a class="h2-anchor" href="#jak-wyeksportowac-plik-csv-z-aplikacji" aria-label="Link do sekcji">#</a></h2>
+<ol>
+  <li>Otwórz aplikację <strong>MyToyota</strong> na telefonie i na zakładce <strong>„Ekran główny”</strong> przewiń w dół (pod sekcję <em>Serwis i przeglądy</em>) do karty <strong>„Przewodnik jazdy hybrydowej”</strong>, a następnie stuknij <strong>„Szczegóły”</strong>.</li>
+  <li>Na ekranie <em>Przewodnik jazdy hybrydowej</em> kliknij <strong>ikonę pobierania (strzałka w dół)</strong> w prawym górnym rogu ekranu.</li>
+  <li>W oknie <strong>„Eksportuj”</strong> ustaw zakres dat (<strong>Od</strong> / <strong>Do</strong>), kategorię podróży (najlepiej <strong>Wszystkie</strong>), w sekcji <em>Typ pliku</em> zaznacz <strong>„Excel”</strong> (zamiast PDF) i naciśnij czerwony przycisk <strong>„Eksportuj”</strong>.</li>
+  <li>Po otwarciu podglądu wygenerowanego arkusza kliknij ikonę udostępniania / nazwę pliku u góry i wybierz <strong>„Zachowaj w Plikach”</strong> (lub prześlij plik na komputer) — a następnie wgraj zapisany plik <code>.csv</code> bezpośrednio do kokpitu <strong>MyAutoStats</strong>.</li>
+</ol>
+
+<div class="guide-shots-grid">
+  <figure class="guide-shot-card">
+    <figcaption class="guide-shot-head">
+      <span class="guide-shot-num">Krok 01</span>
+      <div class="guide-shot-title">Przewodnik jazdy hybrydowej → Szczegóły</div>
+      <div class="guide-shot-desc">Na ekranie głównym MyToyota przewiń niżej pod kartę serwisu i kliknij przycisk „Szczegóły”.</div>
+    </figcaption>
+    <div class="guide-shot-frame">
+      <img src="../../../assets/guide/mytoyota-csv-krok-1-przewodnik-jazdy.png" alt="Ekran główny aplikacji MyToyota – karta Przewodnik jazdy hybrydowej i przycisk Szczegóły" width="472" height="1024" loading="lazy" decoding="async">
+    </div>
+  </figure>
+
+  <figure class="guide-shot-card">
+    <figcaption class="guide-shot-head">
+      <span class="guide-shot-num">Krok 02</span>
+      <div class="guide-shot-title">Ikona pobierania w prawym górnym rogu</div>
+      <div class="guide-shot-desc">W widoku Przewodnika jazdy hybrydowej stuknij ikonę strzałki pobierania u góry po prawej stronie.</div>
+    </figcaption>
+    <div class="guide-shot-frame">
+      <img src="../../../assets/guide/mytoyota-csv-krok-2-ikona-pobierania.png" alt="Widok Przewodnik jazdy hybrydowej w MyToyota – ikona pobierania w prawym górnym rogu" width="472" height="1024" loading="lazy" decoding="async">
+    </div>
+  </figure>
+
+  <figure class="guide-shot-card">
+    <figcaption class="guide-shot-head">
+      <span class="guide-shot-num">Krok 03</span>
+      <div class="guide-shot-title">Zakres dat, Wszystkie i Typ pliku: Excel</div>
+      <div class="guide-shot-desc">Wybierz daty Od / Do, zaznacz kategorię „Wszystkie”, wybierz format „Excel” (nie PDF) i kliknij „Eksportuj”.</div>
+    </figcaption>
+    <div class="guide-shot-frame">
+      <img src="../../../assets/guide/mytoyota-csv-krok-3-zakres-dat-excel.png" alt="Ekran Eksportuj w MyToyota – wybór dat Od i Do, kategorii Wszystkie oraz typu pliku Excel" width="472" height="1024" loading="lazy" decoding="async">
+    </div>
+  </figure>
+
+  <figure class="guide-shot-card">
+    <figcaption class="guide-shot-head">
+      <span class="guide-shot-num">Krok 04</span>
+      <div class="guide-shot-title">Zachowaj w Plikach i wgraj do MyAutoStats</div>
+      <div class="guide-shot-desc">Zapisz wygenerowany plik CSV na telefonie („Zachowaj w Plikach”) lub wyślij na komputer i wrzuć do analizatora.</div>
+    </figcaption>
+    <div class="guide-shot-frame">
+      <img src="../../../assets/guide/mytoyota-csv-krok-4-zapisz-w-plikach.jpg" alt="Podgląd wyeksportowanego pliku CSV z przejazdami MyToyota i opcja Zachowaj w Plikach na iPhone" width="472" height="1024" loading="lazy" decoding="async">
+    </div>
+  </figure>
+</div>
+
+<h2 id="audyt-3-nakladajacych-sie-plikow-csv">2. Audyt 3 nakładających się plików CSV: duplikaty i zaokrąglenia<a class="h2-anchor" href="#audyt-3-nakladajacych-sie-plikow-csv" aria-label="Link do sekcji">#</a></h2>
+<p>Wielu kierowców pobiera eksporty z MyToyota (np. dla modeli Corolla, RAV4, Yaris Cross czy C-HR) co kilka miesięcy i próbuje doklejać kolejne wiersze w Excelu metodą „Usuń duplikaty”. Przeprowadziłem audyt krzyżowy trzech realnych plików CSV z <strong>Toyoty Corolli Hybrid Touring Sports (kombi, rocznik 2024)</strong> — łącznie <code>1 655</code> wierszy z lat 2025–2026 — i oto dlaczego zwykłe scalanie w arkuszu kalkulacyjnym zawodzi:</p>
+
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Porównywana para eksportów</th>
+        <th class="num">Wiersze A / B</th>
+        <th class="num">Wspólne jazdy</th>
+        <th class="num">Identyczne 1:1</th>
+        <th class="num">Różnica 0,01 vs 0,1</th>
+        <th class="num">Inny zapis adresu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-warn">
+        <td data-label="Porównywana para eksportów"><strong>Eksport #1 vs Eksport #2</strong><br><small style="color:var(--mu)">VI 2025–V 2026 vs VIII 2025–VII 2026</small></td>
+        <td class="num" data-label="Wiersze A / B">532 / 586</td>
+        <td class="num" data-label="Wspólne jazdy"><strong>423</strong></td>
+        <td class="num" data-label="Identyczne 1:1">5 (1,2%)</td>
+        <td class="num" data-label="Różnica 0,01 vs 0,1"><span class="tbl-pill mid">417 (98,6%)</span></td>
+        <td class="num" data-label="Inny zapis adresu">40 (9,5%)</td>
+      </tr>
+      <tr>
+        <td data-label="Porównywana para eksportów"><strong>Eksport #2 vs Eksport #3</strong><br><small style="color:var(--mu)">VIII 2025–VII 2026 vs XII 2025–XI 2026</small></td>
+        <td class="num" data-label="Wiersze A / B">586 / 510</td>
+        <td class="num" data-label="Wspólne jazdy"><strong>356</strong></td>
+        <td class="num" data-label="Identyczne 1:1">299 (84,0%)</td>
+        <td class="num" data-label="Różnica 0,01 vs 0,1">0 (0,0%)</td>
+        <td class="num" data-label="Inny zapis adresu"><span class="tbl-pill mid">57 (16,0%)</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="key-findings">
+  <div class="key-findings-title">Co oznaczają te liczby w praktyce?</div>
+  <ul>
+    <li><strong>Zmiana precyzji po stronie serwerów Toyoty (98,6% rozbieżności tekstowych!):</strong> W starszym eksporcie (#1) dystans i spalanie zapisywane były z dokładnością do <strong>2 miejsc po przecinku</strong> (np. <code>8,32 km</code> i <code>4,51 l/100km</code>), natomiast w nowszych eksportach (#2 i #3) te same historyczne przejazdy zostały zaokrąglone do <strong>1 miejsca po przecinku</strong> (<code>8,3 km</code> i <code>4,5 l/100km</code>). W Excelu funkcja „Usuń duplikaty” potraktowałaby 417 z 423 jazd jako zupełnie nowe przejazdy, dublując przebieg!</li>
+    <li><strong>Wsteczne aktualizacje bazy adresowej (9,5% – 16,0% wierszy):</strong> Nawet gdy oba pliki mają tę samą precyzję (#2 vs #3), aż w <code>57</code> przypadkach dostawca map zaktualizował nazwę trasy ekspresowej, numer posesji lub kod pocztowy dla dawno zakończonej jazdy.</li>
+    <li><strong>Jak rozwiązuje to MyAutoStats:</strong> Silnik łączenia plików dopasowuje jazdy po parze znaczników czasu startu i mety ISO, odrzuca <code>779</code> duplikatów i <strong>automatycznie zachowuje wariant o wyższej precyzji (2 miejsca po przecinku — 625 ulepszonych rekordów w mojej próbie)</strong>.</li>
+  </ul>
+</div>
+
+<h2 id="specyfikacja-7-kolumn-surowego-pliku-csv">3. Specyfikacja 7 kolumn surowego pliku CSV z MyToyota<a class="h2-anchor" href="#specyfikacja-7-kolumn-surowego-pliku-csv" aria-label="Link do sekcji">#</a></h2>
+<p>Plik otwierany w Notatniku rozdzielany jest średnikami (<code>;</code>), a dwie kolumny ze znacznikami czasu posiadają puste nagłówki:</p>
+
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Kolumna</th>
+        <th>Nagłówek w pliku PL</th>
+        <th>Format danych i uwagi techniczne</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="Kolumna"><code>1</code></td>
+        <td data-label="Nagłówek w pliku PL"><code>Wyjazd</code></td>
+        <td data-label="Format danych i uwagi techniczne">Pełny adres startu z geokodowania wstecznego (ulica, kod, miasto, województwo, kraj).</td>
+      </tr>
+      <tr>
+        <td data-label="Kolumna"><code>2</code></td>
+        <td data-label="Nagłówek w pliku PL"><em>(pusty nagłówek)</em></td>
+        <td data-label="Format danych i uwagi techniczne">Czas startu <code>ISO 8601</code> ze zmiennym offsetem letnim/zimowym (<code>+02:00</code> / <code>+01:00</code>).</td>
+      </tr>
+      <tr>
+        <td data-label="Kolumna"><code>3</code></td>
+        <td data-label="Nagłówek w pliku PL"><code>Cel</code></td>
+        <td data-label="Format danych i uwagi techniczne">Pełny adres zakończenia przejazdu (zgaszenia zapłonu).</td>
+      </tr>
+      <tr>
+        <td data-label="Kolumna"><code>4</code></td>
+        <td data-label="Nagłówek w pliku PL"><em>(pusty nagłówek)</em></td>
+        <td data-label="Format danych i uwagi techniczne">Czas zakończenia <code>ISO 8601</code> (różnica kolumn 4 i 2 daje dokładny czas jazdy co do sekundy).</td>
+      </tr>
+      <tr>
+        <td data-label="Kolumna"><code>5</code></td>
+        <td data-label="Nagłówek w pliku PL"><code>Przejechany dystans (km)</code></td>
+        <td data-label="Format danych i uwagi techniczne">Liczba z przecinkiem dziesiętnym (<code>0,1</code> lub <code>0,01</code> w zależności od wersji eksportu).</td>
+      </tr>
+      <tr>
+        <td data-label="Kolumna"><code>6</code></td>
+        <td data-label="Nagłówek w pliku PL"><code>Zużycie paliwa (l/100km)</code></td>
+        <td data-label="Format danych i uwagi techniczne">Średnie spalanie odcinka; pomnożone przez <code>dystans / 100</code> daje dokładną liczbę spalonych litrów.</td>
+      </tr>
+      <tr>
+        <td data-label="Kolumna"><code>7</code></td>
+        <td data-label="Nagłówek w pliku PL"><code>Kategoria podróży</code></td>
+        <td data-label="Format danych i uwagi techniczne">Etykieta nadana w aplikacji (np. <code>Prywatne</code> / <code>Służbowe</code> / brak kategorii).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="bezpieczenstwo-danych-adresy-domowe-i-numer">4. Bezpieczeństwo danych: adresy domowe i numer VIN<a class="h2-anchor" href="#bezpieczenstwo-danych-adresy-domowe-i-numer" aria-label="Link do sekcji">#</a></h2>
+<p>Domyślna nazwa pliku generowanego przez aplikację zaczyna się od 17-znakowego numeru <strong>VIN</strong> pojazdu, a każdy wiersz zawiera dokładne adresy postoju. Właśnie dlatego <strong>MyAutoStats przetwarza pliki w 100% lokalnie w pamięci przeglądarki (zero wysyłania na serwer)</strong>, a przycisk <strong>„Ukryj adresy”</strong> jednym kliknięciem maskuje ulice, numery domów, kody pocztowe oraz numer VIN przed udostępnieniem ekranu.</p>
+<p>Gdy masz już gotowy plik CSV, sprawdź również <a href="../aplikacja-mytoyota-przewodnik-jazdy-hybrydowej-statystyki/">czego brakuje w Przewodniku jazdy hybrydowej MyToyota</a> albo zamień swój rok za kółkiem w grafikę dzięki <a href="../re-auto-roczne-podsumowanie-jazdy-samochodem/">generatorowi karty [re:auto]</a>. Jeśli chcesz zobaczyć, jakie wnioski da się policzyć z jednego rocznego pliku, zerknij na <a href="../roczny-koszt-paliwa-toyota-corolla-hybrid-10-tys-km/">roczny rachunek z 10 129 km</a> i <a href="../hybryda-czy-benzyna-realne-koszty-paliwa-punkt-zwrotu/">porównanie kosztów hybryda vs benzyna</a>.</p>
+
+        <div class="cta-banner">
+          <div>
+            <div class="cta-banner-title">Masz plik CSV z MyToyota? Sprawdź własne spalanie!</div>
+            <div class="cta-banner-sub">Przeciągnij plik CSV i zobacz ważone spalanie, sezony i najczęstsze trasy w 100% lokalnie.</div>
+          </div>
+          <a class="dbtn" href="../../../pl/" style="text-decoration:none">Otwórz kokpit MyAutoStats →</a>
+        </div>
+        <h2 id="faq">Najczęstsze pytania (FAQ)<a class="h2-anchor" href="#faq" aria-label="Link do sekcji FAQ">#</a></h2><div class="faq-list"><div class="faq-item"><div class="faq-q">Dlaczego należy wybrać format Excel, a nie PDF podczas eksportu z MyToyota?</div><div class="faq-a">Opcja „Excel” w aplikacji MyToyota generuje ustrukturyzowany plik tekstowy .csv ze znacznikami czasu co do sekundy, dokładnym dystansem i spalaniem każdego przejazdu. Plik PDF zawiera jedynie spłaszczony wydruk bez możliwości filtrowania, sklejania postojów i łączenia wielu miesięcy.</div></div>
+<div class="faq-item"><div class="faq-q">Czy mogę wrzucić do MyAutoStats kilka plików CSV z nakładającymi się datami?</div><div class="faq-a">Tak — to wręcz zalecane. W mojej próbie 3 nakładających się eksportów (1 655 wierszy) algorytm automatycznie odfiltrował 779 duplikatów i zachował wyższą, 2-miejscową precyzję dla 625 przejazdów.</div></div></div>
+        <aside class="mubi-card" aria-label="Wsparcie projektu">
+          <div class="mubi-card-body">
+            <div class="mubi-head-line">
+              <span class="mubi-badge">Wsparcie projektu</span>
+              <span class="mubi-title">Paliwo policzone — porównaj OC/AC przez link polecający Mubi</span>
+            </div>
+            <div class="mubi-sub">Jako nowy klient możesz skorzystać z bonusu Mubi, a projekt MyAutoStats otrzyma wsparcie na utrzymanie serwera.</div>
+          </div>
+          <a class="mubi-btn" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">Sprawdź Mubi →</a>
+        </aside>
+        <div class="art-tags"><span class="tag-bar-lbl">Tagi:</span><a class="tag-pill" href="../../../pl/analizy/tag/mytoyota-csv/">#MyToyota CSV</a><a class="tag-pill" href="../../../pl/analizy/tag/poradnik-csv/">#Poradnik CSV</a><a class="tag-pill" href="../../../pl/analizy/tag/toyota-corolla-hybrid/">#Toyota Corolla Hybrid</a></div>
+        <div class="author-box"><div class="author-box-title">O autorze i weryfikacji danych</div><p>Opracowanie przygotował <strong>Wojciech Łatacz</strong> — na co dzień odpowiadający za dostarczanie wysokiej jakości oprogramowania, twórca MyAutoStats oraz strony domowej <a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a>. Wszystkie wskaźniki policzono bezpośrednio ze zanonimizowanych logów przejazdów CSV (bez estymacji katalogowych WLTP). Każdy kierowca może powtórzyć identyczne wyliczenia na własnym pliku CSV w 100% lokalnie w przeglądarce.</p></div>
+      </div>
+      <aside class="toc-side" aria-label="W tym artykule">
+        <div class="toc-side-title">W tym artykule</div>
+        <ol class="toc-list">
+          <li><a href="#jak-wyeksportowac-plik-csv-z-aplikacji">1. Jak wyeksportować plik CSV z aplikacji MyToyota krok po kroku</a></li>
+          <li><a href="#audyt-3-nakladajacych-sie-plikow-csv">2. Audyt 3 nakładających się plików CSV: duplikaty i zaokrąglenia</a></li>
+          <li><a href="#specyfikacja-7-kolumn-surowego-pliku-csv">3. Specyfikacja 7 kolumn surowego pliku CSV z MyToyota</a></li>
+          <li><a href="#bezpieczenstwo-danych-adresy-domowe-i-numer">4. Bezpieczeństwo danych: adresy domowe i numer VIN</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </aside>
+    </div>
+    <section class="related-posts" aria-label="Kolejne analizy">
+      <div class="related-head">
+        <h2 class="related-title">Przeczytaj kolejne analizy</h2>
+        <a class="related-all" href="../../../pl/analizy/">Wszystkie wpisy →</a>
+      </div>
+      <div class="related-grid">
+        
+      <a class="art-card" href="../../../pl/analizy/hybryda-zima-ogrzewanie-silnik-na-postoju-spalanie-csv/">
+        <div class="art-meta">
+          <span class="art-tag">Zima i ogrzewanie</span>
+          <span>2026-12-15</span>
+          <span>· 7 min czytania</span>
+        </div>
+        <div class="art-card-title">Hybryda zimą: silnik na postoju i ogrzewanie — analiza 117 tras CSV</div>
+        <div class="art-card-desc">Dlaczego silnik hybrydy włącza się zimą na światłach i ile to naprawdę kosztuje? 117 zimowych tras z Toyoty Corolli Hybrid: cała zima dołożyła tylko 16,5 l paliwa.</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+
+      <a class="art-card" href="../../../pl/analizy/przy-jakiej-predkosci-hybryda-pali-najmniej-krzywa-u-csv/">
+        <div class="art-meta">
+          <span class="art-tag">Prędkość i spalanie</span>
+          <span>2026-12-14</span>
+          <span>· 6 min czytania</span>
+        </div>
+        <div class="art-card-title">Przy jakiej prędkości hybryda pali najmniej? „Krzywa U” z 527 tras CSV</div>
+        <div class="art-card-desc">Przy jakiej prędkości hybryda pali najmniej? Z roku jazdy Toyotą Corollą Hybrid wynika jedno: nie w korku, tylko przy płynnej jeździe 30–65 km/h (ok. 4,5 l/100 km).</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+
+      <a class="art-card" href="../../../pl/analizy/spalanie-hybrydy-ponizej-4-litrow-facebook-vs-rzeczywistosc-csv/">
+        <div class="art-meta">
+          <span class="art-tag">Mity vs rzeczywistość</span>
+          <span>2026-12-11</span>
+          <span>· 6 min czytania</span>
+        </div>
+        <div class="art-card-title">„3,5 l/100km na Facebooku” vs rzeczywistość: jak często hybryda naprawdę pali poniżej 4 litrów? (527 przejazdów CSV)</div>
+        <div class="art-card-desc">Jak często hybryda naprawdę pali poniżej 4 litrów? Sprawdziłem 527 przejazdów z całego roku: 8 na 10 kilometrów mieści się między 4,0 a 5,9 l/100 km.</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+      </div>
+    </section>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
+  <div class="footer-links">
+    <a href="../../../pl/"><span>MyAutoStats CSV</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/re-auto/"><span>[re:auto]</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/analizy/"><span>Blog i raporty</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/faq/"><span>FAQ</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/o-projekcie/"><span>O projekcie</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/kontakt/"><span>Kontakt</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/prywatnosc/"><span>Prywatność i instrukcja</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/regulamin/"><span>Regulamin</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer"><span>Porównaj OC/AC (Mubi · link polecający)</span><span class="footer-ext" aria-hidden="true">↗</span></a><span class="footer-sep" aria-hidden="true">•</span>
+    <a href="mailto:info@myautostats.com"><span>info@myautostats.com</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://www.linkedin.com/in/wlatacz" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><span>Support on PayPal</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+  </div>
+</footer>
+<script defer src="../../../assets/theme-toggle.js?v=656ba773"></script>
+</body>
+</html>

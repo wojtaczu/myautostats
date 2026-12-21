@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light" data-initial-lang="pl" data-multipage="true" data-depth="1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://cdn.jsdelivr.net &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; https://cloud.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://partner.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com https://fundingchoicesmessages.google.com https://*.googlesyndication.com https://*.gstatic.com; font-src &#x27;self&#x27; https://fonts.gstatic.com data: https://*.gstatic.com; img-src &#x27;self&#x27; data: blob: https:; connect-src &#x27;self&#x27; https://cloud.umami.is https://api-gateway.umami.dev https://gateway.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; frame-src &#x27;self&#x27; https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://www.google.com https://*.google.com https://www.googletagmanager.com; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27; https:">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MB9KRK4Z');</script>
+<title>MyAutoStats — Ile naprawdę pali Twoje auto? Analiza CSV (MyToyota i kolejne marki)</title>
+<meta name="description" content="Zamień plik CSV z historii przejazdów (obecnie MyToyota, kolejne marki na życzenie) w interaktywny kokpit ważonego spalania, tras, sezonów i nawyków jazdy. 100% lokalnie.">
+<meta name="google-adsense-account" content="ca-pub-6500847782092181">
+<link rel="canonical" href="https://myautostats.com/pl/">
+<link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/">
+<link rel="alternate" hreflang="en" href="https://myautostats.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/">
+<meta property="og:site_name" content="MyAutoStats">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="MyAutoStats — Ile naprawdę pali Twoje auto? Analiza CSV (MyToyota i kolejne marki)">
+<meta property="og:description" content="Zamień plik CSV z historii przejazdów (obecnie MyToyota, kolejne marki na życzenie) w interaktywny kokpit ważonego spalania, tras, sezonów i nawyków jazdy. 100% lokalnie.">
+<meta property="og:url" content="https://myautostats.com/pl/">
+<meta property="og:image" content="https://myautostats.com/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MyAutoStats — Ile naprawdę pali Twoje auto? Analiza CSV (MyToyota i kolejne marki)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MyAutoStats — Ile naprawdę pali Twoje auto? Analiza CSV (MyToyota i kolejne marki)">
+<meta name="twitter:description" content="Zamień plik CSV z historii przejazdów (obecnie MyToyota, kolejne marki na życzenie) w interaktywny kokpit ważonego spalania, tras, sezonów i nawyków jazdy. 100% lokalnie.">
+<meta name="twitter:image" content="https://myautostats.com/assets/og-cover.png">
+<meta name="twitter:image:alt" content="MyAutoStats — Ile naprawdę pali Twoje auto? Analiza CSV (MyToyota i kolejne marki)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "MyAutoStats", "alternateName": "MyAutoStats.com", "url": "https://myautostats.com/pl/", "inLanguage": "pl"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "MyAutoStats", "alternateName": ["MyAutoStats.com", "MyAutoStats CSV"], "url": "https://myautostats.com/pl/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "pl", "description": "Zamień plik CSV z historii przejazdów (obecnie MyToyota, kolejne marki na życzenie) w interaktywny kokpit ważonego spalania, tras, sezonów i nawyków jazdy. 100% lokalnie.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Wojciech Łatacz", "url": "https://latacz.online/"}}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="a752c28b-d738-4d0b-bf54-947404e8ebf6"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6500847782092181" crossorigin="anonymous"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231C1917'/%3E%3Cpath d='M16 42 A18 18 0 1 1 48 42' fill='none' stroke='%23C84B28' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M22 44 V26 L32 36 L42 26 V44' fill='none' stroke='%23EAE8E1' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='21' r='3.5' fill='%23C84B28'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gfonts-css" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../assets/style.css?v=a2c5eedc">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<main id="main-content">
+
+<!-- UPLOAD / LANDING SCREEN -->
+<div id="upload">
+  <header class="landing-top">
+    <div class="landing-top-brand">
+      <div class="tlogo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="22" height="22" fill="none">
+          <path d="M8 27 A13 13 0 1 1 32 27" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+          <path d="M12.5 29 V15.5 L20 23 L27.5 15.5 V29" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="12" r="2.8" fill="#F59E0B"/>
+        </svg>
+      </div>
+      <span class="landing-domain">myautostats.com</span>
+      <span class="footer-sep desktop-only" aria-hidden="true">·</span>
+      <a href="mailto:info@myautostats.com" class="landing-mail desktop-only">info@myautostats.com</a>
+    </div>
+    <div class="landing-top-actions">
+      <a data-wrapped-link href="../pl/re-auto/" class="tbtn tbtn-wrapped" style="text-decoration:none"><span>[re:auto]</span></a>
+      <a data-blog-link data-hint-key="tabBlog" href="../pl/analizy/" class="tbtn tbtn-blog" style="text-decoration:none"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span data-blog-txt>Blog i raporty</span><span class="tab-ext-arrow" aria-hidden="true">↗</span></a><a data-faq-link href="../pl/faq/" class="tbtn" style="text-decoration:none"><span>FAQ</span></a>
+      <a class="tbtn" id="i-btn-help-upload" data-priv-link data-hint-key="helpUpload" href="../pl/prywatnosc/" style="text-decoration:none">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        <span id="i-btn-help-upload-txt">Instrukcja i prywatność</span>
+      </a>
+      <button type="button" class="tbtn icon-only hints-toggle-btn on" data-hint-key="hintsToggle" data-onclick="Roadlytics.app.toggleHints()" aria-label="Włącz / wyłącz dymki podpowiedzi" aria-pressed="true" title="Włącz / wyłącz dymki podpowiedzi">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 8h.01"/><path d="M12 11v2"/></svg>
+      </button>
+      <button type="button" class="tbtn icon-only theme-toggle-btn" data-hint-key="themeToggle" data-onclick="Roadlytics.app.toggleTheme()" aria-label="Toggle theme" title="Motyw jasny / ciemny">
+        <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <div class="lang-switch">
+        <button class="lang-btn on" data-lang="pl" data-onclick="Roadlytics.app.switchLang('pl')">PL</button>
+        <button class="lang-btn" data-lang="en" data-onclick="Roadlytics.app.switchLang('en')">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="landing-shell">
+    <!-- SAVED LOCAL DATABASE BANNER (SHOWN ONLY WHEN RETURNING WITH EXISTING CSV FILES) -->
+    <div id="upload-saved-banner" class="saved-db-banner" style="display:none">
+      <div class="saved-db-info">
+        <span class="saved-db-dot" aria-hidden="true"></span>
+        <span id="upload-saved-txt"></span>
+      </div>
+      <div class="saved-db-actions">
+        <button type="button" class="tbtn primary" id="i-btn-back-cockpit" data-onclick="Roadlytics.app.showAppView()">Wróć do kokpitu →</button>
+        <button type="button" class="tbtn danger-ghost" id="i-btn-clear-upload" data-onclick="Roadlytics.app.clearAllDatabase()">Wyczyść bazę</button>
+      </div>
+    </div>
+
+    <!-- ASYMMETRIC TOP ROW: EDITORIAL INTRO (LEFT) + CONTRASTING CSV DROPZONE (RIGHT) -->
+    <div class="landing-top-split">
+      <div class="landing-intro">
+        <div class="brand">
+          <div class="brand-lockup">
+            <div class="blogo" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="38" height="38" fill="none">
+                <path d="M9 33 A17 17 0 1 1 39 33" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/>
+                <path d="M15 35 V18 L24 27.5 L33 18 V35" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="36" cy="14" r="3.4" fill="#F59E0B"/>
+              </svg>
+            </div>
+            <div class="bsub" id="i-bsub">MyAutoStats · Telemetria CSV · 100% lokalnie</div>
+          </div>
+          <h1 class="btitle" id="i-hero-title">Ile naprawdę pali Twoje auto?</h1>
+          <p class="hero-lead" id="i-hero-lead">MyAutoStats to darmowy kokpit w przeglądarce: zamienia surowy plik CSV z historii przejazdów (obecnie MyToyota, kolejne marki dodajemy ze zgłoszeń) w analizę spalania, tras, sezonów i nawyków jazdy — w 1 sekundę, bez konta.</p>
+        </div>
+      </div>
+
+      <div class="landing-left">
+        <div class="dropz" id="dropz" data-hint-key="dropz">
+          <input type="file" id="finput" accept=".csv,text/csv,text/plain" multiple>
+          <div class="dicon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
+          </div>
+          <div class="dtitle" id="i-dtitle">Wgraj pliki CSV z MyToyota</div>
+          <div class="dsub" id="i-dsub">Przeciągnij jeden lub kilka plików naraz</div>
+          <div class="dropz-actions">
+            <label class="dbtn" for="finput" id="i-dbtn">Wybierz pliki CSV</label>
+            <button type="button" class="dbtn-ghost" id="i-demo-btn" data-hint-key="demo" data-onclick="event.stopPropagation(); Roadlytics.app.loadDemoData()">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <span id="i-demo-btn-txt">Zobacz Demo</span>
+            </button>
+          </div>
+          <div class="demo-hint" id="i-demo-hint">Nie masz pliku pod ręką? Kliknij Zobacz Demo, aby przetestować kokpit na przykładowych trasach.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-pills">
+      <span class="trust-pill">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+        <span id="i-trust-1">Zero serwera · 100% lokalnie</span>
+      </span>
+      <span class="trust-pill">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span id="i-trust-2">Sklejanie postojów i deduplikacja</span>
+      </span>
+      <span class="trust-pill">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span id="i-trust-3">Eksport PNG · PDF · Excel</span>
+      </span>
+      <span class="trust-pill">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span id="i-trust-4">MyToyota CSV · inne marki na życzenie</span>
+      </span>
+    </div>
+
+    <!-- FULL-WIDTH EXPORT GUIDE (3x2 GRID ON DESKTOP) -->
+    <div class="landing-guide-row">
+      <div class="instr-card">
+        <div class="instr-head" id="i-steps-title">Jak wyeksportować historię przejazdów z MyToyota?</div>
+        <div id="i-steps-list" class="instr-grid">
+          <div class="instr-step"><span class="instr-num">01</span><span class="instr-txt">Otwórz aplikację <strong>MyToyota</strong> na telefonie</span></div>
+          <div class="instr-step"><span class="instr-num">02</span><span class="instr-txt">Przewiń w dół do sekcji <strong>„Przewodnik jazdy hybrydowej”</strong></span></div>
+          <div class="instr-step"><span class="instr-num">03</span><span class="instr-txt">Kliknij <strong>„Szczegóły”</strong></span></div>
+          <div class="instr-step"><span class="instr-num">04</span><span class="instr-txt">Kliknij ikonę <strong>pobierania</strong> w prawym górnym rogu</span></div>
+          <div class="instr-step"><span class="instr-num">05</span><span class="instr-txt">Wybierz <strong>zakres dat</strong> i kliknij <strong>„Eksportuj do Excela”</strong></span></div>
+          <div class="instr-step"><span class="instr-num">06</span><span class="instr-txt">Wrzuć tutaj zapisany plik <strong>CSV</strong> (możesz dodać kilka naraz)</span></div>
+        </div>
+      </div>
+
+      <div class="other-brands-card">
+        <div class="other-brands-body">
+          <div class="other-brands-title" id="i-other-brands-title">Jeździsz inną marką niż Toyota?</div>
+          <div class="other-brands-desc" id="i-other-brands-desc">Jeśli aplikacja Twojego auta (np. Volvo, Skoda, VW, Hyundai, Kia, BMW, Renault) eksportuje historię przejazdów do CSV lub Excela, prześlij przykładowy (zanonimizowany) plik — dodamy obsługę Twojej marki.</div>
+        </div>
+        <a class="tbtn" id="i-other-brands-btn" href="mailto:info@myautostats.com?subject=MyAutoStats%20-%20przyk%C5%82adowy%20plik%20CSV%20innej%20marki" style="text-decoration:none">
+          <span id="i-other-brands-btn-txt">Wyślij przykładowy plik →</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="landing-foot-note">
+      <div class="dnote" id="i-dnote">Wszystkie pliki CSV przetwarzane są wyłącznie na Twoim urządzeniu. Wgrane pliki zapisują się tylko lokalnie w przeglądarce (IndexedDB), żeby nie wgrywać ich po każdym odświeżeniu — autor ani żaden serwer nie pobiera i nie zbiera Twoich danych.</div>
+
+      <div id="upload-err">
+        <div class="uerr-title">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          <span id="uerr-title-txt"></span>
+        </div>
+        <div class="uerr-desc" id="uerr-desc-txt"></div>
+        <div class="uerr-hint" id="uerr-hint-txt"></div>
+      </div>
+    </div>
+  </div>
+  
+  <section class="landing-editorial" aria-labelledby="landing-ed-heading">
+    <div class="landing-ed-head">
+      <div class="landing-ed-eyebrow">TELEMETRIA NA TWARDYCH DANYCH · CO ZNAJDZIESZ W SERWISIE</div>
+      <h2 class="landing-ed-title" id="landing-ed-heading">Od surowego pliku CSV z auta do konkretnych wniosków o spalaniu</h2>
+      <p class="landing-ed-intro">MyAutoStats łączy darmowy kokpit analityczny w przeglądarce z bazą niezależnych raportów opracowanych na bazie ponad 16 000 km udokumentowanych przejazdów. Zamiast zgadywać po pojedynczych screenach z komputera pokładowego, możesz zmierzyć realny wpływ zimy, krótkich odcinków i prędkości autostradowej na własny budżet paliwowy.</p>
+    </div>
+    <div class="landing-ed-grid">
+      <div class="landing-ed-card">
+        <h3>Prawdziwy obraz spalania — nie pojedynczy rekord</h3>
+        <p>W sieci łatwo zobaczyć zrzut ekranu z wynikiem 3,4 l/100 km z jednego sprzyjającego zjazdu. W naszej <a href="/pl/analizy/spalanie-hybrydy-ponizej-4-litrow-facebook-vs-rzeczywistosc-csv/">analizie 527 realnych tras CSV</a> sprawdziliśmy pełny rozkład wyników: jak często hybryda schodzi poniżej 4 l/100 km, a ile wynosi roczna średnia ważona dystansem (ΣL / Σkm × 100).</p>
+      </div>
+      <div class="landing-ed-card">
+        <h3>Zima, ogrzewanie kabiny i krótkie trasy &lt; 3 km</h3>
+        <p>Największa różnica między katalogiem WLTP a rzeczywistością powstaje na pierwszych kilometrach po zimnym rozruchu. W raportach <a href="/pl/analizy/spalanie-hybrydy-zima-vs-lato/">Zima vs Lato</a> oraz <a href="/pl/analizy/krotkie-trasy-zimny-silnik-spalanie-hybrydy/">Krótkie trasy i zimny silnik</a> pokazujemy w litrach i złotówkach, ile realnie kosztuje dogrzewanie silnika i kabiny.</p>
+      </div>
+      <div class="landing-ed-card">
+        <h3>Prędkość a zużycie paliwa: krzywa U i autostrada</h3>
+        <p>Hybryda najoszczędniej pracuje poza skrajnościami — zarówno pełzanie w korku, jak i jazda 140 km/h podnoszą zużycie paliwa. Zobacz empiryczną <a href="/pl/analizy/przy-jakiej-predkosci-hybryda-pali-najmniej-krzywa-u-csv/">krzywą U prędkości z danych CSV</a> oraz test <a href="/pl/analizy/spalanie-toyota-corolla-hybrid-autostrada-120-vs-140/">autostrady 120 vs 140 km/h</a>.</p>
+      </div>
+      <div class="landing-ed-card">
+        <h3>Kokpit, roczne podsumowanie [re:auto] i pełna przejrzystość</h3>
+        <p>Wszystkie obliczenia z naszych artykułów odtworzysz w 1 sekundę na własnym pliku CSV — albo jednym kliknięciem w trybie Demo. Sprawdź też moduł <a href="/pl/re-auto/">[re:auto]</a> (roczna karta statystyk PNG bez adresów i VIN), szczegółową <a href="/pl/o-projekcie/">metodologię projektu</a> oraz <a href="/pl/faq/">odpowiedzi w FAQ</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section class="landing-articles">
+    <div class="landing-articles-head">
+      <h2 class="landing-articles-title">Najnowsze analizy spalania z danych CSV</h2>
+      <a class="landing-articles-all" href="../pl/analizy/">Wszystkie analizy (14) →</a>
+    </div>
+    <div class="articles-grid">
+      
+      <a class="art-card" href="../pl/analizy/hybryda-czy-benzyna-realne-koszty-paliwa-punkt-zwrotu/">
+        <div class="art-meta">
+          <span class="art-tag">Hybryda vs benzyna</span>
+          <span>2026-12-17</span>
+          <span>· 7 min czytania</span>
+        </div>
+        <div class="art-card-title">Hybryda czy benzyna? Realne koszty paliwa i punkt zwrotu po 10, 15 i 25 tys. km</div>
+        <div class="art-card-desc">Hybryda czy benzyna? Proste wyliczenia z roku jazdy + kalkulator zwrotu: ile realnie oszczędzasz w mieście, w trasie mieszanej i na autostradzie.</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+
+      <a class="art-card" href="../pl/analizy/hybryda-zima-ogrzewanie-silnik-na-postoju-spalanie-csv/">
+        <div class="art-meta">
+          <span class="art-tag">Zima i ogrzewanie</span>
+          <span>2026-12-15</span>
+          <span>· 7 min czytania</span>
+        </div>
+        <div class="art-card-title">Hybryda zimą: silnik na postoju i ogrzewanie — analiza 117 tras CSV</div>
+        <div class="art-card-desc">Dlaczego silnik hybrydy włącza się zimą na światłach i ile to naprawdę kosztuje? 117 zimowych tras z Toyoty Corolli Hybrid: cała zima dołożyła tylko 16,5 l paliwa.</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+
+      <a class="art-card" href="../pl/analizy/przy-jakiej-predkosci-hybryda-pali-najmniej-krzywa-u-csv/">
+        <div class="art-meta">
+          <span class="art-tag">Prędkość i spalanie</span>
+          <span>2026-12-14</span>
+          <span>· 6 min czytania</span>
+        </div>
+        <div class="art-card-title">Przy jakiej prędkości hybryda pali najmniej? „Krzywa U” z 527 tras CSV</div>
+        <div class="art-card-desc">Przy jakiej prędkości hybryda pali najmniej? Z roku jazdy Toyotą Corollą Hybrid wynika jedno: nie w korku, tylko przy płynnej jeździe 30–65 km/h (ok. 4,5 l/100 km).</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+
+      <a class="art-card" href="../pl/analizy/spalanie-hybrydy-ponizej-4-litrow-facebook-vs-rzeczywistosc-csv/">
+        <div class="art-meta">
+          <span class="art-tag">Mity vs rzeczywistość</span>
+          <span>2026-12-11</span>
+          <span>· 6 min czytania</span>
+        </div>
+        <div class="art-card-title">„3,5 l/100km na Facebooku” vs rzeczywistość: jak często hybryda naprawdę pali poniżej 4 litrów? (527 przejazdów CSV)</div>
+        <div class="art-card-desc">Jak często hybryda naprawdę pali poniżej 4 litrów? Sprawdziłem 527 przejazdów z całego roku: 8 na 10 kilometrów mieści się między 4,0 a 5,9 l/100 km.</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+
+      <a class="art-card" href="../pl/analizy/ta-sama-trasa-spalanie-powrot-vs-wyjazd-hybryda-csv/">
+        <div class="art-meta">
+          <span class="art-tag">Powtarzalne trasy</span>
+          <span>2026-12-08</span>
+          <span>· 5 min czytania</span>
+        </div>
+        <div class="art-card-title">Ta sama trasa, a spalanie inne o ponad 2 litry — dlaczego powrót pali mniej niż wyjazd? (Analiza CSV)</div>
+        <div class="art-card-desc">Dlaczego na tej samej 5-km trasie hybryda pali 7,5 l w jedną stronę i tylko 5,4 l z powrotem? Sprawdziłem 15 par z jednego dnia oraz 20 dłuższych tras po 70 km.</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+
+      <a class="art-card" href="../pl/analizy/aplikacja-mytoyota-przewodnik-jazdy-hybrydowej-statystyki/">
+        <div class="art-meta">
+          <span class="art-tag">Aplikacja MyToyota</span>
+          <span>2026-12-08</span>
+          <span>· 6 min czytania</span>
+        </div>
+        <div class="art-card-title">Aplikacja MyToyota i Przewodnik jazdy hybrydowej — co pokazuje, czego w niej brakuje i jak przeanalizować cały rok?</div>
+        <div class="art-card-desc">Jak działa Przewodnik jazdy hybrydowej w MyToyota, czego w aplikacji brakuje i jak przeanalizować cały rok z pliku CSV w 100% lokalnie w przeglądarce.</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+    </div>
+    <div class="landing-articles-foot">
+      <a class="tbtn" href="../pl/analizy/" style="text-decoration:none">Wszystkie analizy (14) →</a>
+      <a class="tbtn ghost" href="../pl/faq/" style="text-decoration:none">FAQ — Najczęstsze pytania →</a>
+    </div>
+  </section>
+</div>
+
+<!-- LOADING & TOAST & TOOLTIP -->
+<div id="loading"><div class="spin"></div><div id="i-loading" style="font-size:13px;color:var(--mu)">Przetwarzam dane…</div></div>
+<div id="toast"><span id="toast-icon"></span><span id="toast-msg"></span></div>
+<div id="chart-tooltip"><div class="tt-title" id="tt-title"></div><div class="tt-val" id="tt-val"></div><div class="tt-sub" id="tt-sub"></div></div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <div id="global-drop-overlay" class="global-drop-overlay" aria-hidden="true">
+    <div class="global-drop-box">
+      <div class="global-drop-title" id="i-global-drop-title">Upuść pliki CSV z MyToyota</div>
+      <div class="global-drop-sub" id="i-global-drop-sub">Dane zostaną połączone lokalnie i od razu otworzą podsumowanie</div>
+    </div>
+  </div>
+  <!-- UNIFIED STICKY FROSTED GLASS HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+    <button type="button" class="tbl tbl-clickable" data-hint-key="brandBack" data-onclick="Roadlytics.app.showUploadView()" title="Wróć do wgrywania CSV" aria-label="Wróć do wgrywania CSV">
+      <div class="tlogo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="22" height="22" fill="none">
+          <path d="M8 27 A13 13 0 1 1 32 27" stroke="rgba(255,255,255,.55)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M12.5 29 V15.5 L20 23 L27.5 15.5 V29" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="12" r="2.8" fill="#F59E0B"/>
+        </svg>
+      </div>
+      <div class="tbl-text">
+        <div class="ttitle">MyAutoStats</div>
+        <div class="tsub" id="tsub"></div>
+      </div>
+      <span class="demo-pill" id="demo-badge" style="display:none">DEMO</span>
+    </button>
+
+    <!-- INTEGRATED DESKTOP NAVIGATION TABS -->
+    <nav class="tabs" role="tablist" aria-label="Primary navigation">
+      <button type="button" role="tab" aria-selected="true" class="tab on" data-tab="ov" data-hint-key="tabOv" data-onclick="Roadlytics.app.goTab('ov')">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1.5"/><rect width="7" height="5" x="14" y="3" rx="1.5"/><rect width="7" height="9" x="14" y="12" rx="1.5"/><rect width="7" height="5" x="3" y="16" rx="1.5"/></svg>
+        <span id="i-tab-ov">Przegląd</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="tab" data-tab="tr" data-hint-key="tabTr" data-onclick="Roadlytics.app.goTab('tr')">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+        <span id="i-tab-tr">Przejazdy i trasy</span>
+        <span class="tab-badge" id="badge-trips">0</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="tab" data-tab="an" data-hint-key="tabAn" data-onclick="Roadlytics.app.goTab('an')">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        <span id="i-tab-an">Analizy</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="tab" data-tab="files" data-hint-key="tabFiles" data-onclick="Roadlytics.app.goTab('files')">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+        <span id="i-tab-files">Pliki i porównanie</span>
+        <span class="tab-badge" id="badge-files">0</span>
+      </button>
+      <a class="tab tab-ext" id="tab-blog-link" data-hint-key="tabBlog" href="../pl/analizy/" style="text-decoration:none">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span id="i-tab-blog">Blog i raporty</span>
+        <span class="tab-ext-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="tab tab-ext" id="tab-faq-link" data-faq-link href="../pl/faq/" style="text-decoration:none">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        <span>FAQ</span>
+        <span class="tab-ext-arrow" aria-hidden="true">↗</span>
+      </a>
+    </nav>
+
+    <div class="topbar-actions">
+      <input type="file" id="finput-add" accept=".csv,text/csv,text/plain" multiple style="display:none">
+      <label class="tbtn primary" for="finput-add" role="button" tabindex="0" data-hint-key="addCsv" id="i-btn-add-wrap" style="cursor:pointer">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span id="i-btn-add">Dodaj CSV</span>
+      </label>
+
+      <a data-wrapped-link href="../pl/re-auto/" class="tbtn tbtn-wrapped" id="year-card-btn" data-hint-key="yearCardBtn" style="text-decoration:none">
+        <span id="year-card-btn-txt">[re:auto]</span>
+      </a>
+
+      <div class="exp-wrap desktop-only" id="expWrap">
+        <button type="button" class="tbtn" id="expBtn" data-hint-key="exportBtn" data-onclick="Roadlytics.app.toggleExpMenu()">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="i-btn-exp">Eksportuj</span>
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="exp-menu" id="expMenu">
+          <button type="button" class="exp-item" data-onclick="Roadlytics.app.exportPrintPDF()">
+            <div class="exp-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg></div>
+            <div>
+              <div class="exp-item-name" id="i-exp-print">Drukuj / Zapisz PDF</div>
+              <div class="exp-item-sub" id="i-exp-print-sub">Aktywna zakładka na jasnym tle</div>
+            </div>
+          </button>
+          <button type="button" class="exp-item" data-onclick="Roadlytics.app.exportPNG()">
+            <div class="exp-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>
+            <div>
+              <div class="exp-item-name" id="i-exp-png">Karta statystyk (PNG)</div>
+              <div class="exp-item-sub" id="i-exp-png-sub">Offline grafika podsumowania</div>
+            </div>
+          </button>
+          <div class="exp-divider"></div>
+          <button type="button" class="exp-item" data-onclick="Roadlytics.app.exportMergedCSV()">
+            <div class="exp-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2M8 17h2M14 13h2M14 17h2"/></svg></div>
+            <div>
+              <div class="exp-item-name" id="i-exp-csv">Przejazdy do Excela (.csv)</div>
+              <div class="exp-item-sub" id="i-exp-csv-sub">Odfiltrowane i z lokalnym czasem</div>
+            </div>
+          </button>
+          <button type="button" class="exp-item" data-onclick="Roadlytics.app.exportMonthlyCSV()">
+            <div class="exp-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            <div>
+              <div class="exp-item-name" id="i-exp-monthly">Raport miesięczny (.csv)</div>
+              <div class="exp-item-sub" id="i-exp-monthly-sub">Zestawienie km, litrów i l/100</div>
+            </div>
+          </button>
+          <div class="exp-divider"></div>
+          <button type="button" class="exp-item" data-onclick="Roadlytics.app.copySummaryText()">
+            <div class="exp-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></div>
+            <div>
+              <div class="exp-item-name" id="i-exp-share">Kopiuj podsumowanie</div>
+              <div class="exp-item-sub" id="i-exp-share-sub">Statystyki, sezony i trasy</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="tbtn privacy-btn desktop-only" id="privacy-mask-btn" data-hint-key="privacyMask" data-onclick="Roadlytics.app.togglePrivacyMask()" title="Ukryj ulice, numery domów i VIN do zrzutów ekranu">
+        <svg class="ico ico-sm ico-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+        <span id="i-btn-mask">Ukryj adresy</span>
+      </button>
+
+      <button type="button" class="tbtn icon-only hints-toggle-btn on desktop-only" data-hint-key="hintsToggle" data-onclick="Roadlytics.app.toggleHints()" aria-label="Włącz / wyłącz dymki podpowiedzi" aria-pressed="true" title="Włącz / wyłącz dymki podpowiedzi">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 8h.01"/><path d="M12 11v2"/></svg>
+      </button>
+
+      <button type="button" class="tbtn icon-only theme-toggle-btn" data-hint-key="themeToggle" data-onclick="Roadlytics.app.toggleTheme()" aria-label="Toggle theme" title="Motyw jasny / ciemny">
+        <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+
+      <div class="lang-switch desktop-only">
+        <button type="button" class="lang-btn on" data-lang="pl" data-onclick="Roadlytics.app.switchLang('pl')">PL</button>
+        <button type="button" class="lang-btn" data-lang="en" data-onclick="Roadlytics.app.switchLang('en')">EN</button>
+      </div>
+
+      <a class="tbtn icon-only desktop-only" id="i-btn-help" data-priv-link data-hint-key="helpApp" href="../pl/prywatnosc/" target="_blank" rel="noopener noreferrer" title="Instrukcja i prywatność" aria-label="Help" style="text-decoration:none">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+      </a>
+
+      <button type="button" class="tbtn danger-ghost desktop-only" id="i-btn-reset" data-hint-key="resetDb" data-onclick="Roadlytics.app.clearAllDatabase()" title="Wyczyść bazę" aria-label="Clear database">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+        <span id="i-btn-reset-txt">Usuń CSV</span>
+      </button>
+
+      <!-- MOBILE MENU TRIGGER -->
+      <button type="button" class="tbtn icon-only mobile-only" id="mob-menu-btn" data-onclick="Roadlytics.app.toggleMobileMenu()" aria-label="Menu">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+      </button>
+    </div>
+    </div><!-- /topbar-inner -->
+
+    <!-- MOBILE SLIDE-DOWN ACTION SHEET -->
+    <div class="mob-menu" id="mob-menu">
+      <div class="mob-menu-section">
+        <div class="mob-menu-lbl" id="i-mob-export-lbl">Eksport i udostępnianie</div>
+        <div class="mob-menu-grid">
+          <a data-wrapped-link href="../pl/re-auto/" class="mob-action" style="text-decoration:none" data-onclick="Roadlytics.app.closeMobileMenu()">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 17V9"/><path d="M12 17v-5"/><path d="M16 17v-3"/></svg>
+            <span id="i-mob-yearcard">[re:auto]</span>
+          </a>
+          <button type="button" class="mob-action" data-onclick="Roadlytics.app.closeMobileMenu(); Roadlytics.app.exportPNG()">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+            <span id="i-mob-png">Karta PNG</span>
+          </button>
+          <button type="button" class="mob-action" data-onclick="Roadlytics.app.closeMobileMenu(); Roadlytics.app.exportPrintPDF()">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+            <span id="i-mob-pdf">Drukuj / PDF</span>
+          </button>
+          <button type="button" class="mob-action" data-onclick="Roadlytics.app.closeMobileMenu(); Roadlytics.app.exportMergedCSV()">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span id="i-mob-csv">Excel CSV</span>
+          </button>
+          <button type="button" class="mob-action" data-onclick="Roadlytics.app.closeMobileMenu(); Roadlytics.app.exportMonthlyCSV()">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span id="i-mob-monthly">Miesięczny CSV</span>
+          </button>
+          <button type="button" class="mob-action" data-onclick="Roadlytics.app.closeMobileMenu(); Roadlytics.app.copySummaryText()">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span id="i-mob-copy">Kopiuj tekst</span>
+          </button>
+        </div>
+      </div>
+      <div class="mob-menu-row">
+        <button type="button" class="tbtn privacy-btn" id="mob-privacy-btn" data-onclick="Roadlytics.app.togglePrivacyMask()">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+          <span id="i-mob-mask">Ukryj adresy</span>
+        </button>
+        <button type="button" class="tbtn icon-only theme-toggle-btn" data-onclick="Roadlytics.app.toggleTheme()" aria-label="Toggle theme" title="Motyw jasny / ciemny">
+          <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <div class="lang-switch">
+          <button type="button" class="lang-btn on" data-lang="pl" data-onclick="Roadlytics.app.switchLang('pl')">PL</button>
+          <button type="button" class="lang-btn" data-lang="en" data-onclick="Roadlytics.app.switchLang('en')">EN</button>
+        </div>
+        <a class="tbtn" id="mob-faq-link" data-faq-link href="../pl/faq/" data-onclick="Roadlytics.app.closeMobileMenu()" style="text-decoration:none">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          <span>FAQ</span>
+        </a>
+        <a class="tbtn" data-priv-link href="../pl/prywatnosc/" target="_blank" rel="noopener noreferrer" data-onclick="Roadlytics.app.closeMobileMenu()" style="text-decoration:none">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          <span id="i-mob-help">Instrukcja</span>
+        </a>
+        <button type="button" class="tbtn danger-ghost" data-onclick="Roadlytics.app.closeMobileMenu(); Roadlytics.app.clearAllDatabase()">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+          <span id="i-mob-reset">Wyczyść bazę</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="pg">
+    <div id="csv-import-status" class="csv-import-status" role="status" aria-live="polite">
+      <span id="csv-import-status-txt"></span>
+      <button type="button" class="csv-import-status-close" data-onclick="Roadlytics.app.hideImportStatus()" aria-label="Zamknij komunikat">✕</button>
+    </div>
+
+    <!-- SLIM COLLAPSIBLE GLOBAL FILTER BAR -->
+    <div class="global-bar">
+      <div class="filter-main-row">
+        <div class="search-wrap" id="searchWrap">
+          <svg class="ico search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="f-search" class="f-inp search" autocomplete="off" placeholder="Szukaj ulicy, miasta lub kodu…" data-oninput="Roadlytics.app.onSearchInput()" data-onfocus="Roadlytics.app.onSearchFocus()" data-onkeydown="Roadlytics.app.onSearchKeyDown(event)">
+          <button type="button" class="search-clear" id="search-clear-btn" aria-label="Clear" style="display:none" data-onclick="Roadlytics.app.clearSearchInput()">✕</button>
+          <div class="search-suggest" id="searchSuggest" role="listbox"></div>
+        </div>
+
+        <div class="chip-group">
+          <button class="chip on" data-preset="all" id="preset-all" data-onclick="Roadlytics.app.applyDatePreset('all')">Wszystko</button>
+          <button class="chip" data-preset="30d" id="preset-30" data-onclick="Roadlytics.app.applyDatePreset('30d')">30 dni</button>
+          <button class="chip" data-preset="90d" id="preset-90" data-onclick="Roadlytics.app.applyDatePreset('90d')">90 dni</button>
+          <button class="chip" data-preset="year" id="preset-year" data-onclick="Roadlytics.app.applyDatePreset('year')">Ten rok</button>
+        </div>
+
+        <button type="button" class="chip filter-drawer-toggle" id="f-drawer-btn" aria-expanded="false" aria-controls="f-drawer" data-hint-key="filtersBtn" data-onclick="Roadlytics.app.toggleFilterDrawer()">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><circle cx="12" cy="4" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="14" cy="20" r="2"/></svg>
+          <span id="i-btn-filters">Filtry</span>
+          <span class="filter-count-badge" id="f-active-count" style="display:none">0</span>
+        </button>
+
+        <button class="chip clear-chip" id="f-clear-btn" style="display:none" data-onclick="Roadlytics.app.resetAllFilters()">Wyczyść</button>
+        <div class="filter-summary"><span id="f-summary-txt"></span></div>
+      </div>
+
+      <!-- REMOVABLE ACTIVE FILTER PILLS -->
+      <div class="active-pills-row" id="active-filter-pills" style="display:none"></div>
+
+      <!-- EXPANDABLE FILTER & STITCH DRAWER (COLLAPSED BY DEFAULT) -->
+      <div class="filter-drawer" id="f-drawer">
+        <div class="global-bar-top">
+          <div class="mode-pills">
+            <div class="ctrl-pill active">
+              <span class="f-lbl" id="i-stitch-lbl">Sklejanie postojów:</span>
+              <select id="stitch-select" data-onchange="Roadlytics.app.onStitchSettingChange()">
+                <option value="off" id="i-stitch-off">Wyłączone</option>
+                <option value="5" id="i-stitch-5">Przerwa ≤ 5 min</option>
+                <option value="10" id="i-stitch-10" selected>Przerwa ≤ 10 min</option>
+                <option value="15" id="i-stitch-15">Przerwa ≤ 15 min</option>
+                <option value="30" id="i-stitch-30">Przerwa ≤ 30 min</option>
+              </select>
+            </div>
+            <label class="ctrl-pill" id="stitch-area-wrap" style="cursor:pointer">
+              <input type="checkbox" id="stitch-area-cb" checked data-onchange="Roadlytics.app.onStitchSettingChange()">
+              <span id="i-stitch-area">Ten sam rejon postoju</span>
+            </label>
+            <span class="stitch-badge" id="stitch-pill-info" style="display:none"></span>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <span class="f-lbl" id="i-f-from">Od</span>
+          <input type="date" id="f-date-from" class="f-inp" data-onchange="Roadlytics.app.onDateInputChange()">
+          <span class="f-lbl" id="i-f-to">Do</span>
+          <input type="date" id="f-date-to" class="f-inp" data-onchange="Roadlytics.app.onDateInputChange()">
+
+          <select id="f-dist" class="f-inp" data-onchange="Roadlytics.app.onFilterFieldChange()">
+            <option value="all" id="i-dist-all">Każdy dystans</option>
+            <option value="lt5" id="i-dist-lt5">&lt; 5 km</option>
+            <option value="5_20" id="i-dist-5_20">5–20 km</option>
+            <option value="20_50" id="i-dist-20_50">20–50 km</option>
+            <option value="gt50" id="i-dist-gt50">&gt; 50 km</option>
+          </select>
+
+          <select id="f-fuel" class="f-inp" data-onchange="Roadlytics.app.onFilterFieldChange()">
+            <option value="all" id="i-fuel-all">Każde spalanie</option>
+            <option value="eco" id="i-fuel-eco">Eco (&lt;5.5)</option>
+            <option value="mid" id="i-fuel-mid">Średnie (5.5–8)</option>
+            <option value="high" id="i-fuel-high">Wysokie (&gt;8)</option>
+          </select>
+
+          <button class="chip" id="f-short-btn" data-onclick="Roadlytics.app.toggleHideShortMoves()">Ukryj &lt; 0.5 km</button>
+          <button class="chip" id="f-adv-btn" data-onclick="Roadlytics.app.toggleAdvFilters()">Rok / Miesiąc / Dzień</button>
+        </div>
+
+        <div class="f-adv-panel" id="f-adv-panel">
+          <div class="f-adv-col">
+            <div class="f-adv-head">
+              <span id="i-adv-year">Rok</span>
+              <div class="f-adv-links">
+                <span data-act="all" data-onclick="Roadlytics.app.selectAllAdvGroup('years', true)">✓</span>
+                <span data-act="none" data-onclick="Roadlytics.app.selectAllAdvGroup('years', false)">✕</span>
+              </div>
+            </div>
+            <div class="cb-list" id="cb-year"></div>
+          </div>
+          <div class="f-adv-col">
+            <div class="f-adv-head">
+              <span id="i-adv-month">Miesiąc</span>
+              <div class="f-adv-links">
+                <span data-act="all" data-onclick="Roadlytics.app.selectAllAdvGroup('months', true)">✓</span>
+                <span data-act="none" data-onclick="Roadlytics.app.selectAllAdvGroup('months', false)">✕</span>
+              </div>
+            </div>
+            <div class="cb-grid" id="cb-month"></div>
+          </div>
+          <div class="f-adv-col">
+            <div class="f-adv-head">
+              <span id="i-adv-dow">Dzień tygodnia</span>
+              <div class="f-adv-links">
+                <span data-act="all" data-onclick="Roadlytics.app.selectAllAdvGroup('dows', true)">✓</span>
+                <span data-act="none" data-onclick="Roadlytics.app.selectAllAdvGroup('dows', false)">✕</span>
+              </div>
+            </div>
+            <div class="cb-list" id="cb-dow"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════ TAB 1: OVERVIEW ════════ -->
+    <div class="panel on" id="p-ov">
+      <div class="odo-hero">
+        <div class="odo-lbl" id="odo-caption"></div>
+        <div class="odo-tiles" id="odo-tiles"></div>
+        <div class="odo-unit">km</div>
+      </div>
+
+      <div class="kgrid" id="kgrid"></div>
+
+      <aside class="mubi-card no-print" id="ov-mubi-slot" aria-label="Wsparcie projektu" style="display:none">
+        <div class="mubi-card-body">
+          <div class="mubi-head-line">
+            <span class="mubi-badge">Wsparcie projektu</span>
+            <span class="mubi-title">Paliwo policzone — porównaj OC/AC przez link polecający Mubi</span>
+          </div>
+          <div class="mubi-sub">Jako nowy klient możesz skorzystać z bonusu Mubi, a projekt MyAutoStats otrzyma wsparcie na utrzymanie serwera.</div>
+        </div>
+        <a class="mubi-btn" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">Sprawdź Mubi →</a>
+      </aside>
+
+      <div class="g2">
+        <div class="card">
+          <div class="ctitle">
+            <span class="ctitle-left" id="i-card-monthly">Aktywność miesięczna</span>
+            <div class="mini-seg" id="ov-month-seg" data-hint-key="ovMonthSeg">
+              <button type="button" class="mini-seg-btn on" data-metric="dist" id="i-seg-m-dist" data-onclick="Roadlytics.views.overview.setMonthlyMetric('dist')">km</button>
+              <button type="button" class="mini-seg-btn" data-metric="fuel" id="i-seg-m-fuel" data-onclick="Roadlytics.views.overview.setMonthlyMetric('fuel')">l/100</button>
+              <button type="button" class="mini-seg-btn" data-metric="count" id="i-seg-m-count" data-onclick="Roadlytics.views.overview.setMonthlyMetric('count')">jazdy</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <div class="axis-y" id="mbars-axis-y">km</div>
+            <div class="mbars-outer">
+              <div class="mbars" id="mbars"></div>
+            </div>
+          </div>
+          <div class="bchart" id="mbars-h"></div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><span class="ctitle-left" id="i-card-fuel">Udział spalania i sezony</span></div>
+          <div class="fgrid" id="fgrid"></div>
+        </div>
+      </div>
+
+      <div class="g3">
+        <div class="card">
+          <div class="ctitle">
+            <span class="ctitle-left" id="i-card-hours">Godziny wyjazdu (cała doba 0–23)</span>
+            <div class="mini-seg" id="ov-act-seg" data-hint-key="ovActSeg">
+              <button type="button" class="mini-seg-btn on" data-metric="count" id="i-seg-a-count" data-onclick="Roadlytics.views.overview.setActivityMetric('count')">jazdy</button>
+              <button type="button" class="mini-seg-btn" data-metric="dist" id="i-seg-a-dist" data-onclick="Roadlytics.views.overview.setActivityMetric('dist')">km</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <div class="axis-y" id="hbars-axis-y">jazdy</div>
+            <div class="hbars-scroll">
+              <div class="wbars" id="hbars" style="height:158px"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><span class="ctitle-left" id="i-card-dow">Aktywność wg dnia tygodnia</span></div>
+          <div class="chart-wrap">
+            <div class="axis-y" id="dbars-axis-y">jazdy</div>
+            <div style="flex:1;min-width:0">
+              <div class="wbars" id="dbars" style="height:158px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ctitle">
+          <span class="ctitle-left" id="i-card-corridors">Najczęstsze korytarze (Tam ↔ Z powrotem)</span>
+          <button type="button" class="tbtn ghost" id="i-btn-see-routes" data-onclick="Roadlytics.app.goTab('tr')">Wszystkie przejazdy i trasy →</button>
+        </div>
+        <div class="corridor-list" id="corridors-box"></div>
+      </div>
+
+            <section class="card recent-reports-card" aria-labelledby="recent-reports-heading">
+        <div class="ctitle">
+          <h2 class="ctitle-left" id="recent-reports-heading" style="margin:0">Ostatnie analizy i raporty</h2>
+          <a class="tbtn ghost" data-blog-link href="../pl/analizy/" style="text-decoration:none">Wszystkie raporty →</a>
+        </div>
+        <div class="recent-reports-grid">
+          <article class="recent-report-item">
+            <div class="recent-report-meta">
+              <span class="recent-report-tag">Hybryda vs benzyna</span>
+              <time datetime="2026-12-17">2026-12-17</time>
+            </div>
+            <h3 class="recent-report-title"><a href="../pl/analizy/hybryda-czy-benzyna-realne-koszty-paliwa-punkt-zwrotu/" style="text-decoration:none">Hybryda czy benzyna? Realne koszty paliwa i punkt zwrotu po 10, 15 i 25 tys. km</a></h3>
+            <p class="recent-report-summary">Hybryda czy benzyna? Proste wyliczenia z roku jazdy + kalkulator zwrotu: ile realnie oszczędzasz w mieście, w trasie mieszanej i na autostradzie.</p>
+            <span class="recent-report-link" aria-hidden="true">Czytaj raport →</span>
+          </article>
+          <article class="recent-report-item">
+            <div class="recent-report-meta">
+              <span class="recent-report-tag">Zima i ogrzewanie</span>
+              <time datetime="2026-12-15">2026-12-15</time>
+            </div>
+            <h3 class="recent-report-title"><a href="../pl/analizy/hybryda-zima-ogrzewanie-silnik-na-postoju-spalanie-csv/" style="text-decoration:none">Hybryda zimą: silnik na postoju i ogrzewanie — analiza 117 tras CSV</a></h3>
+            <p class="recent-report-summary">Dlaczego silnik hybrydy włącza się zimą na światłach i ile to naprawdę kosztuje? 117 zimowych tras z Toyoty Corolli Hybrid: cała zima dołożyła tylko 16,5 l paliwa.</p>
+            <span class="recent-report-link" aria-hidden="true">Czytaj raport →</span>
+          </article>
+          <article class="recent-report-item">
+            <div class="recent-report-meta">
+              <span class="recent-report-tag">Prędkość i spalanie</span>
+              <time datetime="2026-12-14">2026-12-14</time>
+            </div>
+            <h3 class="recent-report-title"><a href="../pl/analizy/przy-jakiej-predkosci-hybryda-pali-najmniej-krzywa-u-csv/" style="text-decoration:none">Przy jakiej prędkości hybryda pali najmniej? „Krzywa U” z 527 tras CSV</a></h3>
+            <p class="recent-report-summary">Przy jakiej prędkości hybryda pali najmniej? Z roku jazdy Toyotą Corollą Hybrid wynika jedno: nie w korku, tylko przy płynnej jeździe 30–65 km/h (ok. 4,5 l/100 km).</p>
+            <span class="recent-report-link" aria-hidden="true">Czytaj raport →</span>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- ════════ TAB 2: TRIPS & FREQUENT ROUTES ════════ -->
+    <div class="panel" id="p-tr">
+      <div class="card">
+        <div class="ctitle">
+          <span class="ctitle-left">
+            <span id="i-card-freqroutes">Najczęstsze trasy</span>
+            <span id="routes-count-badge" class="tab-badge" style="margin-left:4px">0</span>
+          </span>
+          <div class="routes-controls">
+            <select id="route-city-select" class="f-inp" style="min-width:210px" data-onchange="Roadlytics.views.trips.setRouteCityFilter(this.value)"></select>
+            <button type="button" class="tbtn ghost" id="routes-collapse-btn" data-onclick="Roadlytics.views.trips.toggleRoutesCollapsed()">▾ Ukryj</button>
+          </div>
+        </div>
+        <div id="routes-cards-body">
+          <div id="mgrid" class="mgrid"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ctitle"><span class="ctitle-left" id="i-card-triplist">Wszystkie przejazdy</span></div>
+        <div class="trips-toolbar" id="trips-toolbar"></div>
+        <div class="rtbl-wrap">
+          <table class="rtbl">
+            <thead id="trips-thead"></thead>
+            <tbody id="trips-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="trips-pagination"></div>
+      </div>
+    </div>
+
+    <!-- ════════ TAB 3: ANALYTICS ════════ -->
+    <div class="panel" id="p-an">
+      <div class="card">
+        <div class="ctitle"><span class="ctitle-left" id="i-card-records">Rekordy</span></div>
+        <div class="rec-grid" id="recgrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="ctitle scatter-ctitle">
+          <span class="ctitle-left" id="i-card-scatter">Spalanie według długości trasy</span>
+          <div class="scatter-controls">
+            <div class="mini-seg" id="an-scatter-mode-seg" aria-label="Tryb wykresu">
+              <button type="button" class="mini-seg-btn on" data-mode="bars" id="i-sc-m-bars" data-onclick="Roadlytics.views.analytics.setScatterMode('bars')">Słupki</button>
+              <button type="button" class="mini-seg-btn" data-mode="scatter" id="i-sc-m-scatter" data-onclick="Roadlytics.views.analytics.setScatterMode('scatter')">Rozrzut</button>
+            </div>
+            <div class="mini-seg" id="an-scatter-seg" aria-label="Skala osi X" style="display:none">
+              <button type="button" class="mini-seg-btn on" data-scale="log" id="i-seg-sc-log" data-onclick="Roadlytics.views.analytics.setScatterScale('log')">Log</button>
+              <button type="button" class="mini-seg-btn" data-scale="linear" id="i-seg-sc-linear" data-onclick="Roadlytics.views.analytics.setScatterScale('linear')">Lin</button>
+            </div>
+          </div>
+        </div>
+        <div id="scatter-chart" class="scatter-chart-box" aria-label="Wykres słupkowy spalania według długości trasy"></div>
+        <div class="scatter-meta">
+          <div class="scatter-legend">
+            <span class="scatter-leg-item"><span class="scatter-dot" style="background:var(--grn)"></span><span>Eco (&lt;5.5)</span></span>
+            <span class="scatter-leg-item"><span class="scatter-dot" style="background:var(--ylw)"></span><span>5.5–8.0</span></span>
+            <span class="scatter-leg-item"><span class="scatter-dot" style="background:var(--accent)"></span><span>&gt;8.0</span></span>
+          </div>
+          <span id="scatter-meta-count"></span>
+        </div>
+      </div>
+
+      <div class="g2">
+        <div class="card">
+          <div class="ctitle"><span class="ctitle-left" id="i-card-lenfuel">Długość trasy a ważone spalanie</span></div>
+          <div class="bchart" id="lenfuelbars"></div>
+        </div>
+        <div class="card">
+          <div class="ctitle"><span class="ctitle-left" id="i-card-spdfuel">Średnia prędkość a ważone spalanie</span></div>
+          <div class="bchart" id="spdfuelbars"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ctitle"><span class="ctitle-left" id="i-card-fueltrend">Trend ważonego spalania w czasie</span></div>
+        <svg id="fueltrend-svg" viewBox="0 0 800 185" style="width:100%;height:185px;display:block;overflow:visible"></svg>
+        <div id="fueltrend-empty" class="empty-state" style="display:none"></div>
+      </div>
+
+      <div class="card">
+        <div class="ctitle"><span class="ctitle-left" id="i-card-heatmap">Mapa aktywności (dzień × pełna doba)</span></div>
+        <div class="hm-outer"><div class="heatmap-24" id="heatmap"></div></div>
+        <div class="hm-legend"><span id="i-hm-less">mniej</span><div class="hm-legend-bar"></div><span id="i-hm-more">więcej</span></div>
+      </div>
+
+      <div class="card">
+        <div class="ctitle">
+          <span class="ctitle-left" id="i-card-calheat">Kalendarz aktywności</span>
+          <span id="calheat-summary" style="font-size:11px;color:var(--mu);text-transform:none;letter-spacing:0"></span>
+        </div>
+        <div class="hm-outer"><div class="calheat" id="calheat"></div></div>
+        <div class="hm-legend"><span id="i-calhm-less">mniej</span><div class="hm-legend-bar"></div><span id="i-calhm-more">więcej</span></div>
+      </div>
+
+      <div class="card" id="triplist-card" style="display:none">
+        <div class="ctitle">
+          <span class="ctitle-left" id="triplist-title">—</span>
+          <button class="tbtn ghost" data-onclick="Roadlytics.views.analytics.closeDrill()">✕</button>
+        </div>
+        <div class="drill-summary" id="triplist-summary"></div>
+        <div class="rtbl-wrap">
+          <table class="rtbl">
+            <thead><tr><th>#</th><th>Z</th><th>Do</th><th>Data</th><th style="text-align:right">Km</th><th style="text-align:right">l/100</th><th style="text-align:right">Czas</th><th></th></tr></thead>
+            <tbody id="triplist-tbody"></tbody>
+          </table>
+        </div>
+        <div id="triplist-more" style="text-align:center;margin-top:12px"></div>
+      </div>
+    </div>
+
+    <!-- ════════ TAB 4: FILES & COMPARATOR ════════ -->
+    <div class="panel" id="p-files">
+      <div class="card">
+        <div class="ctitle">
+          <span class="ctitle-left" id="i-files-title">Zaimportowane pliki CSV</span>
+          <label class="tbtn primary" for="finput-add" role="button" tabindex="0" id="i-files-add-btn" style="cursor:pointer">+ Dodaj kolejne pliki CSV</label>
+        </div>
+        <div id="merge-summary-box" style="margin-bottom:14px"></div>
+        <div class="files-list" id="files-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="ctitle"><span class="ctitle-left" id="i-compare-title">Porównywarka plików CSV</span></div>
+        <p style="font-size:12px;color:var(--mu);margin-bottom:14px" id="i-compare-hint"></p>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
+          <select id="cmp-select-a" class="f-inp" style="min-width:220px"></select>
+          <span style="color:var(--mu);font-size:12px">vs</span>
+          <select id="cmp-select-b" class="f-inp" style="min-width:220px"></select>
+          <button class="tbtn primary" id="i-compare-run-btn" data-onclick="Roadlytics.views.compare.runCompareFromSelects()">Porównaj wybrane pliki</button>
+          <input type="file" id="finput-cmp" accept=".csv,text/csv,text/plain" multiple style="display:none">
+          <label class="tbtn" for="finput-cmp" role="button" tabindex="0" id="i-compare-drop-btn" style="cursor:pointer">Porównaj 2 nowe pliki z dysku</label>
+        </div>
+        <div id="compare-result"></div>
+      </div>
+    </div>
+
+  </div><!-- /pg -->
+
+  <!-- NATIVE-STYLE FROSTED GLASS MOBILE BOTTOM NAV -->
+  <nav class="mobile-bottom-nav no-print" aria-label="Mobile navigation">
+    <button type="button" class="mob-tab on" data-tab="ov" data-onclick="Roadlytics.app.goTab('ov')">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1.5"/><rect width="7" height="5" x="14" y="3" rx="1.5"/><rect width="7" height="9" x="14" y="12" rx="1.5"/><rect width="7" height="5" x="3" y="16" rx="1.5"/></svg>
+      <span id="i-mtab-ov">Przegląd</span>
+    </button>
+    <button type="button" class="mob-tab" data-tab="tr" data-onclick="Roadlytics.app.goTab('tr')">
+      <span class="mob-tab-ico-wrap">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+        <span class="mob-badge" id="mob-badge-trips">0</span>
+      </span>
+      <span id="i-mtab-tr">Przejazdy</span>
+    </button>
+    <button type="button" class="mob-tab" data-tab="an" data-onclick="Roadlytics.app.goTab('an')">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+      <span id="i-mtab-an">Analizy</span>
+    </button>
+    <button type="button" class="mob-tab" data-tab="files" data-onclick="Roadlytics.app.goTab('files')">
+      <span class="mob-tab-ico-wrap">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+        <span class="mob-badge" id="mob-badge-files">0</span>
+      </span>
+      <span id="i-mtab-files">Pliki</span>
+    </button>
+  </nav>
+</div><!-- /app -->
+</main>
+
+<footer class="site-footer no-print">
+  <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
+  <div class="footer-links">
+    <a data-wrapped-link href="../pl/re-auto/"><span>[re:auto]</span></a><span class="footer-sep" aria-hidden="true">•</span><a data-blog-link href="../pl/analizy/"><span data-blog-txt>Blog i raporty</span></a><span class="footer-sep" aria-hidden="true">•</span><a data-faq-link href="../pl/faq/"><span>FAQ</span></a><span class="footer-sep" aria-hidden="true">•</span><a data-about-link href="../pl/o-projekcie/"><span data-about-txt>O projekcie</span></a><span class="footer-sep" aria-hidden="true">•</span><a data-contact-link href="../pl/kontakt/"><span data-contact-txt>Kontakt</span></a><span class="footer-sep" aria-hidden="true">•</span><a data-priv-link href="../pl/prywatnosc/"><span data-priv-txt>Prywatność i instrukcja</span></a><span class="footer-sep" aria-hidden="true">•</span><a data-terms-link href="../pl/regulamin/"><span data-terms-txt>Regulamin</span></a><span class="footer-sep" aria-hidden="true">•</span><a data-pl-only="true" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer"><span>Porównaj OC/AC (Mubi · link polecający)</span><span class="footer-ext" aria-hidden="true">↗</span></a><span data-pl-only="true" class="footer-sep" aria-hidden="true">•</span>
+    <a href="mailto:info@myautostats.com"><span>info@myautostats.com</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://www.linkedin.com/in/wlatacz" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><span>Support on PayPal</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+  </div>
+</footer>
+
+<!-- HELP & OPTIONS GUIDE MODAL -->
+<div id="help-modal" class="help-backdrop no-print" data-onclick="if (event.target === this) Roadlytics.app.closeHelpModal()">
+  <div class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="i-help-title">
+    <div class="help-head">
+      <div>
+        <div class="help-title" id="i-help-title">Instrukcja korzystania i wyjaśnienie opcji</div>
+        <div class="help-sub"><span id="i-help-sub">Jak działa MyAutoStats, co oznaczają metryki i jak chroniona jest Twoja prywatność</span> · <a href="mailto:info@myautostats.com" class="help-mail-link">info@myautostats.com</a></div>
+      </div>
+      <button type="button" class="tbtn ghost" data-onclick="Roadlytics.app.closeHelpModal()" aria-label="Close">✕</button>
+    </div>
+    <div class="help-body" id="help-modal-body"></div>
+  </div>
+</div>
+
+<!-- YEAR SUMMARY CARD MODAL (MyAutoStats {rok}) -->
+<div id="year-card-modal" class="yc-backdrop no-print" data-onclick="if (event.target === this) Roadlytics.app.closeYearCardModal()">
+  <div class="yc-dialog" role="dialog" aria-modal="true" aria-labelledby="yc-title">
+    <div class="yc-head">
+      <div>
+        <div class="yc-title" id="yc-title">MyAutoStats</div>
+        <div class="yc-sub" id="yc-sub">1080 × 1350 px · 100% lokalnie</div>
+      </div>
+      <button type="button" class="tbtn ghost" data-onclick="Roadlytics.app.closeYearCardModal()" aria-label="Close">✕</button>
+    </div>
+    <div class="yc-presets" id="yc-presets">
+      <button type="button" class="chip" id="yc-preset-year" data-preset="year" data-onclick="Roadlytics.app.setYearCardPreset('year')"></button>
+      <button type="button" class="chip" id="yc-preset-12m" data-preset="12m" data-onclick="Roadlytics.app.setYearCardPreset('12m')"></button>
+      <button type="button" class="chip" id="yc-preset-active" data-preset="active" style="display:none" data-onclick="Roadlytics.app.setYearCardPreset('active')"></button>
+    </div>
+    <div class="yc-body">
+      <div class="yc-canvas-wrap" id="yc-canvas-wrap">
+        <canvas id="year-card-canvas" width="1080" height="1350"></canvas>
+      </div>
+      <div class="yc-empty" id="yc-empty">
+        <div class="yc-empty-ico" aria-hidden="true">
+          <svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div class="yc-empty-title" id="yc-empty-title"></div>
+        <div class="yc-empty-desc" id="yc-empty-desc"></div>
+      </div>
+    </div>
+    <div class="yc-foot">
+      <button type="button" class="tbtn primary" id="yc-download-btn" data-onclick="Roadlytics.app.downloadYearCardPNG()">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span id="yc-download-txt">Pobierz PNG</span>
+      </button>
+      <button type="button" class="tbtn accent-pill" id="yc-share-btn" style="display:none" data-onclick="Roadlytics.app.shareYearCardPNG()">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span id="yc-share-txt">Udostępnij</span>
+      </button>
+      <button type="button" class="tbtn" id="yc-copy-btn" style="display:none" data-onclick="Roadlytics.app.copyYearCardPNG()">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        <span id="yc-copy-txt">Kopiuj obraz</span>
+      </button>
+      <button type="button" class="tbtn ghost" id="yc-close-btn" data-onclick="Roadlytics.app.closeYearCardModal()">Zamknij</button>
+    </div>
+  </div>
+</div>
+
+<script defer src="../assets/app.js?v=39390b93"></script>
+</body>
+</html>

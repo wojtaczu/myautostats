@@ -1,0 +1,486 @@
+(function (root) {
+  'use strict';
+
+  const NS = (root.Roadlytics = root.Roadlytics || {});
+
+  function getLang() {
+    const htmlLang = (document.documentElement && document.documentElement.lang) || 'pl';
+    return htmlLang.toLowerCase().startsWith('en') ? 'en' : 'pl';
+  }
+
+  function buildFullYearDemoTrips() {
+    const lines = ['Wyjazd;Data wyjazdu;Cel;Data przyjazdu;Dystans (km);Średnie zużycie paliwa (l/100 km);Kategoria'];
+    const pad = n => String(n).padStart(2, '0');
+    const year = 2026;
+    const seasonalFuel = [5.65, 5.48, 5.05, 4.72, 4.46, 4.28, 4.22, 4.31, 4.58, 4.88, 5.26, 5.58];
+    const routes = [
+      { from: 'Marszałkowska 10, Warszawa', to: 'Puławska 145, Warszawa', d: 14.4, mins: 26, fDelta: 0.15, h: 8 },
+      { from: 'Puławska 145, Warszawa', to: 'Marszałkowska 10, Warszawa', d: 14.8, mins: 29, fDelta: 0.25, h: 17 },
+      { from: 'Marszałkowska 10, Warszawa', to: 'Al. Jerozolimskie 179, Warszawa', d: 9.2, mins: 19, fDelta: 0.45, h: 12 },
+      { from: 'Marszałkowska 10, Warszawa', to: 'Rynek 1, Kazimierz Dolny', d: 142.6, mins: 118, fDelta: -0.35, h: 9 },
+      { from: 'Marszałkowska 10, Warszawa', to: 'Długa 28, Gdańsk', d: 338.4, mins: 224, fDelta: 0.55, h: 7 },
+      { from: 'Marszałkowska 10, Warszawa', to: 'Krupówki 12, Zakopane', d: 396.2, mins: 278, fDelta: 0.40, h: 6 }
+    ];
+
+    for (let m = 0; m < 12; m++) {
+      const daysInMo = new Date(year, m + 1, 0).getDate();
+      const baseFuel = seasonalFuel[m];
+      for (let day = 1; day <= daysInMo; day++) {
+        // Create realistic driving days including a 14-day streak in July
+        const inStreak = m === 6 && day >= 4 && day <= 17;
+        if (!inStreak && (day + m) % 3 === 0) continue;
+
+        const dtObj = new Date(year, m, day);
+        const dow = dtObj.getDay();
+        const isWeekend = dow === 0 || dow === 6;
+
+        let chosen = [];
+        if (m === 7 && day === 15) {
+          chosen = [routes[5]]; // Long summer trip (longest trip record)
+        } else if (m === 5 && day === 12) {
+          chosen = [{ from: 'Marszałkowska 10, Warszawa', to: 'Rynek 1, Pułtusk', d: 64.2, mins: 68, fDelta: -0.92, h: 10 }]; // Eco record
+        } else if (m === 3 && day === 9) {
+          chosen = [{ from: 'Marszałkowska 10, Warszawa', to: 'Świętokrzyska 20, Warszawa', d: 0.85, mins: 4, fDelta: 2.1, h: 11, exact: true }]; // Shortest trip record
+        } else if (isWeekend && day % 2 === 0) {
+          chosen = [routes[3]];
+        } else if (isWeekend) {
+          chosen = [routes[2]];
+        } else {
+          chosen = [routes[0], routes[1]];
+        }
+
+        chosen.forEach((r, idx) => {
+          const hh = r.h + (idx === 1 ? 0 : (day % 2));
+          const mm = (day * 7 + m * 5) % 45;
+          const start = new Date(year, m, day, hh, mm, 0);
+          const end = new Date(start.getTime() + r.mins * 60000);
+          const dist = r.exact ? r.d : Math.max(2.1, r.d + ((day % 5) - 2) * 0.35);
+          const fuel = Math.max(3.2, baseFuel + r.fDelta + ((day % 4) - 1.5) * 0.12);
+          const fmt = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:00+02:00`;
+          lines.push(
+            `"${r.from}";"${fmt(start)}";"${r.to}";"${fmt(end)}";"${dist.toFixed(2).replace('.', ',')}";"${fuel.toFixed(2).replace('.', ',')}";"Prywatne"`
+          );
+        });
+      }
+    }
+
+    const parsed = NS.csvParser.parseToyotaCSV(lines.join('\n'), 'demo_wrapped_2026.csv');
+    return NS.stitch.stitchTrips(parsed.trips, { enabled: true, maxGapMinutes: 10, requireSameArea: true }).trips;
+  }
+
+  function initWrappedPage() {
+    const canvas = document.getElementById('wrapped-canvas');
+    if (!canvas || !NS.yearCard || !NS.csvParser) return;
+
+    const lang = getLang();
+    const isEn = lang === 'en';
+    const state = {
+      isDemo: true,
+      hasSavedFiles: false,
+      fileCount: 0,
+      trips: buildFullYearDemoTrips(),
+      preset: 'year',
+      theme: 'wrapped',
+      layout: 'telemetry',
+      stripMetric: 'liters',
+      cardData: null
+    };
+
+    const statusEl = document.getElementById('wrapped-status');
+    const errEl = document.getElementById('wrapped-err');
+    const dropz = document.getElementById('wrapped-dropz');
+    const finput = document.getElementById('wrapped-finput');
+    const btnDemo = document.getElementById('wrapped-btn-demo');
+    const btnClear = document.getElementById('wrapped-btn-clear');
+    const btnDownload = document.getElementById('wrapped-btn-download');
+    const btnCopy = document.getElementById('wrapped-btn-copy');
+    const btnShare = document.getElementById('wrapped-btn-share');
+    const toastEl = document.getElementById('wrapped-toast');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    function setError(msg) {
+      if (!errEl) return;
+      if (!msg) {
+        errEl.style.display = 'none';
+        errEl.textContent = '';
+      } else {
+        errEl.style.display = 'block';
+        errEl.textContent = msg;
+      }
+    }
+
+    function updateStatus() {
+      if (btnClear) {
+        btnClear.style.display = (!state.isDemo || state.hasSavedFiles) ? 'inline-flex' : 'none';
+      }
+      if (!statusEl) return;
+      if (state.isDemo) {
+        statusEl.textContent = isEn
+          ? 'Live Demo Preview · Upload your CSV to generate your personal [re:auto] card'
+          : 'Podgląd Demo · Wgraj swój plik CSV, aby wygenerować własną kartę [re:auto]';
+        statusEl.dataset.mode = 'demo';
+      } else {
+        const n = state.trips.length;
+        statusEl.textContent = isEn
+          ? `Your CSV data loaded (${state.fileCount} file${state.fileCount === 1 ? '' : 's'} · ${n} trips · 100% local)`
+          : `Twoje dane CSV (${state.fileCount} ${state.fileCount === 1 ? 'plik' : 'pliki'} · ${n} tras · 100% lokalnie)`;
+        statusEl.dataset.mode = 'user';
+      }
+    }
+
+    function syncPresetPills() {
+      document.querySelectorAll('[data-wrapped-preset]').forEach(b => {
+        b.classList.toggle('on', b.dataset.wrappedPreset === state.preset);
+      });
+    }
+
+    function scrollToGeneratedCard() {
+      const target = document.querySelector('.wrapped-canvas-frame') || canvas;
+      if (target && typeof target.scrollIntoView === 'function') {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (target && target.classList) {
+        target.classList.remove('just-generated');
+        void target.offsetWidth;
+        target.classList.add('just-generated');
+        setTimeout(() => target.classList.remove('just-generated'), 1200);
+      }
+    }
+
+    function syncPageAtmosphere(activeKey) {
+      if (!document.body || !document.body.dataset) return;
+      document.body.dataset.cardTheme = state.theme || 'wrapped';
+      document.body.dataset.activeArch = activeKey || 'weekend';
+      const stripGroup = document.getElementById('wrapped-strip-group');
+      if (stripGroup) {
+        stripGroup.style.display = state.layout === 'telemetry' ? '' : 'none';
+      }
+    }
+
+    function syncActiveArchetype(data) {
+      const idMap = {
+        night_owl: 'night',
+        weekend_explorer: 'weekend',
+        early_bird: 'early',
+        urban_sprinter: 'urban',
+        highway_cruiser: 'highway',
+        daily_rhythm: 'daily'
+      };
+      const rawId = data && data.archetype ? data.archetype.id : '';
+      const activeKey = idMap[rawId] || '';
+      const label = data && data.archetype ? data.archetype.label : '';
+      document.querySelectorAll('.wrapped-arch-card[data-arch]').forEach(card => {
+        card.classList.toggle('is-active', Boolean(activeKey && card.dataset.arch === activeKey));
+      });
+      syncPageAtmosphere(activeKey);
+      const liveEl = document.getElementById('wrapped-live-arch');
+      if (liveEl) {
+        if (label) {
+          liveEl.textContent = label;
+          liveEl.style.display = 'inline-block';
+        } else {
+          liveEl.textContent = '';
+          liveEl.style.display = 'none';
+        }
+      }
+    }
+
+    async function render(options) {
+      const opts = options || {};
+      setError('');
+      let filtered = NS.yearCard.yearCardFilterByRange(state.trips, state.preset, { hideShortMoves: false });
+      let data = NS.yearCard.yearCardComputeData(filtered, state.preset, lang);
+
+      // If uploading/restoring user data and 'year' has < 30 trips, auto-try '12m' so card generates cleanly
+      if (opts.autoFallback && (!data || !data.eligible) && state.preset === 'year') {
+        const altFiltered = NS.yearCard.yearCardFilterByRange(state.trips, '12m', { hideShortMoves: false });
+        const altData = NS.yearCard.yearCardComputeData(altFiltered, '12m', lang);
+        if (altData && altData.eligible) {
+          state.preset = '12m';
+          syncPresetPills();
+          filtered = altFiltered;
+          data = altData;
+        }
+      }
+
+      state.cardData = data;
+      updateStatus();
+      syncActiveArchetype(data && data.eligible ? data : null);
+
+      if (!data || !data.eligible) {
+        const count = data ? data.tripCount : 0;
+        const dist = data ? Math.round(data.totalDist || 0) : 0;
+        if (!state.isDemo && canvas && canvas.getContext) {
+          const ctx = canvas.getContext('2d');
+          if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        setError(
+          isEn
+            ? `Not enough trips in this range (${count} trips, ${dist} km). At least 30 trips and 200 km are required to build a [re:auto] card.`
+            : `Za mało danych w wybranym zakresie (${count} tras, ${dist} km). Do wygenerowania karty [re:auto] potrzeba min. 30 tras i 200 km.`
+        );
+        if (opts.scrollOnDone && errEl && typeof errEl.scrollIntoView === 'function') {
+          errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return false;
+      }
+
+      await NS.yearCard.yearCardDrawCanvas(canvas, data, state.theme, state.layout, {
+        isDemo: state.isDemo,
+        stripMetric: state.stripMetric
+      });
+      if (opts.scrollOnDone) scrollToGeneratedCard();
+      return true;
+    }
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList || []).filter(f => f && f.name.toLowerCase().endsWith('.csv'));
+      if (!files.length) {
+        setError(isEn ? 'Please select one or more .csv files.' : 'Wybierz jeden lub kilka plików .csv.');
+        return;
+      }
+      try {
+        const records = [];
+        const existingSaved = (NS.db && typeof NS.db.getAllFiles === 'function') ? (await NS.db.getAllFiles()) : [];
+        for (let i = 0; i < files.length; i++) {
+          const f = files[i];
+          const text = await f.text();
+          const parsed = NS.csvParser.parseToyotaCSV(text, f.name);
+          if (parsed.trips.length) {
+            const match = existingSaved.find(rec => rec.name === f.name && rec.size === f.size);
+            const id = match ? match.id : `${Date.now()}_${i}_${Math.random().toString(36).slice(2, 7)}`;
+            const rec = { id, name: f.name, size: f.size, addedAt: Date.now(), rawText: text, trips: parsed.trips };
+            records.push(rec);
+            if (NS.db && typeof NS.db.saveFile === 'function') {
+              await NS.db.saveFile({ id: rec.id, name: rec.name, size: rec.size, addedAt: rec.addedAt, rawText: rec.rawText });
+            }
+          }
+        }
+        if (!records.length) {
+          setError(
+            isEn
+              ? 'No valid trip rows found in the selected CSV. Make sure it is a MyToyota trip export (or email us a sample from another brand).'
+              : 'Nie znaleziono poprawnych wierszy przejazdów w wybranym CSV. Upewnij się, że to eksport z MyToyota (albo podeślij plik z innej marki na info@myautostats.com).'
+          );
+          if (errEl && typeof errEl.scrollIntoView === 'function') {
+            errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          return;
+        }
+        const merged = NS.merge.mergeFileRecords(records);
+        const stitched = NS.stitch.stitchTrips(merged.trips, { enabled: true, maxGapMinutes: 10, requireSameArea: true });
+        state.isDemo = false;
+        state.hasSavedFiles = true;
+        state.fileCount = records.length;
+        state.trips = stitched.trips;
+        const ok = await render({ autoFallback: true, scrollOnDone: true });
+        if (ok) {
+          showToast(isEn ? 'Your [re:auto] card is ready!' : 'Twoja karta [re:auto] jest gotowa!');
+        }
+      } catch (e) {
+        setError(isEn ? `Could not read CSV file: ${e.message}` : `Nie udało się odczytać pliku CSV: ${e.message}`);
+      } finally {
+        if (finput) finput.value = '';
+      }
+    }
+
+    if (finput) {
+      finput.addEventListener('change', e => {
+        if (e.target.files && e.target.files.length) handleFiles(e.target.files);
+      });
+    }
+
+    if (dropz) {
+      dropz.addEventListener('click', e => {
+        if (e.target && e.target.closest && e.target.closest('label, button, input, a')) return;
+        if (finput) finput.click();
+      });
+      ['dragenter', 'dragover'].forEach(ev => {
+        dropz.addEventListener(ev, e => {
+          e.preventDefault();
+          dropz.classList.add('ov');
+        });
+      });
+      ['dragleave', 'drop'].forEach(ev => {
+        dropz.addEventListener(ev, e => {
+          e.preventDefault();
+          dropz.classList.remove('ov');
+        });
+      });
+      dropz.addEventListener('drop', e => {
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+          handleFiles(e.dataTransfer.files);
+        }
+      });
+    }
+
+    // Also allow dropping a CSV file anywhere on the [re:auto] page
+    document.addEventListener('dragover', e => {
+      if (e.dataTransfer && e.dataTransfer.types && Array.from(e.dataTransfer.types).includes('Files')) {
+        e.preventDefault();
+      }
+    });
+    document.addEventListener('drop', e => {
+      if (dropz && dropz.contains(e.target)) return;
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        e.preventDefault();
+        handleFiles(e.dataTransfer.files);
+      }
+    });
+
+    if (btnDemo) {
+      btnDemo.addEventListener('click', async () => {
+        state.isDemo = true;
+        state.fileCount = 0;
+        state.trips = buildFullYearDemoTrips();
+        await render();
+        showToast(isEn ? 'Demo preview loaded' : 'Załadowano podgląd Demo');
+      });
+    }
+
+    if (btnClear) {
+      btnClear.addEventListener('click', async () => {
+        try {
+          if (NS.db && typeof NS.db.clearFiles === 'function') {
+            await NS.db.clearFiles();
+          }
+        } catch (_) {}
+        state.isDemo = true;
+        state.hasSavedFiles = false;
+        state.fileCount = 0;
+        state.trips = buildFullYearDemoTrips();
+        state.preset = 'year';
+        syncPresetPills();
+        if (finput) finput.value = '';
+        await render();
+        showToast(isEn ? 'Saved CSV files cleared — Demo preview restored' : 'Usunięto pliki CSV — przywrócono podgląd Demo');
+      });
+    }
+
+    document.querySelectorAll('[data-wrapped-preset]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        state.preset = btn.dataset.wrappedPreset;
+        document.querySelectorAll('[data-wrapped-preset]').forEach(b => b.classList.toggle('on', b === btn));
+        await render();
+      });
+    });
+
+    document.querySelectorAll('[data-wrapped-theme]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        state.theme = btn.dataset.wrappedTheme;
+        document.querySelectorAll('[data-wrapped-theme]').forEach(b => b.classList.toggle('on', b === btn));
+        await render();
+      });
+    });
+
+    document.querySelectorAll('[data-wrapped-layout]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        state.layout = btn.dataset.wrappedLayout;
+        document.querySelectorAll('[data-wrapped-layout]').forEach(b => b.classList.toggle('on', b === btn));
+        await render();
+      });
+    });
+
+    document.querySelectorAll('[data-wrapped-metric]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        state.stripMetric = btn.dataset.wrappedMetric;
+        document.querySelectorAll('[data-wrapped-metric]').forEach(b => b.classList.toggle('on', b === btn));
+        await render();
+      });
+    });
+
+    if (btnDownload) {
+      btnDownload.addEventListener('click', async () => {
+        if (!state.cardData || !state.cardData.eligible) return;
+        const blob = await NS.yearCard.yearCardCanvasToBlob(canvas);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `myautostats-re-auto-${state.cardData.slug}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast(isEn ? '[re:auto] PNG downloaded!' : 'Zapisano kartę [re:auto] PNG!');
+      });
+    }
+
+    if (btnCopy) {
+      btnCopy.addEventListener('click', async () => {
+        if (!state.cardData || !state.cardData.eligible) return;
+        try {
+          if (navigator.clipboard && typeof ClipboardItem !== 'undefined') {
+            const blob = await NS.yearCard.yearCardCanvasToBlob(canvas);
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+            showToast(isEn ? 'Image copied to clipboard!' : 'Skopiowano obraz do schowka!');
+            return;
+          }
+          showToast(isEn ? 'Clipboard image copy not supported here — use Download PNG' : 'Ta przeglądarka nie obsługuje kopiowania PNG — użyj Pobierz PNG');
+        } catch (_) {
+          showToast(isEn ? 'Could not copy — use Download PNG' : 'Nie udało się skopiować — użyj Pobierz PNG');
+        }
+      });
+    }
+
+    if (btnShare) {
+      btnShare.addEventListener('click', async () => {
+        if (!state.cardData || !state.cardData.eligible) return;
+        try {
+          const blob = await NS.yearCard.yearCardCanvasToBlob(canvas);
+          const file = new File([blob], `myautostats-re-auto-${state.cardData.slug}.png`, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: String(state.cardData.title || '').replace(/^MyAutoStats/, '[re:auto]'),
+              text: isEn ? 'My [re:auto] annual driving summary — generated locally on myautostats.com' : 'Moje podsumowanie roku [re:auto] — wygenerowane lokalnie na myautostats.com'
+            });
+            return;
+          }
+          if (btnDownload) btnDownload.click();
+        } catch (_) {}
+      });
+    }
+
+    async function restoreSavedFiles() {
+      if (!NS.db || typeof NS.db.getAllFiles !== 'function') return;
+      try {
+        const saved = await NS.db.getAllFiles();
+        if (!saved || !saved.length) return;
+        const records = [];
+        for (const rec of saved) {
+          const parsed = NS.csvParser.parseToyotaCSV(rec.rawText, rec.name);
+          if (parsed.trips.length) records.push({ id: rec.id, name: rec.name, trips: parsed.trips });
+        }
+        if (!records.length) return;
+        const merged = NS.merge.mergeFileRecords(records);
+        const settings = (typeof NS.db.getSettings === 'function') ? await NS.db.getSettings() : {};
+        const stitchOpts = Object.assign({ enabled: true, maxGapMinutes: 10, requireSameArea: true }, settings.stitchOptions || {});
+        const stitched = NS.stitch.stitchTrips(merged.trips, stitchOpts);
+        if (stitched.trips.length) {
+          state.isDemo = false;
+          state.hasSavedFiles = true;
+          state.fileCount = records.length;
+          state.trips = stitched.trips;
+          await render({ autoFallback: true });
+        }
+      } catch (_) {}
+    }
+
+    render();
+    restoreSavedFiles();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initWrappedPage);
+  } else {
+    initWrappedPage();
+  }
+})(typeof window !== 'undefined' ? window : globalThis);

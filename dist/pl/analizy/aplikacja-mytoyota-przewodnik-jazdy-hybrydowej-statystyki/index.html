@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://cdn.jsdelivr.net &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; https://cloud.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://partner.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com https://fundingchoicesmessages.google.com https://*.googlesyndication.com https://*.gstatic.com; font-src &#x27;self&#x27; https://fonts.gstatic.com data: https://*.gstatic.com; img-src &#x27;self&#x27; data: blob: https:; connect-src &#x27;self&#x27; https://cloud.umami.is https://api-gateway.umami.dev https://gateway.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; frame-src &#x27;self&#x27; https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://www.google.com https://*.google.com https://www.googletagmanager.com; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27; https:">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MB9KRK4Z');</script>
+<title>Aplikacja MyToyota i Przewodnik jazdy hybrydowej — MyAutoStats</title>
+<meta name="description" content="Jak działa Przewodnik jazdy hybrydowej w MyToyota, czego w aplikacji brakuje i jak przeanalizować cały rok z pliku CSV w 100% lokalnie w przeglądarce.">
+<meta name="google-adsense-account" content="ca-pub-6500847782092181">
+<link rel="canonical" href="https://myautostats.com/pl/analizy/aplikacja-mytoyota-przewodnik-jazdy-hybrydowej-statystyki/">
+<link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/aplikacja-mytoyota-przewodnik-jazdy-hybrydowej-statystyki/">
+<link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/mytoyota-app-hybrid-coaching-stats-guide/">
+<link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/aplikacja-mytoyota-przewodnik-jazdy-hybrydowej-statystyki/">
+<meta property="og:site_name" content="MyAutoStats">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:modified_time" content="2026-12-08">
+<meta property="article:section" content="Aplikacja MyToyota">
+<meta property="article:author" content="Wojciech Latacz">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Aplikacja MyToyota i Przewodnik jazdy hybrydowej — MyAutoStats">
+<meta property="og:description" content="Jak działa Przewodnik jazdy hybrydowej w MyToyota, czego w aplikacji brakuje i jak przeanalizować cały rok z pliku CSV w 100% lokalnie w przeglądarce.">
+<meta property="og:url" content="https://myautostats.com/pl/analizy/aplikacja-mytoyota-przewodnik-jazdy-hybrydowej-statystyki/">
+<meta property="og:image" content="https://myautostats.com/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aplikacja MyToyota i Przewodnik jazdy hybrydowej — MyAutoStats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aplikacja MyToyota i Przewodnik jazdy hybrydowej — MyAutoStats">
+<meta name="twitter:description" content="Jak działa Przewodnik jazdy hybrydowej w MyToyota, czego w aplikacji brakuje i jak przeanalizować cały rok z pliku CSV w 100% lokalnie w przeglądarce.">
+<meta name="twitter:image" content="https://myautostats.com/assets/og-cover.png">
+<meta name="twitter:image:alt" content="Aplikacja MyToyota i Przewodnik jazdy hybrydowej — MyAutoStats">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Aplikacja MyToyota i Przewodnik jazdy hybrydowej — co pokazuje, czego w niej brakuje i jak przeanalizować cały rok?", "description": "Jak działa Przewodnik jazdy hybrydowej w MyToyota, czego w aplikacji brakuje i jak przeanalizować cały rok z pliku CSV w 100% lokalnie w przeglądarce.", "image": "https://myautostats.com/assets/og-cover.png", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "inLanguage": "pl", "wordCount": 747, "articleSection": "Aplikacja MyToyota", "keywords": "MyToyota CSV, Poradnik CSV, Spalanie hybrydy", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".art-h1", ".art-lead", ".key-findings"]}, "author": {"@type": "Person", "name": "Wojciech Latacz", "url": "https://latacz.online", "sameAs": ["https://www.linkedin.com/in/wlatacz"]}, "publisher": {"@type": "Organization", "name": "MyAutoStats", "url": "https://myautostats.com", "email": "info@myautostats.com"}, "mainEntityOfPage": "https://myautostats.com/pl/analizy/aplikacja-mytoyota-przewodnik-jazdy-hybrydowej-statystyki/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kokpit CSV", "item": "https://myautostats.com/pl/"}, {"@type": "ListItem", "position": 2, "name": "Analizy", "item": "https://myautostats.com/pl/analizy/"}, {"@type": "ListItem", "position": 3, "name": "Aplikacja MyToyota i Przewodnik jazdy hybrydowej — co pokazuje, czego w niej brakuje i jak przeanalizować cały rok?", "item": "https://myautostats.com/pl/analizy/aplikacja-mytoyota-przewodnik-jazdy-hybrydowej-statystyki/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Gdzie w aplikacji MyToyota znaleźć historię przejazdów?", "acceptedAnswer": {"@type": "Answer", "text": "Na ekranie głównym aplikacji przewiń do sekcji Przewodnik jazdy hybrydowej → Szczegóły i przełącz zakładkę z Podsumowanie na Przejazdy."}}, {"@type": "Question", "name": "Czy eksport „Excel” z MyToyota zapisuje plik .xlsx czy .csv?", "acceptedAnswer": {"@type": "Answer", "text": "Mimo nazwy Excel aplikacja eksportuje w praktyce plik tekstowy .csv (rozdzielany średnikami), który można otworzyć w arkuszu kalkulacyjnym albo od razu wrzucić do kokpitu MyAutoStats."}}, {"@type": "Question", "name": "Czy MyAutoStats wysyła moje przejazdy z MyToyota na jakiś serwer?", "acceptedAnswer": {"@type": "Answer", "text": "Nie — całe przetwarzanie pliku odbywa się lokalnie w pamięci przeglądarki użytkownika, a zapis służy wyłącznie do lokalnej bazy w przeglądarce (którą można wyczyścić jednym kliknięciem)."}}, {"@type": "Question", "name": "Czy wynik w Przewodniku jazdy hybrydowej zawsze przekłada się na niskie spalanie?", "acceptedAnswer": {"@type": "Answer", "text": "Nie zawsze 1:1. Wynik ocenia głównie płynność jazdy, podczas gdy realne spalanie w l/100km mocno zależy też od długości trasy, zimnego startu, temperatury na zewnątrz i prędkości na drogach szybkich."}}]}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="a752c28b-d738-4d0b-bf54-947404e8ebf6"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6500847782092181" crossorigin="anonymous"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231C1917'/%3E%3Cpath d='M16 42 A18 18 0 1 1 48 42' fill='none' stroke='%23C84B28' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M22 44 V26 L32 36 L42 26 V44' fill='none' stroke='%23EAE8E1' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='21' r='3.5' fill='%23C84B28'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gfonts-css" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../../../assets/style.css?v=a2c5eedc">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="../../../pl/" class="tbl" style="text-decoration:none">
+      <div class="tlogo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="22" height="22" fill="none">
+          <path d="M8 27 A13 13 0 1 1 32 27" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+          <path d="M12.5 29 V15.5 L20 23 L27.5 15.5 V29" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="12" r="2.8" fill="#bd4a28"/>
+        </svg>
+      </div>
+      <div class="tbl-text">
+        <div class="ttitle">MyAutoStats</div>
+        <div class="tsub">myautostats.com · info@myautostats.com</div>
+      </div>
+    </a>
+
+    <nav class="topbar-actions" aria-label="Nawigacja główna">
+      <a href="../../../pl/re-auto/" class="tbtn tbtn-wrapped" style="text-decoration:none">[re:auto]</a>
+      <a href="../../../pl/analizy/" class="tbtn tbtn-blog" style="text-decoration:none">Blog i raporty</a>
+      <a href="../../../pl/faq/" class="tbtn" style="text-decoration:none">FAQ</a>
+      <a href="../../../pl/" class="tbtn primary" style="text-decoration:none">Otwórz kokpit CSV →</a>
+      <button type="button" class="tbtn icon-only theme-toggle-btn" data-theme-toggle="1" aria-label="Toggle theme" title="Motyw jasny / ciemny">
+        <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <div class="lang-switch">
+        <a href="../../../pl/analizy/aplikacja-mytoyota-przewodnik-jazdy-hybrydowej-statystyki/" class="lang-btn on" style="text-decoration:none">PL</a>
+        <a href="../../../en/insights/mytoyota-app-hybrid-coaching-stats-guide/" class="lang-btn" style="text-decoration:none">EN</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="content-wrap">
+
+  <article class="article-layout article-layout--toc">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../pl/">Kokpit CSV</a>
+      <span>/</span>
+      <a href="../../../pl/analizy/">Analizy</a>
+    </nav>
+    <header class="art-header">
+      <div class="art-meta">
+        <span class="art-tag">Aplikacja MyToyota</span>
+        <span class="report-badge-ig">PORADNIK APLIKACJI</span>
+        <span>· 6 min czytania</span>
+      </div>
+      <h1 class="art-h1">Aplikacja MyToyota i Przewodnik jazdy hybrydowej — co pokazuje, czego w niej brakuje i jak przeanalizować cały rok?</h1>
+      <p class="art-lead">Większość kierowców Toyoty zagląda do aplikacji MyToyota, żeby sprawdzić stan zamków, lokalizację auta albo najbliższy przegląd. Tymczasem na ekranie głównym siedzi moduł Przewodnik jazdy hybrydowej — a w nim nie tylko miesięczny wynik punktowy, ale też pełna historia Twoich przejazdów, którą da się wyeksportować i przeanalizować znacznie dokładniej niż na ekranie telefonu.</p>
+      <div class="report-byline">
+        <span>Autor: <strong>Wojciech Łatacz</strong></span>
+        <span>·</span><span>Zakres: <strong>Aplikacja MyToyota (sekcja „Przewodnik jazdy hybrydowej”) · auta Toyoty i Lexusa z historią przejazdów</strong></span>
+        <span>·</span>
+        <span>Aktualizacja: 2026-12-08</span>
+      </div>
+    </header>
+    <details class="toc-mobile">
+      <summary class="toc-mobile-sum">Spis treści · 5 sekcji</summary>
+      <nav aria-label="W tym artykule">
+        <ol class="toc-list">
+          <li><a href="#co-dokladnie-pokazuje-przewodnik-jazdy-hybrydowej">1. Co dokładnie pokazuje Przewodnik jazdy hybrydowej w MyToyota?</a></li>
+          <li><a href="#czego-w-aplikacji-mytoyota-nie-zobaczysz">2. Czego w aplikacji MyToyota nie zobaczysz (i dlaczego sama lista nie wystarcza)</a></li>
+          <li><a href="#najczestsza-pulapka-eksport-excel-i-zwykla">3. Najczęstsza pułapka: eksport „Excel” i zwykła =ŚREDNIA()</a></li>
+          <li><a href="#jak-wyciagnac-z-danych-mytoyota-maksimum">4. Jak wyciągnąć z danych MyToyota maksimum (w 1 minutę, bez konta)</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+    </details>
+    <div class="article-body-grid">
+      <div class="prose">
+        
+<div class="key-findings">
+  <div class="key-findings-title">W skrócie: co daje MyToyota, a co wymaga eksportu CSV</div>
+  <ul>
+    <li><strong>Co daje sama aplikacja MyToyota:</strong> szybki miesięczny <strong>Wynik</strong> (0–100), oceny cząstkowe (m.in. <strong>Przyśpieszenie</strong> i <strong>Hamowanie</strong>), krótkie podpowiedzi tekstowe oraz listę pojedynczych <strong>Przejazdów</strong>.</li>
+    <li><strong>Czego w aplikacji brakuje:</strong> łącznych litrów spalonych w roku, zestawienia zima vs lato, podziału na krótkie odcinki vs autostrady, sklejania krótkich postojów oraz wykresów godzin i dni tygodnia.</li>
+    <li><strong>Co możesz zrobić w 60 sekund:</strong> pobrać plik z ukrytej ikony eksportu (opcja <em>Excel</em>, która zapisuje plik <code>.csv</code>) i wrzucić go do <a href="../../../pl/">kokpitu MyAutoStats</a> — w 100% lokalnie w przeglądarce.</li>
+  </ul>
+</div>
+
+<h2 id="co-dokladnie-pokazuje-przewodnik-jazdy-hybrydowej">1. Co dokładnie pokazuje Przewodnik jazdy hybrydowej w MyToyota?<a class="h2-anchor" href="#co-dokladnie-pokazuje-przewodnik-jazdy-hybrydowej" aria-label="Link do sekcji">#</a></h2>
+<p>Po wejściu z ekranu głównego w <strong>Przewodnik jazdy hybrydowej → Szczegóły</strong> widzisz dwie główne zakładki:</p>
+<ol>
+  <li><strong>Podsumowanie:</strong> miesięczny <strong>Wynik (0–100)</strong> z możliwością przełączania miesięcy, krótką wskazówkę tekstową podsumowującą trend względem wcześniejszej jazdy oraz <strong>oceny cząstkowe</strong> stylu jazdy — m.in. <strong>Przyśpieszenie</strong> i <strong>Hamowanie</strong>.</li>
+  <li><strong>Przejazdy:</strong> chronologiczną listę zapisanych odcinków — każdy osobny cykl od włączenia do wyłączenia zapłonu z datą, adresem startu i celu, dystansem oraz średnim spalaniem z komputera pokładowego.</li>
+</ol>
+<p><strong>Ważna uwaga o wyniku punktowym:</strong> ocena w Przewodniku jazdy hybrydowej premiuje płynność (łagodne ruszanie i wcześniejsze hamowanie), ale <strong>nie zawsze idzie 1:1 ze spalaniem</strong>. Zimą na krótkich 3-kilometrowych dojazdach możesz jechać bardzo płynnie i dostać wysoki wynik, a spalanie i tak będzie wysokie przez nagrzewanie silnika. Z kolei w długiej trasie ekspresowej wynik za płynność może być świetny, choć tempo 120–130 km/h naturalnie podnosi zużycie paliwa.</p>
+
+<h2 id="czego-w-aplikacji-mytoyota-nie-zobaczysz">2. Czego w aplikacji MyToyota nie zobaczysz (i dlaczego sama lista nie wystarcza)<a class="h2-anchor" href="#czego-w-aplikacji-mytoyota-nie-zobaczysz" aria-label="Link do sekcji">#</a></h2>
+<p>Podgląd pojedynczej trasy w telefonie jest wygodny na co dzień, ale szybko kończą się jego możliwości, gdy chcesz odpowiedzieć na konkretniejsze pytania o swój samochód:</p>
+
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Pytanie kierowcy</th>
+        <th>Sama aplikacja MyToyota</th>
+        <th>Eksport CSV + kokpit MyAutoStats</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="Pytanie kierowcy"><strong>Ile spaliłem łącznie litrów przez cały rok?</strong></td>
+        <td data-label="Sama aplikacja MyToyota">Brak podsumowania w litrach</td>
+        <td data-label="Eksport CSV + kokpit MyAutoStats">Automatyczna suma litrów i kosztu</td>
+      </tr>
+      <tr>
+        <td data-label="Pytanie kierowcy"><strong>Ile więcej palę zimą niż latem?</strong></td>
+        <td data-label="Sama aplikacja MyToyota">Trzeba przeklikiwać miesiąc po miesiącu</td>
+        <td data-label="Eksport CSV + kokpit MyAutoStats">Gotowy podział na miesiące i sezony</td>
+      </tr>
+      <tr>
+        <td data-label="Pytanie kierowcy"><strong>Ile paliwa zjadają krótkie trasy vs trasy szybkie?</strong></td>
+        <td data-label="Sama aplikacja MyToyota">Brak podziału wg dystansu i prędkości</td>
+        <td data-label="Eksport CSV + kokpit MyAutoStats">Przedziały <code>&lt; 5</code>, <code>5–15</code>, <code>15–50</code>, <code>&gt; 50 km</code></td>
+      </tr>
+      <tr>
+        <td data-label="Pytanie kierowcy"><strong>Trasa przerwana 5-min postojem na stacji</strong></td>
+        <td data-label="Sama aplikacja MyToyota">Dwa osobne wiersze na liście</td>
+        <td data-label="Eksport CSV + kokpit MyAutoStats">Opcjonalne sklejanie krótkich postojów</td>
+      </tr>
+      <tr>
+        <td data-label="Pytanie kierowcy"><strong>Średnia z całego roku lub kilku miesięcy</strong></td>
+        <td data-label="Sama aplikacja MyToyota">Widok skupiony głównie na miesiącach</td>
+        <td data-label="Eksport CSV + kokpit MyAutoStats">Łączenie wielu plików + deduplikacja</td>
+      </tr>
+      <tr class="row-best">
+        <td data-label="Pytanie kierowcy"><strong>Udostępnienie rocznego podsumowania bez adresu domu i VIN</strong></td>
+        <td data-label="Sama aplikacja MyToyota">Zrzut ekranu zdradza adresy</td>
+        <td data-label="Eksport CSV + kokpit MyAutoStats">Tryb „Ukryj adresy” i anonimowa karta <a href="../../../pl/re-auto/"><code>[re:auto]</code></a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="najczestsza-pulapka-eksport-excel-i-zwykla">3. Najczęstsza pułapka: eksport „Excel” i zwykła <code>=ŚREDNIA()</code><a class="h2-anchor" href="#najczestsza-pulapka-eksport-excel-i-zwykla" aria-label="Link do sekcji">#</a></h2>
+<p>W prawym górnym rogu ekranu <strong>Przewodnik jazdy hybrydowej</strong> kryje się ikona pobierania (<strong>Eksportuj</strong>). Możesz tam wybrać zakres dat (<strong>Od / Do</strong>), kategorię podróży (<strong>Wszystkie / Prywatne / Służbowe</strong>) oraz format (<strong>PDF</strong> lub <strong>Excel</strong> — przy czym opcja <em>Excel</em> zapisuje w praktyce plik <code>.csv</code>). Dokładną instrukcję krok po kroku ze zrzutami ekranu znajdziesz w <a href="../jak-wyeksportowac-przejazdy-mytoyota-csv/">poradniku eksportu przejazdów z MyToyota do CSV</a>.</p>
+<p>Wiele osób otwiera taki plik w Excelu i liczy średnie spalanie zwykłą funkcją <code>=ŚREDNIA()</code> z kolumny <code>Zużycie paliwa (l/100km)</code>. <strong>To daje błędny, mocno zawyżony wynik.</strong> Dlaczego?</p>
+<ul>
+  <li>Wyobraź sobie dwa przejazdy: <strong>2 km</strong> po bułki na zimnym silniku ze spalaniem <strong>12,0 l/100km</strong> oraz <strong>100 km</strong> w trasie ze spalaniem <strong>5,0 l/100km</strong>.</li>
+  <li>Zwykła średnia w Excelu powie: <strong>(12 + 5) ÷ 2 = 8,5 l/100km</strong>.</li>
+  <li>Realnie w baku spaliłeś <code>0,24 L + 5,00 L = 5,24 L</code> na <code>102 km</code>, czyli prawdziwa średnia ważona dystansem to <strong>5,14 l/100km</strong>.</li>
+</ul>
+<p>W moich 18-miesięcznych logach (714 tras w <a href="../spalanie-hybrydy-zima-vs-lato/">raporcie zima vs lato</a>) zwykła średnia z kolumny zawyżyła wynik aż o <strong>+1,91 l/100km</strong> (<code>6,99</code> zamiast rzeczywistych <code>5,08 l/100km</code> z komputera).</p>
+
+<h2 id="jak-wyciagnac-z-danych-mytoyota-maksimum">4. Jak wyciągnąć z danych MyToyota maksimum (w 1 minutę, bez konta)<a class="h2-anchor" href="#jak-wyciagnac-z-danych-mytoyota-maksimum" aria-label="Link do sekcji">#</a></h2>
+<ol>
+  <li><strong>Wyeksportuj historię z MyToyota</strong> (jeden plik roczny albo kilka nakładających się plików z różnych miesięcy) według <a href="../jak-wyeksportowac-przejazdy-mytoyota-csv/">instrukcji eksportu CSV</a>.</li>
+  <li><strong>Przeciągnij pliki do <a href="../../../pl/">kokpitu MyAutoStats</a>:</strong> aplikacja sama usunie duplikaty, policzy wyłącznie średnią ważoną dystansem, rozbije rok na sezony, godziny i najczęstsze trasy — w 100% lokalnie w Twojej przeglądarce (pliki nigdy nie trafiają na serwer).</li>
+  <li><strong>Chcesz samo podsumowanie roku do wrzucenia znajomym?</strong> W 1 sekundę wygenerujesz też anonimową kartę roczną <a href="../../../pl/re-auto/"><strong>[re:auto]</strong></a> (format 1080×1350 PNG bez adresów, miast i numeru VIN).</li>
+</ol>
+<p>A jeśli chcesz poprawić same oceny <em>Przyśpieszenie</em> i <em>Hamowanie</em> w Przewodniku jazdy hybrydowej, zerknij do <a href="../jak-jezdzic-hybryda-zeby-malo-palila/">praktycznego poradnika oszczędnej jazdy hybrydą</a>.</p>
+
+        <div class="cta-banner">
+          <div>
+            <div class="cta-banner-title">Masz plik CSV z MyToyota? Sprawdź własne spalanie!</div>
+            <div class="cta-banner-sub">Przeciągnij plik CSV i zobacz ważone spalanie, sezony i najczęstsze trasy w 100% lokalnie.</div>
+          </div>
+          <a class="dbtn" href="../../../pl/" style="text-decoration:none">Otwórz kokpit MyAutoStats →</a>
+        </div>
+        <h2 id="faq">Najczęstsze pytania (FAQ)<a class="h2-anchor" href="#faq" aria-label="Link do sekcji FAQ">#</a></h2><div class="faq-list"><div class="faq-item"><div class="faq-q">Gdzie w aplikacji MyToyota znaleźć historię przejazdów?</div><div class="faq-a">Na ekranie głównym aplikacji przewiń do sekcji Przewodnik jazdy hybrydowej → Szczegóły i przełącz zakładkę z Podsumowanie na Przejazdy.</div></div>
+<div class="faq-item"><div class="faq-q">Czy eksport „Excel” z MyToyota zapisuje plik .xlsx czy .csv?</div><div class="faq-a">Mimo nazwy Excel aplikacja eksportuje w praktyce plik tekstowy .csv (rozdzielany średnikami), który można otworzyć w arkuszu kalkulacyjnym albo od razu wrzucić do kokpitu MyAutoStats.</div></div>
+<div class="faq-item"><div class="faq-q">Czy MyAutoStats wysyła moje przejazdy z MyToyota na jakiś serwer?</div><div class="faq-a">Nie — całe przetwarzanie pliku odbywa się lokalnie w pamięci przeglądarki użytkownika, a zapis służy wyłącznie do lokalnej bazy w przeglądarce (którą można wyczyścić jednym kliknięciem).</div></div>
+<div class="faq-item"><div class="faq-q">Czy wynik w Przewodniku jazdy hybrydowej zawsze przekłada się na niskie spalanie?</div><div class="faq-a">Nie zawsze 1:1. Wynik ocenia głównie płynność jazdy, podczas gdy realne spalanie w l/100km mocno zależy też od długości trasy, zimnego startu, temperatury na zewnątrz i prędkości na drogach szybkich.</div></div></div>
+        <aside class="mubi-card" aria-label="Wsparcie projektu">
+          <div class="mubi-card-body">
+            <div class="mubi-head-line">
+              <span class="mubi-badge">Wsparcie projektu</span>
+              <span class="mubi-title">Paliwo policzone — porównaj OC/AC przez link polecający Mubi</span>
+            </div>
+            <div class="mubi-sub">Jako nowy klient możesz skorzystać z bonusu Mubi, a projekt MyAutoStats otrzyma wsparcie na utrzymanie serwera.</div>
+          </div>
+          <a class="mubi-btn" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">Sprawdź Mubi →</a>
+        </aside>
+        <div class="art-tags"><span class="tag-bar-lbl">Tagi:</span><a class="tag-pill" href="../../../pl/analizy/tag/mytoyota-csv/">#MyToyota CSV</a><a class="tag-pill" href="../../../pl/analizy/tag/poradnik-csv/">#Poradnik CSV</a><a class="tag-pill" href="../../../pl/analizy/tag/spalanie-hybrydy/">#Spalanie hybrydy</a></div>
+        <div class="author-box"><div class="author-box-title">O autorze i metodologii opracowania</div><p>Opracowanie przygotował <strong>Wojciech Łatacz</strong> — na co dzień odpowiadający za dostarczanie wysokiej jakości oprogramowania, twórca MyAutoStats oraz strony domowej <a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a>. Artykuł oparto na zweryfikowanej dokumentacji technicznej, oficjalnych instrukcjach oraz publicznych normach — bez niezweryfikowanych założeń. Jeśli chcesz sprawdzić własne spalanie na twardych danych, możesz wgrać plik CSV do MyAutoStats w 100% lokalnie w przeglądarce.</p></div>
+      </div>
+      <aside class="toc-side" aria-label="W tym artykule">
+        <div class="toc-side-title">W tym artykule</div>
+        <ol class="toc-list">
+          <li><a href="#co-dokladnie-pokazuje-przewodnik-jazdy-hybrydowej">1. Co dokładnie pokazuje Przewodnik jazdy hybrydowej w MyToyota?</a></li>
+          <li><a href="#czego-w-aplikacji-mytoyota-nie-zobaczysz">2. Czego w aplikacji MyToyota nie zobaczysz (i dlaczego sama lista nie wystarcza)</a></li>
+          <li><a href="#najczestsza-pulapka-eksport-excel-i-zwykla">3. Najczęstsza pułapka: eksport „Excel” i zwykła =ŚREDNIA()</a></li>
+          <li><a href="#jak-wyciagnac-z-danych-mytoyota-maksimum">4. Jak wyciągnąć z danych MyToyota maksimum (w 1 minutę, bez konta)</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </aside>
+    </div>
+    <section class="related-posts" aria-label="Kolejne analizy">
+      <div class="related-head">
+        <h2 class="related-title">Przeczytaj kolejne analizy</h2>
+        <a class="related-all" href="../../../pl/analizy/">Wszystkie wpisy →</a>
+      </div>
+      <div class="related-grid">
+        
+      <a class="art-card" href="../../../pl/analizy/hybryda-zima-ogrzewanie-silnik-na-postoju-spalanie-csv/">
+        <div class="art-meta">
+          <span class="art-tag">Zima i ogrzewanie</span>
+          <span>2026-12-15</span>
+          <span>· 7 min czytania</span>
+        </div>
+        <div class="art-card-title">Hybryda zimą: silnik na postoju i ogrzewanie — analiza 117 tras CSV</div>
+        <div class="art-card-desc">Dlaczego silnik hybrydy włącza się zimą na światłach i ile to naprawdę kosztuje? 117 zimowych tras z Toyoty Corolli Hybrid: cała zima dołożyła tylko 16,5 l paliwa.</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+
+      <a class="art-card" href="../../../pl/analizy/przy-jakiej-predkosci-hybryda-pali-najmniej-krzywa-u-csv/">
+        <div class="art-meta">
+          <span class="art-tag">Prędkość i spalanie</span>
+          <span>2026-12-14</span>
+          <span>· 6 min czytania</span>
+        </div>
+        <div class="art-card-title">Przy jakiej prędkości hybryda pali najmniej? „Krzywa U” z 527 tras CSV</div>
+        <div class="art-card-desc">Przy jakiej prędkości hybryda pali najmniej? Z roku jazdy Toyotą Corollą Hybrid wynika jedno: nie w korku, tylko przy płynnej jeździe 30–65 km/h (ok. 4,5 l/100 km).</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+
+      <a class="art-card" href="../../../pl/analizy/spalanie-hybrydy-ponizej-4-litrow-facebook-vs-rzeczywistosc-csv/">
+        <div class="art-meta">
+          <span class="art-tag">Mity vs rzeczywistość</span>
+          <span>2026-12-11</span>
+          <span>· 6 min czytania</span>
+        </div>
+        <div class="art-card-title">„3,5 l/100km na Facebooku” vs rzeczywistość: jak często hybryda naprawdę pali poniżej 4 litrów? (527 przejazdów CSV)</div>
+        <div class="art-card-desc">Jak często hybryda naprawdę pali poniżej 4 litrów? Sprawdziłem 527 przejazdów z całego roku: 8 na 10 kilometrów mieści się między 4,0 a 5,9 l/100 km.</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+      </div>
+    </section>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
+  <div class="footer-links">
+    <a href="../../../pl/"><span>MyAutoStats CSV</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/re-auto/"><span>[re:auto]</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/analizy/"><span>Blog i raporty</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/faq/"><span>FAQ</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/o-projekcie/"><span>O projekcie</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/kontakt/"><span>Kontakt</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/prywatnosc/"><span>Prywatność i instrukcja</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/regulamin/"><span>Regulamin</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer"><span>Porównaj OC/AC (Mubi · link polecający)</span><span class="footer-ext" aria-hidden="true">↗</span></a><span class="footer-sep" aria-hidden="true">•</span>
+    <a href="mailto:info@myautostats.com"><span>info@myautostats.com</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://www.linkedin.com/in/wlatacz" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><span>Support on PayPal</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+  </div>
+</footer>
+<script defer src="../../../assets/theme-toggle.js?v=656ba773"></script>
+</body>
+</html>

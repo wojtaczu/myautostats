@@ -1,0 +1,53 @@
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Strip explicit index.html only when requested by client (THE_REQUEST avoids DirectoryIndex loop)
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://myautostats.com/pl/ [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+(.+/)index\.html[\s?] [NC]
+  RewriteRule ^(.+/)index\.html$ https://myautostats.com/$1 [R=301,L]
+  # Root / on any host or scheme -> single-hop 301 to canonical /pl/ (prevents / vs /pl/ duplicate)
+  RewriteRule ^$ https://myautostats.com/pl/ [R=301,L]
+  # Empty /tag/ parent directories -> single-hop 301 to blog hub (prevents 403)
+  RewriteRule ^pl/analizy/tag/?$ https://myautostats.com/pl/analizy/ [R=301,L]
+  RewriteRule ^en/insights/tag/?$ https://myautostats.com/en/insights/ [R=301,L]
+  # Enforce trailing slash on existing directories before host/scheme rules (single-hop 301 even from http://www.)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.*[^/])$ https://myautostats.com/$1/ [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.myautostats\.com$ [NC]
+  RewriteRule ^(.*)$ https://myautostats.com/$1 [R=301,L]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^(.*)$ https://myautostats.com/$1 [R=301,L]
+</IfModule>
+<IfModule mod_headers.c>
+  Header unset Content-Security-Policy
+  Header always unset Content-Security-Policy
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline' 'unsafe-eval' https://cloud.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://partner.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fundingchoicesmessages.google.com https://*.googlesyndication.com https://*.gstatic.com; font-src 'self' https://fonts.gstatic.com data: https://*.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev https://gateway.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; frame-src 'self' https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://www.google.com https://*.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'self' https://adsense.google.com https://googleads.g.doubleclick.net https://*.google.com"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  <Files "myautostats.html">
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </Files>
+  <FilesMatch "\.(js|css|svg|png|jpg|jpeg|webp|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
