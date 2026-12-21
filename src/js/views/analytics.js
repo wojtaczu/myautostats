@@ -63,18 +63,21 @@
     for (let bIdx = 0; bIdx < SCATTER_CURVE_BINS.length; bIdx++) {
       const bin = SCATTER_CURVE_BINS[bIdx];
       let sumDist = 0;
+      let sumFuelDist = 0;
       let sumLiters = 0;
       let count = 0;
       for (let i = 0; i < valid.length; i++) {
         const t = valid[i];
         if (t.dist >= bin.min && t.dist < bin.max) {
+          const fDist = t.fuelCoveredDist > 0 ? t.fuelCoveredDist : t.dist;
           sumDist += t.dist;
+          sumFuelDist += fDist;
           sumLiters += t.fuelLiters;
           count++;
         }
       }
-      if (count > 0 && sumDist > 0) {
-        const wFuel = Number(((sumLiters / sumDist) * 100).toFixed(2));
+      if (count > 0 && sumFuelDist > 0) {
+        const wFuel = Number(((sumLiters / sumFuelDist) * 100).toFixed(2));
         bands.push({
           binIdx: bIdx,
           label: bin.label,

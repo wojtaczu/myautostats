@@ -261,6 +261,58 @@
   var ovlStitched = R.stitch.stitchTrips(ovlTrips, { enabled: true, maxGapMinutes: 10, requireSameArea: true }).trips[0];
   assertClose(ovlStitched.dms / 60000, 30, 0.001, 'Stitched overlapping segments count union duration (30 min, not 30.5)');
 
+  // Regression: conservation law when stitching valid-fuel segment + missing-fuel segment (both <50% and >50% missing!)
+  var partialLess = R.csvParser.parseToyotaCSV(
+    'From;Start;To;End;Distance (km);Fuel (l/100 km)\n' +
+    'Lipowa 1, 00-001 Warszawa;2026-05-01T10:00:00+02:00;Lipowa 2, 00-001 Warszawa;2026-05-01T10:15:00+02:00;10.0;6.0\n' +
+    'Lipowa 2, 00-001 Warszawa;2026-05-01T10:18:00+02:00;Lipowa 5, 00-001 Warszawa;2026-05-01T10:30:00+02:00;8.0;\n',
+    'pless.csv'
+  ).trips;
+  var plessSt = R.stitch.stitchTrips(partialLess, { enabled: true, maxGapMinutes: 10, requireSameArea: true }).trips;
+  var plessRawS = R.stats.computeStats(partialLess);
+  var plessStS = R.stats.computeStats(plessSt);
+  assertClose(plessStS.totalLiters, plessRawS.totalLiters, 0.0001, 'Partial missing fuel (<50%) preserves totalLiters');
+  assertClose(plessStS.fuelCoveredDist, 10.0, 0.0001, 'Partial missing fuel (<50%) keeps fuelCoveredDist === 10 km');
+  assertClose(plessStS.weightedFuel, 6.0, 0.0001, 'Partial missing fuel (<50%) keeps weightedFuel === 6.00 (not 3.33)');
+
+  var partialMore = R.csvParser.parseToyotaCSV(
+    'From;Start;To;End;Distance (km);Fuel (l/100 km)\n' +
+    'Lipowa 1, 00-001 Warszawa;2026-05-01T10:00:00+02:00;Lipowa 2, 00-001 Warszawa;2026-05-01T10:15:00+02:00;10.0;6.0\n' +
+    'Lipowa 2, 00-001 Warszawa;2026-05-01T10:18:00+02:00;Lipowa 5, 00-001 Warszawa;2026-05-01T10:30:00+02:00;12.0;\n',
+    'pmore.csv'
+  ).trips;
+  var pmoreSt = R.stitch.stitchTrips(partialMore, { enabled: true, maxGapMinutes: 10, requireSameArea: true }).trips;
+  var pmoreStS = R.stats.computeStats(pmoreSt);
+  assertClose(pmoreStS.totalLiters, 0.6, 0.0001, 'Partial missing fuel (>50%) does not drop burned liters');
+  assertClose(pmoreStS.weightedFuel, 6.0, 0.0001, 'Partial missing fuel (>50%) preserves weightedFuel === 6.00');
+  assertClose(R.stats.summarizeSubset(pmoreSt).weightedFuel, 6.0, 0.0001, 'summarizeSubset respects fuelCoveredDist on stitched trips');
+
+  // Regression: isSameStopArea does not merge distinct streets sharing a postal code
+  assert(
+    R.stitch.isSameStopArea(
+      R.utils.parseAddress('Marszałkowska 1, 00-001 Warszawa'),
+      R.utils.parseAddress('Jerozolimskie 99, 00-001 Warszawa')
+    ) === false,
+    'isSameStopArea rejects different streets sharing same postal code'
+  );
+  assert(
+    R.stitch.isSameStopArea(
+      R.utils.parseAddress('Lipowa 1, 00-001 Warszawa'),
+      R.utils.parseAddress('Lipowa 4, 00-001 Warszawa')
+    ) === true,
+    'isSameStopArea merges same street sharing postal code'
+  );
+
+  // Regression: fastestTrip excludes physically impossible timestamp glitch (>250 km/h)
+  var speedGlitchTrips = R.csvParser.parseToyotaCSV(
+    'From;Start;To;End;Distance (km);Fuel (l/100 km)\n' +
+    'A, 00-001 Warszawa;2026-05-01T10:00:00+02:00;B, 00-002 Kraków;2026-05-01T10:02:00+02:00;12.0;5.0\n' +
+    'A, 00-001 Warszawa;2026-05-02T10:00:00+02:00;B, 00-002 Kraków;2026-05-02T10:30:00+02:00;50.0;5.2\n',
+    'spd.csv'
+  ).trips;
+  var spdGlitchStats = R.stats.computeStats(speedGlitchTrips);
+  assert(spdGlitchStats.records.fastestTrip && Math.abs(spdGlitchStats.records.fastestTrip.avgSpd - 100) < 0.01, 'fastestTrip ignores 360 km/h glitch and picks 100 km/h trip');
+
   // 8. Global filters & search normalization
   var fState = R.filters.createDefaultFilterState();
   fState.fuelTier = 'eco';

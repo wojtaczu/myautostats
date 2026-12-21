@@ -163,6 +163,8 @@
 
     for (const t of sortedDesc) {
       const driveMs = t.dms > 0 ? t.dms : 0;
+      const fDist = (t.fuelCoveredDist > 0) ? t.fuelCoveredDist : t.dist;
+      const validFuel = t.hasFuel && fDist > 0;
       totalDist += t.dist;
       totalDriveMs += driveMs;
       if (t.dist > maxDist) {
@@ -173,33 +175,33 @@
       if (t.dist < 3) {
         shortAcc.count++;
         shortAcc.dist += t.dist;
-        if (t.hasFuel && t.dist > 0) {
+        if (validFuel) {
           shortAcc.liters += t.fuelLiters;
-          shortAcc.fuelDist += t.dist;
+          shortAcc.fuelDist += fDist;
         }
       } else {
         longAcc.count++;
         longAcc.dist += t.dist;
-        if (t.hasFuel && t.dist > 0) {
+        if (validFuel) {
           longAcc.liters += t.fuelLiters;
-          longAcc.fuelDist += t.dist;
+          longAcc.fuelDist += fDist;
         }
       }
 
-      if (t.hasFuel && t.dist > 0) {
-        fuelCoveredDist += t.dist;
+      if (validFuel) {
+        fuelCoveredDist += fDist;
         totalLiters += t.fuelLiters;
 
         if (t.fuel >= 0) {
           if (t.fuel < 5.5) {
             ecoCount++;
-            ecoDist += t.dist;
+            ecoDist += fDist;
           } else if (t.fuel <= 8.0) {
             midCount++;
-            midDist += t.dist;
+            midDist += fDist;
           } else {
             highCount++;
-            highDist += t.dist;
+            highDist += fDist;
           }
         }
       }
@@ -214,9 +216,9 @@
       monthlyMap[mk].dist += t.dist;
       monthlyMap[mk].count++;
       monthlyMap[mk].driveMs += driveMs;
-      if (t.hasFuel && t.dist > 0) {
+      if (validFuel) {
         monthlyMap[mk].liters += t.fuelLiters;
-        monthlyMap[mk].fuelDist += t.dist;
+        monthlyMap[mk].fuelDist += fDist;
       }
 
       // Seasonal (Warm: Apr–Oct [3..9], Cold: Nov–Mar)
@@ -224,9 +226,9 @@
       sea.count++;
       sea.dist += t.dist;
       if (t.dist < 5) sea.shortCount++;
-      if (t.hasFuel && t.dist > 0) {
+      if (validFuel) {
         sea.liters += t.fuelLiters;
-        sea.fuelDist += t.dist;
+        sea.fuelDist += fDist;
       }
 
       // Hour & DOW
@@ -246,9 +248,9 @@
       byDay[dk].dist += t.dist;
       byDay[dk].count++;
       byDay[dk].driveMs += driveMs;
-      if (t.hasFuel && t.dist > 0) {
+      if (validFuel) {
         byDay[dk].liters += t.fuelLiters;
-        byDay[dk].fuelDist += t.dist;
+        byDay[dk].fuelDist += fDist;
       }
 
       // Length buckets
@@ -256,9 +258,9 @@
         if (b.test(t.dist)) {
           b.count++;
           b.dist += t.dist;
-          if (t.hasFuel && t.dist > 0) {
+          if (validFuel) {
             b.liters += t.fuelLiters;
-            b.fuelDist += t.dist;
+            b.fuelDist += fDist;
           }
           break;
         }
@@ -269,9 +271,9 @@
         if (b.test(t.avgSpd)) {
           b.count++;
           b.dist += t.dist;
-          if (t.hasFuel && t.dist > 0) {
+          if (validFuel) {
             b.liters += t.fuelLiters;
-            b.fuelDist += t.dist;
+            b.fuelDist += fDist;
           }
           break;
         }
@@ -292,9 +294,9 @@
       dirTarget.count++;
       dirTarget.dist += t.dist;
       dirTarget.dms += driveMs;
-      if (t.hasFuel && t.dist > 0) {
+      if (validFuel) {
         dirTarget.liters += t.fuelLiters;
-        dirTarget.fuelDist += t.dist;
+        dirTarget.fuelDist += fDist;
       }
     }
 
@@ -367,8 +369,8 @@
     const bestStreakStart = sortedDays[bestStartIdx].date;
     const bestStreakEnd = sortedDays[bestEndIdx].date;
 
-    const speedGe5 = sortedDesc.filter(t => t.dist >= 5 && t.avgSpd > 0 && t.dms > 0);
-    const speedPool = speedGe5.length ? speedGe5 : sortedDesc.filter(t => t.dist >= 1 && t.avgSpd > 0 && t.dms > 0);
+    const speedGe5 = sortedDesc.filter(t => t.dist >= 5 && t.avgSpd > 0 && t.avgSpd <= 250 && t.dms > 0);
+    const speedPool = speedGe5.length ? speedGe5 : sortedDesc.filter(t => t.dist >= 1 && t.avgSpd > 0 && t.avgSpd <= 250 && t.dms > 0);
     const fastestTrip = speedPool.length
       ? speedPool.reduce((a, b) => (b.avgSpd > a.avgSpd ? b : a), speedPool[0])
       : null;
@@ -459,10 +461,11 @@
     const list = trips || [];
     for (let i = 0; i < list.length; i++) {
       const t = list[i];
+      const fDist = (t.fuelCoveredDist > 0) ? t.fuelCoveredDist : t.dist;
       totalDist += t.dist;
-      if (t.hasFuel && t.dist > 0) {
+      if (t.hasFuel && fDist > 0) {
         totalLiters += t.fuelLiters;
-        fuelCoveredDist += t.dist;
+        fuelCoveredDist += fDist;
       }
       if (t.dms > 0) totalDriveMs += t.dms;
     }

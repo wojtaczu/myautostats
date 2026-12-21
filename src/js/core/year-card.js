@@ -285,6 +285,7 @@
       const t = list[i];
       const dt = t.fromTime;
       const dist = t.dist > 0 ? t.dist : 0;
+      const fDist = t.fuelCoveredDist > 0 ? t.fuelCoveredDist : dist;
       const driveMs = t.dms > 0 ? t.dms : 0;
 
       totalDist += dist;
@@ -310,7 +311,7 @@
       const cTo = yearCardCityOnly(t.toAddr, t.toParsed);
       if (cFrom && cTo) {
         if (cFrom.toLowerCase() !== cTo.toLowerCase()) {
-          const pair = cFrom.localeCompare(cTo) <= 0 ? [cFrom, cTo] : [cTo, cFrom];
+          const pair = cFrom <= cTo ? [cFrom, cTo] : [cTo, cFrom];
           const ck = pair[0].toLowerCase() + '|' + pair[1].toLowerCase();
           let cRec = intercityMap.get(ck);
           if (!cRec) {
@@ -319,9 +320,9 @@
           }
           cRec.count++;
           cRec.dist += dist;
-          if (t.hasFuel && dist > 0 && Number.isFinite(t.fuelLiters)) {
+          if (t.hasFuel && fDist > 0 && Number.isFinite(t.fuelLiters)) {
             cRec.liters += t.fuelLiters;
-            cRec.fuelDist += dist;
+            cRec.fuelDist += fDist;
           }
         } else {
           const lk = cFrom.toLowerCase();
@@ -332,16 +333,16 @@
           }
           lRec.count++;
           lRec.dist += dist;
-          if (t.hasFuel && dist > 0 && Number.isFinite(t.fuelLiters)) {
+          if (t.hasFuel && fDist > 0 && Number.isFinite(t.fuelLiters)) {
             lRec.liters += t.fuelLiters;
-            lRec.fuelDist += dist;
+            lRec.fuelDist += fDist;
           }
         }
       }
 
-      if (t.hasFuel && dist > 0 && Number.isFinite(t.fuelLiters)) {
+      if (t.hasFuel && fDist > 0 && Number.isFinite(t.fuelLiters)) {
         totalLiters += t.fuelLiters;
-        fuelCoveredDist += dist;
+        fuelCoveredDist += fDist;
       }
 
       if (t.hasFuel && t.fuel > 0 && dist >= cfg.bestFuelMinDistKm) {
@@ -371,9 +372,9 @@
       }
       mRec.count++;
       mRec.dist += dist;
-      if (t.hasFuel && dist > 0 && Number.isFinite(t.fuelLiters)) {
+      if (t.hasFuel && fDist > 0 && Number.isFinite(t.fuelLiters)) {
         mRec.liters += t.fuelLiters;
-        mRec.fuelDist += dist;
+        mRec.fuelDist += fDist;
       }
     }
 
@@ -1603,13 +1604,13 @@
 
     ctx.font = `700 19px ${mono}`;
     ctx.fillStyle = pal.c2;
-    ctx.fillText(`${isEn ? 'MON–FRI' : 'PN–PT'} ${data.weekdayPct}%`, M + 24, bY + 38);
+    ctx.fillText(`${isEn ? 'MON–FRI' : 'PN–PT'} ${data.weekdayPct}% km`, M + 24, bY + 38);
 
     if (L.bestMo && L.worstMo) {
       yearCardDrawTextFit(
         ctx,
         `▲ ${L.bestMo.short} ${L.bestMo.fuel}  ·  ▼ ${L.worstMo.short} ${L.worstMo.fuel}`,
-        cx, bY + 38, 380,
+        cx, bY + 38, 360,
         { weight: 600, maxSize: 16, minSize: 14, family: mono, color: pal.mu, align: 'center' }
       );
     }
@@ -1617,7 +1618,7 @@
     ctx.font = `700 19px ${mono}`;
     ctx.textAlign = 'right';
     ctx.fillStyle = pal.c1;
-    ctx.fillText(`WEEKEND ${data.weekendPct}%`, W - M - 24, bY + 38);
+    ctx.fillText(`WEEKEND ${data.weekendPct}% km`, W - M - 24, bY + 38);
     ctx.textAlign = 'left';
 
     const barX = M + 24, barW = innerW - 48, barY = bY + 58, barH = 22;
@@ -1859,10 +1860,10 @@
     drawDashedBox(ctx, M, r5Y, innerW, r5H, pal.brd, pal.card, 2);
     ctx.font = `700 20px ${mono}`;
     ctx.fillStyle = pal.c1;
-    ctx.fillText(`${isEn ? 'MON–FRI' : 'PN–PT'}  ${data.weekdayPct}%`, M + 24, r5Y + 38);
+    ctx.fillText(`${isEn ? 'MON–FRI' : 'PN–PT'}  ${data.weekdayPct}% km`, M + 24, r5Y + 38);
     ctx.textAlign = 'right';
     ctx.fillStyle = pal.c3;
-    ctx.fillText(`WEEKEND  ${data.weekendPct}%`, W - M - 24, r5Y + 38);
+    ctx.fillText(`WEEKEND  ${data.weekendPct}% km`, W - M - 24, r5Y + 38);
     ctx.textAlign = 'left';
 
     const barX = M + 24, barW = innerW - 48, barY = r5Y + 56, barH = 28;
@@ -2070,9 +2071,9 @@
 
     ctx.font = `600 16px ${mono}`;
     ctx.fillStyle = pal.footTx;
-    ctx.fillText(`${data.weekdayPct}% ${isEn ? 'MON–FRI' : 'PN–PT'}`, wbX, r4Y + 270);
+    ctx.fillText(`${data.weekdayPct}% km ${isEn ? 'MON–FRI' : 'PN–PT'}`, wbX, r4Y + 270);
     ctx.textAlign = 'right';
-    ctx.fillText(`${data.weekendPct}% ${isEn ? 'SAT–SUN' : 'SOB–ND'}`, wbX + wbW, r4Y + 270);
+    ctx.fillText(`${data.weekendPct}% km ${isEn ? 'SAT–SUN' : 'SOB–ND'}`, wbX + wbW, r4Y + 270);
     ctx.textAlign = 'left';
 
     // Footer

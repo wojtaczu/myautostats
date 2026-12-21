@@ -176,8 +176,9 @@
         c.toRaw = tr.toAddr;
       }
       if (tr.hasFuel && tr.dist > 0) {
+        const fDist = tr.fuelCoveredDist > 0 ? tr.fuelCoveredDist : tr.dist;
         c.liters += tr.fuelLiters;
-        c.fuelDist += tr.dist;
+        c.fuelDist += fDist;
       }
     }
 

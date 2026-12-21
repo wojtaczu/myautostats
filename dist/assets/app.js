@@ -735,15 +735,17 @@ const NS = (root.Roadlytics = root.Roadlytics || {});
 function isSameStopArea(addrA, addrB) {
 if (!addrA || !addrB) return true;
 if (addrA.raw && addrB.raw && addrA.raw === addrB.raw) return true;
-if (addrA.postalCode && addrB.postalCode && addrA.postalCode === addrB.postalCode) return true;
+const sbA = (addrA.streetBase || '').toLowerCase();
+const sbB = (addrB.streetBase || '').toLowerCase();
+if (addrA.postalCode && addrB.postalCode && addrA.postalCode === addrB.postalCode) {
+return !sbA || !sbB || sbA === sbB;
+}
 const cityA = (addrA.city || '').toLowerCase();
 const cityB = (addrB.city || '').toLowerCase();
 if (cityA && cityB && cityA !== '?' && cityA === cityB) {
-const sbA = (addrA.streetBase || '').toLowerCase();
-const sbB = (addrB.streetBase || '').toLowerCase();
 if (!sbA || !sbB) return true;
 if (sbA === sbB) return true;
-return Boolean(addrA.postalCode && addrB.postalCode && addrA.postalCode === addrB.postalCode);
+return false;
 }
 return false;
 }
@@ -795,8 +797,9 @@ missingFuelDist += seg.dist;
 }
 const totalElapsedMs = Math.max(totalDriveMs, last.toMs - first.fromMs);
 const stopMs = Math.max(0, totalElapsedMs - totalDriveMs);
-const reliableFuel = hasAnyFuel && fuelCoveredDist > 0 && missingFuelDist <= fuelCoveredDist;
-const weightedFuel = reliableFuel ? (totalLiters / fuelCoveredDist) * 100 : NaN;
+const isFakeEvWithMissing = allEvZero && totalLiters === 0 && missingFuelDist > 0;
+const effectiveHasFuel = hasAnyFuel && fuelCoveredDist > 0 && !isFakeEvWithMissing;
+const weightedFuel = effectiveHasFuel ? (totalLiters / fuelCoveredDist) * 100 : NaN;
 const mins = totalDriveMs / 60000;
 const avgSpd = mins > 0 && totalDist > 0 ? (totalDist / mins) * 60 : 0;
 return {
@@ -813,9 +816,10 @@ dist: totalDist,
 distDec: 2,
 fuel: weightedFuel,
 fuelDec: 2,
-hasFuel: reliableFuel,
-fuelLiters: reliableFuel ? totalLiters : NaN,
-isEvZero: reliableFuel && allEvZero && totalLiters === 0 && missingFuelDist === 0,
+hasFuel: effectiveHasFuel,
+fuelLiters: effectiveHasFuel ? totalLiters : NaN,
+fuelCoveredDist: effectiveHasFuel ? fuelCoveredDist : 0,
+isEvZero: effectiveHasFuel && allEvZero && totalLiters === 0 && missingFuelDist === 0,
 dms: totalDriveMs,
 stopMs,
 totalElapsedMs,
@@ -1040,6 +1044,8 @@ const seasonAcc = { warm: makeSeasonAcc(), cold: makeSeasonAcc() };
 const corridorsMap = {};
 for (const t of sortedDesc) {
 const driveMs = t.dms > 0 ? t.dms : 0;
+const fDist = (t.fuelCoveredDist > 0) ? t.fuelCoveredDist : t.dist;
+const validFuel = t.hasFuel && fDist > 0;
 totalDist += t.dist;
 totalDriveMs += driveMs;
 if (t.dist > maxDist) {
@@ -1049,31 +1055,31 @@ longestTrip = t;
 if (t.dist < 3) {
 shortAcc.count++;
 shortAcc.dist += t.dist;
-if (t.hasFuel && t.dist > 0) {
+if (validFuel) {
 shortAcc.liters += t.fuelLiters;
-shortAcc.fuelDist += t.dist;
+shortAcc.fuelDist += fDist;
 }
 } else {
 longAcc.count++;
 longAcc.dist += t.dist;
-if (t.hasFuel && t.dist > 0) {
+if (validFuel) {
 longAcc.liters += t.fuelLiters;
-longAcc.fuelDist += t.dist;
+longAcc.fuelDist += fDist;
 }
 }
-if (t.hasFuel && t.dist > 0) {
-fuelCoveredDist += t.dist;
+if (validFuel) {
+fuelCoveredDist += fDist;
 totalLiters += t.fuelLiters;
 if (t.fuel >= 0) {
 if (t.fuel < 5.5) {
 ecoCount++;
-ecoDist += t.dist;
+ecoDist += fDist;
 } else if (t.fuel <= 8.0) {
 midCount++;
-midDist += t.dist;
+midDist += fDist;
 } else {
 highCount++;
-highDist += t.dist;
+highDist += fDist;
 }
 }
 }
@@ -1086,17 +1092,17 @@ monthlyMap[mk] = { key: mk, year: yr, month: mo, dist: 0, count: 0, liters: 0, f
 monthlyMap[mk].dist += t.dist;
 monthlyMap[mk].count++;
 monthlyMap[mk].driveMs += driveMs;
-if (t.hasFuel && t.dist > 0) {
+if (validFuel) {
 monthlyMap[mk].liters += t.fuelLiters;
-monthlyMap[mk].fuelDist += t.dist;
+monthlyMap[mk].fuelDist += fDist;
 }
 const sea = (mo >= 3 && mo <= 9) ? seasonAcc.warm : seasonAcc.cold;
 sea.count++;
 sea.dist += t.dist;
 if (t.dist < 5) sea.shortCount++;
-if (t.hasFuel && t.dist > 0) {
+if (validFuel) {
 sea.liters += t.fuelLiters;
-sea.fuelDist += t.dist;
+sea.fuelDist += fDist;
 }
 const hr = t.fromTime.getHours();
 const dw = t.fromTime.getDay();
@@ -1112,17 +1118,17 @@ byDay[dk] = { key: dk, date: new Date(yr, mo, t.fromTime.getDate()), dist: 0, co
 byDay[dk].dist += t.dist;
 byDay[dk].count++;
 byDay[dk].driveMs += driveMs;
-if (t.hasFuel && t.dist > 0) {
+if (validFuel) {
 byDay[dk].liters += t.fuelLiters;
-byDay[dk].fuelDist += t.dist;
+byDay[dk].fuelDist += fDist;
 }
 for (const b of lenAcc) {
 if (b.test(t.dist)) {
 b.count++;
 b.dist += t.dist;
-if (t.hasFuel && t.dist > 0) {
+if (validFuel) {
 b.liters += t.fuelLiters;
-b.fuelDist += t.dist;
+b.fuelDist += fDist;
 }
 break;
 }
@@ -1131,9 +1137,9 @@ for (const b of spdAcc) {
 if (b.test(t.avgSpd)) {
 b.count++;
 b.dist += t.dist;
-if (t.hasFuel && t.dist > 0) {
+if (validFuel) {
 b.liters += t.fuelLiters;
-b.fuelDist += t.dist;
+b.fuelDist += fDist;
 }
 break;
 }
@@ -1151,9 +1157,9 @@ const dirTarget = forward ? corridorsMap[ck].ab : corridorsMap[ck].ba;
 dirTarget.count++;
 dirTarget.dist += t.dist;
 dirTarget.dms += driveMs;
-if (t.hasFuel && t.dist > 0) {
+if (validFuel) {
 dirTarget.liters += t.fuelLiters;
-dirTarget.fuelDist += t.dist;
+dirTarget.fuelDist += fDist;
 }
 }
 const monthly = Object.values(monthlyMap)
@@ -1217,8 +1223,8 @@ bestEndIdx = i;
 }
 const bestStreakStart = sortedDays[bestStartIdx].date;
 const bestStreakEnd = sortedDays[bestEndIdx].date;
-const speedGe5 = sortedDesc.filter(t => t.dist >= 5 && t.avgSpd > 0 && t.dms > 0);
-const speedPool = speedGe5.length ? speedGe5 : sortedDesc.filter(t => t.dist >= 1 && t.avgSpd > 0 && t.dms > 0);
+const speedGe5 = sortedDesc.filter(t => t.dist >= 5 && t.avgSpd > 0 && t.avgSpd <= 250 && t.dms > 0);
+const speedPool = speedGe5.length ? speedGe5 : sortedDesc.filter(t => t.dist >= 1 && t.avgSpd > 0 && t.avgSpd <= 250 && t.dms > 0);
 const fastestTrip = speedPool.length
 ? speedPool.reduce((a, b) => (b.avgSpd > a.avgSpd ? b : a), speedPool[0])
 : null;
@@ -1306,10 +1312,11 @@ let totalDriveMs = 0;
 const list = trips || [];
 for (let i = 0; i < list.length; i++) {
 const t = list[i];
+const fDist = (t.fuelCoveredDist > 0) ? t.fuelCoveredDist : t.dist;
 totalDist += t.dist;
-if (t.hasFuel && t.dist > 0) {
+if (t.hasFuel && fDist > 0) {
 totalLiters += t.fuelLiters;
-fuelCoveredDist += t.dist;
+fuelCoveredDist += fDist;
 }
 if (t.dms > 0) totalDriveMs += t.dms;
 }
@@ -2366,6 +2373,7 @@ for (let i = 0; i < list.length; i++) {
 const t = list[i];
 const dt = t.fromTime;
 const dist = t.dist > 0 ? t.dist : 0;
+const fDist = t.fuelCoveredDist > 0 ? t.fuelCoveredDist : dist;
 const driveMs = t.dms > 0 ? t.dms : 0;
 totalDist += dist;
 totalDriveMs += driveMs;
@@ -2387,7 +2395,7 @@ const cFrom = yearCardCityOnly(t.fromAddr, t.fromParsed);
 const cTo = yearCardCityOnly(t.toAddr, t.toParsed);
 if (cFrom && cTo) {
 if (cFrom.toLowerCase() !== cTo.toLowerCase()) {
-const pair = cFrom.localeCompare(cTo) <= 0 ? [cFrom, cTo] : [cTo, cFrom];
+const pair = cFrom <= cTo ? [cFrom, cTo] : [cTo, cFrom];
 const ck = pair[0].toLowerCase() + '|' + pair[1].toLowerCase();
 let cRec = intercityMap.get(ck);
 if (!cRec) {
@@ -2396,9 +2404,9 @@ intercityMap.set(ck, cRec);
 }
 cRec.count++;
 cRec.dist += dist;
-if (t.hasFuel && dist > 0 && Number.isFinite(t.fuelLiters)) {
+if (t.hasFuel && fDist > 0 && Number.isFinite(t.fuelLiters)) {
 cRec.liters += t.fuelLiters;
-cRec.fuelDist += dist;
+cRec.fuelDist += fDist;
 }
 } else {
 const lk = cFrom.toLowerCase();
@@ -2409,15 +2417,15 @@ localCityMap.set(lk, lRec);
 }
 lRec.count++;
 lRec.dist += dist;
-if (t.hasFuel && dist > 0 && Number.isFinite(t.fuelLiters)) {
+if (t.hasFuel && fDist > 0 && Number.isFinite(t.fuelLiters)) {
 lRec.liters += t.fuelLiters;
-lRec.fuelDist += dist;
+lRec.fuelDist += fDist;
 }
 }
 }
-if (t.hasFuel && dist > 0 && Number.isFinite(t.fuelLiters)) {
+if (t.hasFuel && fDist > 0 && Number.isFinite(t.fuelLiters)) {
 totalLiters += t.fuelLiters;
-fuelCoveredDist += dist;
+fuelCoveredDist += fDist;
 }
 if (t.hasFuel && t.fuel > 0 && dist >= cfg.bestFuelMinDistKm) {
 if (!lowestFuelTrip || t.fuel < lowestFuelTrip.fuel) {
@@ -2442,9 +2450,9 @@ monthMap.set(mk, mRec);
 }
 mRec.count++;
 mRec.dist += dist;
-if (t.hasFuel && dist > 0 && Number.isFinite(t.fuelLiters)) {
+if (t.hasFuel && fDist > 0 && Number.isFinite(t.fuelLiters)) {
 mRec.liters += t.fuelLiters;
-mRec.fuelDist += dist;
+mRec.fuelDist += fDist;
 }
 }
 if (totalTrips < cfg.minTrips || totalDist < cfg.minDistKm || !minTime || !maxTime) {
@@ -3542,19 +3550,19 @@ const bY = 1120, bH = 104;
 drawRoundRect(ctx, M, bY, innerW, bH, 18, pal.panel, pal.panelBrd, 1.5);
 ctx.font = `700 19px ${mono}`;
 ctx.fillStyle = pal.c2;
-ctx.fillText(`${isEn ? 'MON–FRI' : 'PN–PT'} ${data.weekdayPct}%`, M + 24, bY + 38);
+ctx.fillText(`${isEn ? 'MON–FRI' : 'PN–PT'} ${data.weekdayPct}% km`, M + 24, bY + 38);
 if (L.bestMo && L.worstMo) {
 yearCardDrawTextFit(
 ctx,
 `▲ ${L.bestMo.short} ${L.bestMo.fuel}  ·  ▼ ${L.worstMo.short} ${L.worstMo.fuel}`,
-cx, bY + 38, 380,
+cx, bY + 38, 360,
 { weight: 600, maxSize: 16, minSize: 14, family: mono, color: pal.mu, align: 'center' }
 );
 }
 ctx.font = `700 19px ${mono}`;
 ctx.textAlign = 'right';
 ctx.fillStyle = pal.c1;
-ctx.fillText(`WEEKEND ${data.weekendPct}%`, W - M - 24, bY + 38);
+ctx.fillText(`WEEKEND ${data.weekendPct}% km`, W - M - 24, bY + 38);
 ctx.textAlign = 'left';
 const barX = M + 24, barW = innerW - 48, barY = bY + 58, barH = 22;
 drawRoundRect(ctx, barX, barY, barW, barH, 11, pal.ringSub, null, 0);
@@ -3758,10 +3766,10 @@ const r5Y = 1092, r5H = 108;
 drawDashedBox(ctx, M, r5Y, innerW, r5H, pal.brd, pal.card, 2);
 ctx.font = `700 20px ${mono}`;
 ctx.fillStyle = pal.c1;
-ctx.fillText(`${isEn ? 'MON–FRI' : 'PN–PT'}  ${data.weekdayPct}%`, M + 24, r5Y + 38);
+ctx.fillText(`${isEn ? 'MON–FRI' : 'PN–PT'}  ${data.weekdayPct}% km`, M + 24, r5Y + 38);
 ctx.textAlign = 'right';
 ctx.fillStyle = pal.c3;
-ctx.fillText(`WEEKEND  ${data.weekendPct}%`, W - M - 24, r5Y + 38);
+ctx.fillText(`WEEKEND  ${data.weekendPct}% km`, W - M - 24, r5Y + 38);
 ctx.textAlign = 'left';
 const barX = M + 24, barW = innerW - 48, barY = r5Y + 56, barH = 28;
 const w1 = data.weekdayPct <= 0 ? 0 : (data.weekdayPct >= 100 ? barW : Math.max(8, Math.min(barW - 8, Math.round(barW * (data.weekdayPct / 100)))));
@@ -3937,9 +3945,9 @@ ctx.fillRect(pw1 === 0 ? wbX : wbX + pw1 + 4, r4Y + 220, pw1 === 0 ? wbW : Math.
 }
 ctx.font = `600 16px ${mono}`;
 ctx.fillStyle = pal.footTx;
-ctx.fillText(`${data.weekdayPct}% ${isEn ? 'MON–FRI' : 'PN–PT'}`, wbX, r4Y + 270);
+ctx.fillText(`${data.weekdayPct}% km ${isEn ? 'MON–FRI' : 'PN–PT'}`, wbX, r4Y + 270);
 ctx.textAlign = 'right';
-ctx.fillText(`${data.weekendPct}% ${isEn ? 'SAT–SUN' : 'SOB–ND'}`, wbX + wbW, r4Y + 270);
+ctx.fillText(`${data.weekendPct}% km ${isEn ? 'SAT–SUN' : 'SOB–ND'}`, wbX + wbW, r4Y + 270);
 ctx.textAlign = 'left';
 yearCardDrawTextFit(ctx, L.rangeNote, M, 1272, innerW, {
 weight: 500, maxSize: 18, minSize: 14, family: sans, color: pal.footTx
@@ -5685,8 +5693,9 @@ c.fromRaw = tr.fromAddr;
 c.toRaw = tr.toAddr;
 }
 if (tr.hasFuel && tr.dist > 0) {
+const fDist = tr.fuelCoveredDist > 0 ? tr.fuelCoveredDist : tr.dist;
 c.liters += tr.fuelLiters;
-c.fuelDist += tr.dist;
+c.fuelDist += fDist;
 }
 }
 return Array.from(rm.values()).map(c => ({
@@ -6018,18 +6027,21 @@ const bands = [];
 for (let bIdx = 0; bIdx < SCATTER_CURVE_BINS.length; bIdx++) {
 const bin = SCATTER_CURVE_BINS[bIdx];
 let sumDist = 0;
+let sumFuelDist = 0;
 let sumLiters = 0;
 let count = 0;
 for (let i = 0; i < valid.length; i++) {
 const t = valid[i];
 if (t.dist >= bin.min && t.dist < bin.max) {
+const fDist = t.fuelCoveredDist > 0 ? t.fuelCoveredDist : t.dist;
 sumDist += t.dist;
+sumFuelDist += fDist;
 sumLiters += t.fuelLiters;
 count++;
 }
 }
-if (count > 0 && sumDist > 0) {
-const wFuel = Number(((sumLiters / sumDist) * 100).toFixed(2));
+if (count > 0 && sumFuelDist > 0) {
+const wFuel = Number(((sumLiters / sumFuelDist) * 100).toFixed(2));
 bands.push({
 binIdx: bIdx,
 label: bin.label,
