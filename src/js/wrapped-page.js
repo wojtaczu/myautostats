@@ -56,7 +56,13 @@
           const end = new Date(start.getTime() + r.mins * 60000);
           const dist = r.exact ? r.d : Math.max(2.1, r.d + ((day % 5) - 2) * 0.35);
           const fuel = Math.max(3.2, baseFuel + r.fDelta + ((day % 4) - 1.5) * 0.12);
-          const fmt = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:00+02:00`;
+          const fmt = d => {
+            const offMin = -d.getTimezoneOffset();
+            const sign = offMin >= 0 ? '+' : '-';
+            const absMin = Math.abs(offMin);
+            const tz = `${sign}${pad(Math.floor(absMin / 60))}:${pad(absMin % 60)}`;
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:00${tz}`;
+          };
           lines.push(
             `"${r.from}";"${fmt(start)}";"${r.to}";"${fmt(end)}";"${dist.toFixed(2).replace('.', ',')}";"${fuel.toFixed(2).replace('.', ',')}";"Prywatne"`
           );
@@ -248,23 +254,32 @@
         return;
       }
       try {
-        const records = [];
         const existingSaved = (NS.db && typeof NS.db.getAllFiles === 'function') ? (await NS.db.getAllFiles()) : [];
+        const byId = new Map();
+        for (const rec of existingSaved) {
+          if (!rec || !rec.rawText) continue;
+          const parsedSaved = NS.csvParser.parseToyotaCSV(rec.rawText, rec.name);
+          if (parsedSaved.trips.length) {
+            byId.set(rec.id, { id: rec.id, name: rec.name, size: rec.size, addedAt: rec.addedAt, rawText: rec.rawText, trips: parsedSaved.trips });
+          }
+        }
+        let addedAny = false;
         for (let i = 0; i < files.length; i++) {
           const f = files[i];
           const text = await f.text();
           const parsed = NS.csvParser.parseToyotaCSV(text, f.name);
           if (parsed.trips.length) {
+            addedAny = true;
             const match = existingSaved.find(rec => rec.name === f.name && rec.size === f.size);
             const id = match ? match.id : `${Date.now()}_${i}_${Math.random().toString(36).slice(2, 7)}`;
             const rec = { id, name: f.name, size: f.size, addedAt: Date.now(), rawText: text, trips: parsed.trips };
-            records.push(rec);
+            byId.set(id, rec);
             if (NS.db && typeof NS.db.saveFile === 'function') {
               await NS.db.saveFile({ id: rec.id, name: rec.name, size: rec.size, addedAt: rec.addedAt, rawText: rec.rawText });
             }
           }
         }
-        if (!records.length) {
+        if (!addedAny) {
           setError(
             isEn
               ? 'No valid trip rows found in the selected CSV. Make sure it is a MyToyota trip export (or email us a sample from another brand).'
@@ -275,8 +290,11 @@
           }
           return;
         }
+        const records = Array.from(byId.values());
         const merged = NS.merge.mergeFileRecords(records);
-        const stitched = NS.stitch.stitchTrips(merged.trips, { enabled: true, maxGapMinutes: 10, requireSameArea: true });
+        const settings = (NS.db && typeof NS.db.getSettings === 'function') ? await NS.db.getSettings() : {};
+        const stitchOpts = Object.assign({ enabled: true, maxGapMinutes: 10, requireSameArea: true }, settings.stitchOptions || {});
+        const stitched = NS.stitch.stitchTrips(merged.trips, stitchOpts);
         state.isDemo = false;
         state.hasSavedFiles = true;
         state.fileCount = records.length;

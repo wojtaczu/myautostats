@@ -214,8 +214,8 @@
           title: 'Prywatność, bezpieczeństwo i dane lokalne',
           items: [
             {
-              lbl: 'Zero serwera i twarda blokada CSP (connect-src \'none\')',
-              desc: 'Ani autor, ani żaden serwer nie odbiera, nie zapisuje i nie zbiera Twoich plików CSV, adresów ani statystyk. Cała analiza i generowanie grafik PNG działają wyłącznie w pamięci Twojej przeglądarki.'
+              lbl: 'Zero serwera dla plików CSV (w wersji offline CSP connect-src \'none\')',
+              desc: 'Ani autor, ani żaden serwer nie odbiera, nie zapisuje i nie zbiera Twoich plików CSV, adresów ani statystyk. Analiza i generowanie grafik PNG działają wyłącznie w pamięci Twojej przeglądarki. Wersja jednoplikowa offline (myautostats.html) wymusza dodatkowo connect-src \'none\' (blokuje fetch/XHR/WebSocket/sendBeacon).'
             },
             {
               lbl: 'Pamięć lokalna (IndexedDB + localStorage) i Tryb Demo',
@@ -223,7 +223,7 @@
             },
             {
               lbl: 'Tryb „Ukryj adresy” oraz automatyczna prywatność karty rocznej',
-              desc: 'Przełącznik „Ukryj adresy” maskuje nazwy ulic, numery domów, kody pocztowe i 17-znakowy VIN w kokpicie i eksportach (zostawiając tylko miasta). Roczna karta „MyAutoStats {rok}” ma prywatność wymuszoną automatycznie — nigdy nie zawiera adresów, miast, VIN ani dat rekordów i serii.'
+              desc: 'Przełącznik „Ukryj adresy” maskuje nazwy ulic, numery domów, kody pocztowe i 17-znakowy VIN w kokpicie i eksportach (zostawiając tylko miasta). Karta [re:auto] wymusza prywatność automatycznie — pokazuje wyłącznie nazwy miast, bez ulic, numerów domów, kodów pocztowych, VIN i dat rekordów.'
             },
             {
               lbl: 'Kontakt w sprawie narzędzia i prywatności',
@@ -497,8 +497,8 @@
           title: 'Privacy, Security & Local Storage',
           items: [
             {
-              lbl: 'Zero server & browser-enforced CSP (connect-src \'none\')',
-              desc: 'Neither the author nor any backend server receives, reads, or collects your CSV files, addresses, or driving stats. All analysis and PNG rendering run 100% locally in your browser.'
+              lbl: 'Zero server for CSV data (offline bundle enforces connect-src \'none\')',
+              desc: 'Neither the author nor any backend server receives, reads, or collects your CSV files, addresses, or driving stats. Analysis and PNG rendering run 100% locally in your browser. The standalone offline file (myautostats.html) additionally enforces connect-src \'none\' (blocking fetch/XHR/WebSocket/sendBeacon).'
             },
             {
               lbl: 'Local storage (IndexedDB + localStorage) & Demo Mode',
@@ -506,7 +506,7 @@
             },
             {
               lbl: '“Hide addresses” & forced privacy on Annual Wrapped Card',
-              desc: '“Hide addresses” masks street names, house numbers, postal codes, and 17-character VINs across tabs and exports (cities only). The annual “MyAutoStats {year}” PNG card enforces strict privacy automatically — never showing addresses, cities, VINs, or record/streak dates.'
+              desc: '“Hide addresses” masks street names, house numbers, postal codes, and 17-character VINs across tabs and exports (cities only). The [re:auto] card enforces privacy automatically — showing city names only, never street addresses, house numbers, postal codes, VINs, or record/streak dates.'
             },
             {
               lbl: 'Contact',

@@ -831,29 +831,74 @@ function parseNum(s) {
 if (s === undefined || s === null) return NaN;
 const raw = String(s).trim().replace(/^["']|["']$/g, '').replace(/[\s\u00A0]/g, '');
 if (!raw || raw === '-' || raw === '—') return NaN;
-const n = parseFloat(raw.replace(',', '.'));
+const lastComma = raw.lastIndexOf(',');
+const lastDot = raw.lastIndexOf('.');
+let normalized = raw;
+if (lastComma >= 0 && lastDot >= 0) {
+if (lastComma > lastDot) {
+normalized = raw.replace(/\./g, '').replace(',', '.');
+} else {
+normalized = raw.replace(/,/g, '');
+}
+} else if (lastComma >= 0) {
+const commaCount = (raw.match(/,/g) || []).length;
+normalized = commaCount > 1 ? raw.replace(/,/g, '') : raw.replace(',', '.');
+}
+const n = parseFloat(normalized);
 return Number.isFinite(n) ? n : NaN;
 }
 function countDecimals(s) {
 if (s === undefined || s === null) return -1;
 const raw = String(s).trim().replace(/^["']|["']$/g, '').replace(/[\s\u00A0]/g, '');
 if (!raw || raw === '-' || raw === '—') return -1;
-const normalized = raw.replace(',', '.');
+const lastComma = raw.lastIndexOf(',');
+const lastDot = raw.lastIndexOf('.');
+let normalized = raw;
+if (lastComma >= 0 && lastDot >= 0) {
+normalized = lastComma > lastDot
+? raw.replace(/\./g, '').replace(',', '.')
+: raw.replace(/,/g, '');
+} else if (lastComma >= 0) {
+const commaCount = (raw.match(/,/g) || []).length;
+normalized = commaCount > 1 ? raw.replace(/,/g, '') : raw.replace(',', '.');
+}
 const dot = normalized.indexOf('.');
 return dot >= 0 ? normalized.length - dot - 1 : 0;
+}
+function buildValidatedDate(y, m, d, hh, mm, ss) {
+if (m < 1 || m > 12 || d < 1 || d > 31 || hh < 0 || hh > 23 || mm < 0 || mm > 59 || ss < 0 || ss > 59) {
+return null;
+}
+const dt = new Date(y, m - 1, d, hh, mm, ss);
+if (
+Number.isNaN(dt.getTime()) ||
+dt.getFullYear() !== y ||
+dt.getMonth() !== m - 1 ||
+dt.getDate() !== d
+) {
+return null;
+}
+return dt;
 }
 function parseDate(s) {
 if (!s) return null;
 const str = String(s).trim().replace(/^["']|["']$/g, '');
 if (!str) return null;
 let m = str.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
-if (m) return new Date(+m[3], +m[2] - 1, +m[1], +m[4], +m[5], +(m[6] || 0));
+if (m) return buildValidatedDate(+m[3], +m[2], +m[1], +m[4], +m[5], +(m[6] || 0));
 m = str.match(/^(\d{1,2})-(\d{1,2})-(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
-if (m) return new Date(+m[3], +m[2] - 1, +m[1], +m[4], +m[5], +(m[6] || 0));
+if (m) return buildValidatedDate(+m[3], +m[2], +m[1], +m[4], +m[5], +(m[6] || 0));
 m = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
-if (m) return new Date(+m[3], +m[2] - 1, +m[1], +m[4], +m[5], +(m[6] || 0));
+if (m) {
+const a = +m[1];
+const b = +m[2];
+const isMonthFirst = a <= 12 && b > 12;
+const day = isMonthFirst ? b : a;
+const month = isMonthFirst ? a : b;
+return buildValidatedDate(+m[3], month, day, +m[4], +m[5], +(m[6] || 0));
+}
 m = str.match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})(?::(\d{2}))?\s*$/);
-if (m) return new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
+if (m) return buildValidatedDate(+m[1], +m[2], +m[3], +m[4], +m[5], +(m[6] || 0));
 const d = new Date(str);
 return Number.isNaN(d.getTime()) ? null : d;
 }
@@ -878,26 +923,41 @@ groupedLabel: '?'
 }
 const cleaned = raw
 .replace(/,?\s*wojew[óo]dztwo\s+[^,]+/gi, '')
-.replace(/,?\s*(Polska|Poland)$/i, '')
+.replace(/,?\s*(Polska|Poland|Deutschland|Germany|USA|United States|UK|United Kingdom|France|Spain|Italy|Netherlands)$/i, '')
 .replace(/\s+/g, ' ')
 .trim();
 const parts = cleaned.split(',').map(p => p.trim()).filter(Boolean);
 let street = '';
 let postalCode = '';
 let city = '';
+const pureZipRe = /^(\d{2}-\d{3}|\d{5}(?:-\d{4})?)$/;
+const plOrEuZipCityRe = /^(\d{2}-\d{3}|\d{4,5})\s+(.+)$/;
+const usStateZipRe = /^([A-Z]{2})\s+(\d{5}(?:-\d{4})?)$/;
+const ukCityZipRe = /^(.+?)\s+([A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2})$/i;
 for (const part of parts) {
-const pureZip = part.match(/^(\d{2}-\d{3})$/);
+const pureZip = part.match(pureZipRe);
 if (pureZip) {
 postalCode = pureZip[1];
 continue;
 }
-const zipCity = part.match(/^(\d{2}-\d{3})\s+(.+)$/);
+const usStateZip = part.match(usStateZipRe);
+if (usStateZip) {
+postalCode = usStateZip[2];
+continue;
+}
+const zipCity = part.match(plOrEuZipCityRe);
 if (zipCity) {
 postalCode = zipCity[1];
 city = zipCity[2].trim();
 continue;
 }
-if (!street && parts[0] === part && !/^\d{2}-\d{3}$/.test(part)) {
+const ukCityZip = part.match(ukCityZipRe);
+if (ukCityZip && (street || parts.length >= 2)) {
+city = ukCityZip[1].trim();
+postalCode = ukCityZip[2].trim().toUpperCase();
+continue;
+}
+if (!street && parts[0] === part && !pureZipRe.test(part)) {
 street = part;
 } else if (!city) {
 city = part;
@@ -905,6 +965,9 @@ city = part;
 }
 if (!street && !city && parts.length) {
 city = parts[0];
+} else if (street && !city && postalCode && !/\d/.test(street) && !/^(ul\.|ulica|al\.|aleja|os\.|osiedle|pl\.|plac|rondo|skwer|droga|st\.|street|rd\.|road|ave\.|avenue)\b/i.test(street)) {
+city = street;
+street = '';
 }
 const streetBase = stripHouseNumber(street);
 let shortLabel;
@@ -1080,6 +1143,42 @@ cur += ch;
 cells.push(cur);
 return cells;
 }
+function parseCSVRecords(rawText, delimiter) {
+const records = [];
+let row = [];
+let cur = '';
+let inQuotes = false;
+const text = String(rawText || '');
+for (let i = 0; i < text.length; i++) {
+const ch = text[i];
+if (ch === '"') {
+if (inQuotes && text[i + 1] === '"') {
+cur += '"';
+i++;
+} else {
+inQuotes = !inQuotes;
+}
+} else if (ch === delimiter && !inQuotes) {
+row.push(cur);
+cur = '';
+} else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+if (ch === '\r' && text[i + 1] === '\n') i++;
+row.push(cur);
+cur = '';
+if (row.some(c => c.trim().length > 0)) {
+records.push(row);
+}
+row = [];
+} else {
+cur += ch;
+}
+}
+row.push(cur);
+if (row.some(c => c.trim().length > 0)) {
+records.push(row);
+}
+return records;
+}
 function detectDelimiter(headerLine) {
 const semi = (headerLine.match(/;/g) || []).length;
 const tab = (headerLine.match(/\t/g) || []).length;
@@ -1089,15 +1188,48 @@ if (tab >= 3) return '\t';
 if (comma >= 3) return ',';
 return ';';
 }
+function isFuelHeader(col) {
+return (
+col.includes('paliwa') ||
+col.includes('zużycie') ||
+col.includes('zuzycie') ||
+col.includes('fuel') ||
+col.includes('l/100') ||
+col.includes('mpg') ||
+col.includes('consumption')
+);
+}
+function isDateHeader(col) {
+return (
+col === '' ||
+col.includes('data') ||
+col.includes('date') ||
+col.includes('time') ||
+col.includes('start') ||
+col.includes('departure') ||
+col.includes('arrival') ||
+col.includes('wyjazd') ||
+col.includes('przyjazd')
+);
+}
 function detectToyotaColumns(headerCells) {
 const h = headerCells.map(s => s.trim().toLowerCase());
 const fromIdx = h.findIndex(s => s === 'wyjazd' || s === 'from' || s === 'start' || s === 'departure' || s === 'start address');
 const toIdx = h.findIndex(s => s === 'cel' || s === 'to' || s === 'destination' || s === 'arrival' || s === 'end address');
-const distIdx = h.findIndex(s => s.includes('dystans') || s.includes('distance') || s.includes('km)'));
-const fuelIdx = h.findIndex(s => s.includes('paliwa') || s.includes('fuel') || s.includes('l/100'));
-const catIdx = h.findIndex(s => s.includes('kategoria') || s.includes('category') || s.includes('trip type'));
-const fromTimeIdx = fromIdx >= 0 ? fromIdx + 1 : 1;
-const toTimeIdx = toIdx >= 0 ? toIdx + 1 : 3;
+const fuelIdx = h.findIndex(s => isFuelHeader(s));
+const distIdx = h.findIndex((s, idx) => {
+if (idx === fuelIdx || isFuelHeader(s)) return false;
+return s.includes('dystans') || s.includes('distance') || s.includes('trip length') || s.includes('(km)') || s.includes('(mi)');
+});
+const catIdx = h.findIndex(s => s.includes('kategoria') || s.includes('category') || s.includes('trip type') || s === 'type');
+const pickTimeIdx = (baseIdx, fallbackIdx) => {
+if (baseIdx >= 0 && baseIdx + 1 < h.length && baseIdx + 1 !== toIdx && baseIdx + 1 !== distIdx && baseIdx + 1 !== fuelIdx && isDateHeader(h[baseIdx + 1])) {
+return baseIdx + 1;
+}
+return fallbackIdx;
+};
+const fromTimeIdx = pickTimeIdx(fromIdx, 1);
+const toTimeIdx = pickTimeIdx(toIdx, 3);
 return {
 brand: 'toyota',
 fromAddr: fromIdx >= 0 ? fromIdx : 0,
@@ -1113,8 +1245,9 @@ detected: fromIdx >= 0 && distIdx >= 0
 function parseToyotaCSV(rawText, fileName) {
 const { parseNum, countDecimals, parseDate, parseAddress } = NS.utils;
 const cleanText = String(rawText || '').replace(/^\uFEFF/, '');
-const lines = cleanText.split(/\r?\n/).filter(l => l.trim().length > 0);
-if (lines.length < 2) {
+const firstLineEnd = cleanText.search(/\r?\n/);
+const headerSample = firstLineEnd >= 0 ? cleanText.slice(0, firstLineEnd) : cleanText;
+if (!headerSample.trim()) {
 return {
 brand: 'toyota',
 trips: [],
@@ -1123,14 +1256,24 @@ badDateRows: 0,
 colsDetected: false
 };
 }
-const delimiter = detectDelimiter(lines[0]);
-const headerCells = splitCSVLine(lines[0], delimiter);
+const delimiter = detectDelimiter(headerSample);
+const records = parseCSVRecords(cleanText, delimiter);
+if (records.length < 2) {
+return {
+brand: 'toyota',
+trips: [],
+totalRows: 0,
+badDateRows: 0,
+colsDetected: false
+};
+}
+const headerCells = records[0];
 const cols = detectToyotaColumns(headerCells);
-const dataLines = lines.slice(1);
+const dataRows = records.slice(1);
 let badDateRows = 0;
 const trips = [];
-for (let i = 0; i < dataLines.length; i++) {
-const cells = splitCSVLine(dataLines[i], delimiter);
+for (let i = 0; i < dataRows.length; i++) {
+const cells = dataRows[i];
 if (cells.length < 4) continue;
 const fromAddr = (cells[cols.fromAddr] || '').trim();
 const fromIso = (cells[cols.fromTime] || '').trim();
@@ -1145,16 +1288,17 @@ const rawDistStr = cells[cols.dist] ?? '';
 const rawFuelStr = cells[cols.fuel] ?? '';
 const dist = parseNum(rawDistStr);
 if (Number.isNaN(dist) || dist < 0) continue;
-const fuel = parseNum(rawFuelStr);
+const parsedFuel = parseNum(rawFuelStr);
+const fuel = !Number.isNaN(parsedFuel) && parsedFuel >= 0 ? parsedFuel : NaN;
 const distDec = countDecimals(rawDistStr);
-const fuelDec = countDecimals(rawFuelStr);
+const fuelDec = Number.isNaN(fuel) ? -1 : countDecimals(rawFuelStr);
 const fromMs = fromTime.getTime();
 const toMs = toTime ? toTime.getTime() : fromMs;
 const dms = Math.max(0, toMs - fromMs);
 const mins = dms / 60000;
 const avgSpd = mins > 0 && dist > 0 ? (dist / mins) * 60 : 0;
 const hasFuel = !Number.isNaN(fuel) && fuel >= 0;
-const fuelLiters = hasFuel && dist > 0 ? (dist * fuel) / 100 : NaN;
+const fuelLiters = hasFuel ? (dist > 0 ? (dist * fuel) / 100 : 0) : NaN;
 const isEvZero = hasFuel && fuel === 0;
 const cat = cols.cat >= 0 ? (cells[cols.cat] || '').trim() || 'Prywatne' : 'Prywatne';
 const fromParsed = parseAddress(fromAddr);
@@ -1186,13 +1330,14 @@ sourceFile: fileName || 'CSV'
 return {
 brand: 'toyota',
 trips,
-totalRows: dataLines.length,
+totalRows: dataRows.length,
 badDateRows,
 colsDetected: cols.detected
 };
 }
 NS.csvParser = {
 splitCSVLine,
+parseCSVRecords,
 detectDelimiter,
 detectToyotaColumns,
 parseToyotaCSV
@@ -1210,11 +1355,31 @@ if (t.fromParsed && t.fromParsed.street) score += 2;
 if (t.toParsed && t.toParsed.street) score += 2;
 return score;
 }
+function compareTripTieBreak(a, b) {
+if (a.dist !== b.dist) return a.dist - b.dist;
+const fA = a.hasFuel ? a.fuel : -1;
+const fB = b.hasFuel ? b.fuel : -1;
+if (fA !== fB) return fA - fB;
+const addrA = `${a.fromAddr || ''}|${a.toAddr || ''}`;
+const addrB = `${b.fromAddr || ''}|${b.toAddr || ''}`;
+return addrA < addrB ? -1 : (addrA > addrB ? 1 : 0);
+}
 function pickBetterTrip(existing, candidate) {
 const scoreA = tripPrecisionScore(existing);
 const scoreB = tripPrecisionScore(candidate);
-const best = scoreB > scoreA ? candidate : existing;
-const other = best === candidate ? existing : candidate;
+let best;
+let other;
+if (scoreB > scoreA) {
+best = candidate;
+other = existing;
+} else if (scoreB < scoreA) {
+best = existing;
+other = candidate;
+} else {
+const tb = compareTripTieBreak(candidate, existing);
+best = tb > 0 ? candidate : existing;
+other = best === candidate ? existing : candidate;
+}
 const mergedSources = new Set([
 ...(existing.sourceFiles || [existing.sourceFile]),
 ...(candidate.sourceFiles || [candidate.sourceFile])
@@ -1224,7 +1389,7 @@ if (!clone.hasFuel && other.hasFuel) {
 clone.fuel = other.fuel;
 clone.fuelDec = other.fuelDec;
 clone.hasFuel = other.hasFuel;
-clone.fuelLiters = other.fuelLiters;
+clone.fuelLiters = clone.dist > 0 ? (clone.dist * other.fuel) / 100 : 0;
 clone.isEvZero = other.isEvZero;
 }
 clone.sourceFiles = Array.from(mergedSources);
@@ -1302,8 +1467,8 @@ return Math.abs(a.fuel - b.fuel) < 0.001;
 function compareFiles(tripsA, tripsB, nameA, nameB) {
 const mapA = new Map();
 const mapB = new Map();
-for (const t of tripsA) mapA.set(t.id, t);
-for (const t of tripsB) mapB.set(t.id, t);
+for (const t of tripsA) mapA.set(dedupKey(t), t);
+for (const t of tripsB) mapB.set(dedupKey(t), t);
 const onlyInA = [];
 const onlyInB = [];
 const inBoth = [];
@@ -1425,12 +1590,22 @@ let totalDist = 0;
 let totalDriveMs = 0;
 let totalLiters = 0;
 let fuelCoveredDist = 0;
+let missingFuelDist = 0;
 let hasAnyFuel = false;
 let allEvZero = true;
+let prevToMs = -Infinity;
 const sources = new Set();
 for (const seg of segments) {
 totalDist += seg.dist;
-totalDriveMs += seg.dms;
+const segStart = seg.fromMs;
+const segEnd = seg.toMs;
+if (segEnd > segStart) {
+const overlapMs = prevToMs > segStart ? Math.min(prevToMs, segEnd) - segStart : 0;
+totalDriveMs += Math.max(0, (segEnd - segStart) - overlapMs);
+if (segEnd > prevToMs) prevToMs = segEnd;
+} else {
+totalDriveMs += Math.max(0, seg.dms || 0);
+}
 if (seg.sourceFiles) seg.sourceFiles.forEach(s => sources.add(s));
 else if (seg.sourceFile) sources.add(seg.sourceFile);
 if (seg.hasFuel && seg.dist > 0) {
@@ -1440,11 +1615,14 @@ totalLiters += seg.fuelLiters;
 if (!seg.isEvZero) allEvZero = false;
 } else if (seg.hasFuel && !seg.isEvZero) {
 allEvZero = false;
+} else if (!seg.hasFuel && seg.dist > 0) {
+missingFuelDist += seg.dist;
 }
 }
 const totalElapsedMs = Math.max(totalDriveMs, last.toMs - first.fromMs);
 const stopMs = Math.max(0, totalElapsedMs - totalDriveMs);
-const weightedFuel = hasAnyFuel && fuelCoveredDist > 0 ? (totalLiters / fuelCoveredDist) * 100 : NaN;
+const reliableFuel = hasAnyFuel && fuelCoveredDist > 0 && missingFuelDist <= fuelCoveredDist;
+const weightedFuel = reliableFuel ? (totalLiters / fuelCoveredDist) * 100 : NaN;
 const mins = totalDriveMs / 60000;
 const avgSpd = mins > 0 && totalDist > 0 ? (totalDist / mins) * 60 : 0;
 return {
@@ -1461,9 +1639,9 @@ dist: totalDist,
 distDec: 2,
 fuel: weightedFuel,
 fuelDec: 2,
-hasFuel: hasAnyFuel,
-fuelLiters: hasAnyFuel ? totalLiters : NaN,
-isEvZero: hasAnyFuel && allEvZero && totalLiters === 0,
+hasFuel: reliableFuel,
+fuelLiters: reliableFuel ? totalLiters : NaN,
+isEvZero: reliableFuel && allEvZero && totalLiters === 0 && missingFuelDist === 0,
 dms: totalDriveMs,
 stopMs,
 totalElapsedMs,
@@ -1665,7 +1843,8 @@ spanDays: 0
 const sortedDesc = [...trips].sort((a, b) => b.fromMs - a.fromMs);
 const minTime = sortedDesc[sortedDesc.length - 1].fromTime;
 const maxTime = sortedDesc[0].fromTime;
-const spanDays = Math.max(1, Math.round((maxTime.getTime() - minTime.getTime()) / 86400000) + 1);
+const utcDayNum = d => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+const spanDays = Math.max(1, utcDayNum(maxTime) - utcDayNum(minTime) + 1);
 let totalDist = 0;
 let totalDriveMs = 0;
 let maxDist = 0;
@@ -1711,7 +1890,7 @@ longAcc.fuelDist += t.dist;
 if (t.hasFuel && t.dist > 0) {
 fuelCoveredDist += t.dist;
 totalLiters += t.fuelLiters;
-if (!t.isEvZero && t.fuel > 0) {
+if (t.fuel >= 0) {
 if (t.fuel < 5.5) {
 ecoCount++;
 ecoDist += t.dist;
@@ -1840,14 +2019,16 @@ const corridors = buildCorridors(corridorsMap);
 const dayVals = Object.values(byDay);
 const bestDay = dayVals.reduce((a, b) => (b.dist > a.dist ? b : a), dayVals[0]);
 const busyDay = dayVals.reduce((a, b) => (b.count > a.count ? b : a), dayVals[0]);
-const sortedDayMs = dayVals.map(d => d.date.getTime()).sort((a, b) => a - b);
+const sortedDays = dayVals
+.map(d => ({ date: d.date, dayNum: utcDayNum(d.date) }))
+.sort((a, b) => a.dayNum - b.dayNum);
 let bestStreak = 1;
 let curStreak = 1;
 let curStartIdx = 0;
-let bestStartMs = sortedDayMs[0];
-let bestEndMs = sortedDayMs[0];
-for (let i = 1; i < sortedDayMs.length; i++) {
-const diffDays = Math.round((sortedDayMs[i] - sortedDayMs[i - 1]) / 86400000);
+let bestStartIdx = 0;
+let bestEndIdx = 0;
+for (let i = 1; i < sortedDays.length; i++) {
+const diffDays = sortedDays[i].dayNum - sortedDays[i - 1].dayNum;
 if (diffDays === 1) {
 curStreak++;
 } else if (diffDays > 1) {
@@ -1856,12 +2037,12 @@ curStartIdx = i;
 }
 if (curStreak > bestStreak) {
 bestStreak = curStreak;
-bestStartMs = sortedDayMs[curStartIdx];
-bestEndMs = sortedDayMs[i];
+bestStartIdx = curStartIdx;
+bestEndIdx = i;
 }
 }
-const bestStreakStart = new Date(bestStartMs);
-const bestStreakEnd = new Date(bestEndMs);
+const bestStreakStart = sortedDays[bestStartIdx].date;
+const bestStreakEnd = sortedDays[bestEndIdx].date;
 const speedGe5 = sortedDesc.filter(t => t.dist >= 5 && t.avgSpd > 0 && t.dms > 0);
 const speedPool = speedGe5.length ? speedGe5 : sortedDesc.filter(t => t.dist >= 1 && t.avgSpd > 0 && t.dms > 0);
 const fastestTrip = speedPool.length
@@ -2113,7 +2294,7 @@ if (f.distBucket === 'lt5' && !(t.dist < 5)) return false;
 else if (f.distBucket === '5_20' && !(t.dist >= 5 && t.dist < 20)) return false;
 else if (f.distBucket === '20_50' && !(t.dist >= 20 && t.dist < 50)) return false;
 else if (f.distBucket === 'gt50' && !(t.dist >= 50)) return false;
-if (f.fuelTier === 'eco' && !(t.hasFuel && t.fuel > 0 && t.fuel < 5.5)) return false;
+if (f.fuelTier === 'eco' && !(t.hasFuel && t.fuel >= 0 && t.fuel < 5.5)) return false;
 else if (f.fuelTier === 'mid' && !(t.hasFuel && t.fuel >= 5.5 && t.fuel <= 8.0)) return false;
 else if (f.fuelTier === 'high' && !(t.hasFuel && t.fuel > 8.0)) return false;
 if (activeExact) {
@@ -2255,7 +2436,8 @@ function csvCell(val, delimiter) {
 const sep = delimiter || ';';
 if (val === null || val === undefined) return '';
 let str = String(val).replace(/\r\n|\r|\n/g, ' ');
-if (/^[\s]*[=+\-@]/.test(str)) {
+const isPlainNegativeNum = /^-\d+(?:[.,]\d+)?$/.test(str.trim());
+if (!isPlainNegativeNum && /^[\s]*[=+\-@|]/.test(str)) {
 str = "'" + str;
 }
 if (str.includes(sep) || str.includes('"') || str.includes('\n') || str.includes('\r')) {
@@ -2761,6 +2943,7 @@ minTrips: 30,
 minDistKm: 200,
 drivingDayMinKm: 0.5,
 earthCircumferenceKm: 40075,
+assumedTankLiters: 43,
 monthMinKm: 200,
 monthMinTrips: 10,
 edgeIncompleteDays: 3,
@@ -3383,10 +3566,10 @@ weekendBar: '#7ba3b8'
 }
 function yearCardFormatEarthSubtitle(totalDist, lang) {
 const pct = (totalDist / YEAR_CARD_CONFIG.earthCircumferenceKm) * 100;
-if (pct < 1) return '';
-const isEn = lang === 'en';
-if (pct < 100) {
 const rounded = Math.round(pct);
+if (rounded < 1) return '';
+const isEn = lang === 'en';
+if (rounded < 100) {
 return isEn
 ? `= ${rounded}% of Earth's circumference`
 : `= ${rounded}% obwodu Ziemi`;
@@ -3399,8 +3582,8 @@ return isEn
 function yearCardFormatDriveTime(driveHours, lang) {
 const hrs = Math.max(1, Math.round(driveHours));
 const hrsStr = yearCardFormatNumber(hrs, lang, 0);
-if (driveHours < 24) return `${hrsStr} h`;
-const days = Math.floor(driveHours / 24);
+if (hrs < 24) return `${hrsStr} h`;
+const days = Math.floor(hrs / 24);
 if (lang === 'en') {
 return `${hrsStr} h · ${days} ${days === 1 ? 'day' : 'days'}`;
 }
@@ -3513,7 +3696,7 @@ sub: data.topCorridor.weightedFuel !== null
 lbl: isEn ? 'TOTAL FUEL BURNED' : 'ZUŻYTE PALIWO',
 val: data.totalLiters > 0 ? `${yearCardFormatNumber(Math.round(data.totalLiters), lang, 0)} l` : '–',
 route: data.totalLiters > 0
-? (isEn ? `≈ ${Math.max(1, Math.round(data.totalLiters / 43))} full tanks` : `≈ ${Math.max(1, Math.round(data.totalLiters / 43))} pełnych baków`)
+? (isEn ? `≈ ${Math.max(1, Math.round(data.totalLiters / YEAR_CARD_CONFIG.assumedTankLiters))}× ${YEAR_CARD_CONFIG.assumedTankLiters}L tank` : `≈ ${Math.max(1, Math.round(data.totalLiters / YEAR_CARD_CONFIG.assumedTankLiters))}× bak ${YEAR_CARD_CONFIG.assumedTankLiters} l`)
 : '',
 sub: `${yearCardFormatNumber(data.totalDist / Math.max(1, data.tripCount), lang, 1)} km / ${isEn ? 'trip' : 'trasę'}`
 };
@@ -3828,7 +4011,7 @@ const bezelR = 252;
 const lblR = 278;
 const series = data.monthlySeries || [];
 const totalLitersRounded = data.totalLiters > 0 ? Math.round(data.totalLiters) : 0;
-const approxTanks = totalLitersRounded > 0 ? Math.max(1, Math.round(totalLitersRounded / 43)) : 0;
+const approxTanks = totalLitersRounded > 0 ? Math.max(1, Math.round(totalLitersRounded / YEAR_CARD_CONFIG.assumedTankLiters)) : 0;
 const earthPctRaw = (data.totalDist / YEAR_CARD_CONFIG.earthCircumferenceKm) * 100;
 const earthFrac = Math.max(0.03, Math.min(1, data.totalDist / YEAR_CARD_CONFIG.earthCircumferenceKm));
 const earthValTxt = earthPctRaw >= 100
@@ -4023,14 +4206,14 @@ M, 212, 200,
 if (approxTanks > 0) {
 yearCardDrawTextFit(
 ctx,
-isEn ? `≈ ${approxTanks} full tanks` : `≈ ${approxTanks} pełnych baków`,
+isEn ? `≈ ${approxTanks}× ${YEAR_CARD_CONFIG.assumedTankLiters}L tank` : `≈ ${approxTanks}× bak ${YEAR_CARD_CONFIG.assumedTankLiters} l`,
 M, 238, 210,
 { weight: 600, maxSize: 16, minSize: 14, family: mono, color: pal.tx2 }
 );
 }
 ctx.font = `600 15px ${mono}`;
 ctx.fillStyle = pal.mu;
-ctx.fillText(isEn ? 'EARTH ORBIT' : 'OBWÓD ZIEMI', M, 608);
+ctx.fillText(isEn ? 'EARTH CIRCUMFERENCE' : 'OBWÓD ZIEMI', M, 608);
 yearCardDrawTextFit(ctx, earthValTxt, M, 646, 200, {
 weight: 800, maxSize: 34, minSize: 22, family: mono, color: pal.c3
 });
@@ -4201,21 +4384,27 @@ ctx.fillText(`WEEKEND ${data.weekendPct}%`, W - M - 24, bY + 38);
 ctx.textAlign = 'left';
 const barX = M + 24, barW = innerW - 48, barY = bY + 58, barH = 22;
 drawRoundRect(ctx, barX, barY, barW, barH, 11, pal.ringSub, null, 0);
-const w1 = Math.max(18, Math.min(barW - 18, Math.round(barW * (data.weekdayPct / 100))));
+const w1 = data.weekdayPct <= 0 ? 0 : (data.weekdayPct >= 100 ? barW : Math.max(18, Math.min(barW - 18, Math.round(barW * (data.weekdayPct / 100)))));
+if (w1 > 0) {
 ctx.save();
 if (!pal.isLight) {
 ctx.shadowColor = pal.c2;
 ctx.shadowBlur = 12;
 }
-drawRoundRect(ctx, barX, barY, Math.max(12, w1 - 4), barH, 11, pal.c2, null, 0);
+drawRoundRect(ctx, barX, barY, w1 === barW ? barW : Math.max(12, w1 - 4), barH, 11, pal.c2, null, 0);
 ctx.restore();
+}
+if (w1 < barW) {
+const x2 = w1 === 0 ? barX : barX + w1 + 4;
+const w2 = w1 === 0 ? barW : Math.max(12, barW - w1 - 4);
 ctx.save();
 if (!pal.isLight) {
 ctx.shadowColor = pal.c1;
 ctx.shadowBlur = 12;
 }
-drawRoundRect(ctx, barX + w1 + 4, barY, Math.max(12, barW - w1 - 4), barH, 11, pal.c1, null, 0);
+drawRoundRect(ctx, x2, barY, w2, barH, 11, pal.c1, null, 0);
 ctx.restore();
+}
 ctx.strokeStyle = pal.panelBrd;
 ctx.lineWidth = 1.5;
 ctx.beginPath(); ctx.moveTo(M, 1246); ctx.lineTo(W - M, 1246); ctx.stroke();
@@ -4401,11 +4590,15 @@ ctx.fillStyle = pal.c3;
 ctx.fillText(`WEEKEND  ${data.weekendPct}%`, W - M - 24, r5Y + 38);
 ctx.textAlign = 'left';
 const barX = M + 24, barW = innerW - 48, barY = r5Y + 56, barH = 28;
-const w1 = Math.max(8, Math.round(barW * (data.weekdayPct / 100)));
+const w1 = data.weekdayPct <= 0 ? 0 : (data.weekdayPct >= 100 ? barW : Math.max(8, Math.min(barW - 8, Math.round(barW * (data.weekdayPct / 100)))));
+if (w1 > 0) {
 ctx.fillStyle = pal.c1;
-ctx.fillRect(barX, barY, Math.max(0, w1 - 4), barH);
+ctx.fillRect(barX, barY, w1 === barW ? barW : Math.max(0, w1 - 4), barH);
+}
+if (w1 < barW) {
 ctx.fillStyle = pal.c3;
-ctx.fillRect(barX + w1 + 4, barY, Math.max(0, barW - w1 - 4), barH);
+ctx.fillRect(w1 === 0 ? barX : barX + w1 + 4, barY, w1 === 0 ? barW : Math.max(0, barW - w1 - 4), barH);
+}
 yearCardDrawTextFit(ctx, L.rangeNote, M, 1252, innerW, {
 weight: 500, maxSize: 18, minSize: 14, family: sans, color: pal.tx2
 });
@@ -4559,11 +4752,15 @@ yearCardDrawTextFit(ctx, domLbl, r4X + 28, r4Y + 194, right4W - 52, {
 weight: 700, maxSize: 24, minSize: 16, family: mono, color: domCol
 });
 const wbX = r4X + 28, wbW = right4W - 56;
-const pw1 = Math.max(8, Math.round(wbW * (data.weekdayPct / 100)));
+const pw1 = data.weekdayPct <= 0 ? 0 : (data.weekdayPct >= 100 ? wbW : Math.max(8, Math.min(wbW - 8, Math.round(wbW * (data.weekdayPct / 100)))));
+if (pw1 > 0) {
 ctx.fillStyle = pal.bTime;
-ctx.fillRect(wbX, r4Y + 220, Math.max(0, pw1 - 4), 26);
+ctx.fillRect(wbX, r4Y + 220, pw1 === wbW ? wbW : Math.max(0, pw1 - 4), 26);
+}
+if (pw1 < wbW) {
 ctx.fillStyle = pal.bLong;
-ctx.fillRect(wbX + pw1 + 4, r4Y + 220, Math.max(0, wbW - pw1 - 4), 26);
+ctx.fillRect(pw1 === 0 ? wbX : wbX + pw1 + 4, r4Y + 220, pw1 === 0 ? wbW : Math.max(0, wbW - pw1 - 4), 26);
+}
 ctx.font = `600 16px ${mono}`;
 ctx.fillStyle = pal.footTx;
 ctx.fillText(`${data.weekdayPct}% ${isEn ? 'MON–FRI' : 'PN–PT'}`, wbX, r4Y + 270);
@@ -4996,8 +5193,8 @@ highlight: true,
 title: 'Prywatność, bezpieczeństwo i dane lokalne',
 items: [
 {
-lbl: 'Zero serwera i twarda blokada CSP (connect-src \'none\')',
-desc: 'Ani autor, ani żaden serwer nie odbiera, nie zapisuje i nie zbiera Twoich plików CSV, adresów ani statystyk. Cała analiza i generowanie grafik PNG działają wyłącznie w pamięci Twojej przeglądarki.'
+lbl: 'Zero serwera dla plików CSV (w wersji offline CSP connect-src \'none\')',
+desc: 'Ani autor, ani żaden serwer nie odbiera, nie zapisuje i nie zbiera Twoich plików CSV, adresów ani statystyk. Analiza i generowanie grafik PNG działają wyłącznie w pamięci Twojej przeglądarki. Wersja jednoplikowa offline (myautostats.html) wymusza dodatkowo connect-src \'none\' (blokuje fetch/XHR/WebSocket/sendBeacon).'
 },
 {
 lbl: 'Pamięć lokalna (IndexedDB + localStorage) i Tryb Demo',
@@ -5005,7 +5202,7 @@ desc: 'Wgrane pliki CSV, ustawienia sklejania, język i wybrany motyw zapisują 
 },
 {
 lbl: 'Tryb „Ukryj adresy” oraz automatyczna prywatność karty rocznej',
-desc: 'Przełącznik „Ukryj adresy” maskuje nazwy ulic, numery domów, kody pocztowe i 17-znakowy VIN w kokpicie i eksportach (zostawiając tylko miasta). Roczna karta „MyAutoStats {rok}” ma prywatność wymuszoną automatycznie — nigdy nie zawiera adresów, miast, VIN ani dat rekordów i serii.'
+desc: 'Przełącznik „Ukryj adresy” maskuje nazwy ulic, numery domów, kody pocztowe i 17-znakowy VIN w kokpicie i eksportach (zostawiając tylko miasta). Karta [re:auto] wymusza prywatność automatycznie — pokazuje wyłącznie nazwy miast, bez ulic, numerów domów, kodów pocztowych, VIN i dat rekordów.'
 },
 {
 lbl: 'Kontakt w sprawie narzędzia i prywatności',
@@ -5265,8 +5462,8 @@ highlight: true,
 title: 'Privacy, Security & Local Storage',
 items: [
 {
-lbl: 'Zero server & browser-enforced CSP (connect-src \'none\')',
-desc: 'Neither the author nor any backend server receives, reads, or collects your CSV files, addresses, or driving stats. All analysis and PNG rendering run 100% locally in your browser.'
+lbl: 'Zero server for CSV data (offline bundle enforces connect-src \'none\')',
+desc: 'Neither the author nor any backend server receives, reads, or collects your CSV files, addresses, or driving stats. Analysis and PNG rendering run 100% locally in your browser. The standalone offline file (myautostats.html) additionally enforces connect-src \'none\' (blocking fetch/XHR/WebSocket/sendBeacon).'
 },
 {
 lbl: 'Local storage (IndexedDB + localStorage) & Demo Mode',
@@ -5274,7 +5471,7 @@ desc: 'Uploaded CSV files, stitching preferences, language, and theme stay stric
 },
 {
 lbl: '“Hide addresses” & forced privacy on Annual Wrapped Card',
-desc: '“Hide addresses” masks street names, house numbers, postal codes, and 17-character VINs across tabs and exports (cities only). The annual “MyAutoStats {year}” PNG card enforces strict privacy automatically — never showing addresses, cities, VINs, or record/streak dates.'
+desc: '“Hide addresses” masks street names, house numbers, postal codes, and 17-character VINs across tabs and exports (cities only). The [re:auto] card enforces privacy automatically — showing city names only, never street addresses, house numbers, postal codes, VINs, or record/streak dates.'
 },
 {
 lbl: 'Contact',
@@ -6602,6 +6799,7 @@ let scatterMode = 'bars';
 let scatterChartInst = null;
 let scatterResizeBound = false;
 const ECHARTS_CDN = 'https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js';
+const ECHARTS_SRI = 'sha384-Mx5lkUEQPM1pOJCwFtUICyX45KNojXbkWdYhkKUKsbv391mavbfoAmONbzkgYPzR';
 let echartsLoadState = 'idle';
 function ensureEChartsLoaded() {
 if (typeof root.echarts !== 'undefined' && root.echarts) {
@@ -6612,6 +6810,8 @@ if (echartsLoadState !== 'idle' || typeof document === 'undefined') return;
 echartsLoadState = 'loading';
 const s = document.createElement('script');
 s.src = ECHARTS_CDN;
+s.integrity = ECHARTS_SRI;
+s.crossOrigin = 'anonymous';
 s.async = true;
 s.onload = () => {
 echartsLoadState = 'loaded';
@@ -7819,7 +8019,11 @@ lake: 'ul. Krupówki 28, 34-500 Zakopane, województwo małopolskie, Polska'
 };
 const fmtIso = d => {
 const p = n => String(n).padStart(2, '0');
-return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:00.000+01:00`;
+const offMin = -d.getTimezoneOffset();
+const sign = offMin >= 0 ? '+' : '-';
+const absMin = Math.abs(offMin);
+const tz = `${sign}${p(Math.floor(absMin / 60))}:${p(absMin % 60)}`;
+return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:00.000${tz}`;
 };
 const fmtNum = n => n.toFixed(1).replace('.', ',');
 const rows = [header];
@@ -8807,8 +9011,8 @@ applyFiltersAndRender();
 function removeFilterPill(kind) {
 const f = appState.filterState;
 if (kind === 'date') {
-f.dateFrom = null;
-f.dateTo = null;
+f.dateFrom = '';
+f.dateTo = '';
 f.preset = 'all';
 const df = document.getElementById('f-date-from');
 const dt = document.getElementById('f-date-to');

@@ -41,14 +41,24 @@
     let totalDriveMs = 0;
     let totalLiters = 0;
     let fuelCoveredDist = 0;
+    let missingFuelDist = 0;
     let hasAnyFuel = false;
     let allEvZero = true;
+    let prevToMs = -Infinity;
 
     const sources = new Set();
 
     for (const seg of segments) {
       totalDist += seg.dist;
-      totalDriveMs += seg.dms;
+      const segStart = seg.fromMs;
+      const segEnd = seg.toMs;
+      if (segEnd > segStart) {
+        const overlapMs = prevToMs > segStart ? Math.min(prevToMs, segEnd) - segStart : 0;
+        totalDriveMs += Math.max(0, (segEnd - segStart) - overlapMs);
+        if (segEnd > prevToMs) prevToMs = segEnd;
+      } else {
+        totalDriveMs += Math.max(0, seg.dms || 0);
+      }
       if (seg.sourceFiles) seg.sourceFiles.forEach(s => sources.add(s));
       else if (seg.sourceFile) sources.add(seg.sourceFile);
 
@@ -59,12 +69,15 @@
         if (!seg.isEvZero) allEvZero = false;
       } else if (seg.hasFuel && !seg.isEvZero) {
         allEvZero = false;
+      } else if (!seg.hasFuel && seg.dist > 0) {
+        missingFuelDist += seg.dist;
       }
     }
 
     const totalElapsedMs = Math.max(totalDriveMs, last.toMs - first.fromMs);
     const stopMs = Math.max(0, totalElapsedMs - totalDriveMs);
-    const weightedFuel = hasAnyFuel && fuelCoveredDist > 0 ? (totalLiters / fuelCoveredDist) * 100 : NaN;
+    const reliableFuel = hasAnyFuel && fuelCoveredDist > 0 && missingFuelDist <= fuelCoveredDist;
+    const weightedFuel = reliableFuel ? (totalLiters / fuelCoveredDist) * 100 : NaN;
     const mins = totalDriveMs / 60000;
     const avgSpd = mins > 0 && totalDist > 0 ? (totalDist / mins) * 60 : 0;
 
@@ -82,9 +95,9 @@
       distDec: 2,
       fuel: weightedFuel,
       fuelDec: 2,
-      hasFuel: hasAnyFuel,
-      fuelLiters: hasAnyFuel ? totalLiters : NaN,
-      isEvZero: hasAnyFuel && allEvZero && totalLiters === 0,
+      hasFuel: reliableFuel,
+      fuelLiters: reliableFuel ? totalLiters : NaN,
+      isEvZero: reliableFuel && allEvZero && totalLiters === 0 && missingFuelDist === 0,
       dms: totalDriveMs,
       stopMs,
       totalElapsedMs,

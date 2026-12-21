@@ -31,6 +31,6 @@ Dziennik prac z dokładnym statusem zmian w kodzie i wyników testów.
 - **Weryfikacja końcowa**:
   - `jsc tests/test_core.js`: **150 passed, 0 failed**.
   - `python3 build.py`: zbudowano kompletny `dist/` (`dist/myautostats.html` 395 695 B + serwis PL/EN + `.htaccess`).
-  - Wdrożenie przez FTPS (TLS) na `serwer2619583.hosting-home.pl` do katalogu `/myautostats` (47 plików).
+  - Wdrożenie przez FTPS (TLS) na serwer produkcyjny do katalogu `/myautostats` (47 plików).
   - Weryfikacja produkcyjna `https://myautostats.com/`: serwer zwraca nową wersję (`year-card-modal` w HTML oraz `#E07A3B` w `assets/style.css`).
   - Usunięto tymczasowy skrypt wdrożeniowy zawierający dane logowania FTP.

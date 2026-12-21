@@ -12,6 +12,7 @@
     minDistKm: 200,
     drivingDayMinKm: 0.5,
     earthCircumferenceKm: 40075,
+    assumedTankLiters: 43,
     monthMinKm: 200,
     monthMinTrips: 10,
     edgeIncompleteDays: 3,
@@ -693,10 +694,10 @@
 
   function yearCardFormatEarthSubtitle(totalDist, lang) {
     const pct = (totalDist / YEAR_CARD_CONFIG.earthCircumferenceKm) * 100;
-    if (pct < 1) return '';
+    const rounded = Math.round(pct);
+    if (rounded < 1) return '';
     const isEn = lang === 'en';
-    if (pct < 100) {
-      const rounded = Math.round(pct);
+    if (rounded < 100) {
       return isEn
         ? `= ${rounded}% of Earth's circumference`
         : `= ${rounded}% obwodu Ziemi`;
@@ -710,8 +711,8 @@
   function yearCardFormatDriveTime(driveHours, lang) {
     const hrs = Math.max(1, Math.round(driveHours));
     const hrsStr = yearCardFormatNumber(hrs, lang, 0);
-    if (driveHours < 24) return `${hrsStr} h`;
-    const days = Math.floor(driveHours / 24);
+    if (hrs < 24) return `${hrsStr} h`;
+    const days = Math.floor(hrs / 24);
     if (lang === 'en') {
       return `${hrsStr} h · ${days} ${days === 1 ? 'day' : 'days'}`;
     }
@@ -832,7 +833,7 @@
           lbl: isEn ? 'TOTAL FUEL BURNED' : 'ZUŻYTE PALIWO',
           val: data.totalLiters > 0 ? `${yearCardFormatNumber(Math.round(data.totalLiters), lang, 0)} l` : '–',
           route: data.totalLiters > 0
-            ? (isEn ? `≈ ${Math.max(1, Math.round(data.totalLiters / 43))} full tanks` : `≈ ${Math.max(1, Math.round(data.totalLiters / 43))} pełnych baków`)
+            ? (isEn ? `≈ ${Math.max(1, Math.round(data.totalLiters / YEAR_CARD_CONFIG.assumedTankLiters))}× ${YEAR_CARD_CONFIG.assumedTankLiters}L tank` : `≈ ${Math.max(1, Math.round(data.totalLiters / YEAR_CARD_CONFIG.assumedTankLiters))}× bak ${YEAR_CARD_CONFIG.assumedTankLiters} l`)
             : '',
           sub: `${yearCardFormatNumber(data.totalDist / Math.max(1, data.tripCount), lang, 1)} km / ${isEn ? 'trip' : 'trasę'}`
         };
@@ -1180,7 +1181,7 @@
 
     const series = data.monthlySeries || [];
     const totalLitersRounded = data.totalLiters > 0 ? Math.round(data.totalLiters) : 0;
-    const approxTanks = totalLitersRounded > 0 ? Math.max(1, Math.round(totalLitersRounded / 43)) : 0;
+    const approxTanks = totalLitersRounded > 0 ? Math.max(1, Math.round(totalLitersRounded / YEAR_CARD_CONFIG.assumedTankLiters)) : 0;
     const earthPctRaw = (data.totalDist / YEAR_CARD_CONFIG.earthCircumferenceKm) * 100;
     const earthFrac = Math.max(0.03, Math.min(1, data.totalDist / YEAR_CARD_CONFIG.earthCircumferenceKm));
     const earthValTxt = earthPctRaw >= 100
@@ -1411,16 +1412,16 @@
     if (approxTanks > 0) {
       yearCardDrawTextFit(
         ctx,
-        isEn ? `≈ ${approxTanks} full tanks` : `≈ ${approxTanks} pełnych baków`,
+        isEn ? `≈ ${approxTanks}× ${YEAR_CARD_CONFIG.assumedTankLiters}L tank` : `≈ ${approxTanks}× bak ${YEAR_CARD_CONFIG.assumedTankLiters} l`,
         M, 238, 210,
         { weight: 600, maxSize: 16, minSize: 14, family: mono, color: pal.tx2 }
       );
     }
 
-    // Bottom-Left HUD: Earth Orbit & Drive Time
+    // Bottom-Left HUD: Earth Circumference & Drive Time
     ctx.font = `600 15px ${mono}`;
     ctx.fillStyle = pal.mu;
-    ctx.fillText(isEn ? 'EARTH ORBIT' : 'OBWÓD ZIEMI', M, 608);
+    ctx.fillText(isEn ? 'EARTH CIRCUMFERENCE' : 'OBWÓD ZIEMI', M, 608);
     yearCardDrawTextFit(ctx, earthValTxt, M, 646, 200, {
       weight: 800, maxSize: 34, minSize: 22, family: mono, color: pal.c3
     });
@@ -1622,22 +1623,28 @@
     const barX = M + 24, barW = innerW - 48, barY = bY + 58, barH = 22;
     drawRoundRect(ctx, barX, barY, barW, barH, 11, pal.ringSub, null, 0);
 
-    const w1 = Math.max(18, Math.min(barW - 18, Math.round(barW * (data.weekdayPct / 100))));
-    ctx.save();
-    if (!pal.isLight) {
-      ctx.shadowColor = pal.c2;
-      ctx.shadowBlur = 12;
+    const w1 = data.weekdayPct <= 0 ? 0 : (data.weekdayPct >= 100 ? barW : Math.max(18, Math.min(barW - 18, Math.round(barW * (data.weekdayPct / 100)))));
+    if (w1 > 0) {
+      ctx.save();
+      if (!pal.isLight) {
+        ctx.shadowColor = pal.c2;
+        ctx.shadowBlur = 12;
+      }
+      drawRoundRect(ctx, barX, barY, w1 === barW ? barW : Math.max(12, w1 - 4), barH, 11, pal.c2, null, 0);
+      ctx.restore();
     }
-    drawRoundRect(ctx, barX, barY, Math.max(12, w1 - 4), barH, 11, pal.c2, null, 0);
-    ctx.restore();
 
-    ctx.save();
-    if (!pal.isLight) {
-      ctx.shadowColor = pal.c1;
-      ctx.shadowBlur = 12;
+    if (w1 < barW) {
+      const x2 = w1 === 0 ? barX : barX + w1 + 4;
+      const w2 = w1 === 0 ? barW : Math.max(12, barW - w1 - 4);
+      ctx.save();
+      if (!pal.isLight) {
+        ctx.shadowColor = pal.c1;
+        ctx.shadowBlur = 12;
+      }
+      drawRoundRect(ctx, x2, barY, w2, barH, 11, pal.c1, null, 0);
+      ctx.restore();
     }
-    drawRoundRect(ctx, barX + w1 + 4, barY, Math.max(12, barW - w1 - 4), barH, 11, pal.c1, null, 0);
-    ctx.restore();
 
     // 7. FOOTER
     ctx.strokeStyle = pal.panelBrd;
@@ -1859,11 +1866,15 @@
     ctx.textAlign = 'left';
 
     const barX = M + 24, barW = innerW - 48, barY = r5Y + 56, barH = 28;
-    const w1 = Math.max(8, Math.round(barW * (data.weekdayPct / 100)));
-    ctx.fillStyle = pal.c1;
-    ctx.fillRect(barX, barY, Math.max(0, w1 - 4), barH);
-    ctx.fillStyle = pal.c3;
-    ctx.fillRect(barX + w1 + 4, barY, Math.max(0, barW - w1 - 4), barH);
+    const w1 = data.weekdayPct <= 0 ? 0 : (data.weekdayPct >= 100 ? barW : Math.max(8, Math.min(barW - 8, Math.round(barW * (data.weekdayPct / 100)))));
+    if (w1 > 0) {
+      ctx.fillStyle = pal.c1;
+      ctx.fillRect(barX, barY, w1 === barW ? barW : Math.max(0, w1 - 4), barH);
+    }
+    if (w1 < barW) {
+      ctx.fillStyle = pal.c3;
+      ctx.fillRect(w1 === 0 ? barX : barX + w1 + 4, barY, w1 === 0 ? barW : Math.max(0, barW - w1 - 4), barH);
+    }
 
     // Footer
     yearCardDrawTextFit(ctx, L.rangeNote, M, 1252, innerW, {
@@ -2047,11 +2058,15 @@
     });
 
     const wbX = r4X + 28, wbW = right4W - 56;
-    const pw1 = Math.max(8, Math.round(wbW * (data.weekdayPct / 100)));
-    ctx.fillStyle = pal.bTime;
-    ctx.fillRect(wbX, r4Y + 220, Math.max(0, pw1 - 4), 26);
-    ctx.fillStyle = pal.bLong;
-    ctx.fillRect(wbX + pw1 + 4, r4Y + 220, Math.max(0, wbW - pw1 - 4), 26);
+    const pw1 = data.weekdayPct <= 0 ? 0 : (data.weekdayPct >= 100 ? wbW : Math.max(8, Math.min(wbW - 8, Math.round(wbW * (data.weekdayPct / 100)))));
+    if (pw1 > 0) {
+      ctx.fillStyle = pal.bTime;
+      ctx.fillRect(wbX, r4Y + 220, pw1 === wbW ? wbW : Math.max(0, pw1 - 4), 26);
+    }
+    if (pw1 < wbW) {
+      ctx.fillStyle = pal.bLong;
+      ctx.fillRect(pw1 === 0 ? wbX : wbX + pw1 + 4, r4Y + 220, pw1 === 0 ? wbW : Math.max(0, wbW - pw1 - 4), 26);
+    }
 
     ctx.font = `600 16px ${mono}`;
     ctx.fillStyle = pal.footTx;

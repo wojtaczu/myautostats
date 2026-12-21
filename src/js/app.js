@@ -140,7 +140,11 @@
     };
     const fmtIso = d => {
       const p = n => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:00.000+01:00`;
+      const offMin = -d.getTimezoneOffset();
+      const sign = offMin >= 0 ? '+' : '-';
+      const absMin = Math.abs(offMin);
+      const tz = `${sign}${p(Math.floor(absMin / 60))}:${p(absMin % 60)}`;
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:00.000${tz}`;
     };
     const fmtNum = n => n.toFixed(1).replace('.', ',');
     const rows = [header];
@@ -1238,8 +1242,8 @@
   function removeFilterPill(kind) {
     const f = appState.filterState;
     if (kind === 'date') {
-      f.dateFrom = null;
-      f.dateTo = null;
+      f.dateFrom = '';
+      f.dateTo = '';
       f.preset = 'all';
       const df = document.getElementById('f-date-from');
       const dt = document.getElementById('f-date-to');

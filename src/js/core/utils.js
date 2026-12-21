@@ -7,7 +7,23 @@
     if (s === undefined || s === null) return NaN;
     const raw = String(s).trim().replace(/^["']|["']$/g, '').replace(/[\s\u00A0]/g, '');
     if (!raw || raw === '-' || raw === '—') return NaN;
-    const n = parseFloat(raw.replace(',', '.'));
+    const lastComma = raw.lastIndexOf(',');
+    const lastDot = raw.lastIndexOf('.');
+    let normalized = raw;
+    if (lastComma >= 0 && lastDot >= 0) {
+      if (lastComma > lastDot) {
+        // European format: 1.234,56 -> 1234.56
+        normalized = raw.replace(/\./g, '').replace(',', '.');
+      } else {
+        // US/UK format: 1,234.56 -> 1234.56
+        normalized = raw.replace(/,/g, '');
+      }
+    } else if (lastComma >= 0) {
+      const commaCount = (raw.match(/,/g) || []).length;
+      // Multiple commas mean thousands grouping (e.g. 1,000,000); single comma means decimal (e.g. 4,32)
+      normalized = commaCount > 1 ? raw.replace(/,/g, '') : raw.replace(',', '.');
+    }
+    const n = parseFloat(normalized);
     return Number.isFinite(n) ? n : NaN;
   }
 
@@ -15,9 +31,35 @@
     if (s === undefined || s === null) return -1;
     const raw = String(s).trim().replace(/^["']|["']$/g, '').replace(/[\s\u00A0]/g, '');
     if (!raw || raw === '-' || raw === '—') return -1;
-    const normalized = raw.replace(',', '.');
+    const lastComma = raw.lastIndexOf(',');
+    const lastDot = raw.lastIndexOf('.');
+    let normalized = raw;
+    if (lastComma >= 0 && lastDot >= 0) {
+      normalized = lastComma > lastDot
+        ? raw.replace(/\./g, '').replace(',', '.')
+        : raw.replace(/,/g, '');
+    } else if (lastComma >= 0) {
+      const commaCount = (raw.match(/,/g) || []).length;
+      normalized = commaCount > 1 ? raw.replace(/,/g, '') : raw.replace(',', '.');
+    }
     const dot = normalized.indexOf('.');
     return dot >= 0 ? normalized.length - dot - 1 : 0;
+  }
+
+  function buildValidatedDate(y, m, d, hh, mm, ss) {
+    if (m < 1 || m > 12 || d < 1 || d > 31 || hh < 0 || hh > 23 || mm < 0 || mm > 59 || ss < 0 || ss > 59) {
+      return null;
+    }
+    const dt = new Date(y, m - 1, d, hh, mm, ss);
+    if (
+      Number.isNaN(dt.getTime()) ||
+      dt.getFullYear() !== y ||
+      dt.getMonth() !== m - 1 ||
+      dt.getDate() !== d
+    ) {
+      return null;
+    }
+    return dt;
   }
 
   function parseDate(s) {
@@ -26,16 +68,23 @@
     if (!str) return null;
 
     let m = str.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
-    if (m) return new Date(+m[3], +m[2] - 1, +m[1], +m[4], +m[5], +(m[6] || 0));
+    if (m) return buildValidatedDate(+m[3], +m[2], +m[1], +m[4], +m[5], +(m[6] || 0));
 
     m = str.match(/^(\d{1,2})-(\d{1,2})-(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
-    if (m) return new Date(+m[3], +m[2] - 1, +m[1], +m[4], +m[5], +(m[6] || 0));
+    if (m) return buildValidatedDate(+m[3], +m[2], +m[1], +m[4], +m[5], +(m[6] || 0));
 
     m = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
-    if (m) return new Date(+m[3], +m[2] - 1, +m[1], +m[4], +m[5], +(m[6] || 0));
+    if (m) {
+      const a = +m[1];
+      const b = +m[2];
+      const isMonthFirst = a <= 12 && b > 12;
+      const day = isMonthFirst ? b : a;
+      const month = isMonthFirst ? a : b;
+      return buildValidatedDate(+m[3], month, day, +m[4], +m[5], +(m[6] || 0));
+    }
 
     m = str.match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})(?::(\d{2}))?\s*$/);
-    if (m) return new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
+    if (m) return buildValidatedDate(+m[1], +m[2], +m[3], +m[4], +m[5], +(m[6] || 0));
 
     const d = new Date(str);
     return Number.isNaN(d.getTime()) ? null : d;
@@ -64,7 +113,7 @@
 
     const cleaned = raw
       .replace(/,?\s*wojew[óo]dztwo\s+[^,]+/gi, '')
-      .replace(/,?\s*(Polska|Poland)$/i, '')
+      .replace(/,?\s*(Polska|Poland|Deutschland|Germany|USA|United States|UK|United Kingdom|France|Spain|Italy|Netherlands)$/i, '')
       .replace(/\s+/g, ' ')
       .trim();
 
@@ -73,28 +122,47 @@
     let postalCode = '';
     let city = '';
 
+    const pureZipRe = /^(\d{2}-\d{3}|\d{5}(?:-\d{4})?)$/;
+    const plOrEuZipCityRe = /^(\d{2}-\d{3}|\d{4,5})\s+(.+)$/;
+    const usStateZipRe = /^([A-Z]{2})\s+(\d{5}(?:-\d{4})?)$/;
+    const ukCityZipRe = /^(.+?)\s+([A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2})$/i;
+
     for (const part of parts) {
-      const pureZip = part.match(/^(\d{2}-\d{3})$/);
+      const pureZip = part.match(pureZipRe);
       if (pureZip) {
         postalCode = pureZip[1];
         continue;
       }
-      const zipCity = part.match(/^(\d{2}-\d{3})\s+(.+)$/);
+      const usStateZip = part.match(usStateZipRe);
+      if (usStateZip) {
+        postalCode = usStateZip[2];
+        continue;
+      }
+      const zipCity = part.match(plOrEuZipCityRe);
       if (zipCity) {
         postalCode = zipCity[1];
         city = zipCity[2].trim();
         continue;
       }
-      if (!street && parts[0] === part && !/^\d{2}-\d{3}$/.test(part)) {
+      const ukCityZip = part.match(ukCityZipRe);
+      if (ukCityZip && (street || parts.length >= 2)) {
+        city = ukCityZip[1].trim();
+        postalCode = ukCityZip[2].trim().toUpperCase();
+        continue;
+      }
+      if (!street && parts[0] === part && !pureZipRe.test(part)) {
         street = part;
       } else if (!city) {
         city = part;
       }
     }
 
-    // Handle "05-334, Dąbrówka" where postal code was separate and street wasn't provided
+    // Handle "05-334, Town" (separate postal code, no street) or "Town, 05-334, Country"
     if (!street && !city && parts.length) {
       city = parts[0];
+    } else if (street && !city && postalCode && !/\d/.test(street) && !/^(ul\.|ulica|al\.|aleja|os\.|osiedle|pl\.|plac|rondo|skwer|droga|st\.|street|rd\.|road|ave\.|avenue)\b/i.test(street)) {
+      city = street;
+      street = '';
     }
 
     const streetBase = stripHouseNumber(street);

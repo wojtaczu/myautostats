@@ -7,7 +7,8 @@
     const sep = delimiter || ';';
     if (val === null || val === undefined) return '';
     let str = String(val).replace(/\r\n|\r|\n/g, ' ');
-    if (/^[\s]*[=+\-@]/.test(str)) {
+    const isPlainNegativeNum = /^-\d+(?:[.,]\d+)?$/.test(str.trim());
+    if (!isPlainNegativeNum && /^[\s]*[=+\-@|]/.test(str)) {
       str = "'" + str;
     }
     if (str.includes(sep) || str.includes('"') || str.includes('\n') || str.includes('\r')) {

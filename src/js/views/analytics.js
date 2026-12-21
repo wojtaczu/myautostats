@@ -14,6 +14,7 @@
   let scatterChartInst = null;
   let scatterResizeBound = false;
   const ECHARTS_CDN = 'https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js';
+  const ECHARTS_SRI = 'sha384-Mx5lkUEQPM1pOJCwFtUICyX45KNojXbkWdYhkKUKsbv391mavbfoAmONbzkgYPzR';
   let echartsLoadState = 'idle'; // 'idle' | 'loading' | 'loaded' | 'error'
 
   function ensureEChartsLoaded() {
@@ -25,6 +26,8 @@
     echartsLoadState = 'loading';
     const s = document.createElement('script');
     s.src = ECHARTS_CDN;
+    s.integrity = ECHARTS_SRI;
+    s.crossOrigin = 'anonymous';
     s.async = true;
     s.onload = () => {
       echartsLoadState = 'loaded';

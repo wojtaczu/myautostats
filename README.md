@@ -32,7 +32,7 @@
 
 ## Key Features
 
-- **100% Client-Side Privacy** — Your CSV files never leave your device. Parsing, storage (`IndexedDB`), analytics, and PNG rendering run entirely in the browser. The standalone offline bundle (`dist/myautostats.html`) enforces `Content-Security-Policy: connect-src 'none'`.
+- **100% Client-Side CSV Processing** — Your CSV files never leave your device. Parsing, storage (`IndexedDB`), analytics, and PNG rendering run entirely in the browser. The standalone offline bundle (`dist/myautostats.html`) enforces `Content-Security-Policy: connect-src 'none'` to block outbound `fetch`/`XHR`/`WebSocket`/`sendBeacon` calls.
 - **Multi-File CSV Import & Smart Merge** — Drop one or multiple MyToyota trip exports (overlapping date ranges are automatically deduplicated while preserving precision).
 - **Trip Stitching** — Optionally stitch short stops into continuous journeys for realistic route averages.
 - **Deep Fuel & Route Analytics** — Distance-weighted fuel consumption (`L/100 km`), monthly & seasonal breakdowns, weekday vs. weekend split, top corridors, distance/consumption distributions, and side-by-side period comparison.
@@ -56,10 +56,13 @@ Requires **Python 3.10+** (standard library only, no `pip install` or `npm insta
 git clone https://github.com/wojtaczu/myautostats.git
 cd myautostats
 
-# 2. Rebuild both dist/myautostats.html and the bilingual site into dist/
+# 2. Run unit & regression tests (Node.js 18+ or macOS jsc; zero private CSVs required)
+node tests/test_core.js
+
+# 3. Rebuild both dist/myautostats.html and the bilingual site into dist/
 python3 build.py
 
-# 3. Serve locally
+# 4. Serve locally
 python3 -m http.server 8000 -d dist
 ```
 
@@ -111,9 +114,10 @@ myautostats/
 
 ## Privacy & Data Guarantee
 
-- **No backend for trip data:** CSV files are parsed locally via the browser File API.
+- **No backend for trip data:** CSV files are parsed locally via the browser File API (`FileReader`).
 - **No VIN or address uploads:** Everything stays in your browser's memory / `IndexedDB` and can be cleared at any time.
-- **Strict offline bundle:** `dist/myautostats.html` ships with `connect-src 'none'` CSP so the browser blocks any outbound network requests.
+- **Offline bundle CSP (`dist/myautostats.html`):** Ships with `connect-src 'none'` so the browser blocks `fetch`, `XMLHttpRequest`, `WebSocket`, and `sendBeacon`. Note that the offline HTML file can still load optional Google Fonts and SRI-verified ECharts 5.5.1 from `cdn.jsdelivr.net` when online (with built-in SVG fallback when offline).
+- **Live website (`myautostats.com`):** Uses lightweight cookie-free Umami analytics, Google Tag Manager, and selected editorial AdSense ads as documented in the [Privacy Policy](https://myautostats.com/en/privacy/). None of these scripts receive or access CSV trip data.
 
 ---
 

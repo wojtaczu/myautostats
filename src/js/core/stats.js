@@ -133,7 +133,8 @@
     const sortedDesc = [...trips].sort((a, b) => b.fromMs - a.fromMs);
     const minTime = sortedDesc[sortedDesc.length - 1].fromTime;
     const maxTime = sortedDesc[0].fromTime;
-    const spanDays = Math.max(1, Math.round((maxTime.getTime() - minTime.getTime()) / 86400000) + 1);
+    const utcDayNum = d => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    const spanDays = Math.max(1, utcDayNum(maxTime) - utcDayNum(minTime) + 1);
 
     let totalDist = 0;
     let totalDriveMs = 0;
@@ -189,7 +190,7 @@
         fuelCoveredDist += t.dist;
         totalLiters += t.fuelLiters;
 
-        if (!t.isEvZero && t.fuel > 0) {
+        if (t.fuel >= 0) {
           if (t.fuel < 5.5) {
             ecoCount++;
             ecoDist += t.dist;
@@ -341,14 +342,16 @@
     const bestDay = dayVals.reduce((a, b) => (b.dist > a.dist ? b : a), dayVals[0]);
     const busyDay = dayVals.reduce((a, b) => (b.count > a.count ? b : a), dayVals[0]);
 
-    const sortedDayMs = dayVals.map(d => d.date.getTime()).sort((a, b) => a - b);
+    const sortedDays = dayVals
+      .map(d => ({ date: d.date, dayNum: utcDayNum(d.date) }))
+      .sort((a, b) => a.dayNum - b.dayNum);
     let bestStreak = 1;
     let curStreak = 1;
     let curStartIdx = 0;
-    let bestStartMs = sortedDayMs[0];
-    let bestEndMs = sortedDayMs[0];
-    for (let i = 1; i < sortedDayMs.length; i++) {
-      const diffDays = Math.round((sortedDayMs[i] - sortedDayMs[i - 1]) / 86400000);
+    let bestStartIdx = 0;
+    let bestEndIdx = 0;
+    for (let i = 1; i < sortedDays.length; i++) {
+      const diffDays = sortedDays[i].dayNum - sortedDays[i - 1].dayNum;
       if (diffDays === 1) {
         curStreak++;
       } else if (diffDays > 1) {
@@ -357,12 +360,12 @@
       }
       if (curStreak > bestStreak) {
         bestStreak = curStreak;
-        bestStartMs = sortedDayMs[curStartIdx];
-        bestEndMs = sortedDayMs[i];
+        bestStartIdx = curStartIdx;
+        bestEndIdx = i;
       }
     }
-    const bestStreakStart = new Date(bestStartMs);
-    const bestStreakEnd = new Date(bestEndMs);
+    const bestStreakStart = sortedDays[bestStartIdx].date;
+    const bestStreakEnd = sortedDays[bestEndIdx].date;
 
     const speedGe5 = sortedDesc.filter(t => t.dist >= 5 && t.avgSpd > 0 && t.dms > 0);
     const speedPool = speedGe5.length ? speedGe5 : sortedDesc.filter(t => t.dist >= 1 && t.avgSpd > 0 && t.dms > 0);

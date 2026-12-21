@@ -13,11 +13,32 @@
     return score;
   }
 
+  function compareTripTieBreak(a, b) {
+    if (a.dist !== b.dist) return a.dist - b.dist;
+    const fA = a.hasFuel ? a.fuel : -1;
+    const fB = b.hasFuel ? b.fuel : -1;
+    if (fA !== fB) return fA - fB;
+    const addrA = `${a.fromAddr || ''}|${a.toAddr || ''}`;
+    const addrB = `${b.fromAddr || ''}|${b.toAddr || ''}`;
+    return addrA < addrB ? -1 : (addrA > addrB ? 1 : 0);
+  }
+
   function pickBetterTrip(existing, candidate) {
     const scoreA = tripPrecisionScore(existing);
     const scoreB = tripPrecisionScore(candidate);
-    const best = scoreB > scoreA ? candidate : existing;
-    const other = best === candidate ? existing : candidate;
+    let best;
+    let other;
+    if (scoreB > scoreA) {
+      best = candidate;
+      other = existing;
+    } else if (scoreB < scoreA) {
+      best = existing;
+      other = candidate;
+    } else {
+      const tb = compareTripTieBreak(candidate, existing);
+      best = tb > 0 ? candidate : existing;
+      other = best === candidate ? existing : candidate;
+    }
 
     const mergedSources = new Set([
       ...(existing.sourceFiles || [existing.sourceFile]),
@@ -25,12 +46,12 @@
     ]);
 
     const clone = Object.assign({}, best);
-    // Preserve valid fuel if best had NaN while other had numeric value
+    // Preserve valid fuel if best had NaN while other had numeric value, recomputing liters against clone.dist
     if (!clone.hasFuel && other.hasFuel) {
       clone.fuel = other.fuel;
       clone.fuelDec = other.fuelDec;
       clone.hasFuel = other.hasFuel;
-      clone.fuelLiters = other.fuelLiters;
+      clone.fuelLiters = clone.dist > 0 ? (clone.dist * other.fuel) / 100 : 0;
       clone.isEvZero = other.isEvZero;
     }
     clone.sourceFiles = Array.from(mergedSources);
@@ -119,8 +140,8 @@
     const mapA = new Map();
     const mapB = new Map();
 
-    for (const t of tripsA) mapA.set(t.id, t);
-    for (const t of tripsB) mapB.set(t.id, t);
+    for (const t of tripsA) mapA.set(dedupKey(t), t);
+    for (const t of tripsB) mapB.set(dedupKey(t), t);
 
     const onlyInA = [];
     const onlyInB = [];

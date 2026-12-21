@@ -160,7 +160,7 @@
       else if (f.distBucket === '20_50' && !(t.dist >= 20 && t.dist < 50)) return false;
       else if (f.distBucket === 'gt50' && !(t.dist >= 50)) return false;
 
-      if (f.fuelTier === 'eco' && !(t.hasFuel && t.fuel > 0 && t.fuel < 5.5)) return false;
+      if (f.fuelTier === 'eco' && !(t.hasFuel && t.fuel >= 0 && t.fuel < 5.5)) return false;
       else if (f.fuelTier === 'mid' && !(t.hasFuel && t.fuel >= 5.5 && t.fuel <= 8.0)) return false;
       else if (f.fuelTier === 'high' && !(t.hasFuel && t.fuel > 8.0)) return false;
 
