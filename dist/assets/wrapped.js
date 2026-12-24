@@ -271,6 +271,185 @@ return String(str ?? '')
 .replace(/"/g, '&quot;')
 .replace(/'/g, '&#39;');
 }
+const UNITS_STORAGE_KEY = 'myautostats_units';
+const KM_TO_MI = 0.621371192237334;
+const L_TO_GAL_UK = 0.219969248299088;
+const L_TO_GAL_US = 0.264172052358148;
+const L100_TO_MPG_UK = 282.4809363;
+const L100_TO_MPG_US = 235.2145833;
+const VALID_FUEL_UNITS = ['l100', 'mpg_uk', 'mpg_us'];
+const VALID_DIST_UNITS = ['km', 'mi'];
+const VALID_CURRENCIES = ['PLN', 'EUR', 'GBP', 'USD'];
+const CURRENCY_SYMBOLS = { PLN: 'zł', EUR: '€', GBP: '£', USD: '$' };
+function defaultUnits(lang) {
+const resolvedLang = lang || (NS.i18n && NS.i18n.getLang ? NS.i18n.getLang() : 'pl');
+return {
+fuelUnit: 'l100',
+distUnit: 'km',
+currency: resolvedLang === 'en' ? 'EUR' : 'PLN',
+fuelPrices: { PLN: null, EUR: null, GBP: null, USD: null }
+};
+}
+function normalizeUnits(raw, lang) {
+const base = defaultUnits(lang);
+const src = raw && typeof raw === 'object' ? raw : {};
+const prices = Object.assign({}, base.fuelPrices);
+if (src.fuelPrices && typeof src.fuelPrices === 'object') {
+VALID_CURRENCIES.forEach(cur => {
+const v = Number(src.fuelPrices[cur]);
+prices[cur] = Number.isFinite(v) && v > 0 ? v : null;
+});
+}
+return {
+fuelUnit: VALID_FUEL_UNITS.includes(src.fuelUnit) ? src.fuelUnit : base.fuelUnit,
+distUnit: VALID_DIST_UNITS.includes(src.distUnit) ? src.distUnit : base.distUnit,
+currency: VALID_CURRENCIES.includes(src.currency) ? src.currency : base.currency,
+fuelPrices: prices
+};
+}
+let memUnits = null;
+function getUnits() {
+try {
+if (typeof localStorage !== 'undefined') {
+const raw = localStorage.getItem(UNITS_STORAGE_KEY);
+if (raw) {
+memUnits = normalizeUnits(JSON.parse(raw));
+return memUnits;
+}
+}
+} catch (_) {}
+if (memUnits) return normalizeUnits(memUnits);
+return defaultUnits();
+}
+function setUnits(partial) {
+const cur = getUnits();
+const patch = partial && typeof partial === 'object' ? partial : {};
+const nextPrices = Object.assign({}, cur.fuelPrices);
+if (patch.fuelPrices && typeof patch.fuelPrices === 'object') {
+VALID_CURRENCIES.forEach(c => {
+if (Object.prototype.hasOwnProperty.call(patch.fuelPrices, c)) {
+const v = Number(patch.fuelPrices[c]);
+nextPrices[c] = Number.isFinite(v) && v > 0 ? v : null;
+}
+});
+}
+const next = normalizeUnits({
+fuelUnit: patch.fuelUnit !== undefined ? patch.fuelUnit : cur.fuelUnit,
+distUnit: patch.distUnit !== undefined ? patch.distUnit : cur.distUnit,
+currency: patch.currency !== undefined ? patch.currency : cur.currency,
+fuelPrices: nextPrices
+});
+memUnits = next;
+try {
+if (typeof localStorage !== 'undefined') {
+localStorage.setItem(UNITS_STORAGE_KEY, JSON.stringify(next));
+}
+} catch (_) {}
+return next;
+}
+function convertDist(km, distUnit) {
+if (km === null || km === undefined || !Number.isFinite(Number(km))) return NaN;
+return distUnit === 'mi' ? Number(km) * KM_TO_MI : Number(km);
+}
+function convertSpeed(kmh, distUnit) {
+if (kmh === null || kmh === undefined || !Number.isFinite(Number(kmh))) return NaN;
+return distUnit === 'mi' ? Number(kmh) * KM_TO_MI : Number(kmh);
+}
+function convertVolume(liters, fuelUnit) {
+if (liters === null || liters === undefined || !Number.isFinite(Number(liters))) return NaN;
+const l = Number(liters);
+if (fuelUnit === 'mpg_uk') return l * L_TO_GAL_UK;
+if (fuelUnit === 'mpg_us') return l * L_TO_GAL_US;
+return l;
+}
+function convertFuelEcon(l100, fuelUnit) {
+if (l100 === null || l100 === undefined || !Number.isFinite(Number(l100))) return null;
+const v = Number(l100);
+if (v < 0) return null;
+if (fuelUnit === 'mpg_uk') return v > 0 ? L100_TO_MPG_UK / v : null;
+if (fuelUnit === 'mpg_us') return v > 0 ? L100_TO_MPG_US / v : null;
+return v;
+}
+function convertEnergyEcon(kwhPer100km, distUnit) {
+if (kwhPer100km === null || kwhPer100km === undefined || !Number.isFinite(Number(kwhPer100km))) return null;
+const v = Number(kwhPer100km);
+return distUnit === 'mi' ? v / KM_TO_MI : v;
+}
+function fuelUnitLabel(fuelUnit) {
+if (fuelUnit === 'mpg_uk') return 'MPG (UK)';
+if (fuelUnit === 'mpg_us') return 'MPG (US)';
+return 'l/100km';
+}
+function fuelUnitShort(fuelUnit) {
+if (fuelUnit === 'mpg_uk' || fuelUnit === 'mpg_us') return 'MPG';
+return 'l/100';
+}
+function distUnitLabel(distUnit) {
+return distUnit === 'mi' ? 'mi' : 'km';
+}
+function speedUnitLabel(distUnit) {
+return distUnit === 'mi' ? 'mph' : 'km/h';
+}
+function volUnitLabel(fuelUnit) {
+if (fuelUnit === 'mpg_uk') return 'gal UK';
+if (fuelUnit === 'mpg_us') return 'gal US';
+return 'L';
+}
+function volUnitShort(fuelUnit) {
+if (fuelUnit === 'mpg_uk' || fuelUnit === 'mpg_us') return 'gal';
+return 'L';
+}
+function energyEconUnitLabel(distUnit) {
+return distUnit === 'mi' ? 'kWh/100mi' : 'kWh/100km';
+}
+function currencySymbol(currency) {
+return CURRENCY_SYMBOLS[currency] || currency || 'PLN';
+}
+function formatCurrency(amount, currency, lang) {
+if (!Number.isFinite(Number(amount))) return '—';
+const val = Number(amount);
+const cur = VALID_CURRENCIES.includes(currency) ? currency : 'PLN';
+const isEn = lang === 'en';
+const rounded = Math.abs(val) >= 100
+? Math.round(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, isEn ? ',' : ' ')
+: val.toFixed(2).replace('.', isEn ? '.' : ',');
+const sym = currencySymbol(cur);
+if (cur === 'PLN') return `${rounded} ${sym}`;
+return `${sym}${rounded}`;
+}
+function estimateFuelCost(totalLiters, units) {
+const u = units || getUnits();
+const price = u.fuelPrices && Number(u.fuelPrices[u.currency]);
+if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(totalLiters) || totalLiters <= 0) {
+return null;
+}
+const vol = convertVolume(totalLiters, u.fuelUnit);
+return vol * price;
+}
+function unitSummaryLabel(units) {
+const u = units || getUnits();
+const f = u.fuelUnit === 'mpg_uk' ? 'MPG UK' : u.fuelUnit === 'mpg_us' ? 'MPG US' : 'l/100';
+return `${f} · ${distUnitLabel(u.distUnit)}`;
+}
+function convertFuelEconNum(l100, decimals, fuelUnit) {
+const val = convertFuelEcon(l100, fuelUnit);
+if (val === null) return l100 === 0 ? 'EV' : '–';
+const d = decimals !== undefined ? decimals : (fuelUnit === 'l100' ? 2 : 1);
+return val.toFixed(d);
+}
+function formatRangeBucketLabel(label, distUnit) {
+if (distUnit !== 'mi' || !label) return label;
+if (/km\/h/i.test(label)) {
+return String(label).replace(/\d+(?:\.\d+)?/g, n => String(Math.round(Number(n) * KM_TO_MI))).replace(/km\/h/gi, 'mph');
+}
+if (/km/i.test(label)) {
+return String(label).replace(/\d+(?:\.\d+)?/g, n => {
+const mi = Number(n) * KM_TO_MI;
+return mi < 10 ? mi.toFixed(1) : String(Math.round(mi));
+}).replace(/km/gi, 'mi');
+}
+return label;
+}
 NS.utils = {
 parseNum,
 countDecimals,
@@ -288,7 +467,32 @@ toISODate,
 sanitizeAddressForGoogleMaps,
 googleMapsDirUrl,
 pluralTrips,
-escapeHtml
+escapeHtml,
+KM_TO_MI,
+L_TO_GAL_UK,
+L_TO_GAL_US,
+L100_TO_MPG_UK,
+L100_TO_MPG_US,
+getUnits,
+setUnits,
+convertDist,
+convertSpeed,
+convertVolume,
+convertFuelEcon,
+convertEnergyEcon,
+convertFuelEconNum,
+fuelUnitLabel,
+fuelUnitShort,
+distUnitLabel,
+speedUnitLabel,
+volUnitLabel,
+volUnitShort,
+energyEconUnitLabel,
+currencySymbol,
+formatCurrency,
+estimateFuelCost,
+unitSummaryLabel,
+formatRangeBucketLabel
 };
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
@@ -1845,11 +2049,35 @@ ctx.strokeRect(x, y, w, h);
 ctx.restore();
 }
 }
-function buildCardLabels(data) {
+function buildCardLabels(data, units) {
 const isEn = data.lang === 'en';
 const lang = data.lang;
-const distNum = yearCardFormatNumber(Math.round(data.totalDist), lang, 0);
-const fuelNum = data.weightedFuel !== null ? yearCardFormatNumber(data.weightedFuel, lang, 1) : '–';
+const u = units || (NS.utils && NS.utils.getUnits ? NS.utils.getUnits() : { fuelUnit: 'l100', distUnit: 'km', currency: 'PLN' });
+const distUnit = u.distUnit === 'mi' ? 'mi' : 'km';
+const fuelUnit = (u.fuelUnit === 'mpg_uk' || u.fuelUnit === 'mpg_us') ? u.fuelUnit : 'l100';
+const dLbl = distUnit;
+const dLblUpper = distUnit.toUpperCase();
+const fLbl = fuelUnit === 'mpg_uk' ? 'MPG (UK)' : fuelUnit === 'mpg_us' ? 'MPG (US)' : 'l/100 km';
+const fShort = fuelUnit === 'l100' ? 'l/100' : 'MPG';
+const fShortUpper = fuelUnit === 'mpg_uk' ? 'MPG UK' : fuelUnit === 'mpg_us' ? 'MPG US' : 'L/100';
+const vLbl = fuelUnit === 'l100' ? 'L' : 'gal';
+const vLblLow = fuelUnit === 'l100' ? 'l' : 'gal';
+const cDist = km => (NS.utils && NS.utils.convertDist ? NS.utils.convertDist(km, distUnit) : km);
+const cVol = l => (NS.utils && NS.utils.convertVolume ? NS.utils.convertVolume(l, fuelUnit) : l);
+const cFuel = l100 => (NS.utils && NS.utils.convertFuelEcon ? NS.utils.convertFuelEcon(l100, fuelUnit) : l100);
+const fmtFuel = l100 => {
+const v = cFuel(l100);
+return v !== null && v !== undefined && Number.isFinite(v) ? yearCardFormatNumber(v, lang, 1) : '–';
+};
+const tankSizeVal = cVol(YEAR_CARD_CONFIG.assumedTankLiters);
+const tankSizeStr = fuelUnit === 'l100'
+? `${YEAR_CARD_CONFIG.assumedTankLiters}L`
+: `${yearCardFormatNumber(tankSizeVal, lang, 1)} gal`;
+const ecoThrStr = distUnit === 'mi' ? '9.3 MI' : '15 KM';
+const ecoThrLow = distUnit === 'mi' ? '9.3 mi' : '15 km';
+const formulaStr = fuelUnit === 'l100' ? 'ΣL / Σkm × 100' : (fuelUnit === 'mpg_uk' ? 'Σmi / Σgal (UK)' : 'Σmi / Σgal (US)');
+const distNum = yearCardFormatNumber(Math.round(cDist(data.totalDist)), lang, 0);
+const fuelNum = data.weightedFuel !== null ? fmtFuel(data.weightedFuel) : '–';
 const driveStr = yearCardFormatDriveTime(data.driveHours, lang);
 const earthSub = yearCardFormatEarthSubtitle(data.totalDist, lang);
 const tripsStr = isEn
@@ -1867,24 +2095,24 @@ const bestMo = data.bestMonth
 ? {
 name: fmtMoName(data.bestMonth),
 short: yearCardMonthName(data.bestMonth.year, data.bestMonth.month, lang, 'short').replace(/\.$/, '').toUpperCase(),
-fuel: yearCardFormatNumber(data.bestMonth.weightedFuel, lang, 1),
-km: yearCardFormatNumber(Math.round(data.bestMonth.dist), lang, 0)
+fuel: fmtFuel(data.bestMonth.weightedFuel),
+km: yearCardFormatNumber(Math.round(cDist(data.bestMonth.dist)), lang, 0)
 }
 : null;
 const worstMo = data.worstMonth
 ? {
 name: fmtMoName(data.worstMonth),
 short: yearCardMonthName(data.worstMonth.year, data.worstMonth.month, lang, 'short').replace(/\.$/, '').toUpperCase(),
-fuel: yearCardFormatNumber(data.worstMonth.weightedFuel, lang, 1),
-km: yearCardFormatNumber(Math.round(data.worstMonth.dist), lang, 0)
+fuel: fmtFuel(data.worstMonth.weightedFuel),
+km: yearCardFormatNumber(Math.round(cDist(data.worstMonth.dist)), lang, 0)
 }
 : null;
 const longest = data.longestTrip
 ? {
-val: `${yearCardFormatNumber(Math.round(data.longestTrip.dist), lang, 0)} km`,
+val: `${yearCardFormatNumber(Math.round(cDist(data.longestTrip.dist)), lang, 0)} ${dLbl}`,
 route: data.longestRoute || (isEn ? 'Longest single trip' : 'Najdłuższy przejazd'),
 sub: data.longestTrip.hasFuel && data.longestTrip.fuel > 0
-? `${yearCardFormatNumber(data.longestTrip.fuel, lang, 1)} l/100 km`
+? `${fmtFuel(data.longestTrip.fuel)} ${fLbl}`
 : ''
 }
 : { val: '–', route: '', sub: '' };
@@ -1894,26 +2122,26 @@ lbl: isEn ? 'TOP CORRIDOR' : 'NAJCZĘSTSZA TRASA',
 val: `${yearCardFormatNumber(data.topCorridor.count, lang, 0)}×`,
 route: data.topCorridor.route,
 sub: data.topCorridor.weightedFuel !== null
-? `${yearCardFormatNumber(Math.round(data.topCorridor.dist), lang, 0)} km · ${yearCardFormatNumber(data.topCorridor.weightedFuel, lang, 1)} l/100`
-: `${yearCardFormatNumber(Math.round(data.topCorridor.dist), lang, 0)} km`
+? `${yearCardFormatNumber(Math.round(cDist(data.topCorridor.dist)), lang, 0)} ${dLbl} · ${fmtFuel(data.topCorridor.weightedFuel)} ${fShort}`
+: `${yearCardFormatNumber(Math.round(cDist(data.topCorridor.dist)), lang, 0)} ${dLbl}`
 }
 : {
 lbl: isEn ? 'TOTAL FUEL BURNED' : 'ZUŻYTE PALIWO',
-val: data.totalLiters > 0 ? `${yearCardFormatNumber(Math.round(data.totalLiters), lang, 0)} l` : '–',
+val: data.totalLiters > 0 ? `${yearCardFormatNumber(Math.round(cVol(data.totalLiters)), lang, 0)} ${vLblLow}` : '–',
 route: data.totalLiters > 0
-? (isEn ? `≈ ${Math.max(1, Math.round(data.totalLiters / YEAR_CARD_CONFIG.assumedTankLiters))}× ${YEAR_CARD_CONFIG.assumedTankLiters}L tank` : `≈ ${Math.max(1, Math.round(data.totalLiters / YEAR_CARD_CONFIG.assumedTankLiters))}× bak ${YEAR_CARD_CONFIG.assumedTankLiters} l`)
+? (isEn ? `≈ ${Math.max(1, Math.round(data.totalLiters / YEAR_CARD_CONFIG.assumedTankLiters))}× ${tankSizeStr} tank` : `≈ ${Math.max(1, Math.round(data.totalLiters / YEAR_CARD_CONFIG.assumedTankLiters))}× bak ${tankSizeStr}`)
 : '',
-sub: `${yearCardFormatNumber(data.totalDist / Math.max(1, data.tripCount), lang, 1)} km / ${isEn ? 'trip' : 'trasę'}`
+sub: `${yearCardFormatNumber(cDist(data.totalDist / Math.max(1, data.tripCount)), lang, 1)} ${dLbl} / ${isEn ? 'trip' : 'trasę'}`
 };
 const eco = data.lowestFuelTrip
 ? {
-val: `${yearCardFormatNumber(data.lowestFuelTrip.fuel, lang, 1)} l/100`,
-route: data.lowestFuelRoute || (isEn ? `Trip: ${yearCardFormatNumber(Math.round(data.lowestFuelTrip.dist), lang, 0)} km` : `Trasa: ${yearCardFormatNumber(Math.round(data.lowestFuelTrip.dist), lang, 0)} km`),
+val: `${fmtFuel(data.lowestFuelTrip.fuel)} ${fShort}`,
+route: data.lowestFuelRoute || (isEn ? `Trip: ${yearCardFormatNumber(Math.round(cDist(data.lowestFuelTrip.dist)), lang, 0)} ${dLbl}` : `Trasa: ${yearCardFormatNumber(Math.round(cDist(data.lowestFuelTrip.dist)), lang, 0)} ${dLbl}`),
 sub: isEn
-? `Distance: ${yearCardFormatNumber(Math.round(data.lowestFuelTrip.dist), lang, 0)} km`
-: `Dystans: ${yearCardFormatNumber(Math.round(data.lowestFuelTrip.dist), lang, 0)} km`
+? `Distance: ${yearCardFormatNumber(Math.round(cDist(data.lowestFuelTrip.dist)), lang, 0)} ${dLbl}`
+: `Dystans: ${yearCardFormatNumber(Math.round(cDist(data.lowestFuelTrip.dist)), lang, 0)} ${dLbl}`
 }
-: { val: '–', route: isEn ? 'No ≥15 km fuel data' : 'Brak tras ≥15 km', sub: '' };
+: { val: '–', route: isEn ? `No ≥${ecoThrLow} fuel data` : `Brak tras ≥${ecoThrLow}`, sub: '' };
 const brandTitle = String(data.title || 'MyAutoStats').replace(/^MyAutoStats/, '[re:auto]');
 const rangeNote = isEn
 ? `Range: ${data.rangeInfo.text} · trip-computer fuel economy`
@@ -1922,21 +2150,10 @@ const footBrand = isEn
 ? 'MYAUTOSTATS.COM · 100% LOCAL FROM CSV'
 : 'MYAUTOSTATS.COM · 100% LOKALNIE Z PLIKU CSV';
 return {
-isEn,
-distNum,
-fuelNum,
-driveStr,
-earthSub,
-tripsStr,
-streakStr,
-bestMo,
-worstMo,
-longest,
-topRoute,
-eco,
-brandTitle,
-rangeNote,
-footBrand
+distUnit, fuelUnit, dLbl, dLblUpper, fLbl, fShort, fShortUpper, vLbl, vLblLow,
+cDist, cVol, cFuel, fmtFuel, tankSizeStr, ecoThrStr, ecoThrLow, formulaStr,
+distNum, fuelNum, driveStr, earthSub, tripsStr, streakStr,
+bestMo, worstMo, longest, topRoute, eco, brandTitle, rangeNote, footBrand, isEn
 };
 }
 function drawRoundRect(ctx, x, y, w, h, r, fill, stroke, lineWidth) {
@@ -2370,13 +2587,14 @@ ctx.restore();
 ctx.font = `600 15px ${mono}`;
 ctx.fillStyle = pal.mu;
 ctx.textAlign = 'center';
-ctx.fillText(isEn ? 'TOTAL KM' : 'PRZEBIEG KM', cx, cy - 60);
+ctx.fillText(isEn ? `TOTAL ${L.dLblUpper}` : `PRZEBIEG ${L.dLblUpper}`, cx, cy - 60);
 yearCardDrawTextFit(ctx, L.distNum, cx, cy + 4, hubR * 1.66, {
 weight: 800, maxSize: 56, minSize: 32, family: mono, color: pal.tx, align: 'center'
 });
 ctx.strokeStyle = pal.panelBrd;
 ctx.lineWidth = 1.5;
 ctx.beginPath(); ctx.moveTo(cx - 80, cy + 20); ctx.lineTo(cx + 80, cy + 20); ctx.stroke();
+const totalVolRounded = totalLitersRounded > 0 ? Math.round(L.cVol(data.totalLiters)) : 0;
 if (totalLitersRounded > 0) {
 ctx.beginPath(); ctx.moveTo(cx, cy + 30); ctx.lineTo(cx, cy + 84); ctx.stroke();
 yearCardDrawTextFit(ctx, L.fuelNum, cx - 44, cy + 56, 78, {
@@ -2385,16 +2603,17 @@ weight: 800, maxSize: 28, minSize: 18, family: mono, color: pal.c1, align: 'cent
 ctx.font = `600 13px ${mono}`;
 ctx.fillStyle = pal.mu;
 ctx.textAlign = 'center';
-ctx.fillText('l/100', cx - 44, cy + 78);
-const litTxt = `${yearCardFormatNumber(totalLitersRounded, data.lang, 0)}L`;
+ctx.fillText(L.fShort, cx - 44, cy + 78);
+const volSuffix = L.fuelUnit === 'l100' ? 'L' : ' gal';
+const litTxt = `${yearCardFormatNumber(totalVolRounded, data.lang, 0)}${L.fuelUnit === 'l100' ? 'L' : 'g'}`;
 yearCardDrawTextFit(ctx, litTxt, cx + 44, cy + 56, 78, {
 weight: 800, maxSize: 26, minSize: 16, family: mono, color: pal.c4, align: 'center'
 });
 ctx.font = `600 13px ${mono}`;
 ctx.fillStyle = pal.mu;
-ctx.fillText(isEn ? 'BURNED' : 'PALIWA', cx + 44, cy + 78);
+ctx.fillText(isEn ? (L.fuelUnit === 'l100' ? 'BURNED' : 'GALLONS') : 'PALIWA', cx + 44, cy + 78);
 } else {
-yearCardDrawTextFit(ctx, `${L.fuelNum} l/100`, cx, cy + 62, hubR * 1.5, {
+yearCardDrawTextFit(ctx, `${L.fuelNum} ${L.fShort}`, cx, cy + 62, hubR * 1.5, {
 weight: 700, maxSize: 30, minSize: 18, family: mono, color: pal.c1, align: 'center'
 });
 }
@@ -2404,14 +2623,14 @@ ctx.fillStyle = pal.mu;
 ctx.fillText(isEn ? 'BURNED FUEL' : 'SPALONE PALIWO', M, 174);
 yearCardDrawTextFit(
 ctx,
-totalLitersRounded > 0 ? `${yearCardFormatNumber(totalLitersRounded, data.lang, 0)} L` : '–',
+totalLitersRounded > 0 ? `${yearCardFormatNumber(totalVolRounded, data.lang, 0)} ${L.vLbl}` : '–',
 M, 212, 200,
 { weight: 800, maxSize: 34, minSize: 22, family: mono, color: pal.c4 }
 );
 if (approxTanks > 0) {
 yearCardDrawTextFit(
 ctx,
-isEn ? `≈ ${approxTanks}× ${YEAR_CARD_CONFIG.assumedTankLiters}L tank` : `≈ ${approxTanks}× bak ${YEAR_CARD_CONFIG.assumedTankLiters} l`,
+isEn ? `≈ ${approxTanks}× ${L.tankSizeStr} tank` : `≈ ${approxTanks}× bak ${L.tankSizeStr}`,
 M, 238, 210,
 { weight: 600, maxSize: 16, minSize: 14, family: mono, color: pal.tx2 }
 );
@@ -2436,9 +2655,9 @@ weight: 800, maxSize: 30, minSize: 20, family: mono, color: pal.c3, align: 'righ
 ctx.font = `600 16px ${mono}`;
 ctx.fillStyle = pal.tx2;
 ctx.textAlign = 'right';
-ctx.fillText('l/100 km', W - M, 238);
+ctx.fillText(L.fLbl, W - M, 238);
 } else {
-yearCardDrawTextFit(ctx, `${L.fuelNum} l/100`, W - M, 212, 210, {
+yearCardDrawTextFit(ctx, `${L.fuelNum} ${L.fShort}`, W - M, 212, 210, {
 weight: 800, maxSize: 30, minSize: 20, family: mono, color: pal.c1, align: 'right'
 });
 }
@@ -2457,16 +2676,18 @@ weight: 600, maxSize: 16, minSize: 14, family: mono, color: pal.c3, align: 'righ
 ctx.textAlign = 'left';
 const stY = 716, stH = 166;
 drawRoundRect(ctx, M, stY, innerW, stH, 18, pal.panelDark, pal.panelBrd, 1.5);
+const stripVolLabel = L.fuelUnit === 'l100' ? 'L' : 'GAL';
 const stripTitle = stripMetric === 'liters'
-? (isEn ? 'MONTHLY LOG · FUEL (L/100) + BURNED (L)' : 'LOG MIESIĘCZNY · SPALANIE (L/100) + PALIWO (L)')
-: (isEn ? 'MONTHLY LOG · FUEL (L/100) + DISTANCE (KM)' : 'LOG MIESIĘCZNY · SPALANIE (L/100) + DYSTANS (KM)');
+? (isEn ? `MONTHLY LOG · FUEL (${L.fShortUpper}) + BURNED (${stripVolLabel})` : `LOG MIESIĘCZNY · SPALANIE (${L.fShortUpper}) + PALIWO (${stripVolLabel})`)
+: (isEn ? `MONTHLY LOG · FUEL (${L.fShortUpper}) + DISTANCE (${L.dLblUpper})` : `LOG MIESIĘCZNY · SPALANIE (${L.fShortUpper}) + DYSTANS (${L.dLblUpper})`);
 yearCardDrawTextFit(ctx, stripTitle, M + 22, stY + 30, innerW - 340, {
 weight: 700, maxSize: 15, minSize: 14, family: mono, color: pal.mu
 });
 if (stripMetric === 'liters' && maxLitersMonth && maxLitersMonth.liters > 0) {
+const peakVol = Math.round(L.cVol(maxLitersMonth.liters));
 const peakLTxt = isEn
-? `MAX FUEL: ${maxLitersMonth.label} ${Math.round(maxLitersMonth.liters)}L`
-: `MAX PALIWA: ${maxLitersMonth.label} ${Math.round(maxLitersMonth.liters)}L`;
+? `MAX FUEL: ${maxLitersMonth.label} ${peakVol}${L.fuelUnit === 'l100' ? 'L' : 'g'}`
+: `MAX PALIWA: ${maxLitersMonth.label} ${peakVol}${L.fuelUnit === 'l100' ? 'L' : 'g'}`;
 yearCardDrawTextFit(ctx, peakLTxt, W - M - 22, stY + 30, 300, {
 weight: 700, maxSize: 15, minSize: 14, family: mono, color: pal.c4, align: 'right'
 });
@@ -2504,10 +2725,12 @@ ctx.fillStyle = (m.isBest || m.isWorst) ? valCol : pal.mu;
 ctx.fillText(m.label, colCx, stY + 78);
 ctx.font = `800 ${compactCols ? 21 : 25}px ${mono}`;
 ctx.fillStyle = valCol;
-ctx.fillText(yearCardFormatNumber(m.weightedFuel, data.lang, 1), colCx, stY + 112);
+ctx.fillText(L.fmtFuel(m.weightedFuel), colCx, stY + 112);
+const mDistDisp = Math.round(L.cDist(m.dist));
+const mVolDisp = m.liters > 0 ? Math.round(L.cVol(m.liters)) : 0;
 const subTxt = stripMetric === 'liters'
-? (m.liters > 0 ? `${Math.round(m.liters)}L` : '–')
-: (m.dist >= 1000 && compactCols ? `${(m.dist / 1000).toFixed(1)}k` : `${m.dist}`);
+? (m.liters > 0 ? `${mVolDisp}${L.fuelUnit === 'l100' ? 'L' : 'g'}` : '–')
+: (mDistDisp >= 1000 && compactCols ? `${(mDistDisp / 1000).toFixed(1)}k` : `${mDistDisp}`);
 ctx.font = `${isMaxL && stripMetric === 'liters' ? 700 : 600} ${compactCols ? 15 : 17}px ${mono}`;
 ctx.fillStyle = (isMaxL && stripMetric === 'liters') ? pal.c4 : pal.mu;
 ctx.fillText(subTxt, colCx, stY + 144);
@@ -2537,7 +2760,7 @@ sub: L.topRoute.sub
 },
 {
 col: pal.c3,
-lbl: isEn ? 'ECO RECORD (≥15 KM)' : 'REKORD ECO (≥15 KM)',
+lbl: isEn ? `ECO RECORD (≥${L.ecoThrStr})` : `REKORD ECO (≥${L.ecoThrStr})`,
 val: L.eco.val,
 route: L.eco.route,
 sub: L.eco.sub
@@ -2666,7 +2889,7 @@ ctx.fillRect(M, odoY, 10, odoH);
 ctx.font = `600 18px ${mono}`;
 ctx.fillStyle = pal.mu;
 ctx.fillText(isEn ? 'TOTAL DISTANCE DRIVEN' : 'PRZEJECHANY DYSTANS', M + 32, odoY + 42);
-const rawInt = Math.max(0, Math.round(data.totalDist));
+const rawInt = Math.max(0, Math.round(L.cDist(data.totalDist)));
 const padLen = rawInt >= 100000 ? 6 : 5;
 const digits = String(rawInt).padStart(padLen, '0').split('');
 const tileW = padLen === 6 ? 98 : 114;
@@ -2692,7 +2915,7 @@ ctx.fillText(d, tx + tileW / 2, tileY + 92);
 ctx.textAlign = 'left';
 ctx.font = `700 42px ${mono}`;
 ctx.fillStyle = pal.c1;
-ctx.fillText('KM', startX + digits.length * (tileW + tileGap) + 10, tileY + 108);
+ctx.fillText(L.dLblUpper, startX + digits.length * (tileW + tileGap) + 10, tileY + 108);
 if (L.earthSub) {
 yearCardDrawTextFit(ctx, L.earthSub, M + 32, odoY + 224, innerW - 64, {
 weight: 600, maxSize: 21, minSize: 15, family: mono, color: pal.tx2
@@ -2707,12 +2930,12 @@ ctx.fillRect(M, r2Y, halfW, 7);
 ctx.font = `600 17px ${mono}`;
 ctx.fillStyle = pal.mu;
 ctx.fillText(isEn ? 'WEIGHTED FUEL' : 'ŚR. SPALANIE (WAŻONE)', M + 24, r2Y + 42);
-yearCardDrawTextFit(ctx, `${L.fuelNum} l/100 km`, M + 24, r2Y + 114, halfW - 44, {
+yearCardDrawTextFit(ctx, `${L.fuelNum} ${L.fLbl}`, M + 24, r2Y + 114, halfW - 44, {
 weight: 700, maxSize: 52, minSize: 28, family: mono, color: pal.tx
 });
 ctx.font = `500 17px ${mono}`;
 ctx.fillStyle = pal.mu;
-ctx.fillText('ΣL / Σkm × 100', M + 24, r2Y + 148);
+ctx.fillText(L.formulaStr, M + 24, r2Y + 148);
 drawDashedBox(ctx, r2X, r2Y, halfW, r2H, pal.brd, pal.card, 2);
 ctx.fillStyle = pal.c3;
 ctx.fillRect(r2X, r2Y, halfW, 7);
@@ -2738,7 +2961,7 @@ yearCardDrawTextFit(ctx, L.bestMo ? L.bestMo.name : '–', M + 26, r3Y + 92, hal
 weight: 700, maxSize: 38, minSize: 22, family: sans, color: pal.tx
 });
 if (L.bestMo) {
-yearCardDrawTextFit(ctx, `${L.bestMo.fuel} l/100  (${L.bestMo.km} km)`, M + 26, r3Y + 136, halfW - 44, {
+yearCardDrawTextFit(ctx, `${L.bestMo.fuel} ${L.fShort}  (${L.bestMo.km} ${L.dLbl})`, M + 26, r3Y + 136, halfW - 44, {
 weight: 700, maxSize: 22, minSize: 15, family: mono, color: pal.grn
 });
 }
@@ -2752,7 +2975,7 @@ yearCardDrawTextFit(ctx, L.worstMo ? L.worstMo.name : '–', r2X + 26, r3Y + 92,
 weight: 700, maxSize: 38, minSize: 22, family: sans, color: pal.tx
 });
 if (L.worstMo) {
-yearCardDrawTextFit(ctx, `${L.worstMo.fuel} l/100  (${L.worstMo.km} km)`, r2X + 26, r3Y + 136, halfW - 44, {
+yearCardDrawTextFit(ctx, `${L.worstMo.fuel} ${L.fShort}  (${L.worstMo.km} ${L.dLbl})`, r2X + 26, r3Y + 136, halfW - 44, {
 weight: 700, maxSize: 22, minSize: 15, family: mono, color: pal.red
 });
 }
@@ -2761,7 +2984,7 @@ const recW = (innerW - rGap * 2) / 3;
 const recs = [
 { col: pal.c2, lbl: isEn ? 'LONGEST TRIP' : 'NAJDŁUŻSZA TRASA', val: L.longest.val, route: L.longest.route, sub: L.longest.sub },
 { col: pal.c4, lbl: L.topRoute.lbl, val: L.topRoute.val, route: L.topRoute.route, sub: L.topRoute.sub },
-{ col: pal.grn, lbl: isEn ? 'ECO RECORD (≥15 KM)' : 'REKORD ECO (≥15 KM)', val: L.eco.val, route: L.eco.route, sub: L.eco.sub }
+{ col: pal.grn, lbl: isEn ? `ECO RECORD (≥${L.ecoThrStr})` : `REKORD ECO (≥${L.ecoThrStr})`, val: L.eco.val, route: L.eco.route, sub: L.eco.sub }
 ];
 recs.forEach((rc, idx) => {
 const rx = M + idx * (recW + rGap);
@@ -2789,10 +3012,10 @@ const r5Y = 1092, r5H = 108;
 drawDashedBox(ctx, M, r5Y, innerW, r5H, pal.brd, pal.card, 2);
 ctx.font = `700 20px ${mono}`;
 ctx.fillStyle = pal.c1;
-ctx.fillText(`${isEn ? 'MON–FRI' : 'PN–PT'}  ${data.weekdayPct}% km`, M + 24, r5Y + 38);
+ctx.fillText(`${isEn ? 'MON–FRI' : 'PN–PT'}  ${data.weekdayPct}% ${L.dLbl}`, M + 24, r5Y + 38);
 ctx.textAlign = 'right';
 ctx.fillStyle = pal.c3;
-ctx.fillText(`WEEKEND  ${data.weekendPct}% km`, W - M - 24, r5Y + 38);
+ctx.fillText(`WEEKEND  ${data.weekendPct}% ${L.dLbl}`, W - M - 24, r5Y + 38);
 ctx.textAlign = 'left';
 const barX = M + 24, barW = innerW - 48, barY = r5Y + 56, barH = 28;
 const w1 = data.weekdayPct <= 0 ? 0 : (data.weekdayPct >= 100 ? barW : Math.max(8, Math.min(barW - 8, Math.round(barW * (data.weekdayPct / 100)))));
@@ -2841,7 +3064,7 @@ ctx.fillRect(M + 32, hY + 76, 440, 48);
 yearCardDrawTextFit(ctx, data.archetype.label.toUpperCase(), M + 52, hY + 108, 400, {
 weight: 700, maxSize: 22, minSize: 15, family: mono, color: '#FFFFFF'
 });
-yearCardDrawTextFit(ctx, `${L.distNum} KM`, M + 30, hY + 266, innerW - 60, {
+yearCardDrawTextFit(ctx, `${L.distNum} ${L.dLblUpper}`, M + 30, hY + 266, innerW - 60, {
 weight: 800, maxSize: 132, minSize: 64, family: mono, color: pal.heroTx
 });
 const heroSub = [L.earthSub, L.tripsStr].filter(Boolean).join('  ·  ');
@@ -2855,12 +3078,12 @@ ctx.fillRect(M, r2Y, wA, r2H);
 ctx.font = `700 18px ${mono}`;
 ctx.fillStyle = pal.bFuelTx;
 ctx.fillText(isEn ? 'WEIGHTED FUEL' : 'WAŻONE SPALANIE', M + 28, r2Y + 42);
-yearCardDrawTextFit(ctx, `${L.fuelNum} l/100 km`, M + 28, r2Y + 134, wA - 52, {
+yearCardDrawTextFit(ctx, `${L.fuelNum} ${L.fLbl}`, M + 28, r2Y + 134, wA - 52, {
 weight: 800, maxSize: 72, minSize: 34, family: mono, color: pal.bFuelTx
 });
 const moQuick = L.bestMo && L.worstMo
 ? `${L.bestMo.name}: ${L.bestMo.fuel}  ·  ${L.worstMo.name}: ${L.worstMo.fuel}`
-: 'ΣL / Σkm × 100';
+: L.formulaStr;
 yearCardDrawTextFit(ctx, moQuick, M + 28, r2Y + 178, wA - 52, {
 weight: 600, maxSize: 19, minSize: 14, family: sans, color: pal.bFuelTx
 });
@@ -2882,7 +3105,7 @@ const colW = (innerW - G * 2) / 3;
 const pRecs = [
 { bg: pal.bLong, lbl: isEn ? 'LONGEST TRIP' : 'NAJDŁUŻSZA TRASA', val: L.longest.val, route: L.longest.route, sub: L.longest.sub },
 { bg: pal.bShort, lbl: L.topRoute.lbl, val: L.topRoute.val, route: L.topRoute.route, sub: L.topRoute.sub },
-{ bg: pal.bEco, lbl: isEn ? 'ECO RECORD ≥15 KM' : 'REKORD ECO ≥15 KM', val: L.eco.val, route: L.eco.route, sub: L.eco.sub }
+{ bg: pal.bEco, lbl: isEn ? `ECO RECORD ≥${L.ecoThrStr}` : `REKORD ECO ≥${L.ecoThrStr}`, val: L.eco.val, route: L.eco.route, sub: L.eco.sub }
 ];
 pRecs.forEach((rc, idx) => {
 const rx = M + idx * (colW + G);
@@ -2920,7 +3143,7 @@ yearCardDrawTextFit(ctx, L.bestMo ? L.bestMo.name : '–', M + 30, r4Y + 86, lef
 weight: 700, maxSize: 36, minSize: 20, family: sans, color: pal.bCardTx
 });
 if (L.bestMo) {
-yearCardDrawTextFit(ctx, `${L.bestMo.fuel} l/100 · ${L.bestMo.km} km`, M + 30, r4Y + 120, left4W - 46, {
+yearCardDrawTextFit(ctx, `${L.bestMo.fuel} ${L.fShort} · ${L.bestMo.km} ${L.dLbl}`, M + 30, r4Y + 120, left4W - 46, {
 weight: 600, maxSize: 20, minSize: 14, family: mono, color: pal.bEco
 });
 }
@@ -2934,7 +3157,7 @@ yearCardDrawTextFit(ctx, L.worstMo ? L.worstMo.name : '–', M + 30, r4Y + r4H /
 weight: 700, maxSize: 36, minSize: 20, family: sans, color: pal.bCardTx
 });
 if (L.worstMo) {
-yearCardDrawTextFit(ctx, `${L.worstMo.fuel} l/100 · ${L.worstMo.km} km`, M + 30, r4Y + r4H / 2 + 116, left4W - 46, {
+yearCardDrawTextFit(ctx, `${L.worstMo.fuel} ${L.fShort} · ${L.worstMo.km} ${L.dLbl}`, M + 30, r4Y + r4H / 2 + 116, left4W - 46, {
 weight: 600, maxSize: 20, minSize: 14, family: mono, color: pal.bShort
 });
 }
@@ -2968,9 +3191,9 @@ ctx.fillRect(pw1 === 0 ? wbX : wbX + pw1 + 4, r4Y + 220, pw1 === 0 ? wbW : Math.
 }
 ctx.font = `600 16px ${mono}`;
 ctx.fillStyle = pal.footTx;
-ctx.fillText(`${data.weekdayPct}% km ${isEn ? 'MON–FRI' : 'PN–PT'}`, wbX, r4Y + 270);
+ctx.fillText(`${data.weekdayPct}% ${L.dLbl} ${isEn ? 'MON–FRI' : 'PN–PT'}`, wbX, r4Y + 270);
 ctx.textAlign = 'right';
-ctx.fillText(`${data.weekendPct}% km ${isEn ? 'SAT–SUN' : 'SOB–ND'}`, wbX + wbW, r4Y + 270);
+ctx.fillText(`${data.weekendPct}% ${L.dLbl} ${isEn ? 'SAT–SUN' : 'SOB–ND'}`, wbX + wbW, r4Y + 270);
 ctx.textAlign = 'left';
 yearCardDrawTextFit(ctx, L.rangeNote, M, 1272, innerW, {
 weight: 500, maxSize: 18, minSize: 14, family: sans, color: pal.footTx
@@ -3024,7 +3247,7 @@ const ctx = canvas.getContext('2d');
 if (!ctx) return;
 const sans = '"IBM Plex Sans", system-ui, -apple-system, sans-serif';
 const mono = '"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace';
-const L = buildCardLabels(data);
+const L = buildCardLabels(data, opts && opts.units);
 const activeLayout = layout === 'ticket' || layout === 'poster' ? layout : 'telemetry';
 if (activeLayout === 'ticket') {
 drawLayoutTicket(ctx, data, theme === 'porsche' ? 'dark' : theme, L, sans, mono);
@@ -3426,9 +3649,32 @@ liveEl.style.display = 'none';
 }
 }
 }
+function syncUnitPills() {
+const u = NS.utils && NS.utils.getUnits ? NS.utils.getUnits() : { fuelUnit: 'l100', distUnit: 'km' };
+document.querySelectorAll('[data-wrapped-fuel-unit]').forEach(b => {
+b.classList.toggle('on', b.dataset.wrappedFuelUnit === u.fuelUnit);
+});
+document.querySelectorAll('[data-wrapped-dist-unit]').forEach(b => {
+b.classList.toggle('on', b.dataset.wrappedDistUnit === u.distUnit);
+});
+const kmMetricBtn = document.querySelector('[data-wrapped-metric="km"]');
+if (kmMetricBtn) {
+kmMetricBtn.textContent = u.distUnit === 'mi'
+? (isEn ? 'Distance (mi)' : 'Dystans (mi)')
+: (isEn ? 'Distance (km)' : 'Dystans (km)');
+}
+const litMetricBtn = document.querySelector('[data-wrapped-metric="liters"]');
+if (litMetricBtn) {
+const isGal = u.fuelUnit === 'mpg_uk' || u.fuelUnit === 'mpg_us';
+litMetricBtn.textContent = isGal
+? (isEn ? 'Burned (gal)' : 'Spalone (gal)')
+: (isEn ? 'Burned (L)' : 'Spalone (L)');
+}
+}
 async function render(options) {
 const opts = options || {};
 setError('');
+syncUnitPills();
 let filtered = NS.yearCard.yearCardFilterByRange(state.trips, state.preset, { hideShortMoves: false });
 let data = NS.yearCard.yearCardComputeData(filtered, state.preset, lang);
 if (opts.autoFallback && (!data || !data.eligible) && state.preset === 'year') {
@@ -3463,7 +3709,8 @@ return false;
 }
 await NS.yearCard.yearCardDrawCanvas(canvas, data, state.theme, state.layout, {
 isDemo: state.isDemo,
-stripMetric: state.stripMetric
+stripMetric: state.stripMetric,
+units: NS.utils && NS.utils.getUnits ? NS.utils.getUnits() : undefined
 });
 if (opts.scrollOnDone) scrollToGeneratedCard();
 return true;
@@ -3636,6 +3883,24 @@ document.querySelectorAll('[data-wrapped-metric]').forEach(btn => {
 btn.addEventListener('click', async () => {
 state.stripMetric = btn.dataset.wrappedMetric;
 document.querySelectorAll('[data-wrapped-metric]').forEach(b => b.classList.toggle('on', b === btn));
+await render();
+});
+});
+document.querySelectorAll('[data-wrapped-fuel-unit]').forEach(btn => {
+btn.addEventListener('click', async () => {
+if (!NS.utils || !NS.utils.setUnits) return;
+const fu = btn.dataset.wrappedFuelUnit;
+const nextDist = fu === 'l100' ? 'km' : 'mi';
+NS.utils.setUnits({ fuelUnit: fu, distUnit: nextDist });
+syncUnitPills();
+await render();
+});
+});
+document.querySelectorAll('[data-wrapped-dist-unit]').forEach(btn => {
+btn.addEventListener('click', async () => {
+if (!NS.utils || !NS.utils.setUnits) return;
+NS.utils.setUnits({ distUnit: btn.dataset.wrappedDistUnit });
+syncUnitPills();
 await render();
 });
 });

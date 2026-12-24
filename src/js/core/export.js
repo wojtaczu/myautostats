@@ -32,26 +32,35 @@
     list.sort((a, b) => b.fromMs - a.fromMs || b.toMs - a.toMs);
 
     const isEn = lang === 'en';
+    const u = (options && options.units) || (NS.utils.getUnits ? NS.utils.getUnits() : { fuelUnit: 'l100', distUnit: 'km' });
+    const dLbl = NS.utils.distUnitLabel(u.distUnit);
+    const fLbl = NS.utils.fuelUnitLabel(u.fuelUnit);
+    const vLbl = NS.utils.volUnitShort(u.fuelUnit);
+    const sLbl = NS.utils.speedUnitLabel(u.distUnit);
     const headers = isEn
-      ? ['Date', 'Start', 'End', 'From', 'To', 'Distance (km)', 'Fuel (l/100km)', 'Fuel (L)', 'Drive time (min)', 'Avg speed (km/h)', 'Segments', 'Category']
-      : ['Data', 'Start', 'Koniec', 'Wyjazd', 'Cel', 'Dystans (km)', 'Spalanie (l/100km)', 'Paliwo (L)', 'Czas jazdy (min)', 'Śr. prędkość (km/h)', 'Odcinki', 'Kategoria'];
+      ? ['Date', 'Start', 'End', 'From', 'To', `Distance (${dLbl})`, `Fuel (${fLbl})`, `Fuel (${vLbl})`, 'Drive time (min)', `Avg speed (${sLbl})`, 'Segments', 'Category']
+      : ['Data', 'Start', 'Koniec', 'Wyjazd', 'Cel', `Dystans (${dLbl})`, `Spalanie (${fLbl})`, `Paliwo (${vLbl})`, 'Czas jazdy (min)', `Śr. prędkość (${sLbl})`, 'Odcinki', 'Kategoria'];
 
     const lines = [headers.join(';')];
     for (const tr of list) {
       const mins = tr.dms > 0 ? Math.round(tr.dms / 60000) : 0;
       const fromVal = isMasked ? placeLabel(tr, 'from', 'masked') : (tr.fromAddr || '');
       const toVal = isMasked ? placeLabel(tr, 'to', 'masked') : (tr.toAddr || '');
+      const distVal = NS.utils.convertDist(tr.dist, u.distUnit);
+      const fuelVal = tr.hasFuel ? NS.utils.convertFuelEcon(tr.fuel, u.fuelUnit) : null;
+      const volVal = tr.hasFuel ? NS.utils.convertVolume(tr.fuelLiters, u.fuelUnit) : null;
+      const spdVal = tr.avgSpd > 0 ? NS.utils.convertSpeed(tr.avgSpd, u.distUnit) : 0;
       const row = [
         csvCell(toISODate(tr.fromTime)),
         csvCell(formatTime(tr.fromTime)),
         csvCell(formatTime(tr.toTime)),
         csvCell(fromVal),
         csvCell(toVal),
-        fmtNumComma(tr.dist, 2),
-        tr.hasFuel ? fmtNumComma(tr.fuel, 2) : '',
-        tr.hasFuel ? fmtNumComma(tr.fuelLiters, 2) : '',
+        fmtNumComma(distVal, 2),
+        fuelVal !== null ? fmtNumComma(fuelVal, u.fuelUnit === 'l100' ? 2 : 1) : '',
+        volVal !== null ? fmtNumComma(volVal, 2) : '',
         String(mins),
-        tr.avgSpd > 0 ? fmtNumComma(tr.avgSpd, 1) : '',
+        spdVal > 0 ? fmtNumComma(spdVal, 1) : '',
         String(tr.segmentCount || 1),
         csvCell(tr.cat || '')
       ];
@@ -64,26 +73,33 @@
     };
   }
 
-  function buildMonthlyExcelCSV(stats, lang) {
+  function buildMonthlyExcelCSV(stats, lang, options) {
     if (!stats || !Array.isArray(stats.monthly) || !stats.monthly.length) {
       return { csv: '', count: 0 };
     }
 
     const isEn = lang === 'en';
+    const u = (options && options.units) || (NS.utils.getUnits ? NS.utils.getUnits() : { fuelUnit: 'l100', distUnit: 'km' });
+    const dLbl = NS.utils.distUnitLabel(u.distUnit);
+    const fLbl = NS.utils.fuelUnitLabel(u.fuelUnit);
+    const vLbl = NS.utils.volUnitShort(u.fuelUnit);
     const headers = isEn
-      ? ['Month', 'Trips', 'Distance (km)', 'Fuel (L)', 'Weighted avg fuel (l/100km)', 'Drive time (min)']
-      : ['Miesiąc', 'Przejazdy', 'Dystans (km)', 'Paliwo (L)', 'Śr. ważone spalanie (l/100km)', 'Czas jazdy (min)'];
+      ? ['Month', 'Trips', `Distance (${dLbl})`, `Fuel (${vLbl})`, `Weighted avg fuel (${fLbl})`, 'Drive time (min)']
+      : ['Miesiąc', 'Przejazdy', `Dystans (${dLbl})`, `Paliwo (${vLbl})`, `Śr. ważone spalanie (${fLbl})`, 'Czas jazdy (min)'];
 
     const lines = [headers.join(';')];
     for (const m of stats.monthly) {
       const ym = `${m.year}-${String(m.month + 1).padStart(2, '0')}`;
       const mins = m.driveMs > 0 ? Math.round(m.driveMs / 60000) : 0;
+      const distVal = NS.utils.convertDist(m.dist, u.distUnit);
+      const volVal = NS.utils.convertVolume(m.liters, u.fuelUnit);
+      const fuelVal = m.weightedFuel !== null && m.weightedFuel !== undefined ? NS.utils.convertFuelEcon(m.weightedFuel, u.fuelUnit) : null;
       const row = [
         csvCell(ym),
         String(m.count || 0),
-        fmtNumComma(m.dist, 2),
-        fmtNumComma(m.liters, 2),
-        m.weightedFuel !== null && m.weightedFuel !== undefined ? fmtNumComma(m.weightedFuel, 2) : '',
+        fmtNumComma(distVal, 2),
+        fmtNumComma(volVal, 2),
+        fuelVal !== null ? fmtNumComma(fuelVal, u.fuelUnit === 'l100' ? 2 : 1) : '',
         String(mins)
       ];
       lines.push(row.join(';'));
@@ -95,32 +111,44 @@
     };
   }
 
-  function formatCorridorLine(c, idx, isEn) {
+  function formatCorridorLine(c, idx, isEn, u) {
     const route = c.isLoop ? `${c.labelA} ↻` : `${c.labelA} ↔ ${c.labelB}`;
-    const fuelTxt = c.weightedFuel !== null ? `${c.weightedFuel.toFixed(2)} l/100km` : '—';
+    const fLbl = NS.utils.fuelUnitLabel(u.fuelUnit);
+    const dLbl = NS.utils.distUnitLabel(u.distUnit);
+    const fDec = u.fuelUnit === 'l100' ? 2 : 1;
+    const fuelTxt = c.weightedFuel !== null ? `${NS.utils.convertFuelEconNum(c.weightedFuel, fDec, u.fuelUnit)} ${fLbl}` : '—';
+    const distVal = NS.utils.convertDist(c.totalDist, u.distUnit);
     const unit = NS.utils.pluralTrips(c.totalCount, isEn ? 'en' : 'pl');
-    return `  ${idx + 1}. ${route} — ${c.totalCount}× (${c.totalDist.toFixed(0)} km, ${fuelTxt}, ${c.totalCount} ${unit})`;
+    return `  ${idx + 1}. ${route} — ${c.totalCount}× (${distVal.toFixed(0)} ${dLbl}, ${fuelTxt}, ${c.totalCount} ${unit})`;
   }
 
-  function buildClipboardSummary(stats, lang) {
+  function buildClipboardSummary(stats, lang, options) {
     if (!stats || !stats.count) return '';
-    const { formatDate, formatDuration } = NS.utils;
+    const { formatDate, formatDuration, convertDist, convertVolume, convertFuelEconNum, distUnitLabel, fuelUnitLabel, fuelUnitShort, volUnitShort, estimateFuelCost, formatCurrency } = NS.utils;
+    const u = (options && options.units) || (NS.utils.getUnits ? NS.utils.getUnits() : { fuelUnit: 'l100', distUnit: 'km', currency: 'PLN' });
+    const dLbl = distUnitLabel(u.distUnit);
+    const fLbl = fuelUnitLabel(u.fuelUnit);
+    const fShort = fuelUnitShort(u.fuelUnit);
+    const vLbl = volUnitShort(u.fuelUnit);
+    const fDec = u.fuelUnit === 'l100' ? 2 : 1;
     const isEn = lang === 'en';
     const span = `${formatDate(stats.minTime, lang)} – ${formatDate(stats.maxTime, lang)}`;
+    const estCost = estimateFuelCost(stats.totalLiters, u);
+    const costSuffix = estCost !== null ? ` (≈ ${formatCurrency(estCost, u.currency, lang)})` : '';
 
     const lines = isEn
       ? [
           `MyAutoStats (https://myautostats.com) · ${span}`,
           `Trips: ${stats.count} (${stats.activeDaysCount} active days)`,
-          `Distance: ${stats.totalDist.toFixed(1)} km (avg ${stats.avgDist.toFixed(1)} km/trip)`,
-          `Weighted fuel: ${stats.weightedFuel.toFixed(2)} l/100km · Fuel used: ${stats.totalLiters.toFixed(1)} L`,
+          `Distance: ${convertDist(stats.totalDist, u.distUnit).toFixed(1)} ${dLbl} (avg ${convertDist(stats.avgDist, u.distUnit).toFixed(1)} ${dLbl}/trip)`,
+          `Weighted fuel: ${convertFuelEconNum(stats.weightedFuel, fDec, u.fuelUnit)} ${fLbl} · Fuel used: ${convertVolume(stats.totalLiters, u.fuelUnit).toFixed(1)} ${vLbl}${costSuffix}`,
           `Drive time: ${formatDuration(stats.totalDriveMs)}`
         ]
       : [
           `MyAutoStats (https://myautostats.com) · ${span}`,
           `Przejazdy: ${stats.count} (${stats.activeDaysCount} dni jazdy)`,
-          `Dystans: ${stats.totalDist.toFixed(1)} km (śr. ${stats.avgDist.toFixed(1)} km/jazdę)`,
-          `Ważone spalanie: ${stats.weightedFuel.toFixed(2)} l/100km · Zużyte paliwo: ${stats.totalLiters.toFixed(1)} L`,
+          `Dystans: ${convertDist(stats.totalDist, u.distUnit).toFixed(1)} ${dLbl} (śr. ${convertDist(stats.avgDist, u.distUnit).toFixed(1)} ${dLbl}/jazdę)`,
+          `Ważone spalanie: ${convertFuelEconNum(stats.weightedFuel, fDec, u.fuelUnit)} ${fLbl} · Zużyte paliwo: ${convertVolume(stats.totalLiters, u.fuelUnit).toFixed(1)} ${vLbl}${costSuffix}`,
           `Czas jazdy: ${formatDuration(stats.totalDriveMs)}`
         ];
 
@@ -130,15 +158,15 @@
       if (warm && warm.count > 0) {
         parts.push(
           isEn
-            ? `Warm (Apr–Oct): ${warm.weightedFuel.toFixed(2)} l/100 (${warm.count} trips)`
-            : `Ciepłe (Kwi–Paź): ${warm.weightedFuel.toFixed(2)} l/100 (${warm.count} jazd)`
+            ? `Warm (Apr–Oct): ${convertFuelEconNum(warm.weightedFuel, fDec, u.fuelUnit)} ${fShort} (${warm.count} trips)`
+            : `Ciepłe (Kwi–Paź): ${convertFuelEconNum(warm.weightedFuel, fDec, u.fuelUnit)} ${fShort} (${warm.count} jazd)`
         );
       }
       if (cold && cold.count > 0) {
         parts.push(
           isEn
-            ? `Cold (Nov–Mar): ${cold.weightedFuel.toFixed(2)} l/100 (${cold.count} trips)`
-            : `Chłodne (Lis–Mar): ${cold.weightedFuel.toFixed(2)} l/100 (${cold.count} jazd)`
+            ? `Cold (Nov–Mar): ${convertFuelEconNum(cold.weightedFuel, fDec, u.fuelUnit)} ${fShort} (${cold.count} trips)`
+            : `Chłodne (Lis–Mar): ${convertFuelEconNum(cold.weightedFuel, fDec, u.fuelUnit)} ${fShort} (${cold.count} jazd)`
         );
       }
       if (parts.length) {
@@ -148,17 +176,19 @@
 
     const eff = stats.records && stats.records.mostEfficient;
     if (eff) {
+      const thrVal = convertDist(stats.fuelMinDistThreshold, u.distUnit);
+      const thrStr = u.distUnit === 'mi' ? thrVal.toFixed(1) : String(stats.fuelMinDistThreshold);
       lines.push(
         isEn
-          ? `Best efficiency (≥${stats.fuelMinDistThreshold} km): ${eff.fuel.toFixed(2)} l/100km (${eff.dist.toFixed(1)} km)`
-          : `Rekord eko (≥${stats.fuelMinDistThreshold} km): ${eff.fuel.toFixed(2)} l/100km (${eff.dist.toFixed(1)} km)`
+          ? `Best efficiency (≥${thrStr} ${dLbl}): ${convertFuelEconNum(eff.fuel, fDec, u.fuelUnit)} ${fLbl} (${convertDist(eff.dist, u.distUnit).toFixed(1)} ${dLbl})`
+          : `Rekord eko (≥${thrStr} ${dLbl}): ${convertFuelEconNum(eff.fuel, fDec, u.fuelUnit)} ${fLbl} (${convertDist(eff.dist, u.distUnit).toFixed(1)} ${dLbl})`
       );
     }
 
     if (Array.isArray(stats.corridors) && stats.corridors.length) {
       lines.push(isEn ? 'Top corridors:' : 'Najczęstsze korytarze:');
       stats.corridors.slice(0, 3).forEach((c, idx) => {
-        lines.push(formatCorridorLine(c, idx, isEn));
+        lines.push(formatCorridorLine(c, idx, isEn, u));
       });
     }
 
@@ -298,20 +328,33 @@
       ? (stats.weightedFuel < 5.5 ? p.grn : stats.weightedFuel <= 8.0 ? p.ylw : p.red)
       : p.mu;
 
+    const u = (options && options.units) || (NS.utils.getUnits ? NS.utils.getUnits() : { fuelUnit: 'l100', distUnit: 'km', currency: 'PLN' });
+    const dLbl = NS.utils.distUnitLabel(u.distUnit);
+    const fLbl = NS.utils.fuelUnitLabel(u.fuelUnit);
+    const fShort = NS.utils.fuelUnitShort(u.fuelUnit);
+    const vLbl = NS.utils.volUnitShort(u.fuelUnit);
+    const fDec = u.fuelUnit === 'l100' ? 2 : 1;
+    const estCost = NS.utils.estimateFuelCost(stats.totalLiters, u);
+    const costTxt = estCost !== null ? ` · ≈ ${NS.utils.formatCurrency(estCost, u.currency, lang)}` : '';
+
     const kpis = [
       {
         accent: p.accent,
         lbl: isEn ? 'TOTAL DISTANCE' : 'ŁĄCZNY DYSTANS',
-        val: `${stats.totalDist.toFixed(1)}`,
-        unit: 'km',
-        sub: isEn ? `avg ${stats.avgDist.toFixed(1)} km / trip` : `śr. ${stats.avgDist.toFixed(1)} km / jazdę`
+        val: `${NS.utils.convertDist(stats.totalDist, u.distUnit).toFixed(1)}`,
+        unit: dLbl,
+        sub: isEn
+          ? `avg ${NS.utils.convertDist(stats.avgDist, u.distUnit).toFixed(1)} ${dLbl} / trip`
+          : `śr. ${NS.utils.convertDist(stats.avgDist, u.distUnit).toFixed(1)} ${dLbl} / jazdę`
       },
       {
         accent: fuelCol,
         lbl: isEn ? 'WEIGHTED FUEL' : 'WAŻONE SPALANIE',
-        val: stats.weightedFuel > 0 ? stats.weightedFuel.toFixed(2) : '—',
-        unit: 'l/100km',
-        sub: isEn ? `${stats.totalLiters.toFixed(1)} L fuel burned` : `${stats.totalLiters.toFixed(1)} L spalonego paliwa`
+        val: stats.weightedFuel > 0 ? NS.utils.convertFuelEconNum(stats.weightedFuel, fDec, u.fuelUnit) : '—',
+        unit: fLbl,
+        sub: isEn
+          ? `${NS.utils.convertVolume(stats.totalLiters, u.fuelUnit).toFixed(1)} ${vLbl} fuel burned${costTxt}`
+          : `${NS.utils.convertVolume(stats.totalLiters, u.fuelUnit).toFixed(1)} ${vLbl} spalonego paliwa${costTxt}`
       },
       {
         accent: p.tx,
@@ -325,7 +368,9 @@
         lbl: isEn ? 'DRIVE TIME' : 'CZAS JAZDY',
         val: formatDuration(stats.totalDriveMs),
         unit: '',
-        sub: isEn ? `max trip ${stats.maxDist.toFixed(1)} km` : `najdłuższa ${stats.maxDist.toFixed(1)} km`
+        sub: isEn
+          ? `max trip ${NS.utils.convertDist(stats.maxDist, u.distUnit).toFixed(1)} ${dLbl}`
+          : `najdłuższa ${NS.utils.convertDist(stats.maxDist, u.distUnit).toFixed(1)} ${dLbl}`
       }
     ];
 
@@ -382,14 +427,14 @@
 
       ctx.fillStyle = sData.count > 0 ? p.tx : p.mu;
       ctx.font = `600 28px ${mono}`;
-      ctx.fillText(sData.count > 0 ? sData.weightedFuel.toFixed(2) : '—', bx + 14, seaBoxY + 64);
+      ctx.fillText(sData.count > 0 ? NS.utils.convertFuelEconNum(sData.weightedFuel, fDec, u.fuelUnit) : '—', bx + 14, seaBoxY + 64);
       ctx.fillStyle = p.mu;
       ctx.font = `500 11px ${mono}`;
-      ctx.fillText('l/100km', bx + 14, seaBoxY + 83);
+      ctx.fillText(fLbl, bx + 14, seaBoxY + 83);
       ctx.font = `400 11px ${sans}`;
       ctx.fillText(
         sData.count > 0
-          ? `${sData.count} ${NS.utils.pluralTrips(sData.count, lang)} · ${sData.dist.toFixed(0)} km`
+          ? `${sData.count} ${NS.utils.pluralTrips(sData.count, lang)} · ${NS.utils.convertDist(sData.dist, u.distUnit).toFixed(0)} ${dLbl}`
           : (isEn ? 'No data' : 'Brak danych'),
         bx + 14,
         seaBoxY + 104
@@ -400,14 +445,16 @@
     drawSeasonBox(leftX + 22 + seaBoxW + 12, isEn ? 'Cold (Nov–Mar)' : 'Chłodne (Lis–Mar)', cold, p.blu);
 
     if (warm.count > 0 && cold.count > 0) {
-      const diff = cold.weightedFuel - warm.weightedFuel;
+      const wVal = NS.utils.convertFuelEcon(warm.weightedFuel, u.fuelUnit);
+      const cVal = NS.utils.convertFuelEcon(cold.weightedFuel, u.fuelUnit);
+      const diff = (wVal !== null && cVal !== null) ? (cVal - wVal) : (cold.weightedFuel - warm.weightedFuel);
       const sign = diff > 0 ? '+' : '';
-      ctx.fillStyle = diff > 0 ? p.accent : p.grn;
+      ctx.fillStyle = cold.weightedFuel > warm.weightedFuel ? p.accent : p.grn;
       ctx.font = `500 12px ${mono}`;
       ctx.fillText(
         isEn
-          ? `Winter delta: ${sign}${diff.toFixed(2)} l/100km`
-          : `Różnica sezonowa: ${sign}${diff.toFixed(2)} l/100km`,
+          ? `Winter delta: ${sign}${diff.toFixed(fDec)} ${fLbl}`
+          : `Różnica sezonowa: ${sign}${diff.toFixed(fDec)} ${fLbl}`,
         leftX + 22,
         seaBoxY + 146
       );
@@ -485,19 +532,19 @@
         ctx.fillStyle = p.mu;
         ctx.font = `400 11px ${mono}`;
         ctx.fillText(
-          `${c.totalCount}× · ${c.totalDist.toFixed(0)} km`,
+          `${c.totalCount}× · ${NS.utils.convertDist(c.totalDist, u.distUnit).toFixed(0)} ${dLbl}`,
           rightX + 36,
           cy + 43
         );
 
-        const cFuel = c.weightedFuel !== null ? `${c.weightedFuel.toFixed(2)}` : '—';
+        const cFuel = c.weightedFuel !== null ? `${NS.utils.convertFuelEconNum(c.weightedFuel, fDec, u.fuelUnit)}` : '—';
         ctx.textAlign = 'right';
         ctx.fillStyle = c.weightedFuel !== null && c.weightedFuel < 5.5 ? p.grn : c.weightedFuel > 8 ? p.red : p.ylw;
         ctx.font = `700 16px ${mono}`;
         ctx.fillText(cFuel, rightX + colW - 36, cy + 28);
         ctx.fillStyle = p.mu;
         ctx.font = `400 10px ${mono}`;
-        ctx.fillText('l/100', rightX + colW - 36, cy + 43);
+        ctx.fillText(fShort, rightX + colW - 36, cy + 43);
       });
     } else {
       ctx.fillStyle = p.mu;
@@ -528,14 +575,14 @@
       ctx.fillText(fitText(ctx, rTxt, colW - 190), rightX + 36, recY + 48);
       ctx.fillStyle = p.tx2;
       ctx.font = `400 11px ${mono}`;
-      ctx.fillText(`${eff.dist.toFixed(1)} km · ${formatDateFull(eff.fromTime, lang)}`, rightX + 36, recY + 65);
+      ctx.fillText(`${NS.utils.convertDist(eff.dist, u.distUnit).toFixed(1)} ${dLbl} · ${formatDateFull(eff.fromTime, lang)}`, rightX + 36, recY + 65);
 
       ctx.textAlign = 'right';
       ctx.fillStyle = p.grn;
       ctx.font = `700 24px ${mono}`;
-      ctx.fillText(`${eff.fuel.toFixed(2)}`, rightX + colW - 36, recY + 46);
+      ctx.fillText(`${NS.utils.convertFuelEconNum(eff.fuel, fDec, u.fuelUnit)}`, rightX + colW - 36, recY + 46);
       ctx.font = `500 11px ${mono}`;
-      ctx.fillText('l/100km', rightX + colW - 36, recY + 63);
+      ctx.fillText(fLbl, rightX + colW - 36, recY + 63);
     } else {
       ctx.fillStyle = p.mu;
       ctx.font = `400 12px ${sans}`;

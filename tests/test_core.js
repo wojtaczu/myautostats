@@ -551,6 +551,27 @@
   assertClose(R.stats.computeStats(lexComma.trips, { addressMode: 'exact' }).weightedFuel, 4.65, 0.0001, 'Lexus comma weighted fuel = 4.65 l/100km');
   assert(lexComma.trips[0].toAddr === 'Station Rd 2, Reading', 'Lexus comma quoted End address preserved');
 
+  // ── Units & Currency conversion tests (F1.3) ──
+  assertClose(R.utils.convertDist(100, 'mi'), 62.1371, 0.001, '100 km -> 62.137 mi');
+  assertClose(R.utils.convertDist(100, 'km'), 100, 0.0001, '100 km -> 100 km');
+  assertClose(R.utils.convertSpeed(100, 'mi'), 62.1371, 0.001, '100 km/h -> 62.137 mph');
+  assertClose(R.utils.convertFuelEcon(5.0, 'mpg_uk'), 56.4962, 0.01, '5.0 l/100km -> 56.50 MPG (UK)');
+  assertClose(R.utils.convertFuelEcon(5.0, 'mpg_us'), 47.0429, 0.01, '5.0 l/100km -> 47.04 MPG (US)');
+  assert(R.utils.convertFuelEcon(0, 'mpg_uk') === null, '0 l/100km does not divide by zero for MPG');
+  assertClose(R.utils.convertVolume(10, 'mpg_uk'), 2.1997, 0.001, '10 L -> 2.20 gal (UK)');
+  assertClose(R.utils.convertVolume(10, 'mpg_us'), 2.6417, 0.001, '10 L -> 2.64 gal (US)');
+  assertClose(R.utils.convertEnergyEcon(15.0, 'mi'), 24.1402, 0.01, '15 kWh/100km -> 24.14 kWh/100mi');
+  assert(R.utils.formatCurrency(1234.5, 'PLN', 'pl').replace(/\u00A0/g, ' ') === '1 235 zł', 'PLN formatting >= 100');
+  assert(R.utils.formatCurrency(42.5, 'GBP', 'en') === '£42.50', 'GBP formatting < 100');
+  var uSaved = R.utils.setUnits({ fuelUnit: 'mpg_uk', distUnit: 'mi', currency: 'GBP', fuelPrices: { GBP: 1.45 } });
+  assert(uSaved.fuelUnit === 'mpg_uk' && uSaved.distUnit === 'mi' && uSaved.currency === 'GBP', 'setUnits validates & returns unit state');
+  assertClose(R.utils.estimateFuelCost(10, uSaved), 3.1896, 0.01, 'estimateFuelCost uses UK gallons * GBP/gal');
+  assert(R.utils.formatRangeBucketLabel('5–15 km', 'mi') === '3.1–9.3 mi', 'formatRangeBucketLabel converts km ranges to mi');
+  assert(R.utils.formatRangeBucketLabel('> 50 km', 'mi') === '> 31 mi', 'formatRangeBucketLabel converts > 50 km to > 31 mi');
+  assert(R.utils.formatRangeBucketLabel('50–80 km/h', 'mi') === '31–50 mph', 'formatRangeBucketLabel converts km/h ranges to mph');
+  // Reset units back to default metric before card assertion
+  R.utils.setUnits({ fuelUnit: 'l100', distUnit: 'km', currency: 'PLN', fuelPrices: { PLN: null, EUR: null, GBP: null, USD: null } });
+
   // Verify [re:auto] EN card renders EARTH CIRCUMFERENCE (not EARTH ORBIT) and discloses 43L tank
   var ycEnData = yc.yearCardComputeData(yr2026Trips, 'year', 'en');
   var ycTexts = [];
@@ -559,10 +580,19 @@
     assert(ycTexts.indexOf('EARTH CIRCUMFERENCE') !== -1 && ycTexts.indexOf('EARTH ORBIT') === -1, 'EN telemetry card renders EARTH CIRCUMFERENCE (not EARTH ORBIT)');
     assert(ycTexts.some(function (t) { return t.indexOf('43L tank') !== -1; }), 'EN telemetry card explicitly states assumed 43L tank size');
 
-    outPrint('Tests completed: ' + passed + ' passed, ' + failed + ' failed.');
-    if (failed > 0) {
-      if (isNode) process.exit(1);
-      throw new Error(failed + ' test(s) failed');
-    }
+    // Verify [re:auto] renders MPG (UK) and miles cleanly when units={ fuelUnit: 'mpg_uk', distUnit: 'mi' }
+    var ycMpgTexts = [];
+    var ycMpgCanvas = { width: 0, height: 0, getContext: function () { return Object.assign({}, mockCtx, { fillText: function (s) { ycMpgTexts.push(String(s)); } }); } };
+    return yc.yearCardDrawCanvas(ycMpgCanvas, ycEnData, 'wrapped', 'telemetry', { units: { fuelUnit: 'mpg_uk', distUnit: 'mi', currency: 'GBP' } }).then(function () {
+      assert(ycMpgTexts.indexOf('TOTAL MI') !== -1, 'EN telemetry card switches TOTAL KM -> TOTAL MI');
+      assert(ycMpgTexts.indexOf('MPG (UK)') !== -1, 'EN telemetry card displays MPG (UK)');
+      assert(ycMpgTexts.some(function (t) { return t.indexOf('gal tank') !== -1; }), 'EN telemetry card converts assumed tank to gallons');
+
+      outPrint('Tests completed: ' + passed + ' passed, ' + failed + ' failed.');
+      if (failed > 0) {
+        if (isNode) process.exit(1);
+        throw new Error(failed + ' test(s) failed');
+      }
+    });
   });
 })();

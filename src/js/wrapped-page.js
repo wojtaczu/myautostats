@@ -254,9 +254,33 @@
       }
     }
 
+    function syncUnitPills() {
+      const u = NS.utils && NS.utils.getUnits ? NS.utils.getUnits() : { fuelUnit: 'l100', distUnit: 'km' };
+      document.querySelectorAll('[data-wrapped-fuel-unit]').forEach(b => {
+        b.classList.toggle('on', b.dataset.wrappedFuelUnit === u.fuelUnit);
+      });
+      document.querySelectorAll('[data-wrapped-dist-unit]').forEach(b => {
+        b.classList.toggle('on', b.dataset.wrappedDistUnit === u.distUnit);
+      });
+      const kmMetricBtn = document.querySelector('[data-wrapped-metric="km"]');
+      if (kmMetricBtn) {
+        kmMetricBtn.textContent = u.distUnit === 'mi'
+          ? (isEn ? 'Distance (mi)' : 'Dystans (mi)')
+          : (isEn ? 'Distance (km)' : 'Dystans (km)');
+      }
+      const litMetricBtn = document.querySelector('[data-wrapped-metric="liters"]');
+      if (litMetricBtn) {
+        const isGal = u.fuelUnit === 'mpg_uk' || u.fuelUnit === 'mpg_us';
+        litMetricBtn.textContent = isGal
+          ? (isEn ? 'Burned (gal)' : 'Spalone (gal)')
+          : (isEn ? 'Burned (L)' : 'Spalone (L)');
+      }
+    }
+
     async function render(options) {
       const opts = options || {};
       setError('');
+      syncUnitPills();
       let filtered = NS.yearCard.yearCardFilterByRange(state.trips, state.preset, { hideShortMoves: false });
       let data = NS.yearCard.yearCardComputeData(filtered, state.preset, lang);
 
@@ -296,7 +320,8 @@
 
       await NS.yearCard.yearCardDrawCanvas(canvas, data, state.theme, state.layout, {
         isDemo: state.isDemo,
-        stripMetric: state.stripMetric
+        stripMetric: state.stripMetric,
+        units: NS.utils && NS.utils.getUnits ? NS.utils.getUnits() : undefined
       });
       if (opts.scrollOnDone) scrollToGeneratedCard();
       return true;
@@ -481,6 +506,26 @@
       btn.addEventListener('click', async () => {
         state.stripMetric = btn.dataset.wrappedMetric;
         document.querySelectorAll('[data-wrapped-metric]').forEach(b => b.classList.toggle('on', b === btn));
+        await render();
+      });
+    });
+
+    document.querySelectorAll('[data-wrapped-fuel-unit]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (!NS.utils || !NS.utils.setUnits) return;
+        const fu = btn.dataset.wrappedFuelUnit;
+        const nextDist = fu === 'l100' ? 'km' : 'mi';
+        NS.utils.setUnits({ fuelUnit: fu, distUnit: nextDist });
+        syncUnitPills();
+        await render();
+      });
+    });
+
+    document.querySelectorAll('[data-wrapped-dist-unit]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (!NS.utils || !NS.utils.setUnits) return;
+        NS.utils.setUnits({ distUnit: btn.dataset.wrappedDistUnit });
+        syncUnitPills();
         await render();
       });
     });

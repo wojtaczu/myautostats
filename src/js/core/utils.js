@@ -312,6 +312,210 @@
       .replace(/'/g, '&#39;');
   }
 
+  // ── Units & Currency conversion engine (F1.3) ──
+  const UNITS_STORAGE_KEY = 'myautostats_units';
+  const KM_TO_MI = 0.621371192237334;
+  const L_TO_GAL_UK = 0.219969248299088;
+  const L_TO_GAL_US = 0.264172052358148;
+  const L100_TO_MPG_UK = 282.4809363; // 100 * KM_TO_MI / L_TO_GAL_UK
+  const L100_TO_MPG_US = 235.2145833; // 100 * KM_TO_MI / L_TO_GAL_US
+  const VALID_FUEL_UNITS = ['l100', 'mpg_uk', 'mpg_us'];
+  const VALID_DIST_UNITS = ['km', 'mi'];
+  const VALID_CURRENCIES = ['PLN', 'EUR', 'GBP', 'USD'];
+  const CURRENCY_SYMBOLS = { PLN: 'zł', EUR: '€', GBP: '£', USD: '$' };
+
+  function defaultUnits(lang) {
+    const resolvedLang = lang || (NS.i18n && NS.i18n.getLang ? NS.i18n.getLang() : 'pl');
+    return {
+      fuelUnit: 'l100',
+      distUnit: 'km',
+      currency: resolvedLang === 'en' ? 'EUR' : 'PLN',
+      fuelPrices: { PLN: null, EUR: null, GBP: null, USD: null }
+    };
+  }
+
+  function normalizeUnits(raw, lang) {
+    const base = defaultUnits(lang);
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const prices = Object.assign({}, base.fuelPrices);
+    if (src.fuelPrices && typeof src.fuelPrices === 'object') {
+      VALID_CURRENCIES.forEach(cur => {
+        const v = Number(src.fuelPrices[cur]);
+        prices[cur] = Number.isFinite(v) && v > 0 ? v : null;
+      });
+    }
+    return {
+      fuelUnit: VALID_FUEL_UNITS.includes(src.fuelUnit) ? src.fuelUnit : base.fuelUnit,
+      distUnit: VALID_DIST_UNITS.includes(src.distUnit) ? src.distUnit : base.distUnit,
+      currency: VALID_CURRENCIES.includes(src.currency) ? src.currency : base.currency,
+      fuelPrices: prices
+    };
+  }
+
+  let memUnits = null;
+
+  function getUnits() {
+    try {
+      if (typeof localStorage !== 'undefined') {
+        const raw = localStorage.getItem(UNITS_STORAGE_KEY);
+        if (raw) {
+          memUnits = normalizeUnits(JSON.parse(raw));
+          return memUnits;
+        }
+      }
+    } catch (_) {}
+    if (memUnits) return normalizeUnits(memUnits);
+    return defaultUnits();
+  }
+
+  function setUnits(partial) {
+    const cur = getUnits();
+    const patch = partial && typeof partial === 'object' ? partial : {};
+    const nextPrices = Object.assign({}, cur.fuelPrices);
+    if (patch.fuelPrices && typeof patch.fuelPrices === 'object') {
+      VALID_CURRENCIES.forEach(c => {
+        if (Object.prototype.hasOwnProperty.call(patch.fuelPrices, c)) {
+          const v = Number(patch.fuelPrices[c]);
+          nextPrices[c] = Number.isFinite(v) && v > 0 ? v : null;
+        }
+      });
+    }
+    const next = normalizeUnits({
+      fuelUnit: patch.fuelUnit !== undefined ? patch.fuelUnit : cur.fuelUnit,
+      distUnit: patch.distUnit !== undefined ? patch.distUnit : cur.distUnit,
+      currency: patch.currency !== undefined ? patch.currency : cur.currency,
+      fuelPrices: nextPrices
+    });
+    memUnits = next;
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(UNITS_STORAGE_KEY, JSON.stringify(next));
+      }
+    } catch (_) {}
+    return next;
+  }
+
+  function convertDist(km, distUnit) {
+    if (km === null || km === undefined || !Number.isFinite(Number(km))) return NaN;
+    return distUnit === 'mi' ? Number(km) * KM_TO_MI : Number(km);
+  }
+
+  function convertSpeed(kmh, distUnit) {
+    if (kmh === null || kmh === undefined || !Number.isFinite(Number(kmh))) return NaN;
+    return distUnit === 'mi' ? Number(kmh) * KM_TO_MI : Number(kmh);
+  }
+
+  function convertVolume(liters, fuelUnit) {
+    if (liters === null || liters === undefined || !Number.isFinite(Number(liters))) return NaN;
+    const l = Number(liters);
+    if (fuelUnit === 'mpg_uk') return l * L_TO_GAL_UK;
+    if (fuelUnit === 'mpg_us') return l * L_TO_GAL_US;
+    return l;
+  }
+
+  function convertFuelEcon(l100, fuelUnit) {
+    if (l100 === null || l100 === undefined || !Number.isFinite(Number(l100))) return null;
+    const v = Number(l100);
+    if (v < 0) return null;
+    if (fuelUnit === 'mpg_uk') return v > 0 ? L100_TO_MPG_UK / v : null;
+    if (fuelUnit === 'mpg_us') return v > 0 ? L100_TO_MPG_US / v : null;
+    return v;
+  }
+
+  function convertEnergyEcon(kwhPer100km, distUnit) {
+    if (kwhPer100km === null || kwhPer100km === undefined || !Number.isFinite(Number(kwhPer100km))) return null;
+    const v = Number(kwhPer100km);
+    return distUnit === 'mi' ? v / KM_TO_MI : v;
+  }
+
+  function fuelUnitLabel(fuelUnit) {
+    if (fuelUnit === 'mpg_uk') return 'MPG (UK)';
+    if (fuelUnit === 'mpg_us') return 'MPG (US)';
+    return 'l/100km';
+  }
+
+  function fuelUnitShort(fuelUnit) {
+    if (fuelUnit === 'mpg_uk' || fuelUnit === 'mpg_us') return 'MPG';
+    return 'l/100';
+  }
+
+  function distUnitLabel(distUnit) {
+    return distUnit === 'mi' ? 'mi' : 'km';
+  }
+
+  function speedUnitLabel(distUnit) {
+    return distUnit === 'mi' ? 'mph' : 'km/h';
+  }
+
+  function volUnitLabel(fuelUnit) {
+    if (fuelUnit === 'mpg_uk') return 'gal UK';
+    if (fuelUnit === 'mpg_us') return 'gal US';
+    return 'L';
+  }
+
+  function volUnitShort(fuelUnit) {
+    if (fuelUnit === 'mpg_uk' || fuelUnit === 'mpg_us') return 'gal';
+    return 'L';
+  }
+
+  function energyEconUnitLabel(distUnit) {
+    return distUnit === 'mi' ? 'kWh/100mi' : 'kWh/100km';
+  }
+
+  function currencySymbol(currency) {
+    return CURRENCY_SYMBOLS[currency] || currency || 'PLN';
+  }
+
+  function formatCurrency(amount, currency, lang) {
+    if (!Number.isFinite(Number(amount))) return '—';
+    const val = Number(amount);
+    const cur = VALID_CURRENCIES.includes(currency) ? currency : 'PLN';
+    const isEn = lang === 'en';
+    const rounded = Math.abs(val) >= 100
+      ? Math.round(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, isEn ? ',' : ' ')
+      : val.toFixed(2).replace('.', isEn ? '.' : ',');
+    const sym = currencySymbol(cur);
+    if (cur === 'PLN') return `${rounded} ${sym}`;
+    return `${sym}${rounded}`;
+  }
+
+  function estimateFuelCost(totalLiters, units) {
+    const u = units || getUnits();
+    const price = u.fuelPrices && Number(u.fuelPrices[u.currency]);
+    if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(totalLiters) || totalLiters <= 0) {
+      return null;
+    }
+    const vol = convertVolume(totalLiters, u.fuelUnit);
+    return vol * price;
+  }
+
+  function unitSummaryLabel(units) {
+    const u = units || getUnits();
+    const f = u.fuelUnit === 'mpg_uk' ? 'MPG UK' : u.fuelUnit === 'mpg_us' ? 'MPG US' : 'l/100';
+    return `${f} · ${distUnitLabel(u.distUnit)}`;
+  }
+
+  function convertFuelEconNum(l100, decimals, fuelUnit) {
+    const val = convertFuelEcon(l100, fuelUnit);
+    if (val === null) return l100 === 0 ? 'EV' : '–';
+    const d = decimals !== undefined ? decimals : (fuelUnit === 'l100' ? 2 : 1);
+    return val.toFixed(d);
+  }
+
+  function formatRangeBucketLabel(label, distUnit) {
+    if (distUnit !== 'mi' || !label) return label;
+    if (/km\/h/i.test(label)) {
+      return String(label).replace(/\d+(?:\.\d+)?/g, n => String(Math.round(Number(n) * KM_TO_MI))).replace(/km\/h/gi, 'mph');
+    }
+    if (/km/i.test(label)) {
+      return String(label).replace(/\d+(?:\.\d+)?/g, n => {
+        const mi = Number(n) * KM_TO_MI;
+        return mi < 10 ? mi.toFixed(1) : String(Math.round(mi));
+      }).replace(/km/gi, 'mi');
+    }
+    return label;
+  }
+
   NS.utils = {
     parseNum,
     countDecimals,
@@ -329,6 +533,31 @@
     sanitizeAddressForGoogleMaps,
     googleMapsDirUrl,
     pluralTrips,
-    escapeHtml
+    escapeHtml,
+    KM_TO_MI,
+    L_TO_GAL_UK,
+    L_TO_GAL_US,
+    L100_TO_MPG_UK,
+    L100_TO_MPG_US,
+    getUnits,
+    setUnits,
+    convertDist,
+    convertSpeed,
+    convertVolume,
+    convertFuelEcon,
+    convertEnergyEcon,
+    convertFuelEconNum,
+    fuelUnitLabel,
+    fuelUnitShort,
+    distUnitLabel,
+    speedUnitLabel,
+    volUnitLabel,
+    volUnitShort,
+    energyEconUnitLabel,
+    currencySymbol,
+    formatCurrency,
+    estimateFuelCost,
+    unitSummaryLabel,
+    formatRangeBucketLabel
   };
 })(typeof window !== 'undefined' ? window : globalThis);

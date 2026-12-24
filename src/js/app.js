@@ -301,6 +301,7 @@
     applyI18nToDOM();
     syncPrivacyMaskUI();
     syncHintsUI();
+    syncUnitUI();
     bindGlobalEvents();
 
     // Restore files from IndexedDB
@@ -522,6 +523,11 @@
       if (wrap && !wrap.contains(e.target)) {
         document.getElementById('expMenu')?.classList.remove('open');
       }
+      const uWrap = document.getElementById('unitWrap');
+      if (uWrap && !uWrap.contains(e.target)) {
+        document.getElementById('unitMenu')?.classList.remove('open');
+        document.getElementById('unitBtn')?.setAttribute('aria-expanded', 'false');
+      }
       const sWrap = document.getElementById('searchWrap');
       if (sWrap && !sWrap.contains(e.target)) {
         closeSearchSuggest();
@@ -539,6 +545,8 @@
         closeYearCardModal();
         closeMobileMenu();
         document.getElementById('expMenu')?.classList.remove('open');
+        document.getElementById('unitMenu')?.classList.remove('open');
+        document.getElementById('unitBtn')?.setAttribute('aria-expanded', 'false');
       }
     });
   }
@@ -818,7 +826,7 @@
     updateStitchUI();
     updateFilterUI();
 
-    const opts = { addressMode: appState.addressMode };
+    const opts = { addressMode: appState.addressMode, units: NS.utils.getUnits() };
     NS.views.overview.renderOverview(appState.filteredTrips, appState.activeStats, opts);
     NS.views.trips.renderTripsTable(appState.filteredTrips, opts);
     NS.views.analytics.renderAnalytics(appState.filteredTrips, appState.activeStats, opts);
@@ -829,7 +837,11 @@
     const s = appState.activeStats;
     const tsub = document.getElementById('tsub');
     if (tsub && s) {
-      tsub.textContent = `${s.count} ${NS.utils.pluralTrips(s.count, NS.i18n.getLang())} · ${s.totalDist.toFixed(0)} km · ${s.weightedFuel.toFixed(2)} l/100`;
+      const u = NS.utils.getUnits();
+      const dLbl = NS.utils.distUnitLabel(u.distUnit);
+      const fShort = NS.utils.fuelUnitShort(u.fuelUnit);
+      const fDec = u.fuelUnit === 'l100' ? 2 : 1;
+      tsub.textContent = `${s.count} ${NS.utils.pluralTrips(s.count, NS.i18n.getLang())} · ${NS.utils.convertDist(s.totalDist, u.distUnit).toFixed(0)} ${dLbl} · ${NS.utils.convertFuelEconNum(s.weightedFuel, fDec, u.fuelUnit)} ${fShort}`;
     }
     const bt = document.getElementById('badge-trips');
     const bf = document.getElementById('badge-files');
@@ -1500,6 +1512,7 @@
     document.documentElement.lang = lang;
     document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
     applyI18nToDOM();
+    syncUnitUI();
     if (appState.files.length) {
       buildAdvancedFilterCheckboxes(appState.stitchedTrips);
       applyFiltersAndRender();
@@ -1712,7 +1725,80 @@
     document.body?.classList.remove('modal-open');
   }
 
+  function syncUnitUI() {
+    if (!NS.utils || !NS.utils.getUnits) return;
+    const u = NS.utils.getUnits();
+    const isEn = NS.i18n.getLang() === 'en';
+    const btnTxt = document.getElementById('unitBtnTxt');
+    if (btnTxt) btnTxt.textContent = NS.utils.unitSummaryLabel(u);
+    document.querySelectorAll('[data-fuel-unit]').forEach(b => {
+      b.classList.toggle('on', b.dataset.fuelUnit === u.fuelUnit);
+    });
+    document.querySelectorAll('[data-dist-unit]').forEach(b => {
+      b.classList.toggle('on', b.dataset.distUnit === u.distUnit);
+    });
+    document.querySelectorAll('[data-currency]').forEach(b => {
+      b.classList.toggle('on', b.dataset.currency === u.currency);
+    });
+    const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setTxt('i-unit-fuel-lbl', isEn ? 'Fuel economy' : 'Spalanie');
+    setTxt('i-unit-dist-lbl', isEn ? 'Distance' : 'Dystans');
+    setTxt('i-unit-cur-lbl', isEn ? 'Currency' : 'Waluta');
+    setTxt('i-mob-units-lbl', isEn ? 'Units & currency' : 'Jednostki i waluta');
+    const volUnit = NS.utils.volUnitShort(u.fuelUnit);
+    const curSym = NS.utils.currencySymbol(u.currency);
+    setTxt('i-unit-price-lbl', isEn ? `Fuel price (opt. ${curSym}/${volUnit})` : `Cena paliwa (opc. ${curSym}/${volUnit})`);
+    const priceInp = document.getElementById('unit-price-input');
+    if (priceInp) {
+      const savedPrice = u.fuelPrices && u.fuelPrices[u.currency];
+      priceInp.value = savedPrice ? String(savedPrice) : '';
+      priceInp.placeholder = u.currency === 'PLN' ? 'np. 6.00' : (u.currency === 'GBP' ? 'e.g. 1.45' : (u.currency === 'USD' ? 'e.g. 3.50' : 'e.g. 1.65'));
+    }
+  }
+
+  function toggleUnitMenu() {
+    const menu = document.getElementById('unitMenu');
+    const btn = document.getElementById('unitBtn');
+    if (!menu) return;
+    document.getElementById('expMenu')?.classList.remove('open');
+    const isOpen = menu.classList.toggle('open');
+    if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen) syncUnitUI();
+  }
+
+  function setUnitOption(key, val) {
+    if (!NS.utils || !NS.utils.setUnits) return;
+    const patch = {};
+    patch[key] = val;
+    if (key === 'fuelUnit') {
+      patch.distUnit = val === 'l100' ? 'km' : 'mi';
+    }
+    NS.utils.setUnits(patch);
+    syncUnitUI();
+    if (appState.files.length) {
+      applyFiltersAndRender();
+      if (document.getElementById('year-card-modal')?.classList.contains('open')) {
+        renderYearCardModal();
+      }
+    }
+  }
+
+  function onFuelPriceInput(rawVal) {
+    if (!NS.utils || !NS.utils.setUnits || !NS.utils.getUnits) return;
+    const u = NS.utils.getUnits();
+    const num = Number(String(rawVal || '').replace(',', '.'));
+    const nextPrices = {};
+    nextPrices[u.currency] = Number.isFinite(num) && num > 0 ? num : null;
+    NS.utils.setUnits({ fuelPrices: nextPrices });
+    if (appState.files.length) {
+      const opts = { addressMode: appState.addressMode, units: NS.utils.getUnits() };
+      NS.views.overview.renderOverview(appState.filteredTrips, appState.activeStats, opts);
+    }
+  }
+
   function toggleExpMenu() {
+    document.getElementById('unitMenu')?.classList.remove('open');
+    document.getElementById('unitBtn')?.setAttribute('aria-expanded', 'false');
     document.getElementById('expMenu')?.classList.toggle('open');
   }
 
@@ -1755,7 +1841,8 @@
         lang,
         theme: appState.theme,
         addressMode: appState.addressMode,
-        stitchLabel: stLbl
+        stitchLabel: stLbl,
+        units: NS.utils.getUnits()
       });
 
       const a = document.createElement('a');
@@ -1776,7 +1863,7 @@
   function exportMergedCSV() {
     document.getElementById('expMenu')?.classList.remove('open');
     const lang = NS.i18n.getLang();
-    const { csv, count } = NS.exp.buildTripsExcelCSV(appState.filteredTrips, lang, { addressMode: appState.addressMode });
+    const { csv, count } = NS.exp.buildTripsExcelCSV(appState.filteredTrips, lang, { addressMode: appState.addressMode, units: NS.utils.getUnits() });
     if (!count) {
       NS.ui.showToast('⚠️', lang === 'pl' ? 'Brak przejazdów do eksportu' : 'No trips to export');
       return;
@@ -1789,7 +1876,7 @@
   function exportMonthlyCSV() {
     document.getElementById('expMenu')?.classList.remove('open');
     const lang = NS.i18n.getLang();
-    const { csv, count } = NS.exp.buildMonthlyExcelCSV(appState.activeStats, lang);
+    const { csv, count } = NS.exp.buildMonthlyExcelCSV(appState.activeStats, lang, { units: NS.utils.getUnits() });
     if (!count) {
       NS.ui.showToast('⚠️', lang === 'pl' ? 'Brak miesięcy do eksportu' : 'No months to export');
       return;
@@ -1820,7 +1907,7 @@
   function copySummaryText() {
     document.getElementById('expMenu')?.classList.remove('open');
     const lang = NS.i18n.getLang();
-    const text = NS.exp.buildClipboardSummary(appState.activeStats, lang);
+    const text = NS.exp.buildClipboardSummary(appState.activeStats, lang, { units: NS.utils.getUnits() });
     if (!text) return;
 
     const onCopied = () => NS.ui.showToast('📋', lang === 'pl' ? 'Skopiowano podsumowanie!' : 'Summary copied!');
@@ -1938,7 +2025,7 @@
 
     NS.yearCard.yearCardMaybeDebugLog(data);
     const canvas = document.getElementById('year-card-canvas');
-    await NS.yearCard.yearCardDrawCanvas(canvas, data, appState.theme);
+    await NS.yearCard.yearCardDrawCanvas(canvas, data, appState.theme, 'telemetry', { units: NS.utils.getUnits() });
   }
 
   async function downloadYearCardPNG() {
@@ -2031,6 +2118,9 @@
     downloadYearCardPNG,
     shareYearCardPNG,
     copyYearCardPNG,
+    toggleUnitMenu,
+    setUnitOption,
+    onFuelPriceInput,
     toggleExpMenu,
     exportPNG,
     exportPrintPDF,

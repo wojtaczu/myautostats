@@ -123,8 +123,15 @@
       return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:var(--brd-strong)" stroke-width="1.2"/>`;
     }).join('');
 
+    const u = NS.utils.getUnits();
+    const dLbl = NS.utils.distUnitLabel(u.distUnit);
+    const sLbl = NS.utils.speedUnitLabel(u.distUnit);
+    const fLbl = NS.utils.fuelUnitLabel(u.fuelUnit).toUpperCase();
+    const fDec = u.fuelUnit === 'l100' ? 2 : 1;
     const col = !hasFuel ? 'var(--mu)' : fuelVal < 5.5 ? 'var(--grn)' : fuelVal <= 8.0 ? 'var(--ylw)' : 'var(--red)';
-    const spd = card.avgSpd > 0 ? Math.round(card.avgSpd) : '—';
+    const spd = card.avgSpd > 0 ? Math.round(NS.utils.convertSpeed(card.avgSpd, u.distUnit)) : '—';
+    const avgDistDisp = NS.utils.convertDist(card.avgDist, u.distUnit);
+    const fuelDisp = hasFuel ? NS.utils.convertFuelEconNum(fuelVal, fDec, u.fuelUnit) : '—';
     const distLbl = lang === 'pl' ? 'ŚR. TRASA' : 'AVG DIST';
     const spdLbl = lang === 'pl' ? 'ŚR. PRĘDK.' : 'AVG SPEED';
     const tripsLbl = `${card.count} ${NS.utils.pluralTrips(card.count, lang)}`;
@@ -134,13 +141,13 @@
       <path d="${trackPath}" fill="none" style="stroke:var(--brd-strong)" stroke-width="6.5" stroke-linecap="butt"/>
       ${fillPath ? `<path d="${fillPath}" fill="none" style="stroke:${col}" stroke-width="6.5" stroke-linecap="butt"/>` : ''}
       ${hasFuel ? `<circle cx="${nPt.x.toFixed(1)}" cy="${nPt.y.toFixed(1)}" r="4.5" style="fill:${col};stroke:var(--card)" stroke-width="1.8"/>` : ''}
-      <text x="${cx}" y="${cy - 4}" font-family="var(--font-serif)" font-size="25" font-weight="600" style="fill:${col}" text-anchor="middle">${hasFuel ? fuelVal.toFixed(2) : '—'}</text>
-      <text x="${cx}" y="${cy + 13}" font-family="var(--font-mono)" font-size="9" style="fill:var(--mu)" text-anchor="middle" letter-spacing="1.2">L/100KM</text>
+      <text x="${cx}" y="${cy - 4}" font-family="var(--font-serif)" font-size="25" font-weight="600" style="fill:${col}" text-anchor="middle">${fuelDisp}</text>
+      <text x="${cx}" y="${cy + 13}" font-family="var(--font-mono)" font-size="9" style="fill:var(--mu)" text-anchor="middle" letter-spacing="1.2">${fLbl}</text>
       <text x="${cx}" y="${cy + 27}" font-family="var(--font-mono)" font-size="8.5" style="fill:var(--mu)" text-anchor="middle" opacity="0.82">${tripsLbl}</text>
       <text x="14" y="18" font-family="var(--font-mono)" font-size="7.5" style="fill:var(--mu)" letter-spacing="0.8">${distLbl}</text>
-      <text x="14" y="36" font-family="var(--font-serif)" font-size="16" font-weight="600" style="fill:var(--tx)">${card.avgDist.toFixed(1)} <tspan font-family="var(--font-mono)" font-size="8.5" font-weight="400" style="fill:var(--mu)">km</tspan></text>
+      <text x="14" y="36" font-family="var(--font-serif)" font-size="16" font-weight="600" style="fill:var(--tx)">${avgDistDisp.toFixed(1)} <tspan font-family="var(--font-mono)" font-size="8.5" font-weight="400" style="fill:var(--mu)">${dLbl}</tspan></text>
       <text x="${W - 14}" y="18" font-family="var(--font-mono)" font-size="7.5" style="fill:var(--mu)" text-anchor="end" letter-spacing="0.8">${spdLbl}</text>
-      <text x="${W - 14}" y="36" font-family="var(--font-serif)" font-size="16" font-weight="600" style="fill:var(--tx)" text-anchor="end">${spd} <tspan font-family="var(--font-mono)" font-size="8.5" font-weight="400" style="fill:var(--mu)">km/h</tspan></text>
+      <text x="${W - 14}" y="36" font-family="var(--font-serif)" font-size="16" font-weight="600" style="fill:var(--tx)" text-anchor="end">${spd} <tspan font-family="var(--font-mono)" font-size="8.5" font-weight="400" style="fill:var(--mu)">${sLbl}</tspan></text>
     </svg>`;
   }
 
@@ -265,9 +272,12 @@
         state.selectedRoute.toLabel === c.toLabel
       );
       const avgTimeStr = c.dms > 0 ? NS.utils.formatDuration(c.dms / c.count) : '–';
+      const u = NS.utils.getUnits();
+      const dLbl = NS.utils.distUnitLabel(u.distUnit);
+      const totD = NS.utils.convertDist(c.dist, u.distUnit);
       const footSummary = lang === 'pl'
-        ? `śr. ${avgTimeStr} · łącznie ${c.dist.toFixed(1)} km`
-        : `avg ${avgTimeStr} · ${c.dist.toFixed(1)} km total`;
+        ? `śr. ${avgTimeStr} · łącznie ${totD.toFixed(1)} ${dLbl}`
+        : `avg ${avgTimeStr} · ${totD.toFixed(1)} ${dLbl} total`;
       return `<div class="mcard${isSelected ? ' active' : ''}" title="${escapeHtml(filterTitle)}" data-onclick="Roadlytics.views.trips.selectRouteCard(${idx})">
         <div class="mthumb">${makeRouteCardSvg(c, lang)}</div>
         <div class="mcbody">
@@ -312,6 +322,13 @@
     const { formatFuelCell } = NS.ui;
 
     const lang = getLang();
+    const u = NS.utils.getUnits();
+    const dLbl = NS.utils.distUnitLabel(u.distUnit);
+    const fLbl = NS.utils.fuelUnitLabel(u.fuelUnit);
+    const fShort = NS.utils.fuelUnitShort(u.fuelUnit);
+    const vLbl = NS.utils.volUnitShort(u.fuelUnit);
+    const sLbl = NS.utils.speedUnitLabel(u.distUnit);
+    const fDec = u.fuelUnit === 'l100' ? 2 : 1;
     const addrMode = state.lastOptions.addressMode || 'exact';
 
     renderRouteCards(state.lastTrips, addrMode);
@@ -353,16 +370,17 @@
           </button>`
         : '';
 
+      const kwhEconVal = sumHasEv ? NS.utils.convertEnergyEcon(wKwh, u.distUnit) : null;
       const evSummary = sumHasEv
-        ? ` · <strong style="color:var(--blu)">${wKwh.toFixed(2)}</strong> kWh/100km (${sumKwh.toFixed(1)} kWh)`
+        ? ` · <strong style="color:var(--blu)">${kwhEconVal !== null ? kwhEconVal.toFixed(2) : '–'}</strong> ${NS.utils.energyEconUnitLabel(u.distUnit)} (${sumKwh.toFixed(1)} kWh)`
         : '';
 
       toolbarEl.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           <span style="font-family:var(--font-mono);font-size:11px;color:var(--tx)">
             <strong>${working.length}</strong> ${escapeHtml(NS.utils.pluralTrips(working.length, lang))} ·
-            <strong>${sumDist.toFixed(1)}</strong> km ·
-            <strong>${wFuel.toFixed(2)}</strong> l/100km (${sumLiters.toFixed(1)} L)${evSummary}
+            <strong>${NS.utils.convertDist(sumDist, u.distUnit).toFixed(1)}</strong> ${dLbl} ·
+            <strong>${NS.utils.convertFuelEconNum(wFuel, fDec, u.fuelUnit)}</strong> ${fLbl} (${NS.utils.convertVolume(sumLiters, u.fuelUnit).toFixed(1)} ${vLbl})${evSummary}
           </span>
           ${routePill}
           ${stitchedCount > 0 ? `
@@ -386,11 +404,11 @@
       { key: 'fromMs', label: t('tblDate'), align: 'left' },
       { key: null, label: t('tblFrom'), align: 'left' },
       { key: null, label: t('tblTo'), align: 'left' },
-      { key: 'dist', label: t('tblDist'), align: 'right' },
-      { key: 'fuel', label: t('tblFuel'), align: 'right' },
-      { key: 'liters', label: t('tblLiters'), align: 'right' },
+      { key: 'dist', label: dLbl, align: 'right' },
+      { key: 'fuel', label: fShort, align: 'right' },
+      { key: 'liters', label: vLbl, align: 'right' },
       { key: 'dms', label: t('tblTime'), align: 'right' },
-      { key: 'avgSpd', label: t('tblSpeed'), align: 'right' },
+      { key: 'avgSpd', label: sLbl, align: 'right' },
       { key: null, label: t('tblType'), align: 'center' },
       { key: null, label: '', align: 'right' }
     ];
@@ -439,11 +457,11 @@
         </td>
         <td><div class="raddr" title="${escapeHtml(fromTip)}">${escapeHtml(fromLbl)}</div></td>
         <td><div class="raddr" title="${escapeHtml(toTip)}">${escapeHtml(toLbl)}</div></td>
-        <td style="text-align:right;font-family:var(--font-mono);font-weight:600">${tr.dist.toFixed(2)} km</td>
-        <td style="text-align:right;font-family:var(--font-mono)">${formatFuelCell(tr)}${tr.hasKwh && Number.isFinite(tr.kwhPer100) ? `<div style="font-size:10px;color:var(--blu)">${tr.kwhPer100.toFixed(1)} kWh/100</div>` : ''}</td>
-        <td style="text-align:right;font-family:var(--font-mono);color:var(--mu)">${tr.hasFuel ? tr.fuelLiters.toFixed(2) + ' L' : '–'}${tr.hasKwh ? `<div style="font-size:10px;color:var(--blu)">${tr.kwh.toFixed(2)} kWh</div>` : ''}</td>
+        <td style="text-align:right;font-family:var(--font-mono);font-weight:600">${NS.utils.convertDist(tr.dist, u.distUnit).toFixed(2)} ${dLbl}</td>
+        <td style="text-align:right;font-family:var(--font-mono)">${formatFuelCell(tr, u)}${tr.hasKwh && Number.isFinite(tr.kwhPer100) ? `<div style="font-size:10px;color:var(--blu)">${NS.utils.convertEnergyEcon(tr.kwhPer100, u.distUnit).toFixed(1)} kWh/100${u.distUnit === 'mi' ? 'mi' : ''}</div>` : ''}</td>
+        <td style="text-align:right;font-family:var(--font-mono);color:var(--mu)">${tr.hasFuel ? NS.utils.convertVolume(tr.fuelLiters, u.fuelUnit).toFixed(2) + ' ' + vLbl : '–'}${tr.hasKwh ? `<div style="font-size:10px;color:var(--blu)">${tr.kwh.toFixed(2)} kWh</div>` : ''}</td>
         <td style="text-align:right;font-family:var(--font-mono);color:var(--mu)">${formatDuration(tr.dms)}${stopInfo}</td>
-        <td style="text-align:right;font-family:var(--font-mono);color:var(--mu)">${tr.avgSpd > 0 ? tr.avgSpd.toFixed(0) : '–'}</td>
+        <td style="text-align:right;font-family:var(--font-mono);color:var(--mu)">${tr.avgSpd > 0 ? NS.utils.convertSpeed(tr.avgSpd, u.distUnit).toFixed(0) : '–'}</td>
         <td style="text-align:center">${segCell}</td>
         <td style="text-align:right"><a href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" class="mbtn">${escapeHtml(t('mapLink'))}</a></td>
       </tr>`);
@@ -459,11 +477,11 @@
             <td style="font-family:var(--font-mono)">↳ #${sIdx + 1} · ${formatTime(seg.fromTime)}–${formatTime(seg.toTime)}</td>
             <td><div class="raddr" title="${escapeHtml(sFromTip)}">${escapeHtml(sFrom)}</div></td>
             <td><div class="raddr" title="${escapeHtml(sToTip)}">${escapeHtml(sTo)}</div></td>
-            <td style="text-align:right;font-family:var(--font-mono)">${seg.dist.toFixed(2)} km</td>
-            <td style="text-align:right;font-family:var(--font-mono)">${formatFuelCell(seg)}</td>
-            <td style="text-align:right;font-family:var(--font-mono)">${seg.hasFuel ? seg.fuelLiters.toFixed(2) + ' L' : '–'}</td>
+            <td style="text-align:right;font-family:var(--font-mono)">${NS.utils.convertDist(seg.dist, u.distUnit).toFixed(2)} ${dLbl}</td>
+            <td style="text-align:right;font-family:var(--font-mono)">${formatFuelCell(seg, u)}</td>
+            <td style="text-align:right;font-family:var(--font-mono)">${seg.hasFuel ? NS.utils.convertVolume(seg.fuelLiters, u.fuelUnit).toFixed(2) + ' ' + vLbl : '–'}</td>
             <td style="text-align:right;font-family:var(--font-mono)">${formatDuration(seg.dms)}</td>
-            <td style="text-align:right;font-family:var(--font-mono)">${seg.avgSpd > 0 ? seg.avgSpd.toFixed(0) : '–'}</td>
+            <td style="text-align:right;font-family:var(--font-mono)">${seg.avgSpd > 0 ? NS.utils.convertSpeed(seg.avgSpd, u.distUnit).toFixed(0) : '–'}</td>
             <td style="text-align:center;font-size:10px">${escapeHtml(maskFileName(seg.sourceFile || '', isMasked))}</td>
             <td></td>
           </tr>`);

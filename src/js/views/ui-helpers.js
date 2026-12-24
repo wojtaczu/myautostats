@@ -29,11 +29,15 @@
     return 'var(--red)';
   }
 
-  function formatFuelCell(trip) {
+  function formatFuelCell(trip, units) {
     if (!trip.hasFuel) return '<span style="color:var(--mu)">–</span>';
     if (trip.fuel === 0) return '<span style="color:var(--mu)">0.00</span>';
+    const u = units || (NS.utils && NS.utils.getUnits ? NS.utils.getUnits() : { fuelUnit: 'l100' });
     const col = fuelColor(trip.fuel);
-    return `<span style="color:${col};font-weight:600">${trip.fuel.toFixed(2)}</span>`;
+    const val = NS.utils && NS.utils.convertFuelEconNum
+      ? NS.utils.convertFuelEconNum(trip.fuel, u.fuelUnit === 'l100' ? 2 : 1, u.fuelUnit)
+      : trip.fuel.toFixed(2);
+    return `<span style="color:${col};font-weight:600">${val}</span>`;
   }
 
   function renderBarList(el, rows, color, maxOverride) {

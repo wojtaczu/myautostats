@@ -1263,6 +1263,12 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
             # Translate static HTML inside #loading, #app, and modals so /en/index.html has zero Polish leaks
             ('id="i-loading" style="font-size:13px;color:var(--mu)">Przetwarzam dane…<', 'id="i-loading" style="font-size:13px;color:var(--mu)">Processing data…<'),
             ('id="i-global-drop-title">Upuść pliki CSV (MyToyota / Lexus / Volvo)<', 'id="i-global-drop-title">Drop CSV files (MyToyota / Lexus / Volvo)<'),
+            ('id="i-unit-fuel-lbl">Spalanie<', 'id="i-unit-fuel-lbl">Fuel economy<'),
+            ('id="i-unit-dist-lbl">Dystans<', 'id="i-unit-dist-lbl">Distance<'),
+            ('id="i-unit-cur-lbl">Waluta<', 'id="i-unit-cur-lbl">Currency<'),
+            ('id="i-unit-price-lbl">Cena paliwa (opc. / L)<', 'id="i-unit-price-lbl">Fuel price (opt. / L)<'),
+            ('id="i-mob-units-lbl">Jednostki i waluta<', 'id="i-mob-units-lbl">Units &amp; currency<'),
+            ('placeholder="np. 6.00"', 'placeholder="e.g. 1.65"'),
             ('id="i-global-drop-sub">Dane zostaną połączone lokalnie i od razu otworzą podsumowanie<', 'id="i-global-drop-sub">Data merges locally and jumps straight to your dashboard<'),
             ('title="Wróć do wgrywania CSV" aria-label="Wróć do wgrywania CSV"', 'title="Back to CSV upload" aria-label="Back to CSV upload"'),
             ('id="i-tab-ov">Przegląd<', 'id="i-tab-ov">Overview<'),
@@ -2229,6 +2235,14 @@ def build_wrapped_pages(cfg: dict) -> list[tuple[str, str, str]]:
             <button type="button" class="wrapped-pill" data-wrapped-theme="dark">{esc(w["style_dark"])}</button>
             <button type="button" class="wrapped-pill" data-wrapped-theme="porsche">{esc(w["style_porsche"])}</button>
             <button type="button" class="wrapped-pill" data-wrapped-theme="light">{esc(w["style_light"])}</button>
+          </div>
+          <div class="wrapped-ctrl-group">
+            <span class="wrapped-ctrl-lbl">{esc(w["lbl_units"])}:</span>
+            <button type="button" class="wrapped-pill on" data-wrapped-fuel-unit="l100">l/100</button>
+            <button type="button" class="wrapped-pill" data-wrapped-fuel-unit="mpg_uk">MPG UK</button>
+            <button type="button" class="wrapped-pill" data-wrapped-fuel-unit="mpg_us">MPG US</button>
+            <button type="button" class="wrapped-pill on" data-wrapped-dist-unit="km">km</button>
+            <button type="button" class="wrapped-pill" data-wrapped-dist-unit="mi">mi</button>
           </div>
         </div>
 

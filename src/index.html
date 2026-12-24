@@ -314,6 +314,43 @@
         <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       </button>
 
+      <div class="unit-wrap desktop-only" id="unitWrap">
+        <button type="button" class="tbtn unit-btn" id="unitBtn" data-onclick="Roadlytics.app.toggleUnitMenu()" aria-haspopup="true" aria-expanded="false" title="Units &amp; currency">
+          <span id="unitBtnTxt">l/100 · km</span>
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="unit-menu" id="unitMenu" role="dialog" aria-label="Units and currency">
+          <div class="unit-row">
+            <div class="unit-lbl" id="i-unit-fuel-lbl">Spalanie</div>
+            <div class="unit-pills">
+              <button type="button" class="unit-pill on" data-fuel-unit="l100" data-onclick="Roadlytics.app.setUnitOption('fuelUnit','l100')">l/100</button>
+              <button type="button" class="unit-pill" data-fuel-unit="mpg_uk" data-onclick="Roadlytics.app.setUnitOption('fuelUnit','mpg_uk')">MPG UK</button>
+              <button type="button" class="unit-pill" data-fuel-unit="mpg_us" data-onclick="Roadlytics.app.setUnitOption('fuelUnit','mpg_us')">MPG US</button>
+            </div>
+          </div>
+          <div class="unit-row">
+            <div class="unit-lbl" id="i-unit-dist-lbl">Dystans</div>
+            <div class="unit-pills">
+              <button type="button" class="unit-pill on" data-dist-unit="km" data-onclick="Roadlytics.app.setUnitOption('distUnit','km')">km</button>
+              <button type="button" class="unit-pill" data-dist-unit="mi" data-onclick="Roadlytics.app.setUnitOption('distUnit','mi')">mi</button>
+            </div>
+          </div>
+          <div class="unit-row">
+            <div class="unit-lbl" id="i-unit-cur-lbl">Waluta</div>
+            <div class="unit-pills">
+              <button type="button" class="unit-pill on" data-currency="PLN" data-onclick="Roadlytics.app.setUnitOption('currency','PLN')">PLN</button>
+              <button type="button" class="unit-pill" data-currency="EUR" data-onclick="Roadlytics.app.setUnitOption('currency','EUR')">EUR</button>
+              <button type="button" class="unit-pill" data-currency="GBP" data-onclick="Roadlytics.app.setUnitOption('currency','GBP')">GBP</button>
+              <button type="button" class="unit-pill" data-currency="USD" data-onclick="Roadlytics.app.setUnitOption('currency','USD')">USD</button>
+            </div>
+          </div>
+          <div class="unit-row">
+            <label class="unit-lbl" for="unit-price-input" id="i-unit-price-lbl">Cena paliwa (opc. / L)</label>
+            <input type="number" step="0.01" min="0" inputmode="decimal" class="unit-price-inp" id="unit-price-input" placeholder="np. 6.00" data-oninput="Roadlytics.app.onFuelPriceInput(this.value)">
+          </div>
+        </div>
+      </div>
+
       <div class="lang-switch desktop-only">
         <button type="button" class="lang-btn on" data-lang="pl" data-onclick="Roadlytics.app.switchLang('pl')">PL</button>
         <button type="button" class="lang-btn" data-lang="en" data-onclick="Roadlytics.app.switchLang('en')">EN</button>
@@ -364,6 +401,22 @@
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
             <span id="i-mob-copy">Kopiuj tekst</span>
           </button>
+        </div>
+      </div>
+      <div class="mob-menu-section mob-units-section">
+        <div class="mob-menu-lbl" id="i-mob-units-lbl">Jednostki i waluta</div>
+        <div class="unit-pills mob-unit-pills">
+          <button type="button" class="unit-pill on" data-fuel-unit="l100" data-onclick="Roadlytics.app.setUnitOption('fuelUnit','l100')">l/100</button>
+          <button type="button" class="unit-pill" data-fuel-unit="mpg_uk" data-onclick="Roadlytics.app.setUnitOption('fuelUnit','mpg_uk')">MPG UK</button>
+          <button type="button" class="unit-pill" data-fuel-unit="mpg_us" data-onclick="Roadlytics.app.setUnitOption('fuelUnit','mpg_us')">MPG US</button>
+          <button type="button" class="unit-pill on" data-dist-unit="km" data-onclick="Roadlytics.app.setUnitOption('distUnit','km')">km</button>
+          <button type="button" class="unit-pill" data-dist-unit="mi" data-onclick="Roadlytics.app.setUnitOption('distUnit','mi')">mi</button>
+        </div>
+        <div class="unit-pills mob-unit-pills" style="margin-top:6px">
+          <button type="button" class="unit-pill on" data-currency="PLN" data-onclick="Roadlytics.app.setUnitOption('currency','PLN')">PLN</button>
+          <button type="button" class="unit-pill" data-currency="EUR" data-onclick="Roadlytics.app.setUnitOption('currency','EUR')">EUR</button>
+          <button type="button" class="unit-pill" data-currency="GBP" data-onclick="Roadlytics.app.setUnitOption('currency','GBP')">GBP</button>
+          <button type="button" class="unit-pill" data-currency="USD" data-onclick="Roadlytics.app.setUnitOption('currency','USD')">USD</button>
         </div>
       </div>
       <div class="mob-menu-row">

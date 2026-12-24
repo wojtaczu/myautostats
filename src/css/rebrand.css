@@ -4475,3 +4475,98 @@ html[data-theme="dark"] .support-callout {
     height: 28px !important;
   }
 }
+
+/* ── Units & Currency Popover (F1.3) ── */
+.unit-wrap {
+  position: relative;
+}
+.unit-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  gap: 4px;
+}
+.unit-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 268px;
+  background: var(--card-solid, var(--card));
+  border: 1px solid var(--brd-strong, var(--brd));
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 12px 32px rgba(28, 25, 23, 0.14);
+  z-index: 220;
+}
+.unit-menu.open {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.unit-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.unit-lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mu);
+}
+.unit-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.unit-pill {
+  flex: 1 1 auto;
+  padding: 5px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--brd);
+  border-radius: 6px;
+  background: var(--card2, transparent);
+  color: var(--tx2, var(--tx));
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.unit-pill:hover {
+  border-color: var(--tx);
+  color: var(--tx);
+}
+.unit-pill.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink, #fff);
+}
+.unit-price-inp {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 9px;
+  border: 1px solid var(--brd);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--tx);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.unit-price-inp:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.mob-units-section {
+  padding-top: 8px;
+  border-top: 1px dashed var(--brd);
+}
+.mob-unit-pills .unit-pill {
+  flex: 1 1 0;
+  text-align: center;
+  padding: 6px 6px;
+}
+

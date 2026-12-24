@@ -110,6 +110,10 @@
 
     const { formatDateTime, placeLabel, escapeHtml } = NS.utils;
     const lang = NS.i18n.getLang();
+    const u = NS.utils.getUnits();
+    const dLbl = NS.utils.distUnitLabel(u.distUnit);
+    const fShort = NS.utils.fuelUnitShort(u.fuelUnit);
+    const fDec = u.fuelUnit === 'l100' ? 2 : 1;
     const isMasked = lastAddrMode === 'masked';
 
     const makeTripPreviewRows = (list, limit) => {
@@ -118,8 +122,8 @@
         <td style="font-family:var(--font-mono);font-size:11px;white-space:nowrap">${formatDateTime(t.fromTime, lang)}</td>
         <td><div class="raddr">${escapeHtml(placeLabel(t, 'from', lastAddrMode))}</div></td>
         <td><div class="raddr">${escapeHtml(placeLabel(t, 'to', lastAddrMode))}</div></td>
-        <td style="text-align:right;font-family:var(--font-mono)">${t.dist.toFixed(2)} km</td>
-        <td style="text-align:right;font-family:var(--font-mono)">${t.hasFuel ? t.fuel.toFixed(2) : '–'}</td>
+        <td style="text-align:right;font-family:var(--font-mono)">${NS.utils.convertDist(t.dist, u.distUnit).toFixed(2)} ${dLbl}</td>
+        <td style="text-align:right;font-family:var(--font-mono)">${t.hasFuel ? NS.utils.convertFuelEconNum(t.fuel, fDec, u.fuelUnit) : '–'}</td>
       </tr>`).join('');
     };
 
@@ -131,8 +135,8 @@
           <div>${escapeHtml(placeLabel(p.a, 'from', lastAddrMode))} → ${escapeHtml(placeLabel(p.a, 'to', lastAddrMode))}</div>
           ${!p.addrSame ? `<div style="color:var(--ylw);font-size:10px">vs: ${escapeHtml(placeLabel(p.b, 'from', lastAddrMode))} → ${escapeHtml(placeLabel(p.b, 'to', lastAddrMode))}</div>` : ''}
         </td>
-        <td style="text-align:right;font-family:var(--font-mono)">${p.a.dist.toFixed(2)} km / ${p.a.hasFuel ? p.a.fuel.toFixed(2) : '–'}</td>
-        <td style="text-align:right;font-family:var(--font-mono)">${p.b.dist.toFixed(2)} km / ${p.b.hasFuel ? p.b.fuel.toFixed(2) : '–'}</td>
+        <td style="text-align:right;font-family:var(--font-mono)">${NS.utils.convertDist(p.a.dist, u.distUnit).toFixed(2)} ${dLbl} / ${p.a.hasFuel ? NS.utils.convertFuelEconNum(p.a.fuel, fDec, u.fuelUnit) : '–'}</td>
+        <td style="text-align:right;font-family:var(--font-mono)">${NS.utils.convertDist(p.b.dist, u.distUnit).toFixed(2)} ${dLbl} / ${p.b.hasFuel ? NS.utils.convertFuelEconNum(p.b.fuel, fDec, u.fuelUnit) : '–'}</td>
       </tr>`).join('');
     };
 
@@ -153,14 +157,14 @@
         <div class="card">
           <div class="ctitle"><span class="ctitle-left">${lang === 'pl' ? 'Unikalne tylko w A' : 'Only in A'} (${rep.onlyInA.length})</span></div>
           <div class="rtbl-wrap"><table class="rtbl">
-            <thead><tr><th>Data</th><th>Z</th><th>Do</th><th style="text-align:right">Km</th><th style="text-align:right">l/100</th></tr></thead>
+            <thead><tr><th>Data</th><th>Z</th><th>Do</th><th style="text-align:right">${dLbl}</th><th style="text-align:right">${fShort}</th></tr></thead>
             <tbody>${makeTripPreviewRows(rep.onlyInA, 15)}</tbody>
           </table></div>
         </div>
         <div class="card">
           <div class="ctitle"><span class="ctitle-left">${lang === 'pl' ? 'Unikalne tylko w B' : 'Only in B'} (${rep.onlyInB.length})</span></div>
           <div class="rtbl-wrap"><table class="rtbl">
-            <thead><tr><th>Data</th><th>Z</th><th>Do</th><th style="text-align:right">Km</th><th style="text-align:right">l/100</th></tr></thead>
+            <thead><tr><th>Data</th><th>Z</th><th>Do</th><th style="text-align:right">${dLbl}</th><th style="text-align:right">${fShort}</th></tr></thead>
             <tbody>${makeTripPreviewRows(rep.onlyInB, 15)}</tbody>
           </table></div>
         </div>
@@ -170,7 +174,7 @@
         <div class="card" style="margin-top:16px">
           <div class="ctitle"><span class="ctitle-left">${lang === 'pl' ? 'Przykłady wspólnych jazd z różnicą zaokrągleń / adresu' : 'Common trips with rounding or address differences'} (${diffsToShow.length})</span></div>
           <div class="rtbl-wrap"><table class="rtbl">
-            <thead><tr><th>Data</th><th>Trasa (A vs B)</th><th style="text-align:right">Plik A (km / l)</th><th style="text-align:right">Plik B (km / l)</th></tr></thead>
+            <thead><tr><th>Data</th><th>Trasa (A vs B)</th><th style="text-align:right">Plik A (${dLbl} / ${fShort})</th><th style="text-align:right">Plik B (${dLbl} / ${fShort})</th></tr></thead>
             <tbody>${makeDiffRows(diffsToShow, 20)}</tbody>
           </table></div>
         </div>` : ''}
