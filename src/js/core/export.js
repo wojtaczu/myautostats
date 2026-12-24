@@ -267,7 +267,7 @@
     ctx.fillStyle = p.mu;
     ctx.font = `500 12px ${mono}`;
     ctx.fillText(
-      isEn ? 'MYTOYOTA TELEMETRY · 100% LOCAL SUMMARY' : 'TELEMETRIA MYTOYOTA · RAPORT LOKALNY',
+      isEn ? 'MYAUTOSTATS TELEMETRY · 100% LOCAL SUMMARY' : 'TELEMETRIA MYAUTOSTATS · RAPORT LOKALNY',
       pad,
       108
     );

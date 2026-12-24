@@ -592,7 +592,7 @@ col.includes('przyjazd')
 function detectToyotaColumns(headerCells) {
 const h = headerCells.map(s => s.trim().toLowerCase());
 const fromIdx = h.findIndex(s => s === 'wyjazd' || s === 'from' || s === 'start' || s === 'departure' || s === 'start address');
-const toIdx = h.findIndex(s => s === 'cel' || s === 'to' || s === 'destination' || s === 'arrival' || s === 'end address');
+const toIdx = h.findIndex(s => s === 'cel' || s === 'to' || s === 'end' || s === 'destination' || s === 'arrival' || s === 'end address');
 const fuelIdx = h.findIndex(s => isFuelHeader(s));
 const distIdx = h.findIndex((s, idx) => {
 if (idx === fuelIdx || isFuelHeader(s)) return false;
@@ -3515,8 +3515,8 @@ if (!addedAny) {
 trackEvent('csv_upload_err', { source: 're-auto', reason: 'no_trips' });
 setError(
 isEn
-? 'No valid trip rows found in the selected CSV. Supported formats: MyToyota and Volvo Cars (or email us a sample from another brand).'
-: 'Nie znaleziono poprawnych wierszy przejazdów w wybranym CSV. Obsługiwane formaty: MyToyota oraz Volvo Cars (albo podeślij plik z innej marki na info@myautostats.com).'
+? 'No valid trip rows found in the selected CSV. Supported formats: MyToyota, Lexus Link+, and Volvo Cars (or email us a sample from another brand).'
+: 'Nie znaleziono poprawnych wierszy przejazdów w wybranym CSV. Obsługiwane formaty: MyToyota, Lexus Link+ oraz Volvo Cars (albo podeślij plik z innej marki na info@myautostats.com).'
 );
 if (errEl && typeof errEl.scrollIntoView === 'function') {
 errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });

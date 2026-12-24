@@ -527,6 +527,30 @@
   assert(toyStats.hasElectric === false && toyStats.odometerMin === null, 'Toyota stats keep hasElectric=false and odometerMin=null');
   assert(R.csvParser.parseCSV(csv1Rows.join('\n'), 't.csv').brand === 'toyota', 'parseCSV keeps MyToyota as toyota');
 
+  // ── Lexus Link+ EN CSV regression tests (shared Toyota/Lexus format, ; and , delimiters) ──
+  var lexusSemiCsv = [
+    'From;;To;;Trip length (km);Fuel Consumption (l/100km);Trip Category',
+    'Marszalkowska 1, Warsaw;2026-03-10T08:00:00+01:00;Pulawska 50, Warsaw;2026-03-10T08:25:00+01:00;12.40;4.90;Personal',
+    'Pulawska 50, Warsaw;2026-03-10T17:10:00+01:00;Marszalkowska 1, Warsaw;2026-03-10T17:40:00+01:00;12.60;5.10;Business'
+  ].join('\n');
+  var lexSemi = R.csvParser.parseCSV(lexusSemiCsv, 'lexus_link_plus_en.csv');
+  assert(lexSemi.brand === 'toyota' && lexSemi.colsDetected === true, 'Lexus Link+ semicolon EN detected as shared toyota/lexus format');
+  assert(lexSemi.trips.length === 2 && lexSemi.badDateRows === 0, 'Lexus Link+ semicolon EN parsed 2 trips cleanly');
+  assertClose(lexSemi.trips[0].dist, 12.4, 0.0001, 'Lexus semicolon trip 0 dist = 12.4');
+  assertClose(lexSemi.trips[0].fuel, 4.9, 0.0001, 'Lexus semicolon trip 0 fuel = 4.9');
+  assert(lexSemi.trips[1].cat === 'Business', 'Lexus semicolon trip 1 category preserved');
+
+  var lexusCommaCsv = [
+    'Start,Start time,End,End time,Trip length (km),Fuel Consumption (l/100km),Trip Category',
+    '"High St 10, London",2026-04-02T09:00:00+01:00,"Station Rd 2, Reading",2026-04-02T10:00:00+01:00,60.0,4.5,Personal',
+    '"Station Rd 2, Reading",2026-04-02T16:00:00+01:00,"High St 10, London",2026-04-02T17:00:00+01:00,60.0,4.8,Business'
+  ].join('\n');
+  var lexComma = R.csvParser.parseCSV(lexusCommaCsv, 'lexus_link_plus_comma.csv');
+  assert(lexComma.brand === 'toyota' && lexComma.colsDetected === true, 'Lexus Link+ comma EN (Start/End) detected cleanly');
+  assert(lexComma.trips.length === 2 && lexComma.badDateRows === 0, 'Lexus Link+ comma EN parsed 2 trips cleanly');
+  assertClose(R.stats.computeStats(lexComma.trips, { addressMode: 'exact' }).weightedFuel, 4.65, 0.0001, 'Lexus comma weighted fuel = 4.65 l/100km');
+  assert(lexComma.trips[0].toAddr === 'Station Rd 2, Reading', 'Lexus comma quoted End address preserved');
+
   // Verify [re:auto] EN card renders EARTH CIRCUMFERENCE (not EARTH ORBIT) and discloses 43L tank
   var ycEnData = yc.yearCardComputeData(yr2026Trips, 'year', 'en');
   var ycTexts = [];

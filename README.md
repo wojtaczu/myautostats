@@ -5,7 +5,7 @@
 <h1 align="center">MyAutoStats</h1>
 
 <p align="center">
-  <strong>100% local, privacy-first car trip &amp; fuel economy analyzer for MyToyota CSV exports.</strong><br/>
+  <strong>100% local, privacy-first car trip &amp; fuel economy analyzer for MyToyota, Lexus Link+, and Volvo Cars CSV exports.</strong><br/>
   Turn your connected-car driving history into fuel analytics, seasonal curves, route insights, and an annual <strong>re:auto</strong> Driving Wrapped card — directly in your browser.
 </p>
 
@@ -33,7 +33,7 @@
 ## Key Features
 
 - **100% Client-Side CSV Processing** — Your CSV files never leave your device. Parsing, storage (`IndexedDB`), analytics, and PNG rendering run entirely in the browser. The standalone offline bundle (`dist/myautostats.html`) enforces `Content-Security-Policy: connect-src 'none'` to block outbound `fetch`/`XHR`/`WebSocket`/`sendBeacon` calls.
-- **Multi-File CSV Import & Smart Merge** — Drop one or multiple MyToyota trip exports (overlapping date ranges are automatically deduplicated while preserving precision).
+- **Multi-File CSV Import & Smart Merge** — Drop one or multiple MyToyota, Lexus Link+, or Volvo Cars trip exports (overlapping date ranges are automatically deduplicated while preserving precision, with dual-fuel `L/100km` + `kWh/100km` metrics for PHEV/EV logs).
 - **Trip Stitching** — Optionally stitch short stops into continuous journeys for realistic route averages.
 - **Deep Fuel & Route Analytics** — Distance-weighted fuel consumption (`L/100 km`), monthly & seasonal breakdowns, weekday vs. weekend split, top corridors, distance/consumption distributions, and side-by-side period comparison.
 - **re:auto — Annual Driving Wrapped** — Generates a high-resolution, share-ready summary card (`PNG`) with radial monthly gauges, fuel burned, seasonal min/max, longest trip, top corridor, and eco record (`≥15 km`).
@@ -74,14 +74,19 @@ Then open:
 
 ---
 
-## How to Export Your Data from MyToyota
+## Supported Formats & How to Export Your Data
 
-1. Open the **MyToyota** mobile app and go to **Hybrid Coaching / Driving Analytics** (*Przewodnik jazdy hybrydowej*).
-2. Tap the **Export / Download** icon in the top-right corner.
-3. Select your date range and export as **CSV / Excel**.
+### MyToyota & Lexus Link+
+1. Open the **MyToyota** or **Lexus Link+** mobile app and go to **Hybrid Coaching / EV Coaching / Driving Analytics** (*Przewodnik jazdy hybrydowej*). Menu labels vary by model year, multimedia generation, and region.
+2. Tap **Details**, then the **Export / Download** icon in the top-right corner.
+3. Select your date range, **All trips**, and export as **Excel** (generates a `.csv` file).
 4. Drag and drop the `.csv` file into [myautostats.com](https://myautostats.com) (or your local `dist/myautostats.html`).
 
-Detailed step-by-step screenshots are available in the [EN Guide](https://myautostats.com/en/insights/how-to-export-mytoyota-trips-csv/) and [PL Guide](https://myautostats.com/pl/analizy/jak-wyeksportowac-przejazdy-mytoyota-csv/).
+### Volvo Cars (PHEV / EV / ICE)
+1. Export your driving journal to CSV (`Started`, `Stopped`, `Duration`, `Distance`, `Fuel consumption (litres)`, optional `Battery consumption (kWh)` and odometer).
+2. Drop the `.csv` file directly into the cockpit — format detection and dual-fuel `kWh/100km` metrics turn on automatically.
+
+Detailed step-by-step screenshots for MyToyota / Lexus Link+ are available in the [EN Guide](https://myautostats.com/en/insights/how-to-export-mytoyota-trips-csv/) and [PL Guide](https://myautostats.com/pl/analizy/jak-wyeksportowac-przejazdy-mytoyota-csv/).
 
 ---
 

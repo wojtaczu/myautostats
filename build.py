@@ -1035,8 +1035,8 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
     footer_links_pattern = re.compile(r"<!-- BUILD:FOOTER_SITE_LINKS -->(.*?)<!-- /BUILD:FOOTER_SITE_LINKS -->", re.DOTALL)
 
     if lang == "pl":
-        title = "MyAutoStats — Ile naprawdę pali Twoje auto? Analiza CSV (MyToyota i kolejne marki)"
-        desc = "Zamień plik CSV z historii przejazdów (obecnie MyToyota, kolejne marki na życzenie) w interaktywny kokpit ważonego spalania, tras, sezonów i nawyków jazdy. 100% lokalnie."
+        title = "MyAutoStats — Ile naprawdę pali Twoje auto? Analiza CSV (MyToyota, Lexus, Volvo)"
+        desc = "Zamień plik CSV z historii przejazdów (MyToyota, Lexus Link+, Volvo Cars; kolejne marki na życzenie) w interaktywny kokpit ważonego spalania, energii (kWh), tras, sezonów i nawyków jazdy. 100% lokalnie."
         canon = "/" if is_root else "/pl/"
         blog_lbl = "Blog i raporty"
         about_lbl = "O projekcie"
@@ -1045,7 +1045,7 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
         terms_lbl = "Regulamin"
     else:
         title = "MyAutoStats — How Much Fuel Does Your Car Really Burn? CSV Telemetry Analyzer"
-        desc = "Turn connected-car CSV trip exports (MyToyota supported today, more brands on request) into an interactive cockpit for weighted fuel consumption, routes, and seasons — 100% locally."
+        desc = "Turn connected-car CSV trip exports (MyToyota, Lexus Link+, Volvo Cars; more brands on request) into an interactive cockpit for weighted fuel consumption, energy (kWh), routes, and seasons — 100% locally."
         canon = "/en/"
         blog_lbl = "Blog & Reports"
         about_lbl = "About"
@@ -1221,14 +1221,14 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
             ('id="i-bsub">MyAutoStats · Telemetria CSV · 100% lokalnie<', 'id="i-bsub">MyAutoStats · Car CSV Telemetry · 100% Local<'),
             ('id="i-hero-title">Ile naprawdę pali Twoje auto?<', 'id="i-hero-title">How much fuel does your car really burn?<'),
             (
-                'id="i-hero-lead">MyAutoStats to darmowy kokpit w przeglądarce: zamienia surowy plik CSV z historii przejazdów (obecnie MyToyota, kolejne marki dodajemy ze zgłoszeń) w analizę spalania, tras, sezonów i nawyków jazdy — w 1 sekundę, bez konta.<',
-                'id="i-hero-lead">MyAutoStats is a free browser cockpit: turns raw trip-history CSV exports (MyToyota supported today, more brands added from user files) into fuel economy, routes, seasons, and driving habits — in 1 second, no account.<'
+                'id="i-hero-lead">MyAutoStats to darmowy kokpit w przeglądarce: zamienia surowy plik CSV z historii przejazdów (MyToyota, Lexus Link+ oraz Volvo Cars; kolejne marki dodajemy ze zgłoszeń) w analizę spalania, energii (kWh), tras, sezonów i nawyków jazdy — w 1 sekundę, bez konta.<',
+                'id="i-hero-lead">MyAutoStats is a free browser cockpit: turns raw trip-history CSV exports (MyToyota, Lexus Link+, and Volvo Cars; more brands added from user files) into fuel economy, energy (kWh), routes, seasons, and driving habits — in 1 second, no account.<'
             ),
             ('id="i-trust-1">Zero serwera · 100% lokalnie<', 'id="i-trust-1">Zero server · 100% local<'),
             ('id="i-trust-2">Sklejanie postojów i deduplikacja<', 'id="i-trust-2">Stop stitching &amp; deduplication<'),
             ('id="i-trust-3">Eksport PNG · PDF · Excel<', 'id="i-trust-3">PNG · PDF · Excel export<'),
-            ('id="i-trust-4">MyToyota CSV · inne marki na życzenie<', 'id="i-trust-4">MyToyota CSV · other brands on request<'),
-            ('id="i-dtitle">Wgraj pliki CSV z MyToyota<', 'id="i-dtitle">Upload MyToyota CSV files<'),
+            ('id="i-trust-4">MyToyota · Lexus Link+ · Volvo Cars CSV<', 'id="i-trust-4">MyToyota · Lexus Link+ · Volvo Cars CSV<'),
+            ('id="i-dtitle">Wgraj pliki CSV (MyToyota / Lexus / Volvo)<', 'id="i-dtitle">Upload CSV files (MyToyota / Lexus / Volvo)<'),
             ('id="i-dsub">Przeciągnij jeden lub kilka plików naraz<', 'id="i-dsub">Drag &amp; drop one or multiple CSV files at once<'),
             ('id="i-dbtn">Wybierz pliki CSV<', 'id="i-dbtn">Choose CSV files<'),
             ('id="i-demo-btn-txt">Zobacz Demo<', 'id="i-demo-btn-txt">Try Demo<'),
@@ -1237,12 +1237,12 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
                 'id="i-demo-hint">No CSV file on hand? Click Try Demo to explore the cockpit with sample trips.<'
             ),
             (
-                'id="i-other-brands-title">Jeździsz inną marką niż Toyota?<',
-                'id="i-other-brands-title">Drive a brand other than Toyota?<'
+                'id="i-other-brands-title">Jeździsz inną marką niż Toyota, Lexus czy Volvo?<',
+                'id="i-other-brands-title">Drive another brand (outside Toyota, Lexus &amp; Volvo)?<'
             ),
             (
-                'id="i-other-brands-desc">Jeśli aplikacja Twojego auta (np. Volvo, Skoda, VW, Hyundai, Kia, BMW, Renault) eksportuje historię przejazdów do CSV lub Excela, prześlij przykładowy (zanonimizowany) plik — dodamy obsługę Twojej marki.<',
-                'id="i-other-brands-desc">If your car app (e.g. Volvo, Skoda, VW, Hyundai, Kia, BMW, Renault) exports trip logs to CSV or Excel, send us a sample (anonymized) file — we will add support for your brand.<'
+                'id="i-other-brands-desc">Jeśli aplikacja Twojego auta (np. Skoda, VW, Hyundai, Kia, BMW, Renault, Ford) eksportuje historię przejazdów do CSV lub Excela, prześlij przykładowy (zanonimizowany) plik — dodamy obsługę Twojej marki.<',
+                'id="i-other-brands-desc">If your car app (e.g. Skoda, VW, Hyundai, Kia, BMW, Renault, Ford) exports trip logs to CSV or Excel, send us a sample (anonymized) file — we will add support for your brand.<'
             ),
             (
                 'id="i-other-brands-btn" href="mailto:info@myautostats.com?subject=MyAutoStats%20-%20przyk%C5%82adowy%20plik%20CSV%20innej%20marki"',
@@ -1253,8 +1253,8 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
                 'id="i-dnote">Wszystkie pliki CSV przetwarzane są wyłącznie na Twoim urządzeniu. Wgrane pliki zapisują się tylko lokalnie w przeglądarce (IndexedDB), żeby nie wgrywać ich po każdym odświeżeniu — autor ani żaden serwer nie pobiera i nie zbiera Twoich danych.<',
                 'id="i-dnote">All CSV files are processed strictly on your device. Imported files are stored only locally in your browser (IndexedDB) so you do not have to re-upload them after refreshing — neither the author nor any server collects or receives your data.<'
             ),
-            ('id="i-steps-title">Jak wyeksportować historię przejazdów z MyToyota?<', 'id="i-steps-title">How to export your trip history from MyToyota?<'),
-            ('Otwórz aplikację <strong>MyToyota</strong> na telefonie', 'Open the <strong>MyToyota</strong> app on your phone'),
+            ('id="i-steps-title">Jak wyeksportować historię przejazdów z MyToyota / Lexus Link+?<', 'id="i-steps-title">How to export your trip history from MyToyota / Lexus Link+?<'),
+            ('Otwórz <strong>MyToyota</strong> lub <strong>Lexus Link+</strong> (w <strong>Volvo Cars</strong>: dziennik podróży → CSV)', 'Open <strong>MyToyota</strong> or <strong>Lexus Link+</strong> (<strong>Volvo Cars</strong>: driving journal → CSV)'),
             ('Przewiń w dół do sekcji <strong>„Przewodnik jazdy hybrydowej”</strong>', 'Scroll down to the <strong>“Hybrid Coaching”</strong> section'),
             ('Kliknij <strong>„Szczegóły”</strong>', 'Tap <strong>“Details”</strong>'),
             ('Kliknij ikonę <strong>pobierania</strong> w prawym górnym rogu', 'Tap the <strong>download icon</strong> in the top-right corner'),
@@ -1262,7 +1262,7 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
             ('Wrzuć tutaj zapisany plik <strong>CSV</strong> (możesz dodać kilka naraz)', 'Drop the saved <strong>CSV</strong> file here (you can upload several at once)'),
             # Translate static HTML inside #loading, #app, and modals so /en/index.html has zero Polish leaks
             ('id="i-loading" style="font-size:13px;color:var(--mu)">Przetwarzam dane…<', 'id="i-loading" style="font-size:13px;color:var(--mu)">Processing data…<'),
-            ('id="i-global-drop-title">Upuść pliki CSV z MyToyota<', 'id="i-global-drop-title">Drop MyToyota CSV files<'),
+            ('id="i-global-drop-title">Upuść pliki CSV (MyToyota / Lexus / Volvo)<', 'id="i-global-drop-title">Drop CSV files (MyToyota / Lexus / Volvo)<'),
             ('id="i-global-drop-sub">Dane zostaną połączone lokalnie i od razu otworzą podsumowanie<', 'id="i-global-drop-sub">Data merges locally and jumps straight to your dashboard<'),
             ('title="Wróć do wgrywania CSV" aria-label="Wróć do wgrywania CSV"', 'title="Back to CSV upload" aria-label="Back to CSV upload"'),
             ('id="i-tab-ov">Przegląd<', 'id="i-tab-ov">Overview<'),
@@ -1382,7 +1382,7 @@ def build_hub_pages(cfg: dict) -> list[tuple[str, str]]:
             sub = "Twarde dane z realnych przejazdów — bez katalogowych obietnic i bez lania wody. Masz logi CSV z auta innej marki? Podeślij je, a dodamy analizę i obsługę w kokpicie."
             home_lbl = "Kokpit CSV"
             cta_t = "Sprawdź jak wypada Twoje auto"
-            cta_s = "Wgraj plik CSV z MyToyota, przetestuj Demo albo podeślij eksport z innej marki na info@myautostats.com — analiza działa w 100% lokalnie."
+            cta_s = "Wgraj plik CSV (MyToyota, Lexus Link+, Volvo Cars), przetestuj Demo albo podeślij eksport z innej marki na info@myautostats.com — analiza działa w 100% lokalnie."
             cta_b = "Wgraj CSV lub zobacz Demo →"
         else:
             title = "Car Fuel Efficiency Insights & CSV Telemetry Guides — MyAutoStats"
@@ -1391,7 +1391,7 @@ def build_hub_pages(cfg: dict) -> list[tuple[str, str]]:
             sub = "Real-world fuel economy reports backed by trip-by-trip telemetry logs rather than brochure estimates. Have CSV logs from another brand? Send a sample to help expand support."
             home_lbl = "CSV Cockpit"
             cta_t = "Benchmark Your Own Car"
-            cta_s = "Drop your MyToyota CSV export, try Demo mode, or email a sample CSV from another brand to info@myautostats.com — 100% local in your browser."
+            cta_s = "Drop your MyToyota, Lexus Link+, or Volvo Cars CSV export, try Demo mode, or email a sample CSV from another brand to info@myautostats.com — 100% local in your browser."
             cta_b = "Upload CSV or Try Demo →"
 
         app_href = rel_href("/pl/" if lang == "pl" else "/en/", 2)
@@ -1490,15 +1490,15 @@ def build_tag_pages(cfg: dict) -> list[tuple[str, str, str]]:
                 h1 = f'#{tloc["label"]}'
                 sub = f'Wybrane analizy i raporty telemetryczne w kategorii #{tloc["label"]}.'
                 cta_t = "Sprawdź jak wypada Twoje auto"
-                cta_s = "Wgraj własny plik CSV z aplikacji MyToyota — analiza trwa 1 sekundę i działa w 100% lokalnie w przeglądarce."
+                cta_s = "Wgraj własny plik CSV (MyToyota, Lexus Link+, Volvo Cars) — analiza trwa 1 sekundę i działa w 100% lokalnie w przeglądarce."
                 cta_b = "Wgraj CSV lub zobacz Demo →"
             else:
                 title = f'Tag: #{tloc["label"]} — Hybrid Telemetry Insights — MyAutoStats'
                 desc = f'All MyAutoStats telemetry studies and guides tagged #{tloc["label"]}.'
                 h1 = f'#{tloc["label"]}'
                 sub = f'Real-world hybrid fuel economy studies and guides tagged #{tloc["label"]}.'
-                cta_t = "Benchmark Your Own Hybrid"
-                cta_s = "Drop your MyToyota CSV export into the cockpit — instant analysis, 100% local in your browser."
+                cta_t = "Benchmark Your Own Car"
+                cta_s = "Drop your MyToyota, Lexus Link+, or Volvo Cars CSV export into the cockpit — instant analysis, 100% local in your browser."
                 cta_b = "Upload CSV or Try Demo →"
 
             body = f"""
@@ -1602,7 +1602,7 @@ def build_article_pages(cfg: dict) -> list[tuple[str, str, str]]:
             home_lbl = "Kokpit CSV" if lang == "pl" else "CSV Cockpit"
             hub_lbl = "Analizy" if lang == "pl" else "Insights"
             faq_title = "Najczęstsze pytania (FAQ)" if lang == "pl" else "Frequently Asked Questions"
-            cta_t = "Masz plik CSV z MyToyota? Sprawdź własne spalanie!" if lang == "pl" else "Have a MyToyota CSV Export? Benchmark Your Car!"
+            cta_t = "Masz plik CSV (MyToyota, Lexus Link+, Volvo)? Sprawdź własne spalanie!" if lang == "pl" else "Have a MyToyota, Lexus Link+, or Volvo CSV? Benchmark Your Car!"
             cta_s = "Przeciągnij plik CSV i zobacz ważone spalanie, sezony i najczęstsze trasy w 100% lokalnie." if lang == "pl" else "Drop your CSV file to inspect weighted fuel economy, seasonal deltas, and corridors—100% locally."
             cta_b = "Otwórz kokpit MyAutoStats →" if lang == "pl" else "Open MyAutoStats Cockpit →"
 
@@ -2006,26 +2006,26 @@ def build_faq_pages(cfg: dict) -> list[tuple[str, str, str]]:
         priv_href = rel_href(privacy_url(lang), 2)
         home_lbl = "Kokpit CSV" if lang == "pl" else "CSV Cockpit"
         title = (
-            "FAQ — Najczęstsze pytania o MyAutoStats i eksport CSV MyToyota"
+            "FAQ — Najczęstsze pytania o MyAutoStats i eksport CSV (MyToyota, Lexus, Volvo)"
             if lang == "pl"
             else "FAQ — Frequently Asked Questions about MyAutoStats & Car CSV Analysis"
         )
         desc = (
-            "Odpowiedzi na najczęstsze pytania o analizę plików CSV z MyToyota, prywatność (100% lokalnie w przeglądarce), sklejanie postojów, spalanie ważone dystansem i obsługę innych marek."
+            "Odpowiedzi na najczęstsze pytania o analizę plików CSV (MyToyota, Lexus Link+, Volvo Cars), prywatność (100% lokalnie w przeglądarce), sklejanie postojów, spalanie ważone dystansem i dodawanie innych marek."
             if lang == "pl"
-            else "Answers to common questions about analyzing MyToyota CSV exports, 100% local browser privacy, stop stitching, distance-weighted fuel consumption, and adding other car brands."
+            else "Answers to common questions about analyzing MyToyota, Lexus Link+, and Volvo Cars CSV exports, 100% local browser privacy, stop stitching, distance-weighted fuel consumption, and adding other car brands."
         )
         h1 = ed["faq_title"]
         lead = (
-            "Najważniejsze pytania i konkretne odpowiedzi o działaniu MyAutoStats, eksporcie przejazdów z aplikacji MyToyota, obliczaniu spalania ważonego dystansem oraz bezpieczeństwie Twoich danych."
+            "Najważniejsze pytania i konkretne odpowiedzi o działaniu MyAutoStats, eksporcie przejazdów (MyToyota, Lexus Link+, Volvo Cars), obliczaniu spalania ważonego dystansem oraz bezpieczeństwie Twoich danych."
             if lang == "pl"
-            else "Clear answers to the most common questions about how MyAutoStats works, exporting MyToyota trip logs, distance-weighted fuel math, and local browser privacy."
+            else "Clear answers to the most common questions about how MyAutoStats works, exporting trip logs (MyToyota, Lexus Link+, Volvo Cars), distance-weighted fuel math, and local browser privacy."
         )
         cta_t = "Gotowy sprawdzić własne przejazdy?" if lang == "pl" else "Ready to analyze your own trips?"
         cta_s = (
-            "Wgraj jeden lub kilka plików CSV z MyToyota — obliczenia działają w 100% lokalnie w przeglądarce, bez rejestracji."
+            "Wgraj jeden lub kilka plików CSV (MyToyota, Lexus Link+, Volvo Cars) — obliczenia działają w 100% lokalnie w przeglądarce, bez rejestracji."
             if lang == "pl"
-            else "Drop one or multiple MyToyota CSV files — all calculations run 100% locally in your browser with no account."
+            else "Drop one or multiple CSV files (MyToyota, Lexus Link+, Volvo Cars) — all calculations run 100% locally in your browser with no account."
         )
         cta_b = "Otwórz kokpit CSV →" if lang == "pl" else "Open CSV Cockpit →"
         priv_link_lbl = "Polityka prywatności →" if lang == "pl" else "Privacy policy →"

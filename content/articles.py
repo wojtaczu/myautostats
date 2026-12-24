@@ -3521,7 +3521,7 @@ ARTICLES = EXPANSION_ARTICLES + [
   <li>Kliknij <strong>Pobierz PNG (1080×1350)</strong>, <strong>Kopiuj obraz</strong> (na komputerze) albo <strong>Udostępnij</strong> (natywny arkusz udostępniania na telefonie).</li>
 </ol>
 
-<p><strong>Jeździsz inną marką niż Toyota?</strong> Obecnie z marszu działają pliki CSV z aplikacji MyToyota (Toyota i Lexus — hybrydy i wersje spalinowe). Jeśli aplikacja Twojego auta (np. Volvo, Skoda, VW, Hyundai, Kia, BMW, Renault) eksportuje historię przejazdów do CSV lub Excela, wyślij zanonimizowany przykładowy plik przez stronę <a href="../../kontakt/">Kontakt</a> — dodamy parser dla Twojej marki, żebyś również mógł wygenerować własne <strong>[re:auto]</strong>.</p>
+<p><strong>Jeździsz inną marką?</strong> Obecnie z marszu działają pliki CSV z aplikacji <strong>MyToyota</strong>, <strong>Lexus Link+</strong> oraz <strong>Volvo Cars</strong> (hybrydy, PHEV/EV i wersje spalinowe). Jeśli aplikacja Twojego auta (np. Skoda, VW, Hyundai, Kia, BMW, Renault, Ford) eksportuje historię przejazdów do CSV lub Excela, wyślij zanonimizowany przykładowy plik przez stronę <a href="../../kontakt/">Kontakt</a> — dodamy parser dla Twojej marki, żebyś również mógł wygenerować własne <strong>[re:auto]</strong>.</p>
 """,
             "faq": [
                 {
@@ -3537,8 +3537,8 @@ ARTICLES = EXPANSION_ARTICLES + [
                     "a": "Celowo wprowadziliśmy filtr minimum 15 km dla rekordu najniższego spalania. W hybrydzie 1-kilometrowy zjazd na samym prądzie potrafi pokazać 0,0 l/100 km, co nie oddaje realnego wyniku z prawdziwej trasy."
                 },
                 {
-                    "q": "Czy karta [re:auto] działa też z plikami CSV z niehybrydowej Toyoty albo Lexusa?",
-                    "a": "Tak. Dopóki aplikacja MyToyota / Lexus Link eksportuje standardowy plik CSV z dystansem, datami i spalaniem, [re:auto] wyliczy wszystkie statystyki dokładnie tak samo jak dla hybrydy."
+                    "q": "Czy karta [re:auto] działa też z plikami CSV z Lexusa, Volvo albo niehybrydowej Toyoty?",
+                    "a": "Tak. Obsługiwane są pliki CSV z MyToyota, Lexus Link+ (wspólny format Toyoty/Lexusa) oraz Volvo Cars (dziennik podróży z opcjonalnym kWh) — dla hybryd, PHEV i aut spalinowych."
                 },
                 {
                     "q": "Czy mogę wygenerować [re:auto] bezpośrednio na telefonie?",
@@ -3697,7 +3697,7 @@ ARTICLES = EXPANSION_ARTICLES + [
   <li>Click <strong>Download PNG (1080×1350)</strong>, <strong>Copy Image</strong> on desktop, or <strong>Share</strong> on mobile via the native share sheet.</li>
 </ol>
 
-<p><strong>Drive a brand other than Toyota?</strong> Today MyToyota CSV exports (Toyota &amp; Lexus, hybrid and conventional) work out of the box. If your car app (Volvo, Skoda, VW, Hyundai, Kia, BMW, Renault, etc.) exports trip logs to CSV or Excel, send an anonymized sample via our <a href="../../contact/">Contact page</a> so we can add support for your brand too.</p>
+<p><strong>Drive another brand?</strong> Today CSV exports from <strong>MyToyota</strong>, <strong>Lexus Link+</strong>, and <strong>Volvo Cars</strong> (hybrids, PHEV/EV, and conventional engines) work out of the box. If your car app (Skoda, VW, Hyundai, Kia, BMW, Renault, Ford, etc.) exports trip logs to CSV or Excel, send an anonymized sample via our <a href="../../contact/">Contact page</a> so we can add support for your brand too.</p>
 """,
             "faq": [
                 {
@@ -3713,8 +3713,8 @@ ARTICLES = EXPANSION_ARTICLES + [
                     "a": "The lowest-fuel personal record intentionally enforces a 15 km minimum trip length so brief downhill EV coasting never beats a genuine fuel-efficient journey."
                 },
                 {
-                    "q": "Does [re:auto] work with non-hybrid Toyota or Lexus CSV exports?",
-                    "a": "Yes. Any vehicle exporting the standard MyToyota / Lexus Link trip CSV format (with timestamps, distance, and fuel consumption) works identically."
+                    "q": "Does [re:auto] work with Lexus Link+, Volvo Cars, or non-hybrid Toyota CSV exports?",
+                    "a": "Yes. Exports from MyToyota, Lexus Link+ (shared Toyota/Lexus CSV format), and Volvo Cars (driving journal with optional kWh) all work out of the box for hybrid, PHEV, and petrol models."
                 },
                 {
                     "q": "Can I generate and share my [re:auto] card directly on my phone?",
@@ -6722,6 +6722,14 @@ ARTICLES = EXPANSION_ARTICLES + [
 <h2>4. Bezpieczeństwo danych: adresy domowe i numer VIN</h2>
 <p>Domyślna nazwa pliku generowanego przez aplikację zaczyna się od 17-znakowego numeru <strong>VIN</strong> pojazdu, a każdy wiersz zawiera dokładne adresy postoju. Właśnie dlatego <strong>MyAutoStats przetwarza pliki w 100% lokalnie w pamięci przeglądarki (zero wysyłania na serwer)</strong>, a przycisk <strong>„Ukryj adresy”</strong> jednym kliknięciem maskuje ulice, numery domów, kody pocztowe oraz numer VIN przed udostępnieniem ekranu.</p>
 <p>Gdy masz już gotowy plik CSV, sprawdź również <a href="../aplikacja-mytoyota-przewodnik-jazdy-hybrydowej-statystyki/">czego brakuje w Przewodniku jazdy hybrydowej MyToyota</a> albo zamień swój rok za kółkiem w grafikę dzięki <a href="../re-auto-roczne-podsumowanie-jazdy-samochodem/">generatorowi karty [re:auto]</a>. Jeśli chcesz zobaczyć, jakie wnioski da się policzyć z jednego rocznego pliku, zerknij na <a href="../roczny-koszt-paliwa-toyota-corolla-hybrid-10-tys-km/">roczny rachunek z 10 129 km</a> i <a href="../hybryda-czy-benzyna-realne-koszty-paliwa-punkt-zwrotu/">porównanie kosztów hybryda vs benzyna</a>.</p>
+
+<div class="key-findings">
+  <div class="key-findings-title">Eksport z Lexus Link+ oraz Volvo Cars (krótka ściągawka)</div>
+  <ul>
+    <li><strong>Lexus Link+ (Europa):</strong> aplikacja korzysta z tej samej platformy usług co MyToyota. Zależnie od rocznika, generacji multimediów i kraju, przejdź do <em>Ekran główny / Usługi → Hybrid Coaching (lub EV Coaching / Driving Analytics) → Szczegóły → ikona pobierania</em>, wybierz zakres dat, wszystkie przejazdy i format <strong>Excel</strong> (generuje plik <code>.csv</code>). Parser obsługuje zarówno polskie, jak i angielskie nagłówki (np. <code>Trip length (km)</code>, <code>Fuel Consumption (l/100km)</code>) oraz separatory <code>;</code> i <code>,</code>.</li>
+    <li><strong>Volvo Cars (PHEV / EV / ICE):</strong> kokpit automatycznie wykrywa dziennik podróży Volvo z kolumnami <code>Started</code>, <code>Stopped</code>, <code>Duration</code>, <code>Distance</code>, <code>litres</code> oraz opcjonalnymi <code>Battery consumption (kWh)</code> i licznikiem (odometer), wyświetlając spalanie i zużycie energii <code>kWh/100 km</code> równolegle.</li>
+  </ul>
+</div>
 """,
             "faq": [
                 {
@@ -6920,6 +6928,14 @@ ARTICLES = EXPANSION_ARTICLES + [
 <h2>4. Keeping Your Home Address &amp; VIN Private</h2>
 <p>MyToyota CSV filenames start with your 17-character <strong>VIN</strong>, and every row contains street-level start and end addresses. In <strong>MyAutoStats</strong>, 100% of parsing runs locally inside your browser—zero server uploads—and clicking <strong>“Hide addresses”</strong> masks every street, postal code, and VIN down to city names for safe screenshot sharing.</p>
 <p>Once your CSV is exported, see <a href="../mytoyota-app-hybrid-coaching-stats-guide/">what MyToyota Hybrid Coaching misses</a> or turn your annual log into a shareable card with <a href="../re-auto-annual-car-driving-summary-wrapped/">[re:auto]</a>. To see what a full year of exported CSV logs looks like in practice, browse my <a href="../toyota-corolla-hybrid-annual-fuel-cost-10000-km/">10,129 km annual fuel bill</a> and <a href="../hybrid-vs-gas-real-fuel-cost-break-even/">hybrid vs. gas break-even calculator</a>.</p>
+
+<div class="key-findings">
+  <div class="key-findings-title">Lexus Link+ &amp; Volvo Cars CSV Quick Guide</div>
+  <ul>
+    <li><strong>Lexus Link+ (Europe):</strong> uses the same connected-services platform as MyToyota. Depending on model year, multimedia generation, and region, open <em>Home / Services → Hybrid Coaching (or EV Coaching / Driving Analytics) → Details → download icon</em>, pick a date range, <strong>All trips</strong>, and <strong>Excel</strong> (saves a <code>.csv</code> file). Both semicolon and comma delimiters plus English headers such as <code>Trip length (km)</code> and <code>Fuel Consumption (l/100km)</code> work automatically.</li>
+    <li><strong>Volvo Cars (PHEV / EV / ICE):</strong> the cockpit automatically detects Volvo driving journal exports (<code>Started</code>, <code>Stopped</code>, <code>Duration</code>, <code>Distance</code>, <code>litres</code>, optional <code>Battery consumption (kWh)</code> and odometer) and unlocks dual-fuel <code>kWh/100 km</code> telemetry.</li>
+  </ul>
+</div>
 """,
             "faq": [
                 {
@@ -7051,7 +7067,7 @@ ABOUT_PAGES = {
 <p>Autorem i opiekunem serwisu jest <strong>Wojciech Latacz</strong> — na co dzień pracujący w branży IT przy dostarczaniu wysokiej jakości oprogramowania, twórca strony domowej <a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a> oraz otwartych narzędzi analitycznych. Projekt jest rozwijany niezależnie, bez powiązań z żadnym producentem samochodów ani koncernem paliwowym.</p>
 
 <h2>Obsługiwane marki i rozwój projektu</h2>
-<p>Obecnie kokpit obsługuje od ręki eksporty CSV z aplikacji <strong>MyToyota</strong> (wszystkie modele Toyoty i Lexusa korzystające z tego formatu, nie tylko hybrydy). Pracujemy nad rozszerzeniem parserów o kolejne marki (m.in. Volvo, Skoda, VW, Hyundai, Kia, BMW, Renault). Jeśli Twoja aplikacja samochodowa eksportuje historię jazd do CSV lub Excela — zajrzyj na stronę <a href="/pl/kontakt/">Kontakt</a> i podeślij przykładowy, zanonimizowany plik.</p>
+<p>Obecnie kokpit obsługuje od ręki eksporty CSV z aplikacji <strong>MyToyota</strong>, <strong>Lexus Link+</strong> (wspólny format Toyoty/Lexusa — hybrydy i wersje spalinowe) oraz <strong>Volvo Cars</strong> (PHEV/EV/ICE, w tym zużycie energii <code>kWh/100 km</code> i licznik kilometrów). Pracujemy nad rozszerzeniem parserów o kolejne marki (m.in. Skoda, VW, Hyundai, Kia, BMW, Renault, Ford). Jeśli Twoja aplikacja samochodowa eksportuje historię jazd do CSV lub Excela — zajrzyj na stronę <a href="/pl/kontakt/">Kontakt</a> i podeślij przykładowy, zanonimizowany plik.</p>
 
 <h2>Przejrzystość finansowania</h2>
 <p>Korzystanie z kokpitu MyAutoStats oraz wszystkich raportów jest w 100% darmowe i nie wymaga rejestracji. Koszty domeny, hostingu i czasu poświęconego na rozwój pokrywane są z wyraźnie oznaczonych linków polecających, dobrowolnego wsparcia czytelników oraz reklam na wybranych stronach redakcyjnych (zgodnie z <a href="/pl/prywatnosc/">Polityką prywatności</a>).</p>
@@ -7086,7 +7102,7 @@ ABOUT_PAGES = {
 <p>MyAutoStats is created and maintained by <strong>Wojciech Latacz</strong> — a software quality professional and independent developer behind <a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a>. The project is fully independent and not affiliated with any automaker or fuel company.</p>
 
 <h2>Supported Brands &amp; Roadmap</h2>
-<p>Out of the box, MyAutoStats parses CSV exports from the <strong>MyToyota</strong> app (across Toyota and Lexus models, both hybrid and conventional). We actively expand support for additional connected-car formats (such as Volvo, Skoda, VW, Hyundai, Kia, BMW, and Renault). If your car app exports trip history to CSV or Excel, visit our <a href="/en/contact/">Contact page</a> to share an anonymized sample file.</p>
+<p>Out of the box, MyAutoStats parses CSV exports from <strong>MyToyota</strong>, <strong>Lexus Link+</strong> (shared Toyota/Lexus format, hybrid and conventional), and <strong>Volvo Cars</strong> (PHEV/EV/ICE including <code>kWh/100 km</code> and odometer tracking). We actively expand support for additional connected-car formats (such as Skoda, VW, Hyundai, Kia, BMW, Renault, and Ford). If your car app exports trip history to CSV or Excel, visit our <a href="/en/contact/">Contact page</a> to share an anonymized sample file.</p>
 
 <h2>Funding &amp; Transparency</h2>
 <p>The MyAutoStats cockpit and all telemetry reports are 100% free with no login wall. Hosting, domain, and development costs are supported by clearly labeled editorial ads, voluntary reader support, and clearly disclosed referral links (see our <a href="/en/privacy/">Privacy Policy</a>).</p>
@@ -7115,7 +7131,7 @@ CONTACT_PAGES = {
 </ul>
 
 <h2>Chcesz dodać obsługę innej marki samochodu?</h2>
-<p>Jeśli aplikacja Twojego auta (np. Volvo Cars, MyŠkoda, Volkswagen, Bluelink Hyundai, Kia Connect, My BMW, My Renault, FordPass itp.) pozwala wyeksportować historię przejazdów do pliku <strong>CSV</strong> lub <strong>Excel (.xlsx)</strong>, możesz pomóc dodać jej obsługę do MyAutoStats:</p>
+<p>Jeśli aplikacja Twojego auta (np. MyŠkoda, Volkswagen, Bluelink Hyundai, Kia Connect, My BMW, My Renault, FordPass itp.) pozwala wyeksportować historię przejazdów do pliku <strong>CSV</strong> lub <strong>Excel (.xlsx)</strong>, możesz pomóc dodać jej obsługę do MyAutoStats:</p>
 <ol>
   <li>Otwórz wyeksportowany plik w edytorze tekstu lub arkuszu kalkulacyjnym.</li>
   <li>Zostaw <strong>wiersz nagłówków oraz 10–20 przykładowych wierszy</strong> — możesz dowolnie zamienić nazwy ulic/adresy na fikcyjne (np. „ul. Przykładowa 1, Warszawa”) oraz usunąć numer VIN. Ważne jest tylko zachowanie oryginalnej struktury kolumn, formatu dat i separatorów.</li>
@@ -7144,7 +7160,7 @@ CONTACT_PAGES = {
 </ul>
 
 <h2>Want to Add Support for Another Car Brand?</h2>
-<p>If your connected-car app (such as Volvo Cars, MyŠkoda, Volkswagen, Hyundai Bluelink, Kia Connect, My BMW, My Renault, or FordPass) lets you export trip history to <strong>CSV</strong> or <strong>Excel (.xlsx)</strong>, you can help us add a dedicated parser to MyAutoStats:</p>
+<p>If your connected-car app (such as MyŠkoda, Volkswagen, Hyundai Bluelink, Kia Connect, My BMW, My Renault, or FordPass) lets you export trip history to <strong>CSV</strong> or <strong>Excel (.xlsx)</strong>, you can help us add a dedicated parser to MyAutoStats:</p>
 <ol>
   <li>Open your exported file in a text editor or spreadsheet.</li>
   <li>Keep the <strong>header row and 10–20 sample rows</strong> — feel free to replace street addresses with dummy text (e.g. “Sample St 1, City”) and remove any VIN. Only the original column structure, date formats, and delimiters matter.</li>
@@ -7200,7 +7216,7 @@ LANDING_EDITORIAL = {
             },
             {
                 "q": "Czy narzędzie działa tylko z hybrydami Toyoty, czy również z innymi modelami i markami?",
-                "a": "Kokpit obsługuje wszystkie auta eksportujące logi w formacie MyToyota CSV — zarówno hybrydy (Corolla, Yaris, C-HR, RAV4, Camry), jak i wersje benzynowe oraz Lexusa. Jeśli jeździsz inną marką (np. Volvo, Skoda, VW, Hyundai, Kia, BMW), możesz podesłać zanonimizowany plik CSV na info@myautostats.com — dodajemy wsparcie dla kolejnych formatów."
+                "a": "Kokpit obsługuje od ręki eksporty CSV z MyToyota, Lexus Link+ (hybrydy i wersje spalinowe Toyoty oraz Lexusa) oraz Volvo Cars (dziennik podróży PHEV/EV/ICE, w tym kWh/100 km). Jeśli jeździsz inną marką (np. Skoda, VW, Hyundai, Kia, BMW, Renault), możesz podesłać zanonimizowany plik CSV na info@myautostats.com — dodajemy wsparcie dla kolejnych formatów."
             },
             {
                 "q": "Jak udostępnić podsumowanie spalania bez pokazywania adresu domu i numeru VIN?",
@@ -7266,7 +7282,7 @@ LANDING_EDITORIAL = {
             },
             {
                 "q": "Does it only work with Toyota hybrids, or also other models and brands?",
-                "a": "The cockpit works with all vehicles exporting the MyToyota CSV format — hybrids (Corolla, Yaris, C-HR, RAV4, Camry), non-hybrid Toyotas, and Lexus models. If you drive another brand (Volvo, Skoda, VW, Hyundai, Kia, BMW, etc.), send an anonymized sample CSV to info@myautostats.com so we can add support."
+                "a": "The cockpit works out of the box with MyToyota, Lexus Link+ (hybrid and conventional Toyota & Lexus models), and Volvo Cars (PHEV/EV/ICE driving journals, including kWh/100 km). If you drive another brand (Skoda, VW, Hyundai, Kia, BMW, Renault, etc.), send an anonymized sample CSV to info@myautostats.com so we can add support."
             },
             {
                 "q": "How can I share my stats without revealing my home address or VIN?",
@@ -7299,12 +7315,12 @@ LANDING_EDITORIAL = {
 WRAPPED_PAGES = {
     "pl": {
         "title": "[re:auto] — Roczne podsumowanie jazdy Twojego auta (karta PNG) — MyAutoStats",
-        "meta_desc": "Wygeneruj własne [re:auto] — roczne podsumowanie jazdy samochodem w stylu Wrapped (MyToyota CSV i kolejne marki) w 1 sekundę: dystans w % obwodu Ziemi, ważone spalanie, archetyp kierowcy, rekordy i seria dni — 100% lokalnie.",
+        "meta_desc": "Wygeneruj własne [re:auto] — roczne podsumowanie jazdy samochodem w stylu Wrapped (MyToyota, Lexus Link+, Volvo Cars CSV) w 1 sekundę: dystans w % obwodu Ziemi, ważone spalanie, archetyp kierowcy, rekordy i seria dni — 100% lokalnie.",
         "eyebrow": "ROCZNE PODSUMOWANIE · 1080×1350 PNG · 100% LOKALNIE",
         "h1": "[re:auto] — Twój rok za kółkiem na jednej karcie",
         "lead": "Zamień surowy plik CSV z historii przejazdów w kokpitową kartę rocznego podsumowania z chronografem 360° (4:5). Zobacz swój archetyp kierowcy, spalone litry paliwa w każdym miesiącu, procent obwodu Ziemi, rekordy tras i najdłuższą serię dni — w 1 sekundę, 100% lokalnie w przeglądarce.",
         "drop_title": "Wgraj plik CSV i wygeneruj swój chronograf [re:auto]",
-        "drop_sub": "Przeciągnij jeden lub kilka plików CSV (obecnie MyToyota) — duplikaty scalą się automatycznie",
+        "drop_sub": "Przeciągnij jeden lub kilka plików CSV (MyToyota, Lexus Link+, Volvo Cars) — duplikaty scalą się automatycznie",
         "btn_upload": "Wybierz pliki CSV",
         "btn_demo": "Podgląd Demo",
         "btn_clear": "Usuń CSV",
@@ -7384,7 +7400,7 @@ WRAPPED_PAGES = {
             "Otwórz aplikację <strong>MyToyota</strong> na telefonie i wejdź w sekcję <strong>Przewodnik jazdy hybrydowej → Szczegóły</strong>.",
             "Kliknij ikonę pobierania w prawym górnym rogu, wybierz cały rok lub ostatnie 12 miesięcy i kliknij <strong>Eksportuj do Excela</strong> (zapisze się plik <code>.csv</code>).",
             "Wrzuć jeden lub kilka plików CSV w panel kokpitu na górze tej strony — wybierz układ (<strong>Chronograf</strong>, Licznik lub Plakat), paletę (<strong>Neon</strong>, Obsidian, Acid lub Jasną) i pobierz grafikę <strong>1080 × 1350 PNG</strong>.",
-            "Jeździsz inną marką niż Toyota (np. Volvo, Skoda, VW, Hyundai, Kia, BMW)? Wyślij przykładowy, zanonimizowany plik CSV/Excel na <a href=\"mailto:info@myautostats.com?subject=MyAutoStats%20re%3Aauto%20-%20przyk%C5%82adowy%20CSV%20innej%20marki\">info@myautostats.com</a> — dodamy obsługę Twojej marki."
+            "Jeździsz inną marką niż Toyota, Lexus czy Volvo (np. Skoda, VW, Hyundai, Kia, BMW, Renault)? Wyślij przykładowy, zanonimizowany plik CSV/Excel na <a href=\"mailto:info@myautostats.com?subject=MyAutoStats%20re%3Aauto%20-%20przyk%C5%82adowy%20CSV%20innej%20marki\">info@myautostats.com</a> — dodamy obsługę Twojej marki."
         ],
         "cta_cockpit_title": "Chcesz wejść głębiej niż jedna karta [re:auto]?",
         "cta_cockpit_sub": "Otwórz pełny kokpit MyAutoStats z interaktywnymi wykresami miesięcznymi, analizą zimny start vs trasa, porównywarką plików CSV i eksportem PDF/Excel.",
@@ -7413,18 +7429,18 @@ WRAPPED_PAGES = {
             },
             {
                 "q": "Czy mogę wygenerować [re:auto] dla innego auta niż Toyota?",
-                "a": "Obecnie obsługujemy bezpośrednio format CSV z aplikacji MyToyota (Toyota i Lexus). Jeśli masz eksport historii jazd z innej marki (Volvo, BMW, Skoda, VW, Hyundai, Kia itp.), prześlij zanonimizowany plik na info@myautostats.com — rozwijamy obsługę kolejnych formatów."
+                "a": "Tak — obecnie obsługujemy bezpośrednio pliki CSV z MyToyota, Lexus Link+ (Toyota i Lexus) oraz Volvo Cars. Jeśli masz eksport historii jazd z innej marki (Skoda, VW, Hyundai, Kia, BMW, Renault itp.), prześlij zanonimizowany plik na info@myautostats.com — rozwijamy obsługę kolejnych formatów."
             }
         ]
     },
     "en": {
         "title": "[re:auto] — Annual Car Driving Summary Card (PNG Generator) — MyAutoStats",
-        "meta_desc": "Generate your own [re:auto] — a Wrapped-style annual car driving summary card (MyToyota CSV & more brands on request) in 1 second: distance as % of Earth's circumference, weighted fuel economy, driver archetype, records & streaks — 100% locally.",
+        "meta_desc": "Generate your own [re:auto] — a Wrapped-style annual car driving summary card (MyToyota, Lexus Link+, Volvo Cars CSV) in 1 second: distance as % of Earth's circumference, weighted fuel economy, driver archetype, records & streaks — 100% locally.",
         "eyebrow": "ANNUAL RECAP · 1080×1350 PNG · 100% LOCAL",
         "h1": "[re:auto] — Your Year Behind the Wheel on One Card",
         "lead": "Turn your raw car trip-history CSV export into a dark-cockpit 360° Chronograph annual summary card (4:5). Discover your driver archetype, exact fuel burned per month (L & l/100), Earth orbit ring, personal records, and longest streak — in 1 second, 100% locally in your browser.",
         "drop_title": "Drop your CSV to generate your [re:auto] Chronograph",
-        "drop_sub": "Upload one or multiple CSV files (MyToyota supported today) — duplicates are merged automatically",
+        "drop_sub": "Upload one or multiple CSV files (MyToyota, Lexus Link+, Volvo Cars) — duplicates are merged automatically",
         "btn_upload": "Choose CSV files",
         "btn_demo": "Demo Preview",
         "btn_clear": "Clear CSV",
@@ -7504,7 +7520,7 @@ WRAPPED_PAGES = {
             "Open the <strong>MyToyota</strong> app on your phone and navigate to <strong>Hybrid Coaching → Details</strong>.",
             "Tap the download icon in the top-right corner, select the full year or last 12 months, and tap <strong>Export to Excel</strong> (saves a <code>.csv</code> file).",
             "Drop one or more CSV files into the cockpit dropzone above, choose your layout (<strong>Chronograph</strong>, Odometer, or Poster) and palette (<strong>Neon</strong>, Obsidian, Acid, or Light), and download your <strong>1080 × 1350 PNG</strong> card.",
-            "Drive another brand (Volvo, Skoda, VW, Hyundai, Kia, BMW)? Send an anonymized sample CSV/Excel export to <a href=\"mailto:info@myautostats.com?subject=MyAutoStats%20re%3Aauto%20-%20sample%20CSV%20for%20another%20brand\">info@myautostats.com</a> so we can add support."
+            "Drive another brand outside Toyota, Lexus & Volvo (Skoda, VW, Hyundai, Kia, BMW, Renault)? Send an anonymized sample CSV/Excel export to <a href=\"mailto:info@myautostats.com?subject=MyAutoStats%20re%3Aauto%20-%20sample%20CSV%20for%20another%20brand\">info@myautostats.com</a> so we can add support."
         ],
         "cta_cockpit_title": "Want to Go Deeper Than One [re:auto] Card?",
         "cta_cockpit_sub": "Open the full MyAutoStats cockpit with interactive monthly charts, cold-start vs. highway analysis, CSV file comparison, and PDF/Excel exports.",
@@ -7533,7 +7549,7 @@ WRAPPED_PAGES = {
             },
             {
                 "q": "Can I create a [re:auto] card for a non-Toyota vehicle?",
-                "a": "Currently MyToyota CSV exports (Toyota and Lexus models) work out of the box. If your car app exports trip history to CSV or Excel, email an anonymized sample to info@myautostats.com so we can build a parser for your brand."
+                "a": "Yes — MyToyota, Lexus Link+ (Toyota and Lexus models), and Volvo Cars CSV exports all work out of the box. If your car app exports trip history to CSV or Excel, email an anonymized sample to info@myautostats.com so we can build a parser for your brand."
             }
         ]
     }

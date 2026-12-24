@@ -333,7 +333,7 @@
   function detectToyotaColumns(headerCells) {
     const h = headerCells.map(s => s.trim().toLowerCase());
     const fromIdx = h.findIndex(s => s === 'wyjazd' || s === 'from' || s === 'start' || s === 'departure' || s === 'start address');
-    const toIdx = h.findIndex(s => s === 'cel' || s === 'to' || s === 'destination' || s === 'arrival' || s === 'end address');
+    const toIdx = h.findIndex(s => s === 'cel' || s === 'to' || s === 'end' || s === 'destination' || s === 'arrival' || s === 'end address');
     const fuelIdx = h.findIndex(s => isFuelHeader(s));
     const distIdx = h.findIndex((s, idx) => {
       if (idx === fuelIdx || isFuelHeader(s)) return false;

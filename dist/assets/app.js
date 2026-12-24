@@ -592,7 +592,7 @@ col.includes('przyjazd')
 function detectToyotaColumns(headerCells) {
 const h = headerCells.map(s => s.trim().toLowerCase());
 const fromIdx = h.findIndex(s => s === 'wyjazd' || s === 'from' || s === 'start' || s === 'departure' || s === 'start address');
-const toIdx = h.findIndex(s => s === 'cel' || s === 'to' || s === 'destination' || s === 'arrival' || s === 'end address');
+const toIdx = h.findIndex(s => s === 'cel' || s === 'to' || s === 'end' || s === 'destination' || s === 'arrival' || s === 'end address');
 const fuelIdx = h.findIndex(s => isFuelHeader(s));
 const distIdx = h.findIndex((s, idx) => {
 if (idx === fuelIdx || isFuelHeader(s)) return false;
@@ -2135,7 +2135,7 @@ ctx.fillText('MyAutoStats', pad, 84);
 ctx.fillStyle = p.mu;
 ctx.font = `500 12px ${mono}`;
 ctx.fillText(
-isEn ? 'MYTOYOTA TELEMETRY · 100% LOCAL SUMMARY' : 'TELEMETRIA MYTOYOTA · RAPORT LOKALNY',
+isEn ? 'MYAUTOSTATS TELEMETRY · 100% LOCAL SUMMARY' : 'TELEMETRIA MYAUTOSTATS · RAPORT LOKALNY',
 pad,
 108
 );
@@ -4470,24 +4470,24 @@ const DICT = {
 pl: {
 appSub: 'MyAutoStats · Telemetria CSV · 100% lokalnie',
 heroTitle: 'Ile naprawdę pali Twoje auto?',
-heroLead: 'MyAutoStats to darmowy kokpit w przeglądarce: zamienia surowy plik CSV z historii przejazdów (obecnie MyToyota, kolejne marki dodajemy ze zgłoszeń) w analizę spalania, tras, sezonów i nawyków jazdy — w 1 sekundę, bez konta.',
+heroLead: 'MyAutoStats to darmowy kokpit w przeglądarce: zamienia surowy plik CSV z historii przejazdów (MyToyota, Lexus Link+ oraz Volvo Cars; kolejne marki dodajemy ze zgłoszeń) w analizę spalania, energii (kWh), tras, sezonów i nawyków jazdy — w 1 sekundę, bez konta.',
 trust1: 'Zero serwera · 100% lokalnie',
 trust2: 'Sklejanie postojów i deduplikacja',
 trust3: 'Eksport PNG · PDF · Excel',
-trust4: 'MyToyota CSV · inne marki na życzenie',
+trust4: 'MyToyota · Lexus Link+ · Volvo Cars CSV',
 demoBtn: 'Zobacz Demo',
 demoHint: 'Nie masz pliku pod ręką? Kliknij Zobacz Demo, aby przetestować kokpit na przykładowych trasach.',
-otherBrandsTitle: 'Jeździsz inną marką niż Toyota?',
-otherBrandsDesc: 'Jeśli aplikacja Twojego auta (np. Volvo, Skoda, VW, Hyundai, Kia, BMW, Renault) eksportuje historię przejazdów do CSV lub Excela, prześlij przykładowy (zanonimizowany) plik — dodamy obsługę Twojej marki.',
+otherBrandsTitle: 'Jeździsz inną marką niż Toyota, Lexus czy Volvo?',
+otherBrandsDesc: 'Jeśli aplikacja Twojego auta (np. Skoda, VW, Hyundai, Kia, BMW, Renault, Ford) eksportuje historię przejazdów do CSV lub Excela, prześlij przykładowy (zanonimizowany) plik — dodamy obsługę Twojej marki.',
 otherBrandsBtn: 'Wyślij przykładowy plik →',
 otherBrandsMailto: 'mailto:info@myautostats.com?subject=MyAutoStats%20-%20przyk%C5%82adowy%20plik%20CSV%20innej%20marki',
-uploadTitle: 'Wgraj pliki CSV z MyToyota',
+uploadTitle: 'Wgraj pliki CSV (MyToyota / Lexus / Volvo)',
 uploadSub: 'Przeciągnij jeden lub kilka plików naraz — duplikaty zostaną automatycznie odfiltrowane',
 uploadBtn: 'Wybierz pliki CSV',
 uploadNote: 'Wszystkie pliki CSV przetwarzane są wyłącznie na Twoim urządzeniu. Wgrane pliki zapisują się tylko lokalnie w przeglądarce (IndexedDB), żeby nie wgrywać ich po każdym odświeżeniu — autor ani żaden serwer nie pobiera i nie zbiera Twoich danych.',
-stepsTitle: 'Jak wyeksportować historię przejazdów z MyToyota?',
+stepsTitle: 'Jak wyeksportować historię przejazdów z MyToyota / Lexus Link+?',
 steps: [
-{ icon: '📱', text: 'Otwórz aplikację <strong>MyToyota</strong> na telefonie' },
+{ icon: '📱', text: 'Otwórz <strong>MyToyota</strong> lub <strong>Lexus Link+</strong> (w <strong>Volvo Cars</strong>: dziennik podróży → CSV)' },
 { icon: '⬇️', text: 'Przewiń w dół do sekcji <strong>„Przewodnik jazdy hybrydowej”</strong>' },
 { icon: '🔎', text: 'Kliknij <strong>„Szczegóły”</strong>' },
 { icon: '📥', text: 'Kliknij ikonę <strong>pobierania</strong> w prawym górnym rogu' },
@@ -4518,7 +4518,7 @@ hintsOnToast: 'Dymki podpowiedzi: WŁĄCZONE',
 hintsOffToast: 'Dymki podpowiedzi: WYŁĄCZONE',
 hintsToggleTitle: 'Włącz / wyłącz dymki podpowiedzi',
 hints: {
-dropz: { title: 'Wgraj pliki CSV', desc: 'Przeciągnij jeden lub kilka eksportów MyToyota naraz — duplikaty usuną się automatycznie, wszystko działa w 100% lokalnie.' },
+dropz: { title: 'Wgraj pliki CSV', desc: 'Przeciągnij jeden lub kilka eksportów MyToyota, Lexus Link+ albo Volvo Cars naraz — duplikaty usuną się automatycznie, wszystko działa w 100% lokalnie.' },
 demo: { title: 'Tryb Demo', desc: 'Załaduje przykładowe przejazdy, aby przetestować wykresy, filtry i porównania bez wgrywania własnego pliku.' },
 helpUpload: { title: 'Instrukcja i prywatność', desc: 'Wyjaśnienie wszystkich metryk, sklejania postojów oraz gwarancja 100% lokalnego przetwarzania danych.' },
 supportBtn: { title: 'Postaw kawę · wesprzyj projekt', desc: 'MyAutoStats działa w 100% za darmo i lokalnie. Symboliczna kawa na buycoffee.to pomaga opłacić domenę, hosting i rozwój nowych marek.' },
@@ -4750,24 +4750,24 @@ noMatches: 'Brak przejazdów spełniających wybrane kryteria filtrowania.'
 en: {
 appSub: 'MyAutoStats · Car CSV Telemetry · 100% Local',
 heroTitle: 'How much fuel does your car really burn?',
-heroLead: 'MyAutoStats is a free browser cockpit: turns raw trip-history CSV exports (MyToyota supported today, more brands added from user files) into fuel economy, routes, seasons, and driving habits — in 1 second, no account.',
+heroLead: 'MyAutoStats is a free browser cockpit: turns raw trip-history CSV exports (MyToyota, Lexus Link+, and Volvo Cars; more brands added from user files) into fuel economy, energy (kWh), routes, seasons, and driving habits — in 1 second, no account.',
 trust1: 'Zero server · 100% local',
 trust2: 'Stop stitching & deduplication',
 trust3: 'PNG · PDF · Excel export',
-trust4: 'MyToyota CSV · other brands on request',
+trust4: 'MyToyota · Lexus Link+ · Volvo Cars CSV',
 demoBtn: 'Try Demo',
 demoHint: 'No CSV file on hand? Click Try Demo to explore the cockpit with sample trips.',
-otherBrandsTitle: 'Drive a brand other than Toyota?',
-otherBrandsDesc: 'If your car app (e.g. Volvo, Skoda, VW, Hyundai, Kia, BMW, Renault) exports trip logs to CSV or Excel, send us a sample (anonymized) file — we will add support for your brand.',
+otherBrandsTitle: 'Drive another brand (outside Toyota, Lexus & Volvo)?',
+otherBrandsDesc: 'If your car app (e.g. Skoda, VW, Hyundai, Kia, BMW, Renault, Ford) exports trip logs to CSV or Excel, send us a sample (anonymized) file — we will add support for your brand.',
 otherBrandsBtn: 'Send sample file →',
 otherBrandsMailto: 'mailto:info@myautostats.com?subject=MyAutoStats%20-%20sample%20CSV%20for%20another%20brand',
-uploadTitle: 'Upload MyToyota CSV files',
+uploadTitle: 'Upload CSV files (MyToyota / Lexus / Volvo)',
 uploadSub: 'Drag & drop one or multiple CSV files — duplicates are automatically merged',
 uploadBtn: 'Choose CSV files',
 uploadNote: 'All CSV files are processed strictly on your device. Imported files are stored only locally in your browser (IndexedDB) so you do not have to re-upload them after refreshing — neither the author nor any server collects or receives your data.',
-stepsTitle: 'How to export your trip history from MyToyota?',
+stepsTitle: 'How to export your trip history from MyToyota / Lexus Link+?',
 steps: [
-{ icon: '📱', text: 'Open the <strong>MyToyota</strong> app on your phone' },
+{ icon: '📱', text: 'Open <strong>MyToyota</strong> or <strong>Lexus Link+</strong> (<strong>Volvo Cars</strong>: driving journal → CSV)' },
 { icon: '⬇️', text: 'Scroll down to the <strong>“Hybrid Coaching”</strong> section' },
 { icon: '🔎', text: 'Tap <strong>“Details”</strong>' },
 { icon: '📥', text: 'Tap the <strong>download icon</strong> in the top-right corner' },
@@ -4798,7 +4798,7 @@ hintsOnToast: 'Feature tooltips: ON',
 hintsOffToast: 'Feature tooltips: OFF',
 hintsToggleTitle: 'Toggle feature tooltips on/off',
 hints: {
-dropz: { title: 'Upload CSV files', desc: 'Drop one or multiple MyToyota exports at once — duplicates are removed automatically, 100% locally.' },
+dropz: { title: 'Upload CSV files', desc: 'Drop one or multiple MyToyota, Lexus Link+, or Volvo Cars exports at once — duplicates are removed automatically, 100% locally.' },
 demo: { title: 'Demo Mode', desc: 'Loads sample trip data so you can explore charts, filters, and comparisons without uploading a file.' },
 helpUpload: { title: 'Guide & Privacy', desc: 'Explanation of all telemetry metrics, stop stitching, and our 100% local processing guarantee.' },
 supportBtn: { title: 'Buy a coffee · support the project', desc: 'MyAutoStats is 100% free and runs locally in your browser. A coffee on buycoffee.to helps cover domain, hosting, and new car-brand parsers.' },
@@ -8021,8 +8021,8 @@ reader.readAsText(file, 'UTF-8');
 const parsed = NS.csvParser.parseCSV(rawText, file.name);
 if (!parsed.trips.length) {
 lastError = NS.i18n.getLang() === 'pl'
-? `Nie znaleziono prawidłowych przejazdów (MyToyota / Volvo Cars) w "${file.name}".`
-: `No valid trips (MyToyota / Volvo Cars) found in "${file.name}".`;
+? `Nie znaleziono prawidłowych przejazdów (MyToyota / Lexus Link+ / Volvo Cars) w "${file.name}".`
+: `No valid trips (MyToyota / Lexus Link+ / Volvo Cars) found in "${file.name}".`;
 lastErrorCode = 'no_trips';
 continue;
 }
@@ -8074,8 +8074,8 @@ const addedCount = parsedBatch.length;
 if (!addedCount) {
 trackEvent('csv_upload_err', { source: 'app', reason: lastErrorCode });
 const errMsg = lastError || (NS.i18n.getLang() === 'pl'
-? 'Sprawdź czy plik pochodzi z MyToyota → Przejazdy → Eksportuj do Excela.'
-: 'Make sure the file is exported from MyToyota → Trips → Export to Excel.');
+? 'Sprawdź czy plik pochodzi z MyToyota / Lexus Link+ (Przejazdy → Eksportuj do Excela) albo Volvo Cars (Dziennik podróży → CSV).'
+: 'Make sure the file is exported from MyToyota / Lexus Link+ (Trips → Export to Excel) or Volvo Cars (Driving journal → CSV).');
 if (!appState.files.length) {
 showUploadError(
 NS.i18n.getLang() === 'pl' ? 'Nie wczytano danych' : 'Failed to load CSV',
@@ -8823,7 +8823,7 @@ stepsList.innerHTML = nextStepsHtml;
 }
 }
 set('i-loading', t('loading'));
-set('i-global-drop-title', getLang() === 'pl' ? 'Upuść pliki CSV z MyToyota' : 'Drop MyToyota CSV files');
+set('i-global-drop-title', getLang() === 'pl' ? 'Upuść pliki CSV (MyToyota / Lexus / Volvo)' : 'Drop CSV files (MyToyota / Lexus / Volvo)');
 set('i-global-drop-sub', getLang() === 'pl'
 ? 'Dane zostaną połączone lokalnie i od razu otworzą podsumowanie'
 : 'Data merges locally and jumps straight to your dashboard');

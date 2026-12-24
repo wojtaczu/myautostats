@@ -655,8 +655,8 @@
         const parsed = NS.csvParser.parseCSV(rawText, file.name);
         if (!parsed.trips.length) {
           lastError = NS.i18n.getLang() === 'pl'
-            ? `Nie znaleziono prawidłowych przejazdów (MyToyota / Volvo Cars) w "${file.name}".`
-            : `No valid trips (MyToyota / Volvo Cars) found in "${file.name}".`;
+            ? `Nie znaleziono prawidłowych przejazdów (MyToyota / Lexus Link+ / Volvo Cars) w "${file.name}".`
+            : `No valid trips (MyToyota / Lexus Link+ / Volvo Cars) found in "${file.name}".`;
           lastErrorCode = 'no_trips';
           continue;
         }
@@ -715,8 +715,8 @@
     if (!addedCount) {
       trackEvent('csv_upload_err', { source: 'app', reason: lastErrorCode });
       const errMsg = lastError || (NS.i18n.getLang() === 'pl'
-        ? 'Sprawdź czy plik pochodzi z MyToyota → Przejazdy → Eksportuj do Excela.'
-        : 'Make sure the file is exported from MyToyota → Trips → Export to Excel.');
+        ? 'Sprawdź czy plik pochodzi z MyToyota / Lexus Link+ (Przejazdy → Eksportuj do Excela) albo Volvo Cars (Dziennik podróży → CSV).'
+        : 'Make sure the file is exported from MyToyota / Lexus Link+ (Trips → Export to Excel) or Volvo Cars (Driving journal → CSV).');
       if (!appState.files.length) {
         showUploadError(
           NS.i18n.getLang() === 'pl' ? 'Nie wczytano danych' : 'Failed to load CSV',
@@ -1541,7 +1541,7 @@
       }
     }
     set('i-loading', t('loading'));
-    set('i-global-drop-title', getLang() === 'pl' ? 'Upuść pliki CSV z MyToyota' : 'Drop MyToyota CSV files');
+    set('i-global-drop-title', getLang() === 'pl' ? 'Upuść pliki CSV (MyToyota / Lexus / Volvo)' : 'Drop CSV files (MyToyota / Lexus / Volvo)');
     set('i-global-drop-sub', getLang() === 'pl'
       ? 'Dane zostaną połączone lokalnie i od razu otworzą podsumowanie'
       : 'Data merges locally and jumps straight to your dashboard');
