@@ -5196,6 +5196,137 @@ resolve(false);
 }
 });
 }
+const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+function safeCloneDict(obj) {
+const out = {};
+if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return out;
+for (const k of Object.keys(obj)) {
+if (UNSAFE_KEYS.has(k)) continue;
+out[k] = obj[k];
+}
+return out;
+}
+function validateBackupPayload(raw) {
+if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+return { valid: false, error: 'Invalid JSON object' };
+}
+const isMyAutoStats = raw.app === 'MyAutoStats';
+const hasCollections = Array.isArray(raw.files) || Array.isArray(raw.refuels);
+if (!isMyAutoStats && !hasCollections) {
+return { valid: false, error: 'Not a MyAutoStats backup file' };
+}
+const files = Array.isArray(raw.files)
+? raw.files
+.filter(f => f && typeof f === 'object' && typeof f.name === 'string' && typeof f.rawText === 'string' && f.rawText.length > 0)
+.map((f, idx) => ({
+id: typeof f.id === 'string' && f.id ? f.id : `bak_${Date.now()}_${idx}`,
+name: f.name,
+size: Number.isFinite(Number(f.size)) ? Number(f.size) : f.rawText.length,
+addedAt: Number.isFinite(Number(f.addedAt)) ? Number(f.addedAt) : Date.now(),
+rawText: f.rawText,
+mapperMapping: f.mapperMapping && typeof f.mapperMapping === 'object' ? safeCloneDict(f.mapperMapping) : undefined
+}))
+: [];
+const refuels = Array.isArray(raw.refuels)
+? raw.refuels
+.filter(r => r && typeof r === 'object' && typeof r.date === 'string' && Number(r.liters) > 0)
+.map((r, idx) => ({
+id: typeof r.id === 'string' && r.id ? r.id : `rf_bak_${Date.now()}_${idx}`,
+date: r.date,
+liters: Number(r.liters),
+cost: r.cost === null || r.cost === undefined || r.cost === '' ? null : (Number.isFinite(Number(r.cost)) ? Number(r.cost) : null),
+currency: typeof r.currency === 'string' ? r.currency : 'PLN',
+odo: r.odo === null || r.odo === undefined || r.odo === '' ? null : (Number.isFinite(Number(r.odo)) ? Number(r.odo) : null),
+dist: r.dist === null || r.dist === undefined || r.dist === '' ? null : (Number.isFinite(Number(r.dist)) ? Number(r.dist) : null),
+fullTank: r.fullTank !== false,
+note: typeof r.note === 'string' ? r.note.slice(0, 60) : ''
+}))
+: [];
+const settings = safeCloneDict(raw.settings);
+const localPrefs = safeCloneDict(raw.localPrefs);
+return { valid: true, files, refuels, settings, localPrefs };
+}
+async function exportBackupData() {
+const [files, refuels, settingsArr] = await Promise.all([
+idbGetAll(STORES.FILES),
+idbGetAll(STORES.REFUELS),
+idbGetAll(STORES.SETTINGS)
+]);
+const settings = {};
+for (const item of settingsArr) {
+if (item && typeof item.key === 'string' && !UNSAFE_KEYS.has(item.key)) {
+settings[item.key] = item.value;
+}
+}
+const localPrefs = {};
+try {
+if (typeof localStorage !== 'undefined' && localStorage) {
+const u = localStorage.getItem('myautostats_units');
+if (u) localPrefs.units = JSON.parse(u);
+const cp = localStorage.getItem('myautostats_csv_profiles');
+if (cp) localPrefs.csvProfiles = JSON.parse(cp);
+const th = localStorage.getItem('myautostats_theme');
+if (th === 'light' || th === 'dark') localPrefs.theme = th;
+}
+} catch (_) {}
+return {
+app: 'MyAutoStats',
+schemaVersion: DB_VERSION,
+exportedAt: new Date().toISOString(),
+files,
+refuels,
+settings,
+localPrefs
+};
+}
+async function importBackupData(raw, options) {
+const opts = Object.assign({ mode: 'replace' }, options || {});
+const checked = validateBackupPayload(raw);
+if (!checked.valid) {
+throw new Error(checked.error || 'Invalid backup');
+}
+if (opts.mode === 'replace') {
+await Promise.all([
+idbClear(STORES.FILES),
+idbClear(STORES.REFUELS),
+idbClear(STORES.SETTINGS)
+]);
+}
+for (const f of checked.files) await idbPut(STORES.FILES, f);
+for (const r of checked.refuels) await idbPut(STORES.REFUELS, r);
+const settingsKeys = Object.keys(checked.settings);
+for (const k of settingsKeys) await idbPut(STORES.SETTINGS, { key: k, value: checked.settings[k] });
+let profilesCount = 0;
+try {
+if (typeof localStorage !== 'undefined' && localStorage) {
+if (checked.localPrefs.units && typeof checked.localPrefs.units === 'object') {
+localStorage.setItem('myautostats_units', JSON.stringify(safeCloneDict(checked.localPrefs.units)));
+}
+if (checked.localPrefs.csvProfiles && typeof checked.localPrefs.csvProfiles === 'object') {
+const cleanProfiles = safeCloneDict(checked.localPrefs.csvProfiles);
+if (opts.mode === 'merge') {
+const existingRaw = localStorage.getItem('myautostats_csv_profiles');
+const existing = existingRaw ? safeCloneDict(JSON.parse(existingRaw)) : {};
+const merged = Object.assign({}, existing, cleanProfiles);
+localStorage.setItem('myautostats_csv_profiles', JSON.stringify(merged));
+profilesCount = Object.keys(merged).length;
+} else {
+localStorage.setItem('myautostats_csv_profiles', JSON.stringify(cleanProfiles));
+profilesCount = Object.keys(cleanProfiles).length;
+}
+}
+if (checked.localPrefs.theme === 'light' || checked.localPrefs.theme === 'dark') {
+localStorage.setItem('myautostats_theme', checked.localPrefs.theme);
+}
+}
+} catch (_) {}
+return {
+filesCount: checked.files.length,
+refuelsCount: checked.refuels.length,
+settingsCount: settingsKeys.length,
+profilesCount
+};
+}
 NS.db = {
 isBlocked: () => dbBlocked,
 getAllFiles: () => idbGetAll(STORES.FILES),
@@ -5212,7 +5343,10 @@ saveSetting: (key, value) => idbPut(STORES.SETTINGS, { key, value }),
 getAllRefuels: () => idbGetAll(STORES.REFUELS),
 saveRefuel: (rec) => idbPut(STORES.REFUELS, rec),
 deleteRefuel: (id) => idbDelete(STORES.REFUELS, id),
-clearRefuels: () => idbClear(STORES.REFUELS)
+clearRefuels: () => idbClear(STORES.REFUELS),
+validateBackupPayload,
+exportBackupData,
+importBackupData
 };
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
@@ -8229,6 +8363,29 @@ selB.value = fileRecords.some(f => f.id === prevB && f.id !== selA.value) ? prev
 }
 }
 if (lastReport) renderComparisonReport(lastReport);
+const isEn = lang === 'en';
+const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+setTxt('i-backup-title', isEn ? 'Local Backup & Portability (.json)' : 'Backup i przenośność lokalnej bazy (.json)');
+setTxt('i-backup-sub', isEn
+? 'Export or restore everything stored in this browser (CSV files, refuel log, CSV mapper profiles, and settings) in one portable .json file. Zero server uploads.'
+: 'Eksportuj lub przywróć całą lokalną bazę (pliki CSV, dziennik tankowań, profile mappera i ustawienia) jednym plikiem .json. Zero wysyłki na serwer.');
+setTxt('i-backup-export-btn', isEn ? 'Download backup (.json)' : 'Pobierz backup (.json)');
+setTxt('i-backup-import-btn', isEn ? 'Restore from .json' : 'Przywróć z .json');
+const modeSel = document.getElementById('backup-restore-mode');
+if (modeSel && modeSel.options.length >= 2) {
+modeSel.options[0].textContent = isEn ? 'Replace local DB' : 'Zastąp lokalną bazę';
+modeSel.options[1].textContent = isEn ? 'Merge with current' : 'Połącz z obecną';
+}
+const statEl = document.getElementById('backup-summary-txt');
+if (statEl) {
+const refCount = options && typeof options.refuelsCount === 'number' ? options.refuelsCount : 0;
+const profCount = NS.csvMapper && typeof NS.csvMapper.getProfiles === 'function'
+? Object.keys(NS.csvMapper.getProfiles() || {}).length
+: 0;
+statEl.textContent = isEn
+? `Currently stored: ${fileRecords.length} CSV file${fileRecords.length === 1 ? '' : 's'} · ${refCount} refuel${refCount === 1 ? '' : 's'} · ${profCount} mapper profile${profCount === 1 ? '' : 's'}`
+: `W pamięci przeglądarki: ${fileRecords.length} CSV · ${refCount} tankowań · ${profCount} ${profCount === 1 ? 'profil' : 'profili'} mappera`;
+}
 }
 function formatVerdict(rep, lang, isMasked) {
 const { maskFileName, escapeHtml } = NS.utils;
@@ -9168,9 +9325,14 @@ else if (href.indexOf('paypal.me') !== -1) trackEvent('outbound_paypal', payload
 const finput = document.getElementById('finput');
 const finputAdd = document.getElementById('finput-add');
 const finputCmp = document.getElementById('finput-cmp');
+const finputBackup = document.getElementById('finput-backup');
 const dz = document.getElementById('dropz');
 if (finput) finput.addEventListener('change', e => handleFilesUpload(e.target.files));
 if (finputAdd) finputAdd.addEventListener('change', e => handleFilesUpload(e.target.files));
+if (finputBackup) finputBackup.addEventListener('change', e => {
+importJsonBackupFile(e.target.files && e.target.files[0]);
+e.target.value = '';
+});
 if (finputCmp) finputCmp.addEventListener('change', e => {
 NS.views.compare.compareTwoDiskFiles(e.target.files);
 e.target.value = '';
@@ -9572,7 +9734,7 @@ fuelType: appState.fuelType
 updateTopbarAndBadges();
 updateStitchUI();
 updateFilterUI();
-const opts = { addressMode: appState.addressMode, units: NS.utils.getUnits(), isDemo: appState.isDemo };
+const opts = { addressMode: appState.addressMode, units: NS.utils.getUnits(), isDemo: appState.isDemo, refuelsCount: appState.refuels.length };
 NS.views.overview.renderOverview(displayTrips, appState.activeStats, opts);
 NS.views.trips.renderTripsTable(displayTrips, opts);
 NS.views.analytics.renderAnalytics(displayTrips, appState.activeStats, opts);
@@ -10297,6 +10459,10 @@ if (appState.mapperState) renderMapperPreview();
 }
 const tabFuelEl = document.getElementById('i-tab-fuel');
 if (tabFuelEl) tabFuelEl.textContent = getLang() === 'en' ? 'Fuel Log' : 'Tankowania';
+const upBakEl = document.getElementById('i-upload-backup-link');
+if (upBakEl) upBakEl.textContent = getLang() === 'en'
+? 'Have a backup? Restore database (.json) →'
+: 'Masz plik backupu? Przywróć bazę (.json) →';
 const mtabFuelEl = document.getElementById('i-mtab-fuel');
 if (mtabFuelEl) mtabFuelEl.textContent = getLang() === 'en' ? 'Fuel' : 'Paliwo';
 const rfDateInp = document.getElementById('rf-date');
@@ -11059,6 +11225,89 @@ NS.db.saveSetting('fuelType', val);
 applyFiltersAndRender();
 }
 }
+async function exportJsonBackup() {
+const isEn = NS.i18n.getLang() === 'en';
+try {
+const payload = await NS.db.exportBackupData();
+const d = new Date();
+const dateTag = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+downloadTextFile(JSON.stringify(payload, null, 2), 'application/json;charset=utf-8', `myautostats-backup-${dateTag}.json`);
+trackEvent('backup_export_json', {
+source: 'app',
+hasFiles: payload.files.length > 0,
+hasRefuels: payload.refuels.length > 0
+});
+NS.ui.showToast('💾', isEn
+? `Backup exported (${payload.files.length} CSV, ${payload.refuels.length} refuels)`
+: `Zapisano backup (${payload.files.length} CSV, ${payload.refuels.length} tankowań)`, 3400);
+} catch (e) {
+NS.ui.showToast('⚠️', isEn ? `Backup failed: ${e.message}` : `Nie udało się zapisać backupu: ${e.message}`, 4000);
+}
+}
+async function importJsonBackupFile(file) {
+if (!file) return;
+const isEn = NS.i18n.getLang() === 'en';
+const mode = document.getElementById('backup-restore-mode')?.value === 'merge' ? 'merge' : 'replace';
+try {
+const text = await file.text();
+const parsed = JSON.parse(text);
+const res = await NS.db.importBackupData(parsed, { mode });
+const [settings, refuels, savedFiles] = await Promise.all([
+NS.db.getSettings(),
+NS.db.getAllRefuels(),
+NS.db.getAllFiles()
+]);
+if (settings.stitchOptions) appState.stitchOptions = Object.assign(appState.stitchOptions, settings.stitchOptions);
+appState.addressMode = settings.privacyMask ? 'masked' : 'exact';
+appState.applyFuelCorrection = Boolean(settings.applyFuelCorrection);
+appState.manualCorrPct = (settings.manualCorrPct !== undefined && settings.manualCorrPct !== null && settings.manualCorrPct !== '')
+? Number(settings.manualCorrPct)
+: null;
+if (settings.fuelType === 'diesel' || settings.fuelType === 'lpg' || settings.fuelType === 'petrol') {
+appState.fuelType = settings.fuelType;
+}
+if (settings.theme === 'dark' || settings.theme === 'light') applyTheme(settings.theme);
+appState.refuels = refuels;
+appState.isDemo = false;
+appState.files = savedFiles.map(rec => {
+let p = NS.csvParser.parseCSV(rec.rawText, rec.name);
+if ((!p.trips || !p.trips.length) && NS.csvMapper) {
+if (rec.mapperMapping) p = NS.csvMapper.parseMappedCSV(rec.rawText, rec.mapperMapping, rec.name);
+else {
+const insp = NS.csvMapper.inspectCSV(rec.rawText);
+if (insp.matchedProfile && insp.matchedProfile.mapping) {
+p = NS.csvMapper.parseMappedCSV(rec.rawText, insp.matchedProfile.mapping, rec.name);
+}
+}
+}
+return { ...rec, brand: p.brand, trips: p.trips };
+}).filter(f => f.trips.length > 0);
+syncSettingsControls();
+syncUnitUI();
+syncPrivacyMaskUI();
+if (appState.files.length) {
+hideUploadError();
+resetFilterControlsQuiet();
+showAppView();
+goTab('files');
+recomputeAll(true);
+} else {
+updateTopbarAndBadges();
+syncUploadSavedBanner();
+}
+trackEvent('backup_import_json', {
+source: 'app',
+mode,
+hasFiles: res.filesCount > 0,
+hasRefuels: res.refuelsCount > 0
+});
+NS.ui.showToast('✅', isEn
+? `Restored ${res.filesCount} CSV, ${res.refuelsCount} refuels, ${res.profilesCount} mapper profiles`
+: `Przywrócono ${res.filesCount} CSV, ${res.refuelsCount} tankowań, ${res.profilesCount} profili mappera`, 4500);
+} catch (e) {
+NS.ui.showToast('⚠️', isEn ? `Invalid backup file: ${e.message}` : `Nieprawidłowy plik backupu: ${e.message}`, 4500);
+}
+}
 NS.app = {
 init,
 showUploadView,
@@ -11115,6 +11364,8 @@ clearAllRefuels,
 onFuelCorrToggle,
 onManualFuelCorrInput,
 onFuelTypeChange,
+exportJsonBackup,
+importJsonBackupFile,
 toggleExpMenu,
 exportPNG,
 exportPrintPDF,

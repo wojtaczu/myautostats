@@ -706,19 +706,45 @@
     assertClose(flSum.pumpCo2Kg, 67.03 * 2.31, 0.05, 'FuelLog computes pump CO2 accurately');
     assertClose(flSum.realCo2GPerKm, 5.29 * 2.31 * 10, 0.5, 'FuelLog realCo2GPerKm excludes baseline initial fill-up');
 
-    // Verify [re:auto] renders MPG (UK) and miles cleanly when units={ fuelUnit: 'mpg_uk', distUnit: 'mi' }
-    var ycMpgTexts = [];
-    var ycMpgCanvas = { width: 0, height: 0, getContext: function () { return Object.assign({}, mockCtx, { fillText: function (s) { ycMpgTexts.push(String(s)); } }); } };
-    return yc.yearCardDrawCanvas(ycMpgCanvas, ycEnData, 'wrapped', 'telemetry', { units: { fuelUnit: 'mpg_uk', distUnit: 'mi', currency: 'GBP' } }).then(function () {
-      assert(ycMpgTexts.indexOf('TOTAL MI') !== -1, 'EN telemetry card switches TOTAL KM -> TOTAL MI');
-      assert(ycMpgTexts.indexOf('MPG (UK)') !== -1, 'EN telemetry card displays MPG (UK)');
-      assert(ycMpgTexts.some(function (t) { return t.indexOf('gal tank') !== -1; }), 'EN telemetry card converts assumed tank to gallons');
+    // F2.3: JSON Backup & Portability (validate, export, replace & merge, unsafe key filter)
+    assert(typeof R.db.exportBackupData === 'function' && typeof R.db.importBackupData === 'function', 'F2.3 db backup API exposed');
+    assert(R.db.validateBackupPayload(null).valid === false && R.db.validateBackupPayload({ foo: 'bar' }).valid === false, 'validateBackupPayload rejects invalid JSON');
+    var dirtyPayload = JSON.parse('{"app":"MyAutoStats","schemaVersion":2,"files":[{"id":"f1","name":"a.csv","rawText":"h\\nv"}],"refuels":[{"id":"rf1","date":"2026-07-01","liters":35.5,"cost":210,"currency":"PLN","odo":15000,"fullTank":true},{"id":"bad","date":"2026-07-02","liters":0}],"settings":{"fuelType":"diesel","__proto__":{"polluted":true}}}');
+    var checkedBak = R.db.validateBackupPayload(dirtyPayload);
+    assert(checkedBak.valid === true && checkedBak.files.length === 1 && checkedBak.refuels.length === 1, 'validateBackupPayload keeps valid records and drops invalid refuel');
+    assert(checkedBak.settings.fuelType === 'diesel' && !Object.prototype.hasOwnProperty.call(checkedBak.settings, '__proto__') && !({}).polluted, 'validateBackupPayload strips __proto__ safely');
 
-      outPrint('Tests completed: ' + passed + ' passed, ' + failed + ' failed.');
-      if (failed > 0) {
-        if (isNode) process.exit(1);
-        throw new Error(failed + ' test(s) failed');
-      }
+    return R.db.importBackupData(dirtyPayload, { mode: 'replace' }).then(function (impRes) {
+      assert(impRes.filesCount === 1 && impRes.refuelsCount === 1 && impRes.settingsCount === 1, 'importBackupData replace restores exact counts');
+      return R.db.exportBackupData();
+    }).then(function (expBak) {
+      assert(expBak.app === 'MyAutoStats' && expBak.files.length === 1 && expBak.refuels.length === 1 && expBak.settings.fuelType === 'diesel', 'exportBackupData round-trips files, refuels, settings');
+      return R.db.importBackupData({
+        app: 'MyAutoStats',
+        files: [{ id: 'f2', name: 'b.csv', rawText: 'h2\nv2' }],
+        refuels: [{ id: 'rf2', date: '2026-08-01', liters: 40, fullTank: true }],
+        settings: {}
+      }, { mode: 'merge' });
+    }).then(function () {
+      return R.db.exportBackupData();
+    }).then(function (mergedBak) {
+      assert(mergedBak.files.length === 2 && mergedBak.refuels.length === 2, 'importBackupData merge preserves existing records');
+      return R.db.clearFiles().then(function () { return R.db.clearRefuels(); });
+    }).then(function () {
+      // Verify [re:auto] renders MPG (UK) and miles cleanly when units={ fuelUnit: 'mpg_uk', distUnit: 'mi' }
+      var ycMpgTexts = [];
+      var ycMpgCanvas = { width: 0, height: 0, getContext: function () { return Object.assign({}, mockCtx, { fillText: function (s) { ycMpgTexts.push(String(s)); } }); } };
+      return yc.yearCardDrawCanvas(ycMpgCanvas, ycEnData, 'wrapped', 'telemetry', { units: { fuelUnit: 'mpg_uk', distUnit: 'mi', currency: 'GBP' } }).then(function () {
+        assert(ycMpgTexts.indexOf('TOTAL MI') !== -1, 'EN telemetry card switches TOTAL KM -> TOTAL MI');
+        assert(ycMpgTexts.indexOf('MPG (UK)') !== -1, 'EN telemetry card displays MPG (UK)');
+        assert(ycMpgTexts.some(function (t) { return t.indexOf('gal tank') !== -1; }), 'EN telemetry card converts assumed tank to gallons');
+
+        outPrint('Tests completed: ' + passed + ' passed, ' + failed + ' failed.');
+        if (failed > 0) {
+          if (isNode) process.exit(1);
+          throw new Error(failed + ' test(s) failed');
+        }
+      });
     });
   });
 })();

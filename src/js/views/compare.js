@@ -68,6 +68,30 @@
       }
     }
     if (lastReport) renderComparisonReport(lastReport);
+
+    const isEn = lang === 'en';
+    const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setTxt('i-backup-title', isEn ? 'Local Backup & Portability (.json)' : 'Backup i przenośność lokalnej bazy (.json)');
+    setTxt('i-backup-sub', isEn
+      ? 'Export or restore everything stored in this browser (CSV files, refuel log, CSV mapper profiles, and settings) in one portable .json file. Zero server uploads.'
+      : 'Eksportuj lub przywróć całą lokalną bazę (pliki CSV, dziennik tankowań, profile mappera i ustawienia) jednym plikiem .json. Zero wysyłki na serwer.');
+    setTxt('i-backup-export-btn', isEn ? 'Download backup (.json)' : 'Pobierz backup (.json)');
+    setTxt('i-backup-import-btn', isEn ? 'Restore from .json' : 'Przywróć z .json');
+    const modeSel = document.getElementById('backup-restore-mode');
+    if (modeSel && modeSel.options.length >= 2) {
+      modeSel.options[0].textContent = isEn ? 'Replace local DB' : 'Zastąp lokalną bazę';
+      modeSel.options[1].textContent = isEn ? 'Merge with current' : 'Połącz z obecną';
+    }
+    const statEl = document.getElementById('backup-summary-txt');
+    if (statEl) {
+      const refCount = options && typeof options.refuelsCount === 'number' ? options.refuelsCount : 0;
+      const profCount = NS.csvMapper && typeof NS.csvMapper.getProfiles === 'function'
+        ? Object.keys(NS.csvMapper.getProfiles() || {}).length
+        : 0;
+      statEl.textContent = isEn
+        ? `Currently stored: ${fileRecords.length} CSV file${fileRecords.length === 1 ? '' : 's'} · ${refCount} refuel${refCount === 1 ? '' : 's'} · ${profCount} mapper profile${profCount === 1 ? '' : 's'}`
+        : `W pamięci przeglądarki: ${fileRecords.length} CSV · ${refCount} tankowań · ${profCount} ${profCount === 1 ? 'profil' : 'profili'} mappera`;
+    }
   }
 
   function formatVerdict(rep, lang, isMasked) {

@@ -508,10 +508,15 @@
     const finput = document.getElementById('finput');
     const finputAdd = document.getElementById('finput-add');
     const finputCmp = document.getElementById('finput-cmp');
+    const finputBackup = document.getElementById('finput-backup');
     const dz = document.getElementById('dropz');
 
     if (finput) finput.addEventListener('change', e => handleFilesUpload(e.target.files));
     if (finputAdd) finputAdd.addEventListener('change', e => handleFilesUpload(e.target.files));
+    if (finputBackup) finputBackup.addEventListener('change', e => {
+      importJsonBackupFile(e.target.files && e.target.files[0]);
+      e.target.value = '';
+    });
     if (finputCmp) finputCmp.addEventListener('change', e => {
       NS.views.compare.compareTwoDiskFiles(e.target.files);
       e.target.value = '';
@@ -956,7 +961,7 @@
     updateStitchUI();
     updateFilterUI();
 
-    const opts = { addressMode: appState.addressMode, units: NS.utils.getUnits(), isDemo: appState.isDemo };
+    const opts = { addressMode: appState.addressMode, units: NS.utils.getUnits(), isDemo: appState.isDemo, refuelsCount: appState.refuels.length };
     NS.views.overview.renderOverview(displayTrips, appState.activeStats, opts);
     NS.views.trips.renderTripsTable(displayTrips, opts);
     NS.views.analytics.renderAnalytics(displayTrips, appState.activeStats, opts);
@@ -1744,6 +1749,10 @@
     }
     const tabFuelEl = document.getElementById('i-tab-fuel');
     if (tabFuelEl) tabFuelEl.textContent = getLang() === 'en' ? 'Fuel Log' : 'Tankowania';
+    const upBakEl = document.getElementById('i-upload-backup-link');
+    if (upBakEl) upBakEl.textContent = getLang() === 'en'
+      ? 'Have a backup? Restore database (.json) →'
+      : 'Masz plik backupu? Przywróć bazę (.json) →';
     const mtabFuelEl = document.getElementById('i-mtab-fuel');
     if (mtabFuelEl) mtabFuelEl.textContent = getLang() === 'en' ? 'Fuel' : 'Paliwo';
     const rfDateInp = document.getElementById('rf-date');
@@ -2582,6 +2591,91 @@
     }
   }
 
+  async function exportJsonBackup() {
+    const isEn = NS.i18n.getLang() === 'en';
+    try {
+      const payload = await NS.db.exportBackupData();
+      const d = new Date();
+      const dateTag = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      downloadTextFile(JSON.stringify(payload, null, 2), 'application/json;charset=utf-8', `myautostats-backup-${dateTag}.json`);
+      trackEvent('backup_export_json', {
+        source: 'app',
+        hasFiles: payload.files.length > 0,
+        hasRefuels: payload.refuels.length > 0
+      });
+      NS.ui.showToast('💾', isEn
+        ? `Backup exported (${payload.files.length} CSV, ${payload.refuels.length} refuels)`
+        : `Zapisano backup (${payload.files.length} CSV, ${payload.refuels.length} tankowań)`, 3400);
+    } catch (e) {
+      NS.ui.showToast('⚠️', isEn ? `Backup failed: ${e.message}` : `Nie udało się zapisać backupu: ${e.message}`, 4000);
+    }
+  }
+
+  async function importJsonBackupFile(file) {
+    if (!file) return;
+    const isEn = NS.i18n.getLang() === 'en';
+    const mode = document.getElementById('backup-restore-mode')?.value === 'merge' ? 'merge' : 'replace';
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const res = await NS.db.importBackupData(parsed, { mode });
+      const [settings, refuels, savedFiles] = await Promise.all([
+        NS.db.getSettings(),
+        NS.db.getAllRefuels(),
+        NS.db.getAllFiles()
+      ]);
+      if (settings.stitchOptions) appState.stitchOptions = Object.assign(appState.stitchOptions, settings.stitchOptions);
+      appState.addressMode = settings.privacyMask ? 'masked' : 'exact';
+      appState.applyFuelCorrection = Boolean(settings.applyFuelCorrection);
+      appState.manualCorrPct = (settings.manualCorrPct !== undefined && settings.manualCorrPct !== null && settings.manualCorrPct !== '')
+        ? Number(settings.manualCorrPct)
+        : null;
+      if (settings.fuelType === 'diesel' || settings.fuelType === 'lpg' || settings.fuelType === 'petrol') {
+        appState.fuelType = settings.fuelType;
+      }
+      if (settings.theme === 'dark' || settings.theme === 'light') applyTheme(settings.theme);
+      appState.refuels = refuels;
+      appState.isDemo = false;
+      appState.files = savedFiles.map(rec => {
+        let p = NS.csvParser.parseCSV(rec.rawText, rec.name);
+        if ((!p.trips || !p.trips.length) && NS.csvMapper) {
+          if (rec.mapperMapping) p = NS.csvMapper.parseMappedCSV(rec.rawText, rec.mapperMapping, rec.name);
+          else {
+            const insp = NS.csvMapper.inspectCSV(rec.rawText);
+            if (insp.matchedProfile && insp.matchedProfile.mapping) {
+              p = NS.csvMapper.parseMappedCSV(rec.rawText, insp.matchedProfile.mapping, rec.name);
+            }
+          }
+        }
+        return { ...rec, brand: p.brand, trips: p.trips };
+      }).filter(f => f.trips.length > 0);
+      syncSettingsControls();
+      syncUnitUI();
+      syncPrivacyMaskUI();
+      if (appState.files.length) {
+        hideUploadError();
+        resetFilterControlsQuiet();
+        showAppView();
+        goTab('files');
+        recomputeAll(true);
+      } else {
+        updateTopbarAndBadges();
+        syncUploadSavedBanner();
+      }
+      trackEvent('backup_import_json', {
+        source: 'app',
+        mode,
+        hasFiles: res.filesCount > 0,
+        hasRefuels: res.refuelsCount > 0
+      });
+      NS.ui.showToast('✅', isEn
+        ? `Restored ${res.filesCount} CSV, ${res.refuelsCount} refuels, ${res.profilesCount} mapper profiles`
+        : `Przywrócono ${res.filesCount} CSV, ${res.refuelsCount} tankowań, ${res.profilesCount} profili mappera`, 4500);
+    } catch (e) {
+      NS.ui.showToast('⚠️', isEn ? `Invalid backup file: ${e.message}` : `Nieprawidłowy plik backupu: ${e.message}`, 4500);
+    }
+  }
+
   NS.app = {
     init,
     showUploadView,
@@ -2638,6 +2732,8 @@
     onFuelCorrToggle,
     onManualFuelCorrInput,
     onFuelTypeChange,
+    exportJsonBackup,
+    importJsonBackupFile,
     toggleExpMenu,
     exportPNG,
     exportPrintPDF,

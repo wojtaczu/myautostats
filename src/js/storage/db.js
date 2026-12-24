@@ -154,6 +154,144 @@
     });
   }
 
+  const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+  function safeCloneDict(obj) {
+    const out = {};
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return out;
+    for (const k of Object.keys(obj)) {
+      if (UNSAFE_KEYS.has(k)) continue;
+      out[k] = obj[k];
+    }
+    return out;
+  }
+
+  function validateBackupPayload(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      return { valid: false, error: 'Invalid JSON object' };
+    }
+    const isMyAutoStats = raw.app === 'MyAutoStats';
+    const hasCollections = Array.isArray(raw.files) || Array.isArray(raw.refuels);
+    if (!isMyAutoStats && !hasCollections) {
+      return { valid: false, error: 'Not a MyAutoStats backup file' };
+    }
+    const files = Array.isArray(raw.files)
+      ? raw.files
+          .filter(f => f && typeof f === 'object' && typeof f.name === 'string' && typeof f.rawText === 'string' && f.rawText.length > 0)
+          .map((f, idx) => ({
+            id: typeof f.id === 'string' && f.id ? f.id : `bak_${Date.now()}_${idx}`,
+            name: f.name,
+            size: Number.isFinite(Number(f.size)) ? Number(f.size) : f.rawText.length,
+            addedAt: Number.isFinite(Number(f.addedAt)) ? Number(f.addedAt) : Date.now(),
+            rawText: f.rawText,
+            mapperMapping: f.mapperMapping && typeof f.mapperMapping === 'object' ? safeCloneDict(f.mapperMapping) : undefined
+          }))
+      : [];
+    const refuels = Array.isArray(raw.refuels)
+      ? raw.refuels
+          .filter(r => r && typeof r === 'object' && typeof r.date === 'string' && Number(r.liters) > 0)
+          .map((r, idx) => ({
+            id: typeof r.id === 'string' && r.id ? r.id : `rf_bak_${Date.now()}_${idx}`,
+            date: r.date,
+            liters: Number(r.liters),
+            cost: r.cost === null || r.cost === undefined || r.cost === '' ? null : (Number.isFinite(Number(r.cost)) ? Number(r.cost) : null),
+            currency: typeof r.currency === 'string' ? r.currency : 'PLN',
+            odo: r.odo === null || r.odo === undefined || r.odo === '' ? null : (Number.isFinite(Number(r.odo)) ? Number(r.odo) : null),
+            dist: r.dist === null || r.dist === undefined || r.dist === '' ? null : (Number.isFinite(Number(r.dist)) ? Number(r.dist) : null),
+            fullTank: r.fullTank !== false,
+            note: typeof r.note === 'string' ? r.note.slice(0, 60) : ''
+          }))
+      : [];
+    const settings = safeCloneDict(raw.settings);
+    const localPrefs = safeCloneDict(raw.localPrefs);
+    return { valid: true, files, refuels, settings, localPrefs };
+  }
+
+  async function exportBackupData() {
+    const [files, refuels, settingsArr] = await Promise.all([
+      idbGetAll(STORES.FILES),
+      idbGetAll(STORES.REFUELS),
+      idbGetAll(STORES.SETTINGS)
+    ]);
+    const settings = {};
+    for (const item of settingsArr) {
+      if (item && typeof item.key === 'string' && !UNSAFE_KEYS.has(item.key)) {
+        settings[item.key] = item.value;
+      }
+    }
+    const localPrefs = {};
+    try {
+      if (typeof localStorage !== 'undefined' && localStorage) {
+        const u = localStorage.getItem('myautostats_units');
+        if (u) localPrefs.units = JSON.parse(u);
+        const cp = localStorage.getItem('myautostats_csv_profiles');
+        if (cp) localPrefs.csvProfiles = JSON.parse(cp);
+        const th = localStorage.getItem('myautostats_theme');
+        if (th === 'light' || th === 'dark') localPrefs.theme = th;
+      }
+    } catch (_) {}
+    return {
+      app: 'MyAutoStats',
+      schemaVersion: DB_VERSION,
+      exportedAt: new Date().toISOString(),
+      files,
+      refuels,
+      settings,
+      localPrefs
+    };
+  }
+
+  async function importBackupData(raw, options) {
+    const opts = Object.assign({ mode: 'replace' }, options || {});
+    const checked = validateBackupPayload(raw);
+    if (!checked.valid) {
+      throw new Error(checked.error || 'Invalid backup');
+    }
+    if (opts.mode === 'replace') {
+      await Promise.all([
+        idbClear(STORES.FILES),
+        idbClear(STORES.REFUELS),
+        idbClear(STORES.SETTINGS)
+      ]);
+    }
+    for (const f of checked.files) await idbPut(STORES.FILES, f);
+    for (const r of checked.refuels) await idbPut(STORES.REFUELS, r);
+    const settingsKeys = Object.keys(checked.settings);
+    for (const k of settingsKeys) await idbPut(STORES.SETTINGS, { key: k, value: checked.settings[k] });
+
+    let profilesCount = 0;
+    try {
+      if (typeof localStorage !== 'undefined' && localStorage) {
+        if (checked.localPrefs.units && typeof checked.localPrefs.units === 'object') {
+          localStorage.setItem('myautostats_units', JSON.stringify(safeCloneDict(checked.localPrefs.units)));
+        }
+        if (checked.localPrefs.csvProfiles && typeof checked.localPrefs.csvProfiles === 'object') {
+          const cleanProfiles = safeCloneDict(checked.localPrefs.csvProfiles);
+          if (opts.mode === 'merge') {
+            const existingRaw = localStorage.getItem('myautostats_csv_profiles');
+            const existing = existingRaw ? safeCloneDict(JSON.parse(existingRaw)) : {};
+            const merged = Object.assign({}, existing, cleanProfiles);
+            localStorage.setItem('myautostats_csv_profiles', JSON.stringify(merged));
+            profilesCount = Object.keys(merged).length;
+          } else {
+            localStorage.setItem('myautostats_csv_profiles', JSON.stringify(cleanProfiles));
+            profilesCount = Object.keys(cleanProfiles).length;
+          }
+        }
+        if (checked.localPrefs.theme === 'light' || checked.localPrefs.theme === 'dark') {
+          localStorage.setItem('myautostats_theme', checked.localPrefs.theme);
+        }
+      }
+    } catch (_) {}
+
+    return {
+      filesCount: checked.files.length,
+      refuelsCount: checked.refuels.length,
+      settingsCount: settingsKeys.length,
+      profilesCount
+    };
+  }
+
   NS.db = {
     isBlocked: () => dbBlocked,
     getAllFiles: () => idbGetAll(STORES.FILES),
@@ -172,6 +310,10 @@
     getAllRefuels: () => idbGetAll(STORES.REFUELS),
     saveRefuel: (rec) => idbPut(STORES.REFUELS, rec),
     deleteRefuel: (id) => idbDelete(STORES.REFUELS, id),
-    clearRefuels: () => idbClear(STORES.REFUELS)
+    clearRefuels: () => idbClear(STORES.REFUELS),
+
+    validateBackupPayload,
+    exportBackupData,
+    importBackupData
   };
 })(typeof window !== 'undefined' ? window : globalThis);

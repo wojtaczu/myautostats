@@ -4905,3 +4905,36 @@ html[data-theme="dark"] .support-callout {
   }
 }
 
+/* ── Local JSON Backup & Restore (F2.3) ── */
+.backup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.backup-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.backup-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--mu);
+}
+.backup-upload-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mu);
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-underline-offset: 3px;
+}
+.backup-upload-link:hover {
+  color: var(--accent);
+}
+

@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="gfonts-css" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
 <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="../assets/style.css?v=cf723110">
+<link rel="stylesheet" href="../assets/style.css?v=ce7251d3">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -126,6 +126,7 @@
             </button>
           </div>
           <div class="demo-hint" id="i-demo-hint">Nie masz pliku pod ręką? Kliknij Zobacz Demo, aby przetestować kokpit na przykładowych trasach.</div>
+          <label class="backup-upload-link" for="finput-backup" id="i-upload-backup-link" style="cursor:pointer">Masz plik backupu? Przywróć bazę (.json) →</label>
         </div>
       </div>
     </div>
@@ -957,6 +958,23 @@
         </div>
         <div id="compare-result"></div>
       </div>
+
+      <div class="card">
+        <div class="ctitle"><span class="ctitle-left" id="i-backup-title">Backup i przenośność lokalnej bazy (.json)</span></div>
+        <p class="rf-sub" id="i-backup-sub">Eksportuj lub przywróć całą lokalną bazę (pliki CSV, dziennik tankowań, profile mappera i ustawienia) jednym plikiem .json. Zero wysyłki na serwer.</p>
+        <div class="backup-row">
+          <div class="backup-actions">
+            <button type="button" class="tbtn primary" id="i-backup-export-btn" data-onclick="Roadlytics.app.exportJsonBackup()">Pobierz backup (.json)</button>
+            <input type="file" id="finput-backup" accept=".json,application/json" style="display:none">
+            <label class="tbtn" for="finput-backup" role="button" tabindex="0" id="i-backup-import-btn" style="cursor:pointer">Przywróć z .json</label>
+            <select id="backup-restore-mode" class="f-inp rf-sel-sm" aria-label="Restore mode">
+              <option value="replace">Zastąp lokalną bazę</option>
+              <option value="merge">Połącz z obecną</option>
+            </select>
+          </div>
+          <span class="backup-meta" id="backup-summary-txt"></span>
+        </div>
+      </div>
     </div>
 
     <!-- ════════ TAB 5: REFUEL LOG & CALIBRATION (F2.2) ════════ -->
@@ -1258,6 +1276,6 @@
   </div>
 </div>
 
-<script defer src="../assets/app.js?v=24941546"></script>
+<script defer src="../assets/app.js?v=0c9dfe60"></script>
 </body>
 </html>
