@@ -292,15 +292,15 @@
         const tripsWord = NS.utils && NS.utils.pluralTrips ? NS.utils.pluralTrips(count, lang) : (isEn ? (count === 1 ? 'trip' : 'trips') : 'przejazdów');
         const tripsStr = `${fmtInt(count)}\u00A0${tripsWord}`;
         txtEl.textContent = isEn
-          ? `Your [re:auto] card crunched ${distStr}\u00A0${dLbl} and ${tripsStr} — buy a liter of fuel.`
-          : `Policzyliśmy Ci ${distStr}\u00A0${dLbl} i ${tripsStr} na karcie [re:auto] — postaw litr paliwa.`;
-        if (btnTxtEl) btnTxtEl.textContent = isEn ? 'Buy a liter of fuel' : 'Postaw litr paliwa';
+          ? `Your [re:auto] card crunched ${distStr}\u00A0${dLbl} and ${tripsStr} — buy a coffee.`
+          : `Policzyliśmy Ci ${distStr}\u00A0${dLbl} i ${tripsStr} na karcie [re:auto] — postaw kawę.`;
+        if (btnTxtEl) btnTxtEl.textContent = isEn ? 'Buy a coffee' : 'Postaw kawę';
         if (stripEl) stripEl.classList.add('is-personal');
       } else {
         txtEl.textContent = isEn
           ? 'Like your card? Upload your CSV — MyAutoStats is 100% free.'
           : 'Podoba Ci się karta? Wgraj swój CSV — projekt jest w 100% darmowy.';
-        if (btnTxtEl) btnTxtEl.textContent = isEn ? 'Support project · buy a liter of fuel' : 'Wesprzyj projekt · postaw litr paliwa';
+        if (btnTxtEl) btnTxtEl.textContent = isEn ? 'Support project · buy a coffee' : 'Wesprzyj projekt · postaw kawę';
         if (stripEl) stripEl.classList.remove('is-personal', 'is-highlight');
       }
     }

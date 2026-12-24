@@ -986,13 +986,13 @@ def render_editorial_shell(
     fuel_ico_svg = (
         '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-        '<line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/>'
-        '<path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/>'
-        '<path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>'
+        '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/>'
+        '<path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>'
+        '<line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>'
     )
-    support_short_lbl = "Wesprzyj" if lang == "pl" else "Support"
-    support_top_title = "Wesprzyj projekt · postaw litr paliwa (PayPal)" if lang == "pl" else "Support project · buy a liter of fuel (PayPal)"
-    support_full_lbl = "Wesprzyj projekt · postaw litr paliwa" if lang == "pl" else "Support project · buy a liter of fuel"
+    support_short_lbl = "Postaw kawę" if lang == "pl" else "Buy a coffee"
+    support_top_title = "Postaw kawę dla My Auto Stats na buycoffee.to" if lang == "pl" else "Buy a coffee for My Auto Stats on buycoffee.to"
+    support_full_lbl = "Wesprzyj projekt · postaw kawę" if lang == "pl" else "Support project · buy a coffee"
 
     mubi_footer = (
         '<a data-cta-loc="footer" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">'
@@ -1078,7 +1078,7 @@ def render_editorial_shell(
   <div class="footer-top-row">
     <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
     <div class="footer-support-actions">
-      <a class="footer-support-btn" data-cta-loc="footer" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer">{fuel_ico_svg}<span>{esc(support_full_lbl)}</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+      <a class="footer-support-btn" data-cta-loc="footer" href="https://buycoffee.to/autostats" target="_blank" rel="noopener noreferrer">{fuel_ico_svg}<span>{esc(support_full_lbl)}</span><span class="footer-ext" aria-hidden="true">↗</span></a>
     </div>
   </div>
   <div class="footer-links">
@@ -1564,8 +1564,8 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
             ('class="lang-btn" data-lang="en"', 'class="lang-btn on" data-lang="en"'),
             ('id="i-btn-help-upload-txt">Instrukcja i prywatność<', 'id="i-btn-help-upload-txt">Guide &amp; privacy<'),
             ('id="i-mob-support">Wesprzyj projekt<', 'id="i-mob-support">Support project<'),
-            ('id="i-footer-support-txt">Wesprzyj projekt · postaw litr paliwa<', 'id="i-footer-support-txt">Support project · buy a liter of fuel<'),
-            ('id="yc-support-txt">Wesprzyj projekt · postaw litr paliwa<', 'id="yc-support-txt">Support project · buy a liter of fuel<'),
+            ('id="i-footer-support-txt">Wesprzyj projekt · postaw kawę<', 'id="i-footer-support-txt">Support project · buy a coffee<'),
+            ('id="yc-support-txt">Wesprzyj projekt · postaw kawę<', 'id="yc-support-txt">Support project · buy a coffee<'),
             ('id="ov-mubi-slot" aria-label="Wsparcie projektu"', 'id="ov-mubi-slot" aria-label="Support the project"'),
             ('id="i-support-badge">Wsparcie projektu<', 'id="i-support-badge">Support the project<'),
             (
@@ -1578,7 +1578,7 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
             ),
             ('<a class="mubi-btn" id="ov-mubi-btn" data-pl-only="true" data-cta-loc="cockpit" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">Porównaj OC/AC (Mubi · polecający) →</a>', ''),
             ('class="paypal-btn" id="ov-paypal-btn"', 'class="paypal-btn paypal-btn-primary" id="ov-paypal-btn"'),
-            ('id="i-support-paypal-txt">Wesprzyj projekt · postaw litr paliwa<', 'id="i-support-paypal-txt">Support project · buy a liter of fuel<'),
+            ('id="i-support-paypal-txt">Wesprzyj projekt · postaw kawę<', 'id="i-support-paypal-txt">Support project · buy a coffee<'),
             ('id="i-btn-reset-txt">Usuń CSV<', 'id="i-btn-reset-txt">Clear CSV<'),
             ('id="i-btn-back-cockpit" data-onclick="MyAutoStats.app.showAppView()">Wróć do kokpitu →<', 'id="i-btn-back-cockpit" data-onclick="MyAutoStats.app.showAppView()">Return to cockpit →<'),
             ('id="i-btn-clear-upload" data-onclick="MyAutoStats.app.clearAllDatabase()">Wyczyść bazę<', 'id="i-btn-clear-upload" data-onclick="MyAutoStats.app.clearAllDatabase()">Clear database<'),
@@ -2859,7 +2859,7 @@ def build_wrapped_pages(cfg: dict) -> list[tuple[str, str, str]]:
       <div class="wrapped-support-strip" id="wrapped-support-strip">
         <span class="wrapped-support-text" id="wrapped-support-text">{esc("Podoba Ci się karta? Wgraj swój CSV — projekt jest w 100% darmowy." if lang == "pl" else "Like your card? Upload your CSV — MyAutoStats is 100% free.")}</span>
         <div class="wrapped-support-actions">
-          <a class="wrapped-support-btn" data-cta-loc="re-auto" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span id="wrapped-support-btn-txt">{esc("Wesprzyj projekt · postaw litr paliwa" if lang == "pl" else "Support project · buy a liter of fuel")}</span><span aria-hidden="true">↗</span></a>
+          <a class="wrapped-support-btn" data-cta-loc="re-auto" href="https://buycoffee.to/autostats" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg><span id="wrapped-support-btn-txt">{esc("Wesprzyj projekt · postaw kawę" if lang == "pl" else "Support project · buy a coffee")}</span><span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
@@ -3013,7 +3013,7 @@ def build_404_page(cfg: dict) -> None:
   <div class="footer-top-row">
     <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
     <div class="footer-support-actions">
-      <a class="footer-support-btn" data-cta-loc="footer" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Wesprzyj projekt · postaw litr paliwa</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+      <a class="footer-support-btn" data-cta-loc="footer" href="https://buycoffee.to/autostats" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg><span>Wesprzyj projekt · postaw kawę</span><span class="footer-ext" aria-hidden="true">↗</span></a>
     </div>
   </div>
   <div class="footer-links">
@@ -3139,7 +3139,7 @@ def build() -> Path:
         "var pl=loc?{lang:lg,loc:loc}:{lang:lg};"
         "if(pr){var ap={lang:lg,partner:pr};if(loc)ap.loc=loc;track('outbound_affiliate',ap);}"
         "else if(h.indexOf('mubi.pl')!==-1){track('outbound_mubi',pl);}"
-        "else if(h.indexOf('paypal.me')!==-1){track('outbound_paypal',pl);}}"
+        "else if(h.indexOf('buycoffee.to')!==-1){track('outbound_coffee',pl);}}"
         "});"
         "var links=document.querySelectorAll('.toc-side a[href^=\"#\"]');"
         "if(links.length&&'IntersectionObserver' in window){"

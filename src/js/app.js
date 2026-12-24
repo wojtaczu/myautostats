@@ -517,7 +517,7 @@
         const affPayload = loc ? { source: 'app', lang, partner, loc } : { source: 'app', lang, partner };
         trackEvent('outbound_affiliate', affPayload);
       } else if (href.indexOf('mubi.pl') !== -1) trackEvent('outbound_mubi', payload);
-      else if (href.indexOf('paypal.me') !== -1) trackEvent('outbound_paypal', payload);
+      else if (href.indexOf('buycoffee.to') !== -1) trackEvent('outbound_coffee', payload);
     });
 
     const finput = document.getElementById('finput');

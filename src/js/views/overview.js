@@ -804,10 +804,10 @@
         isPersonal: true,
         badge: 'Your data is ready',
         title: hasFuel
-          ? `We crunched ${distStr}\u00A0${dLbl} and ${tripsStr} (${volStr}\u00A0${vLbl}) — buy a liter of fuel`
+          ? `We crunched ${distStr}\u00A0${dLbl} and ${tripsStr} (${volStr}\u00A0${vLbl}) — buy a coffee`
           : `We crunched ${distStr}\u00A0${dLbl} and ${tripsStr} — support free development`,
-        sub: 'Zero accounts, zero paywalls, and zero CSV uploads — everything stayed in your browser. If these numbers helped, a voluntary tip helps keep MyAutoStats free.',
-        paypalTxt: hasFuel ? 'Buy a liter of fuel on PayPal' : 'Support project on PayPal'
+        sub: 'Zero accounts, zero paywalls, and zero CSV uploads — everything stayed in your browser. If these numbers helped, a coffee on buycoffee.to helps keep MyAutoStats free.',
+        paypalTxt: 'Buy a coffee on buycoffee.to'
       };
     }
 
@@ -815,10 +815,10 @@
       isPersonal: true,
       badge: 'Twoje dane gotowe',
       title: hasFuel
-        ? `Policzyliśmy Ci ${distStr}\u00A0${dLbl} i ${tripsStr} (${volStr}\u00A0${vLbl}) — postaw litr paliwa`
+        ? `Policzyliśmy Ci ${distStr}\u00A0${dLbl} i ${tripsStr} (${volStr}\u00A0${vLbl}) — postaw kawę`
         : `Policzyliśmy Ci ${distStr}\u00A0${dLbl} i ${tripsStr} — wesprzyj darmowy rozwój`,
-      sub: 'Zero kont, zero paywalla i zero wysyłania CSV na serwer — wszystko zostało w Twojej przeglądarce. Jeśli podsumowanie pomogło, dorzuć się na rozwój lub porównaj OC/AC w Mubi (link polecający).',
-      paypalTxt: hasFuel ? 'Postaw litr paliwa na PayPal' : 'Wesprzyj projekt na PayPal'
+      sub: 'Zero kont, zero paywalla i zero wysyłania CSV na serwer — wszystko zostało w Twojej przeglądarce. Jeśli podsumowanie pomogło, postaw kawę na buycoffee.to lub porównaj OC/AC w Mubi (link polecający).',
+      paypalTxt: 'Postaw kawę na buycoffee.to'
     };
   }
 

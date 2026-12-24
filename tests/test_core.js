@@ -600,7 +600,7 @@
 
     R.i18n.setLang('pl');
     var evReal = buildSupportCopy({ totalDist: 3200, count: 120, totalLiters: 0 }, 'pl', { isDemo: false, units: { fuelUnit: 'l100', distUnit: 'km', currency: 'PLN' } });
-    assert(evReal.title.indexOf('postaw litr paliwa') === -1 && evReal.title.indexOf('wesprzyj darmowy rozwój') !== -1, 'Pure EV real CSV CTA omits liter-of-fuel phrasing');
+    assert(evReal.title.indexOf('postaw kawę') === -1 && evReal.title.indexOf('wesprzyj darmowy rozwój') !== -1, 'Pure EV real CSV CTA omits coffee phrasing');
 
     var demoCopy = buildSupportCopy({ totalDist: 4500, count: 180, totalLiters: 210 }, 'pl', { isDemo: true, units: { fuelUnit: 'l100', distUnit: 'km', currency: 'PLN' } });
     assert(demoCopy.isPersonal === false && demoCopy.title.indexOf('Podgląd demo') === 0, 'Demo mode CTA clearly states demo preview');

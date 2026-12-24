@@ -5531,12 +5531,12 @@ btnHelpUpload: 'Instrukcja i prywatność',
 btnSupportTop: 'Postaw kawę',
 btnSupportTopTitle: 'Postaw kawę dla My Auto Stats na buycoffee.to',
 btnSupportMob: 'Wesprzyj projekt',
-btnSupportFull: 'Wesprzyj projekt · postaw litr paliwa',
+btnSupportFull: 'Wesprzyj projekt · postaw kawę',
 supportBadge: 'Wsparcie projektu',
 supportTitle: 'Paliwo policzone — wesprzyj darmowy rozwój MyAutoStats',
 supportSub: 'Zero kont, zero paywalla i zero wysyłania plików CSV na serwer. Jeśli narzędzie okazało się pomocne, możesz symbolicznie wesprzeć rozwój projektu.',
 landingSupportTitle: 'MyAutoStats działa w 100% za darmo — wesprzyj rozwój projektu',
-landingSupportSub: 'Zero kont, zero paywalla i zero wysyłania plików CSV na serwer. Jeśli narzędzie lub analizy okazały się pomocne, postaw autorowi kawę na buycoffee.to lub symboliczny litr paliwa na PayPal.',
+landingSupportSub: 'Zero kont, zero paywalla i zero wysyłania plików CSV na serwer. Jeśli narzędzie lub analizy okazały się pomocne, postaw autorowi kawę na buycoffee.to.',
 buycoffeeAlt: 'Postaw kawę dla My Auto Stats na buycoffee.to',
 btnReset: 'Wyczyść bazę',
 btnResetShort: 'Usuń CSV',
@@ -5811,12 +5811,12 @@ btnHelpUpload: 'Guide & privacy',
 btnSupportTop: 'Buy a coffee',
 btnSupportTopTitle: 'Buy a coffee for My Auto Stats on buycoffee.to',
 btnSupportMob: 'Support project',
-btnSupportFull: 'Support project · buy a liter of fuel',
+btnSupportFull: 'Support project · buy a coffee',
 supportBadge: 'Support the project',
 supportTitle: 'Fuel numbers ready — help keep MyAutoStats 100% free & local',
 supportSub: 'Zero ads in the cockpit, zero accounts, zero tracking of your CSV files. If this tool saved you time, you can leave a voluntary tip to support hosting.',
 landingSupportTitle: 'MyAutoStats is 100% free & local — support the project',
-landingSupportSub: 'No accounts, no paywalls, and zero server uploads of your CSV files. If the cockpit or telemetry studies helped you, buy me a coffee on buycoffee.to or leave a tip on PayPal.',
+landingSupportSub: 'No accounts, no paywalls, and zero server uploads of your CSV files. If the cockpit or telemetry studies helped you, buy me a coffee on buycoffee.to.',
 buycoffeeAlt: 'Buy a coffee for My Auto Stats on buycoffee.to',
 btnReset: 'Clear database',
 btnResetShort: 'Clear CSV',
@@ -6977,20 +6977,20 @@ return {
 isPersonal: true,
 badge: 'Your data is ready',
 title: hasFuel
-? `We crunched ${distStr}\u00A0${dLbl} and ${tripsStr} (${volStr}\u00A0${vLbl}) — buy a liter of fuel`
+? `We crunched ${distStr}\u00A0${dLbl} and ${tripsStr} (${volStr}\u00A0${vLbl}) — buy a coffee`
 : `We crunched ${distStr}\u00A0${dLbl} and ${tripsStr} — support free development`,
-sub: 'Zero accounts, zero paywalls, and zero CSV uploads — everything stayed in your browser. If these numbers helped, a voluntary tip helps keep MyAutoStats free.',
-paypalTxt: hasFuel ? 'Buy a liter of fuel on PayPal' : 'Support project on PayPal'
+sub: 'Zero accounts, zero paywalls, and zero CSV uploads — everything stayed in your browser. If these numbers helped, a coffee on buycoffee.to helps keep MyAutoStats free.',
+paypalTxt: 'Buy a coffee on buycoffee.to'
 };
 }
 return {
 isPersonal: true,
 badge: 'Twoje dane gotowe',
 title: hasFuel
-? `Policzyliśmy Ci ${distStr}\u00A0${dLbl} i ${tripsStr} (${volStr}\u00A0${vLbl}) — postaw litr paliwa`
+? `Policzyliśmy Ci ${distStr}\u00A0${dLbl} i ${tripsStr} (${volStr}\u00A0${vLbl}) — postaw kawę`
 : `Policzyliśmy Ci ${distStr}\u00A0${dLbl} i ${tripsStr} — wesprzyj darmowy rozwój`,
-sub: 'Zero kont, zero paywalla i zero wysyłania CSV na serwer — wszystko zostało w Twojej przeglądarce. Jeśli podsumowanie pomogło, dorzuć się na rozwój lub porównaj OC/AC w Mubi (link polecający).',
-paypalTxt: hasFuel ? 'Postaw litr paliwa na PayPal' : 'Wesprzyj projekt na PayPal'
+sub: 'Zero kont, zero paywalla i zero wysyłania CSV na serwer — wszystko zostało w Twojej przeglądarce. Jeśli podsumowanie pomogło, postaw kawę na buycoffee.to lub porównaj OC/AC w Mubi (link polecający).',
+paypalTxt: 'Postaw kawę na buycoffee.to'
 };
 }
 function updateSupportCta(stats, lang, options) {
@@ -9497,7 +9497,7 @@ if (partner) {
 const affPayload = loc ? { source: 'app', lang, partner, loc } : { source: 'app', lang, partner };
 trackEvent('outbound_affiliate', affPayload);
 } else if (href.indexOf('mubi.pl') !== -1) trackEvent('outbound_mubi', payload);
-else if (href.indexOf('paypal.me') !== -1) trackEvent('outbound_paypal', payload);
+else if (href.indexOf('buycoffee.to') !== -1) trackEvent('outbound_coffee', payload);
 });
 const finput = document.getElementById('finput');
 const finputAdd = document.getElementById('finput-add');
