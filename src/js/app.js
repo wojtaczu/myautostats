@@ -928,11 +928,20 @@
     const demoBadge = document.getElementById('demo-badge');
     if (demoBadge) demoBadge.style.display = 'none';
     appState.files = [];
+    appState.refuels = [];
+    appState.applyFuelCorrection = false;
+    appState.manualCorrPct = null;
     appState.mergeSummary = null;
     appState.mergedRawTrips = [];
     appState.stitchedTrips = [];
     appState.filterState = NS.filters.createDefaultFilterState();
-    await NS.db.clearFiles();
+    await Promise.all([
+      NS.db.clearFiles(),
+      NS.db.clearRefuels(),
+      NS.db.saveSetting('applyFuelCorrection', false),
+      NS.db.saveSetting('manualCorrPct', '')
+    ]);
+    updateTopbarAndBadges();
     showUploadView();
   }
 
@@ -957,7 +966,7 @@
   }
 
   function getActiveFuelCorrectionFactor() {
-    if (!appState.applyFuelCorrection) return 1;
+    if (!appState.applyFuelCorrection || appState.isDemo) return 1;
     if (appState.manualCorrPct !== null && Number.isFinite(appState.manualCorrPct)) {
       return Math.max(0.7, Math.min(1.4, 1 + appState.manualCorrPct / 100));
     }
@@ -983,17 +992,18 @@
     updateStitchUI();
     updateFilterUI();
 
-    const opts = { addressMode: appState.addressMode, units: NS.utils.getUnits(), isDemo: appState.isDemo, refuelsCount: appState.refuels.length };
+    const visibleRefuels = appState.isDemo ? [] : appState.refuels;
+    const opts = { addressMode: appState.addressMode, units: NS.utils.getUnits(), isDemo: appState.isDemo, refuelsCount: visibleRefuels.length };
     NS.views.overview.renderOverview(displayTrips, appState.activeStats, opts);
     NS.views.trips.renderTripsTable(displayTrips, opts);
     NS.views.analytics.renderAnalytics(displayTrips, appState.activeStats, opts);
     NS.views.compare.renderFilesAndCompare(appState.files, appState.mergeSummary, opts);
     if (NS.views && NS.views.fuelLog && typeof NS.views.fuelLog.renderFuelLog === 'function') {
-      NS.views.fuelLog.renderFuelLog(appState.refuels, appState.stitchedTrips, appState.activeStats, {
+      NS.views.fuelLog.renderFuelLog(visibleRefuels, appState.stitchedTrips, appState.activeStats, {
         units: opts.units,
         fuelType: appState.fuelType,
-        applyFuelCorrection: appState.applyFuelCorrection,
-        manualCorrPct: appState.manualCorrPct
+        applyFuelCorrection: appState.isDemo ? false : appState.applyFuelCorrection,
+        manualCorrPct: appState.isDemo ? null : appState.manualCorrPct
       });
     }
   }
@@ -1014,12 +1024,13 @@
     const mbt = document.getElementById('mob-badge-trips');
     const mbf = document.getElementById('mob-badge-files');
     const mbr = document.getElementById('mob-badge-refuels');
+    const visibleRefuelCount = appState.isDemo ? 0 : appState.refuels.length;
     if (bt) bt.textContent = String(appState.filteredTrips.length);
     if (bf) bf.textContent = String(appState.files.length);
-    if (br) br.textContent = String(appState.refuels.length);
+    if (br) br.textContent = String(visibleRefuelCount);
     if (mbt) mbt.textContent = String(appState.filteredTrips.length);
     if (mbf) mbf.textContent = String(appState.files.length);
-    if (mbr) mbr.textContent = String(appState.refuels.length);
+    if (mbr) mbr.textContent = String(visibleRefuelCount);
   }
 
   function updateStitchUI() {
