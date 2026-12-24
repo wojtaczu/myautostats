@@ -6939,7 +6939,7 @@ ARTICLES = EXPANSION_ARTICLES + [
 PRIVACY_PAGES = {
     "pl": {
         "title": "Polityka prywatności, pliki cookie i instrukcja — MyAutoStats",
-        "meta_desc": "Polityka prywatności i plików cookie MyAutoStats (RODO, Google AdSense, Umami), gwarancja 100% lokalnego przetwarzania plików CSV w przeglądarce oraz instrukcja obsługi kokpitu.",
+        "meta_desc": "Polityka prywatności i plików cookie MyAutoStats (RODO, Google AdSense, Google Analytics 4), gwarancja 100% lokalnego przetwarzania plików CSV w przeglądarce oraz instrukcja obsługi kokpitu.",
         "h1": "Polityka prywatności, cookies i instrukcja",
         "lead": "Jak MyAutoStats chroni Twoje dane z przejazdów CSV (100% przetwarzanie lokalne na urządzeniu), jak działają pliki cookie i reklamy Google AdSense oraz jak liczymy statystyki spalania.",
         "body_html": """
@@ -6954,7 +6954,7 @@ PRIVACY_PAGES = {
 <ul>
   <li><strong>Reklamy Google AdSense i pliki cookie:</strong> Na wybranych stronach redakcyjnych serwisu mogą być wyświetlane reklamy dostarczane przez <strong>Google AdSense</strong> (Google Ireland Limited). Zewnętrzni dostawcy, w tym Google, wykorzystują pliki cookie (m.in. reklamowe pliki cookie Google) do wyświetlania reklam na podstawie wcześniejszych wizyt użytkownika w tym serwisie lub w innych witrynach internetowych.</li>
   <li><strong>Zarządzanie zgodą i rezygnacja z personalizacji reklam:</strong> Przy pierwszej wizycie z obszaru EOG/UK możesz wybrać preferencje zgody w banerze CMP. W dowolnym momencie możesz wyłączyć personalizację reklam Google w <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Ustawieniach reklam Google</a>, zapoznać się z tym, <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">jak Google wykorzystuje dane i pliki cookie w reklamach</a>, lub zrezygnować z reklam spersonalizowanych dostawców zewnętrznych na <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener noreferrer">youronlinechoices.eu</a> oraz <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a>.</li>
-  <li><strong>Analityka ruchu (Umami i Google Tag Manager):</strong> Serwis korzysta z lekkiej, bezciasteczkowej analityki <strong>Umami</strong> do zliczania zagregowanych odsłon podstron oraz z <strong>Google Tag Manager</strong> do zarządzania tagami na stronie. Narzędzia te nie mają dostępu do zawartości plików CSV wgranych lokalnie w kokpicie.</li>
+  <li><strong>Analityka ruchu (Google Tag Manager i Google Analytics 4):</strong> Serwis korzysta z <strong>Google Tag Manager</strong> (<code>GTM-MB9KRK4Z</code>) oraz <strong>Google Analytics 4</strong> (<code>G-HM6F8YX41V</code>) do mierzenia zagregowanego ruchu i podstawowych interakcji z interfejsem (np. kliknięcie Demo, pobranie karty <code>[re:auto]</code>, użycie kalkulatora). Narzędzia te <strong>nie mają dostępu do zawartości plików CSV</strong>, adresów ani numerów VIN wgranych lokalnie w kokpicie.</li>
   <li><strong>Linki polecające (afiliacyjne):</strong> Część linków wychodzących (np. porównywarka OC/AC Mubi) jest oznaczona atrybutem <code>rel="sponsored"</code> oraz etykietą „Link polecający”. Kliknięcie takiego linku przenosi do zewnętrznego serwisu działającego według własnej polityki prywatności.</li>
   <li><strong>Czcionki i Mapy:</strong> Serwis pobiera kroje pisma z Google Fonts (<code>IBM Plex Sans</code>, <code>JetBrains Mono</code>). Linki do Google Maps otwierają się w nowej karcie dopiero po świadomym kliknięciu przez użytkownika.</li>
 </ul>
@@ -6983,7 +6983,7 @@ PRIVACY_PAGES = {
     },
     "en": {
         "title": "Privacy Policy, Cookies & User Guide — MyAutoStats",
-        "meta_desc": "MyAutoStats privacy and cookie policy (GDPR, Google AdSense, Umami), 100% local browser CSV processing guarantee, and cockpit user guide.",
+        "meta_desc": "MyAutoStats privacy and cookie policy (GDPR, Google AdSense, Google Analytics 4), 100% local browser CSV processing guarantee, and cockpit user guide.",
         "h1": "Privacy Policy, Cookies & Guide",
         "lead": "How MyAutoStats protects your CSV trip logs (100% local browser processing), how cookies and Google AdSense work on editorial pages, and how fuel metrics are computed.",
         "body_html": """
@@ -6998,7 +6998,7 @@ PRIVACY_PAGES = {
 <ul>
   <li><strong>Google AdSense &amp; advertising cookies:</strong> Selected editorial pages on this website may display ads served by <strong>Google AdSense</strong> (Google Ireland Limited). Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites on the Internet.</li>
   <li><strong>Consent management &amp; opting out of personalized ads:</strong> Visitors from the EEA/UK can manage consent preferences via the CMP banner. You can opt out of personalized advertising at any time via <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>, read <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">how Google uses cookies and data in advertising</a>, or manage third-party vendor cookies at <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener noreferrer">youronlinechoices.eu</a> and <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a>.</li>
-  <li><strong>Traffic analytics (Umami &amp; Google Tag Manager):</strong> This site uses lightweight, cookie-free <strong>Umami</strong> analytics to count aggregate page views and <strong>Google Tag Manager</strong> for site tag orchestration. Neither tool has access to local CSV files loaded inside the browser cockpit.</li>
+  <li><strong>Traffic analytics (Google Tag Manager &amp; Google Analytics 4):</strong> This site uses <strong>Google Tag Manager</strong> (<code>GTM-MB9KRK4Z</code>) and <strong>Google Analytics 4</strong> (<code>G-HM6F8YX41V</code>) to measure aggregate traffic and basic UI interactions (e.g., Demo clicks, <code>[re:auto]</code> card downloads, calculator usage). Neither tool has <strong>any access to local CSV files</strong>, street addresses, or VINs loaded inside the browser cockpit.</li>
   <li><strong>Affiliate links:</strong> Outbound referral links (where present on localized pages) are clearly labeled and marked with <code>rel="sponsored"</code>. External partner websites operate under their own privacy policies.</li>
   <li><strong>Fonts &amp; Google Maps:</strong> Typography is served from Google Fonts (<code>IBM Plex Sans</code>, <code>JetBrains Mono</code>). Google Maps links open in a new tab only when you click a “Maps” button.</li>
 </ul>

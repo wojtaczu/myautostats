@@ -117,7 +117,7 @@ myautostats/
 - **No backend for trip data:** CSV files are parsed locally via the browser File API (`FileReader`).
 - **No VIN or address uploads:** Everything stays in your browser's memory / `IndexedDB` and can be cleared at any time.
 - **Offline bundle CSP (`dist/myautostats.html`):** Ships with `connect-src 'none'` so the browser blocks `fetch`, `XMLHttpRequest`, `WebSocket`, and `sendBeacon`. Note that the offline HTML file can still load optional Google Fonts and SRI-verified ECharts 5.5.1 from `cdn.jsdelivr.net` when online (with built-in SVG fallback when offline).
-- **Live website (`myautostats.com`):** Uses lightweight cookie-free Umami analytics, Google Tag Manager, and selected editorial AdSense ads as documented in the [Privacy Policy](https://myautostats.com/en/privacy/). None of these scripts receive or access CSV trip data.
+- **Live website (`myautostats.com`):** Uses Google Tag Manager / Google Analytics 4 and selected editorial AdSense ads as documented in the [Privacy Policy](https://myautostats.com/en/privacy/). None of these scripts receive or access CSV trip data.
 
 ---
 

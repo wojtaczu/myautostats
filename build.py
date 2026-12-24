@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 from pathlib import Path
-from urllib.parse import urlparse
 import hashlib
 import html as html_lib
 import json
@@ -57,7 +56,7 @@ def load_config() -> dict:
     cfg_path = ROOT / "site_config.json"
     if cfg_path.exists():
         return json.loads(read_text(cfg_path))
-    return {"baseUrl": "https://myautostats.com", "umamiWebsiteId": "", "umamiScriptUrl": "https://cloud.umami.is/script.js", "adsenseClientId": ""}
+    return {"baseUrl": "https://myautostats.com", "adsenseClientId": "", "gtmId": ""}
 
 
 def esc(s: str) -> str:
@@ -121,20 +120,6 @@ def build_csp(cfg: dict, is_editorial: bool = False, allow_inline_script: bool =
     connect_srcs = [] if allow_inline_script else ["'self'"]
     frame_srcs = [] if allow_inline_script else ["'self'"]
     img_srcs = ["'self'", "data:", "blob:"]
-
-    umami_id = (cfg.get("umamiWebsiteId") or "").strip()
-    umami_url = (cfg.get("umamiScriptUrl") or "").strip()
-    if umami_id and umami_url:
-        parsed = urlparse(umami_url)
-        origin = f"{parsed.scheme}://{parsed.netloc}"
-        if origin not in script_srcs:
-            script_srcs.append(origin)
-        if origin not in connect_srcs:
-            connect_srcs.append(origin)
-        if parsed.netloc == "cloud.umami.is":
-            for gateway in ("https://api-gateway.umami.dev", "https://gateway.umami.is"):
-                if gateway not in connect_srcs:
-                    connect_srcs.append(gateway)
 
     if adsense_id:
         for host in (
@@ -358,6 +343,8 @@ def build_htaccess(cfg: dict) -> str:
         '  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"\n'
         '  <Files "myautostats.html">\n'
         '    Header always set X-Robots-Tag "noindex, nofollow"\n'
+        '    Header unset Content-Security-Policy\n'
+        '    Header always set Content-Security-Policy "default-src \'none\'; script-src \'self\' \'unsafe-inline\' https://cdn.jsdelivr.net; style-src \'self\' \'unsafe-inline\' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src \'self\' data: blob:; connect-src \'none\'; object-src \'none\'; base-uri \'none\'; form-action \'none\'"\n'
         "  </Files>\n"
         '  <FilesMatch "\\.(js|css|svg|png|jpg|jpeg|webp|woff2)$">\n'
         '    Header set Cache-Control "public, max-age=31536000, immutable"\n'
@@ -407,10 +394,6 @@ def gtm_body_noscript(cfg: dict) -> str:
 
 def analytics_snippet(cfg: dict, include_adsense: bool = True) -> str:
     parts = []
-    umami_id = (cfg.get("umamiWebsiteId") or "").strip()
-    umami_url = (cfg.get("umamiScriptUrl") or "").strip()
-    if umami_id and umami_url:
-        parts.append(f'<script defer src="{esc(umami_url)}" data-website-id="{esc(umami_id)}"></script>')
     adsense_id = (cfg.get("adsenseClientId") or "").strip()
     if adsense_id and include_adsense:
         parts.append(
@@ -2538,7 +2521,7 @@ def build() -> Path:
         "function apply(t){var r=t==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',r);"
         "try{localStorage.setItem('myautostats_theme',r);}catch(_){}}"
         "try{var s=localStorage.getItem('myautostats_theme');if(s==='dark'||s==='light')apply(s);}catch(_){}"
-        "function track(n,d){try{if(window.umami&&typeof window.umami.track==='function'){d?window.umami.track(n,d):window.umami.track(n);}}catch(_){}}"
+        "function track(n,d){try{if(Array.isArray(window.dataLayer)){var p={event:n};if(d){for(var k in d){if(Object.prototype.hasOwnProperty.call(d,k))p[k]=d[k];}}window.dataLayer.push(p);}}catch(_){}}"
         "document.addEventListener('click',function(e){"
         "var t=e.target;"
         "var b=t&&t.closest?t.closest('[data-theme-toggle]'):null;"
@@ -2585,7 +2568,7 @@ def build() -> Path:
         "var resVerdict=box.querySelector('[data-res=\"verdict\"]');"
         "var presets=box.querySelectorAll('[data-preset-gap]');"
         "var trackTimer=null;"
-        "function trackCalc(kind){try{if(window.umami&&typeof window.umami.track==='function'){window.umami.track('calc_interact',{calc:'hev-breakeven',type:kind,lang:lang});}}catch(_){}}"
+        "function trackCalc(kind){try{if(Array.isArray(window.dataLayer)){window.dataLayer.push({event:'calc_interact',calc:'hev-breakeven',type:kind,lang:lang});}}catch(_){}}"
         "function fmtInt(n){var s=String(Math.round(n));return s.replace(/\\B(?=(\\d{3})+(?!\\d))/g,isPl?' ':',');}"
         "function fmtDec(n,d){var s=Number(n).toFixed(d);return isPl?s.replace('.',','):s;}"
         "function fmtMoney(n){return isPl?(fmtInt(n)+' zł'):('€'+fmtInt(n));}"
