@@ -9478,8 +9478,12 @@ if (!a) return;
 const href = a.getAttribute('href') || '';
 const lang = NS.i18n.getLang();
 const loc = a.getAttribute('data-cta-loc') || '';
+const partner = a.getAttribute('data-affiliate-partner') || '';
 const payload = loc ? { source: 'app', lang, loc } : { source: 'app', lang };
-if (href.indexOf('mubi.pl') !== -1) trackEvent('outbound_mubi', payload);
+if (partner) {
+const affPayload = loc ? { source: 'app', lang, partner, loc } : { source: 'app', lang, partner };
+trackEvent('outbound_affiliate', affPayload);
+} else if (href.indexOf('mubi.pl') !== -1) trackEvent('outbound_mubi', payload);
 else if (href.indexOf('paypal.me') !== -1) trackEvent('outbound_paypal', payload);
 });
 const finput = document.getElementById('finput');

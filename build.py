@@ -1169,6 +1169,215 @@ def render_mubi_callout(title: str, sub: str, btn_label: str, cta_loc: str) -> s
         </aside>"""
 
 
+AFFILIATE_CONTEXT_BY_ARTICLE = {
+    "on-board-computer-vs-fuel-pump-mpg-accuracy": (
+        "obd2",
+        "article_pump_accuracy",
+        {
+            "pl": (
+                "Link polecający · OBD2",
+                "Chcesz podejrzeć realną temperaturę silnika i korekty paliwowe?",
+                "Podstawowy adapter OBD2 (np. Vgate iCar Pro lub OBDLink) pozwala odczytać dane live ze sterownika i sprawdzić, czy zawyżone spalanie wynika z krótkich tras, termostatu czy korekt LTFT.",
+                "Zobacz adaptery OBD2 →",
+            ),
+            "en": (
+                "Affiliate link · OBD2",
+                "Want to check live coolant temp and fuel trims yourself?",
+                "A reliable Bluetooth OBD2 adapter (e.g., Vgate iCar Pro or OBDLink) lets you read live ECU data and separate cold-start losses from thermostat or fuel-trim drift.",
+                "Compare OBD2 adapters →",
+            ),
+        },
+    ),
+    "mytoyota-hybrid-coaching-guide": (
+        "obd2",
+        "article_mytoyota_coaching",
+        {
+            "pl": (
+                "Link polecający · OBD2",
+                "Aplikacja nie pokazuje temperatury baterii HV i silnika?",
+                "Do głębszej diagnostyki hybrydy (napięcia ogniw, temperatura inwertera i płynu chłodzącego) przydaje się sprawdzony adapter OBD2 z obsługą aplikacji typu Hybrid Assistant / Car Scanner.",
+                "Sprawdź adaptery OBD2 →",
+            ),
+            "en": (
+                "Affiliate link · OBD2",
+                "Missing HV battery and coolant temperatures in the app?",
+                "For deeper hybrid diagnostics (cell voltages, inverter temp, and engine warm-up), pair a reliable OBD2 dongle with an app like Hybrid Assistant or Car Scanner.",
+                "Browse OBD2 adapters →",
+            ),
+        },
+    ),
+    "hybrid-winter-vs-summer": (
+        "tires",
+        "article_winter_vs_summer",
+        {
+            "pl": (
+                "Link polecający · Opony",
+                "Część zimowego +16% to opory toczenia — sprawdź etykietę opon",
+                "Przy porównywaniu opon zimowych i całorocznych zwróć uwagę na klasę efektywności paliwowej UE (różnica A vs C to realnie ok. 0,2–0,4 l/100 km na trasie).",
+                "Porównaj opony w Oponeo →",
+            ),
+            "en": (
+                "Affiliate link · Tires",
+                "Part of the +16% winter gap is rolling resistance",
+                "When shopping for winter or all-season tires, compare the EU rolling-resistance grade (class A vs C typically shifts highway burn by ~0.2–0.4 l/100 km).",
+                "Compare winter tires →",
+            ),
+        },
+    ),
+    "ac-winter-tires-roof-box-fuel-consumption-impact": (
+        "tires",
+        "article_running_costs",
+        {
+            "pl": (
+                "Link polecający · Opony",
+                "Opony zimowe i ciśnienie to jeden z największych kosztów na 1 000 km",
+                "Sprawdź klasy oporów toczenia dla swojego rozmiaru opon, zanim wymienisz komplet na kolejny sezon.",
+                "Porównaj opony w Oponeo →",
+            ),
+            "en": (
+                "Affiliate link · Tires",
+                "Winter tires and pressure drive measurable fuel cost per 1,000 km",
+                "Check rolling-resistance ratings and cold-weather grip for your tire size before replacing your next set.",
+                "Compare tires →",
+            ),
+        },
+    ),
+    "hybrid-vs-petrol-real-fuel-cost-break-even": (
+        "vin",
+        "article_hev_breakeven",
+        {
+            "pl": (
+                "Link polecający · Historia VIN",
+                "Kupujesz używaną hybrydę? Najpierw zweryfikuj przebieg i szkody po VIN",
+                "Oszczędność na paliwie znika przy jednej ukrytej naprawie powypadkowej. Zanim policzysz punkt zwrotu, sprawdź historię pojazdu.",
+                "Sprawdź raport VIN →",
+            ),
+            "en": (
+                "Affiliate link · VIN History",
+                "Buying a used hybrid? Verify mileage and damage history first",
+                "Years of fuel savings disappear with one undisclosed accident or rollback. Check the VIN history before trusting a break-even estimate.",
+                "Check VIN history →",
+            ),
+        },
+    ),
+    "wltp-vs-epa-vs-real-world-fuel-consumption-guide": (
+        "vin",
+        "article_wltp_guide",
+        {
+            "pl": (
+                "Link polecający · Historia VIN",
+                "Porównujesz auta z rynku wtórnego? Zweryfikuj historię przed zakupem",
+                "Katalogowe WLTP nie powie Ci, jak auto było eksploatowane ani czy nie miało szkód. Sprawdź historię przebiegu i zdarzeń po numerze VIN.",
+                "Sprawdź raport VIN →",
+            ),
+            "en": (
+                "Affiliate link · VIN History",
+                "Shortlisting used cars? Verify vehicle history before buying",
+                "Official WLTP/EPA figures cannot tell you whether a car had rolled-back mileage or prior repairs. Run a VIN history check before signing.",
+                "Check VIN history →",
+            ),
+        },
+    ),
+}
+
+AFFILIATE_CONTEXT_BY_CALC = {
+    "pump-error": (
+        "obd2",
+        "calc_pump_error",
+        {
+            "pl": (
+                "Link polecający · OBD2",
+                "Błąd komputera przekracza 6–8%? Podejrzyj parametry live",
+                "Jeśli dystrybutor stale odbiega od wskazań auta, adapter OBD2 pozwala sprawdzić korekty wtrysku paliwa i temperaturę roboczą silnika.",
+                "Zobacz adaptery OBD2 →",
+            ),
+            "en": (
+                "Affiliate link · OBD2",
+                "Dashboard error above 6–8%? Inspect live ECU readings",
+                "When pump measurements consistently diverge from the trip computer, an OBD2 adapter helps check fuel trims and engine operating temperature.",
+                "Compare OBD2 adapters →",
+            ),
+        },
+    ),
+    "winter-short": (
+        "tires",
+        "calc_winter_short",
+        {
+            "pl": (
+                "Link polecający · Opony",
+                "Zimowy koszt paliwa rośnie też przez wyższe opory toczenia",
+                "Poza krótkimi trasami na zimnym silniku wpływ mają mieszanka i klasa paliwowa opon. Porównaj etykiety UE przed zakupem kompletu.",
+                "Porównaj opony w Oponeo →",
+            ),
+            "en": (
+                "Affiliate link · Tires",
+                "Winter fuel bills rise from tire rolling resistance too",
+                "Beyond cold-engine short hops, tire compound and fuel-efficiency grade matter. Check EU/efficiency labels before your next replacement.",
+                "Compare tires →",
+            ),
+        },
+    ),
+    "hev-breakeven": (
+        "vin",
+        "calc_hev_breakeven",
+        {
+            "pl": (
+                "Link polecający · Historia VIN",
+                "Liczysz opłacalność używanej hybrydy? Zweryfikuj numer VIN",
+                "Przed zakupem sprawdź przebieg, pochodzenie i historię szkód, żeby realny koszt posiadania nie rozminął się z kalkulacją.",
+                "Sprawdź raport VIN →",
+            ),
+            "en": (
+                "Affiliate link · VIN History",
+                "Running break-even on a used hybrid? Check the VIN first",
+                "Verify recorded mileage, import trail, and accident claims before trusting a 5-year fuel-savings estimate on a used vehicle.",
+                "Check VIN history →",
+            ),
+        },
+    ),
+}
+
+
+def validate_affiliate_url(raw_url: str) -> str:
+    url = str(raw_url or "").strip()
+    if not url or not url.startswith("https://") or any(ch.isspace() for ch in url):
+        return ""
+    if len(url) < 12 or "." not in url[8:].split("/", 1)[0]:
+        return ""
+    return url
+
+
+def render_affiliate_callout(
+    cfg: dict,
+    partner_key: str,
+    lang: str,
+    badge: str,
+    title: str,
+    sub: str,
+    btn_label: str,
+    cta_loc: str,
+) -> str:
+    """Emit a disclosed contextual affiliate card only when a real https:// URL is configured."""
+    partner_cfg = (cfg.get("affiliates") or {}).get(partner_key) or {}
+    url = validate_affiliate_url(partner_cfg.get(lang, ""))
+    if not url:
+        return ""
+    safe_key = re.sub(r"[^a-z0-9_-]", "", str(partner_key).lower()) or "partner"
+    return f"""
+        <aside class="mubi-card affiliate-card affiliate-card--{safe_key}" aria-label="{esc(badge)}">
+          <div class="mubi-card-body">
+            <div class="mubi-head-line">
+              <span class="mubi-badge affiliate-badge">{esc(badge)}</span>
+              <span class="mubi-title">{esc(title)}</span>
+            </div>
+            <div class="mubi-sub">{esc(sub)}</div>
+          </div>
+          <div class="mubi-actions">
+            <a class="mubi-btn affiliate-btn" data-affiliate-partner="{esc(safe_key)}" data-cta-loc="{esc(cta_loc)}" href="{esc(url)}" target="_blank" rel="sponsored noopener noreferrer">{esc(btn_label)}</a>
+          </div>
+        </aside>"""
+
+
 def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_root: bool = False) -> str:
     css_pattern = re.compile(r"<!-- BUILD:CSS -->(.*?)<!-- /BUILD:CSS -->", re.DOTALL)
     js_pattern = re.compile(r"<!-- BUILD:JS -->(.*?)<!-- /BUILD:JS -->", re.DOTALL)
@@ -1968,7 +2177,12 @@ def build_article_pages(cfg: dict) -> list[tuple[str, str, str]]:
 
             body_with_ads = inject_article_ad_slots(body_with_ids, cfg, lang)
             mubi_ctx = MUBI_CONTEXT_BY_ARTICLE.get(art["id"]) if lang == "pl" else None
-            mubi_art_html = render_mubi_callout(*mubi_ctx) if mubi_ctx else ""
+            partner_art_html = render_mubi_callout(*mubi_ctx) if mubi_ctx else ""
+            if not partner_art_html:
+                aff_ctx = AFFILIATE_CONTEXT_BY_ARTICLE.get(art["id"])
+                if aff_ctx:
+                    p_key, p_loc, p_copy = aff_ctx
+                    partner_art_html = render_affiliate_callout(cfg, p_key, lang, *p_copy[lang], p_loc)
 
             body = f"""
   <article class="article-layout{' article-layout--toc' if toc_items else ''}">
@@ -1996,7 +2210,7 @@ def build_article_pages(cfg: dict) -> list[tuple[str, str, str]]:
 {toc_mobile_html}
     <div class="{'article-body-grid' if toc_items else ''}">
       <div class="prose">
-        {body_with_ads}{mubi_art_html}
+        {body_with_ads}{partner_art_html}
         <div class="cta-banner">
           <div>
             <div class="cta-banner-title">{esc(cta_t)}</div>
@@ -2402,7 +2616,12 @@ def build_calculator_pages(cfg: dict) -> list[tuple[str, str, str]]:
                 for f in loc["faq"]
             )
             mubi_calc_ctx = MUBI_CONTEXT_BY_CALC.get(calc["id"]) if lang == "pl" else None
-            mubi_calc_html = render_mubi_callout(*mubi_calc_ctx) if mubi_calc_ctx else ""
+            partner_calc_html = render_mubi_callout(*mubi_calc_ctx) if mubi_calc_ctx else ""
+            if not partner_calc_html:
+                aff_calc_ctx = AFFILIATE_CONTEXT_BY_CALC.get(calc["id"])
+                if aff_calc_ctx:
+                    p_key, p_loc, p_copy = aff_calc_ctx
+                    partner_calc_html = render_affiliate_callout(cfg, p_key, lang, *p_copy[lang], p_loc)
 
             body = f"""
   <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -2423,7 +2642,7 @@ def build_calculator_pages(cfg: dict) -> list[tuple[str, str, str]]:
       <p class="art-lead">{esc(loc["lead"])}</p>
     </header>
     <div class="prose">
-{replace_calc_ad_slots(loc["body_html"], cfg, lang)}{mubi_calc_html}
+{replace_calc_ad_slots(loc["body_html"], cfg, lang)}{partner_calc_html}
       <h2>{esc(faq_title)}</h2>
       <div class="landing-faq-grid">
 {faq_items_html}
@@ -2917,8 +3136,10 @@ def build() -> Path:
         "if(c){if(window.googlefc&&typeof window.googlefc.showRevocationMessage==='function'){window.googlefc.showRevocationMessage();}else{var isEn=(document.documentElement.lang||'pl')==='en';window.location.href=isEn?'/en/privacy/':'/pl/prywatnosc/';}return;}"
         "var a=t&&t.closest?t.closest('a[href]'):null;"
         "if(a){var h=a.getAttribute('href')||'';var lg=document.documentElement.lang||'pl';var loc=a.getAttribute('data-cta-loc')||'';"
+        "var pr=a.getAttribute('data-affiliate-partner')||'';"
         "var pl=loc?{lang:lg,loc:loc}:{lang:lg};"
-        "if(h.indexOf('mubi.pl')!==-1){track('outbound_mubi',pl);}"
+        "if(pr){var ap={lang:lg,partner:pr};if(loc)ap.loc=loc;track('outbound_affiliate',ap);}"
+        "else if(h.indexOf('mubi.pl')!==-1){track('outbound_mubi',pl);}"
         "else if(h.indexOf('paypal.me')!==-1){track('outbound_paypal',pl);}}"
         "});"
         "var links=document.querySelectorAll('.toc-side a[href^=\"#\"]');"

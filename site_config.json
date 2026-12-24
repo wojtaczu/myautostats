@@ -10,5 +10,19 @@
     "calcEnd": "",
     "hubBottom": ""
   },
+  "affiliates": {
+    "obd2": {
+      "pl": "",
+      "en": ""
+    },
+    "tires": {
+      "pl": "",
+      "en": ""
+    },
+    "vin": {
+      "pl": "",
+      "en": ""
+    }
+  },
   "gtmId": "GTM-MB9KRK4Z"
 }

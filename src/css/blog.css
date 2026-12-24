@@ -860,6 +860,52 @@
   transform: translateY(-1px);
 }
 
+/* ── Contextual affiliate cards (F2.8 — OBD2, Tires, VIN) ── */
+.affiliate-card--obd2 {
+  border-color: var(--blu);
+  border-left: 3px solid var(--blu);
+  background: var(--card);
+}
+.affiliate-card--obd2 .affiliate-badge {
+  color: var(--blu);
+  background: var(--card2);
+  border-color: var(--blu);
+}
+.affiliate-card--obd2 .affiliate-btn {
+  color: var(--accent-ink);
+  background: var(--blu);
+}
+
+.affiliate-card--tires {
+  border-color: var(--grn);
+  border-left: 3px solid var(--grn);
+  background: var(--card);
+}
+.affiliate-card--tires .affiliate-badge {
+  color: var(--grn);
+  background: var(--card2);
+  border-color: var(--grn);
+}
+.affiliate-card--tires .affiliate-btn {
+  color: var(--accent-ink);
+  background: var(--grn);
+}
+
+.affiliate-card--vin {
+  border-color: var(--accent-brd);
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--card) 65%);
+}
+.affiliate-card--vin .affiliate-badge {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-brd);
+}
+.affiliate-card--vin .affiliate-btn {
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+
 /* ══ CLICKABLE TAGS & RELATED POSTS ══ */
 .tag-bar {
   display: flex;
