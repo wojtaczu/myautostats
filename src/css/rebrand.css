@@ -4938,3 +4938,27 @@ html[data-theme="dark"] .support-callout {
   color: var(--accent);
 }
 
+/* ── Static Reference Benchmark Pills (F2.6) ── */
+.bench-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--brd);
+  white-space: nowrap;
+}
+.bench-good {
+  color: var(--grn);
+  border-color: var(--grn);
+}
+.bench-mid {
+  color: var(--tx2, var(--tx));
+  border-color: var(--brd-strong, var(--brd));
+}
+.bench-warn {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+

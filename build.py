@@ -2875,6 +2875,8 @@ def build() -> Path:
         "js/calc/highway-time-cost.js",
         "js/calc/unit-trip-cost.js",
         "js/calc/tco-5yr.js",
+        "js/calc/pump-error.js",
+        "js/calc/winter-short-cost.js",
     ]
     calc_js_raw = "\n".join(
         f"/* === {src} === */\n" + read_text(SRC_DIR / src)

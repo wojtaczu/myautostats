@@ -869,6 +869,9 @@
     renderFuelAndSeasons(stats, lang);
     renderHoursAndDow(stats, lang);
     renderCorridors(stats, lang);
+    if (NS.benchmarks && typeof NS.benchmarks.renderBenchmarkCard === 'function') {
+      NS.benchmarks.renderBenchmarkCard(stats, lang);
+    }
   }
 
   NS.views = NS.views || {};

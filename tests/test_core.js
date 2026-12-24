@@ -706,6 +706,13 @@
     assertClose(flSum.pumpCo2Kg, 67.03 * 2.31, 0.05, 'FuelLog computes pump CO2 accurately');
     assertClose(flSum.realCo2GPerKm, 5.29 * 2.31 * 10, 0.5, 'FuelLog realCo2GPerKm excludes baseline initial fill-up');
 
+    // F2.6: Static model benchmarks evaluation
+    loadScript('src/js/core/benchmarks.js');
+    assert(R.benchmarks && Array.isArray(R.benchmarks.MODEL_BENCHMARKS) && R.benchmarks.MODEL_BENCHMARKS.length >= 5, 'F2.6 static benchmarks table exposed');
+    assert(R.benchmarks.evaluateAgainstBenchmark(4.6, 'corolla-hev-18').status === 'below', 'Benchmark flags 4.6 below Corolla 4.8-5.5 range');
+    assert(R.benchmarks.evaluateAgainstBenchmark(5.1, 'corolla-hev-18').status === 'in_range', 'Benchmark flags 5.1 inside Corolla 4.8-5.5 range');
+    assert(R.benchmarks.evaluateAgainstBenchmark(6.2, 'corolla-hev-18').status === 'above', 'Benchmark flags 6.2 above Corolla 4.8-5.5 range');
+
     // F2.3: JSON Backup & Portability (validate, export, replace & merge, unsafe key filter)
     assert(typeof R.db.exportBackupData === 'function' && typeof R.db.importBackupData === 'function', 'F2.3 db backup API exposed');
     assert(R.db.validateBackupPayload(null).valid === false && R.db.validateBackupPayload({ foo: 'bar' }).valid === false, 'validateBackupPayload rejects invalid JSON');

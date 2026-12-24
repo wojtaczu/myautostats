@@ -1099,4 +1099,433 @@ CALCULATORS.extend([
             ],
         },
     },
+    {
+        "id": "pump-error",
+        "published": "2026-12-24",
+        "updated": "2026-12-24",
+        "pl": {
+            "slug": "realne-spalanie-z-dystrybutora-blad-komputera",
+            "card_tag": "Kalibracja",
+            "card_title": "Realne spalanie z dystrybutora i błąd komputera",
+            "card_desc": "Policz rzeczywiste l/100 km z tankowania pod korek, błąd komputera (%) oraz roczny ukryty koszt paliwa i CO₂.",
+            "seo_title": "Kalkulator realnego spalania i błędu komputera — MyAutoStats",
+            "title": "Kalkulator realnego spalania z dystrybutora i błędu komputera pokładowego (%)",
+            "meta_desc": "Oblicz realne spalanie l/100 km z tankowania pod korek, różnicę względem komputera pokładowego (%), roczny ukryty koszt oraz emisję CO₂ (Pb95, Diesel, LPG).",
+            "lead": "Komputer pokładowy w większości samochodów pokazuje o 3–8% mniej niż paragon ze stacji benzynowej. Wpisz przejechany dystans, wlane litry i średnią z deski rozdzielczej, aby sprawdzić prawdziwe spalanie, współczynnik korekty do MyAutoStats oraz roczny koszt paliwa, którego nie widać w aplikacji auta.",
+            "body_html": f"""<div class="calc-box" data-calc="pump-error" data-lang="pl">
+  <div class="calc-presets">
+    <button type="button" class="calc-pill" data-preset-pump="hybrid">Hybryda (720 km / 39,2 L)</button>
+    <button type="button" class="calc-pill" data-preset-pump="petrol">Benzyna (600 km / 46,8 L)</button>
+    <button type="button" class="calc-pill" data-preset-pump="diesel">Diesel (850 km / 49,0 L)</button>
+  </div>
+  <div class="calc-grid">
+    <label class="calc-field">
+      <span class="calc-lbl">Dystans od ostatniego tankowania <strong data-out="dist">720 km</strong></span>
+      <input type="range" data-in="dist" min="100" max="1400" step="10" value="720">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Wlane paliwo pod korek <strong data-out="liters">39,2 L</strong></span>
+      <input type="range" data-in="liters" min="5" max="90" step="0.1" value="39.2">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Wskazanie komputera pokładowego <strong data-out="comp">5,1 l/100</strong></span>
+      <input type="range" data-in="comp" min="2.5" max="16.0" step="0.1" value="5.1">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Cena paliwa <strong data-out="price">6,20 zł/L</strong></span>
+      <input type="range" data-in="price" min="2.50" max="9.50" step="0.05" value="6.20">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Roczny przebieg <strong data-out="annual-km">15 000 km</strong></span>
+      <input type="range" data-in="annual-km" min="3000" max="50000" step="500" value="15000">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Rodzaj paliwa (CO₂)</span>
+      <select class="f-inp" data-in="fuel-type">
+        <option value="petrol">Pb95 / E10 (2,31 kg/L)</option>
+        <option value="diesel">Diesel (2,68 kg/L)</option>
+        <option value="lpg">LPG (1,61 kg/L)</option>
+      </select>
+    </label>
+  </div>
+  <div class="calc-res-grid">
+    <div class="calc-res-card">
+      <span class="calc-res-lbl">Realne spalanie (dystrybutor)</span>
+      <span class="calc-res-val" data-res="real">5,44 l/100</span>
+      <span class="calc-res-sub" data-res="co2-sub">126 g CO₂/km · korekta 1,068</span>
+    </div>
+    <div class="calc-res-card">
+      <span class="calc-res-lbl">Błąd komputera</span>
+      <span class="calc-res-val" data-res="err" style="color:var(--accent)">+6,8%</span>
+      <span class="calc-res-sub" data-res="diff-sub">+0,34 l/100 km</span>
+    </div>
+    <div class="calc-res-card">
+      <span class="calc-res-lbl">Ukryty koszt / rok</span>
+      <span class="calc-res-val" data-res="extra-cost">+320 zł</span>
+      <span class="calc-res-sub" data-res="extra-liters">+52 L / rok względem kompa</span>
+    </div>
+  </div>
+  <div class="calc-verdict mid" data-res="verdict">Typowy optymizm komputera pokładowego</div>
+</div>
+<p class="calc-note"><strong>Wskazówka:</strong> w kokpicie <a href="../../">MyAutoStats</a> działa już wbudowana zakładka <em>Tankowania</em>, która zapisuje paragony lokalnie w przeglądarce i jednym kliknięciem skaluje wszystkie wykresy CSV wyliczonym współczynnikiem korekty.</p>
+
+{_AD_SLOT_PL}
+
+<h2>1. Jak poprawnie policzyć błąd komputera pokładowego?</h2>
+<p>Aby pomiar z dystrybutora był miarodajny, nie wystarczy jedno przypadkowe tankowanie do pierwszego odbicia pistoletu. Najlepiej zatankować do pierwszego odbicia na tej samej stacji (najlepiej przy tym samym dystrybutorze), wyzerować licznik przebiegu dziennego (Trip A/B), wyjeździć co najmniej 400–600 km i ponownie zatankować do pierwszego odbicia.</p>
+<ul>
+  <li><strong>Realne spalanie (l/100 km):</strong> <code>(wlana ilość litrów / dystans w km) × 100</code>.</li>
+  <li><strong>Błąd procentowy komputera (%):</strong> <code>(realne − komputer) / komputer × 100</code>. Wartość dodatnia (np. <code>+5,8%</code>) oznacza, że komputer zaniża realne spalanie.</li>
+  <li><strong>Współczynnik kalibracji:</strong> <code>realne / komputer</code> (np. <code>1,058</code>), który można zastosować do wszystkich historycznych logów CSV.</li>
+</ul>
+
+<h2>2. Skąd biorą się różnice między deską rozdzielczą a stacją?</h2>
+<p>Komputer auta nie mierzy objętości paliwa fizycznym przepływomierzem jak dystrybutor na stacji. Oblicza je na podstawie czasu otwarcia wtryskiwaczy i mapy ciśnienia na listwie paliwowej, a następnie przelicza przez impulsy z kół. Na wynik wpływają: <strong>różna średnica i zużycie bieżnika opon</strong>, <strong>rozbieżność temperatury paliwa</strong>, <strong>praca silnika na postoju</strong> (szczególnie zimą) oraz <strong>celowa tolerancja kalibracyjna producenta</strong>.</p>
+<p>Więcej o pomiarach z realnych aut przeczytasz w naszej analizie <a href="../../analizy/komputer-pokladowy-vs-dystrybutor-blad-spalania/">komputer pokładowy vs dystrybutor — skąd bierze się błąd 3–8%</a>.</p>
+
+<h2>3. Tabela: ile kosztuje błąd komputera pokładowego rocznie?</h2>
+<p>Przy średnim spalaniu realnym ok. <strong>5,5–7,5 l/100 km</strong> i cenie paliwa <strong>6,20 zł/L</strong> nawet pozornie drobna rozbieżność +5% zamienia się w realne pieniądze i brakujące litry w budżecie domowym:</p>
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr><th>Błąd komputera</th><th>Przy 10 000 km/rok (5,5 l/100)</th><th>Przy 15 000 km/rok (6,5 l/100)</th><th>Przy 25 000 km/rok (7,5 l/100)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>+2%</strong> (bardzo dobry)</td><td>+11 L (+67 zł)</td><td>+19 L (+119 zł)</td><td>+37 L (+228 zł)</td></tr>
+      <tr><td><strong>+5%</strong> (typowy)</td><td>+26 L (+162 zł)</td><td>+46 L (+288 zł)</td><td>+89 L (+554 zł)</td></tr>
+      <tr><td><strong>+8%</strong> (duży optymizm)</td><td>+41 L (+253 zł)</td><td>+72 L (+448 zł)</td><td>+139 L (+861 zł)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Na przykład dla kierowcy Toyoty Corolli Hybrid robiącego 15 000 km rocznie różnica między 5,1 l/100 km na ekranie a 5,44 l/100 km przy dystrybutorze oznacza <strong>51 dodatkowych litrów benzyny rocznie (~316 zł)</strong> oraz realną emisję wyższą o ponad <strong>118 kg CO₂</strong>.</p>
+
+<h2>4. Emisja CO₂ — dlaczego z dystrybutora jest bardziej uczciwa?</h2>
+<p>Spalenie każdego litra paliwa generuje stałą ilość dwutlenku węgla wynikającą z chemii spalania: <strong>ok. 2,31 kg CO₂/L dla benzyny (Pb95/E10)</strong>, <strong>2,68 kg CO₂/L dla oleju napędowego</strong> oraz <strong>1,61 kg CO₂/L dla LPG</strong>. Jeśli komputer zaniża zużycie o 6%, to proporcjonalnie zaniża również Twój rzeczywisty ślad węglowy na kilometr.</p>
+
+{_AD_SLOT_PL}""",
+            "faq": [
+                {"q": "Jaki błąd komputera pokładowego jest normalny?", "a": "W większości współczesnych aut benzynowych, hybrydowych i diesli różnica wynosi od +2% do +7% (komputer pokazuje mniej niż dystrybutor). Powyżej 8–10% warto sprawdzić powtarzalność odbicia pistoletu i rozmiar kół."},
+                {"q": "Czy jedno tankowanie wystarczy do kalibracji?", "a": "Nie — piana w zbiorniku i różne nachylenie podjazdu przy dystrybutorze potrafią przekłamać pojedynczy pomiar o 1–2 litry. Najlepiej uśrednić co najmniej 3–5 kolejnych tankowań do pełna."},
+                {"q": "Czy błąd zmienia się między latem a zimą?", "a": "Zwykle jest zbliżony procentowo, choć na krótkich zimowych odcinkach i przy częstym postoju z włączonym silnikiem część aut zaniża spalanie nieco mocniej."},
+                {"q": "Jak zapisać tę korektę w MyAutoStats?", "a": "Przejdź do zakładki Tankowania w kokpicie CSV, dodaj swoje paragony (lub wpisz ręczny % korekty) i włącz opcję „Stosuj korektę spalania globalnie na wszystkich wykresach”."},
+            ],
+        },
+        "en": {
+            "slug": "real-fuel-consumption-pump-vs-dashboard-error",
+            "card_tag": "Calibration",
+            "card_title": "Real Fuel Use & On-Board Computer Error (%)",
+            "card_desc": "Calculate true tank-to-tank l/100 km, dashboard optimism (%), hidden annual fuel spend, and real CO₂ per km.",
+            "seo_title": "Real Fuel Consumption & Computer Error Calculator — MyAutoStats",
+            "title": "Real Fuel Consumption Calculator: Pump vs. On-Board Computer Error (%)",
+            "meta_desc": "Compare tank-to-tank pump receipts against your dashboard average. Calculate exact computer drift (%), hidden annual fuel cost, calibration factor, and CO₂ g/km.",
+            "lead": "Most trip computers read 3–8% more optimistic than the actual fuel pump. Enter your distance driven, litres filled to full, and dashboard reading to compute true consumption, your MyAutoStats calibration factor, and the real CO₂ and annual fuel cost hiding behind that gap.",
+            "body_html": f"""<div class="calc-box" data-calc="pump-error" data-lang="en">
+  <div class="calc-presets">
+    <button type="button" class="calc-pill" data-preset-pump="hybrid">Hybrid (720 km / 39.2 L)</button>
+    <button type="button" class="calc-pill" data-preset-pump="petrol">Petrol (600 km / 46.8 L)</button>
+    <button type="button" class="calc-pill" data-preset-pump="diesel">Diesel (850 km / 49.0 L)</button>
+  </div>
+  <div class="calc-grid">
+    <label class="calc-field">
+      <span class="calc-lbl">Distance since last fill-up <strong data-out="dist">720 km</strong></span>
+      <input type="range" data-in="dist" min="100" max="1400" step="10" value="720">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Fuel filled to full tank <strong data-out="liters">39.2 L</strong></span>
+      <input type="range" data-in="liters" min="5" max="90" step="0.1" value="39.2">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Dashboard average <strong data-out="comp">5.1 l/100</strong></span>
+      <input type="range" data-in="comp" min="2.5" max="16.0" step="0.1" value="5.1">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Fuel price <strong data-out="price">€1.65/L</strong></span>
+      <input type="range" data-in="price" min="0.70" max="2.60" step="0.05" value="1.65">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Annual mileage <strong data-out="annual-km">15,000 km</strong></span>
+      <input type="range" data-in="annual-km" min="3000" max="50000" step="500" value="15000">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Fuel type (CO₂)</span>
+      <select class="f-inp" data-in="fuel-type">
+        <option value="petrol">Petrol / E10 (2.31 kg/L)</option>
+        <option value="diesel">Diesel (2.68 kg/L)</option>
+        <option value="lpg">LPG (1.61 kg/L)</option>
+      </select>
+    </label>
+  </div>
+  <div class="calc-res-grid">
+    <div class="calc-res-card">
+      <span class="calc-res-lbl">Real consumption (pump)</span>
+      <span class="calc-res-val" data-res="real">5.44 l/100</span>
+      <span class="calc-res-sub" data-res="co2-sub">126 g CO₂/km · factor 1.068</span>
+    </div>
+    <div class="calc-res-card">
+      <span class="calc-res-lbl">Computer drift</span>
+      <span class="calc-res-val" data-res="err" style="color:var(--accent)">+6.8%</span>
+      <span class="calc-res-sub" data-res="diff-sub">+0.34 l/100 km</span>
+    </div>
+    <div class="calc-res-card">
+      <span class="calc-res-lbl">Hidden cost / yr</span>
+      <span class="calc-res-val" data-res="extra-cost">+€85</span>
+      <span class="calc-res-sub" data-res="extra-liters">+52 L / yr vs dashboard</span>
+    </div>
+  </div>
+  <div class="calc-verdict mid" data-res="verdict">Typical dashboard optimism</div>
+</div>
+<p class="calc-note"><strong>Pro tip:</strong> the <a href="../../">MyAutoStats cockpit</a> includes a local <em>Fuel Log</em> tab that saves fill-ups inside browser <code>IndexedDB</code> and applies your measured pump correction across every chart and trip automatically.</p>
+
+{_AD_SLOT_EN}
+
+<h2>1. Exact Formulas for Tank-to-Tank Calibration</h2>
+<p>Single fill-ups suffer from pump-cutoff variance, so average at least 3–5 full-to-full refills at the same stop height for solid precision:</p>
+<ul>
+  <li><strong>Real consumption (l/100 km):</strong> <code>(litres filled / distance km) × 100</code>.</li>
+  <li><strong>Computer error (%):</strong> <code>(real − dashboard) / dashboard × 100</code>. Positive values indicate under-reporting.</li>
+  <li><strong>Calibration multiplier:</strong> <code>real / dashboard</code> (for example, <code>1.058</code> for +5.8%).</li>
+</ul>
+
+<h2>2. Why Do Trip Computers Drift by 3–8%?</h2>
+<p>Your car does not use a turbine flowmeter. Instead, the ECU estimates fuel burned from injector pulse width and rail pressure, paired with wheel-speed odometer ticks. Tire wear, non-OEM wheel diameters, fuel temperature, and winter idling all introduce small biases—explained in detail in <a href="../../insights/on-board-computer-vs-fuel-pump-mpg-accuracy/">on-board computer vs. fuel pump accuracy</a>.</p>
+
+<h2>3. Annual Hidden Cost of Dashboard Optimism (Worked Table)</h2>
+<p>At <strong>€1.65/L</strong>, even a typical 5% under-report hides real litres and cash over a full year of driving:</p>
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr><th>Computer error</th><th>10,000 km/yr (5.5 l/100)</th><th>15,000 km/yr (6.5 l/100)</th><th>25,000 km/yr (7.5 l/100)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>+2%</strong> (very accurate)</td><td>+11 L (+€18)</td><td>+19 L (+€32)</td><td>+37 L (+€61)</td></tr>
+      <tr><td><strong>+5%</strong> (typical)</td><td>+26 L (+€43)</td><td>+46 L (+€77)</td><td>+89 L (+€147)</td></tr>
+      <tr><td><strong>+8%</strong> (optimistic)</td><td>+41 L (+€67)</td><td>+72 L (+€119)</td><td>+139 L (+€229)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Multiply those numbers over a 5-year ownership window and a “minor” +5% offset adds up to <strong>€380–€735</strong> in fuel that never showed up in the car app—plus over 100 kg of extra CO₂ every year. Tracking full-to-full pump fills locally is the fastest way to keep TCO comparisons honest.</p>
+
+<h2>4. Real CO₂ Emissions Follow Actual Litres Burned</h2>
+<p>Every litre burned yields fixed stoichiometry: <strong>~2.31 kg CO₂/L for petrol/E10</strong>, <strong>2.68 kg/L for diesel</strong>, and <strong>1.61 kg/L for LPG</strong>. If a dashboard under-reports fuel by 6%, its implied CO₂ per km is understated by the same 6%.</p>
+
+{_AD_SLOT_EN}""",
+            "faq": [
+                {"q": "What dashboard error is considered normal?", "a": "Most modern cars read 2% to 7% lower than actual pump volume. Drift beyond 8–10% warrants checking pump shut-off consistency and tire circumference."},
+                {"q": "Is one tank-to-tank fill enough?", "a": "Not reliably. Foam and pump slope can swing a single tank by 1–2 litres. Average 3–5 consecutive full refills for a trustworthy multiplier."},
+                {"q": "Does the error change in winter?", "a": "Percentage drift typically stays similar, though frequent idling and cold enrichment can slightly increase under-reporting on short trips."},
+                {"q": "How do I apply this inside MyAutoStats?", "a": "Open the Fuel Log tab inside the CSV cockpit, log your fill-ups (or enter a manual % override), and toggle “Apply calibration factor to all cockpit charts”."},
+            ],
+        },
+    },
+    {
+        "id": "winter-short",
+        "published": "2026-12-24",
+        "updated": "2026-12-24",
+        "pl": {
+            "slug": "ile-kosztuje-zima-i-krotkie-trasy-kalkulator",
+            "card_tag": "Zima i trasy",
+            "card_title": "Ile kosztuje Cię zima i krótkie odcinki?",
+            "card_desc": "Sprawdź, ile dodatkowych litrów i złotych rocznie zabierają chłodne miesiące (XI–III) oraz dojazdy poniżej 3 km.",
+            "seo_title": "Kalkulator: ile kosztuje zima i krótkie trasy? — MyAutoStats",
+            "title": "Kalkulator: ile naprawdę kosztują Cię zima i krótkie odcinki (&lt; 3 km)?",
+            "meta_desc": "Policz roczny i 5-letni koszt dodatkowego paliwa z powodu sezonu chłodnego (XI–III) oraz krótkich tras na zimnym silniku. Na bazie realnej telemetrii CSV.",
+            "lead": "Katalogowe spalanie zakłada ciepły silnik i umiarkowaną temperaturę. W praktyce pięć chłodnych miesięcy (XI–III) i krótkie podjazdy pod sklep czy przedszkole potrafią podnieść rachunek o kilkaset do ponad tysiąca złotych rocznie. Ustaw swój udział zimy i krótkich odcinków poniżej, aby zobaczyć realny koszt.",
+            "body_html": f"""<div class="calc-box" data-calc="winter-short" data-lang="pl">
+  <div class="calc-presets">
+    <button type="button" class="calc-pill" data-preset-ws="corolla">Corolla Hybrid (mix)</button>
+    <button type="button" class="calc-pill" data-preset-ws="city">Głównie miasto i krótkie</button>
+    <button type="button" class="calc-pill" data-preset-ws="highway">Głównie trasa</button>
+  </div>
+  <div class="calc-grid">
+    <label class="calc-field">
+      <span class="calc-lbl">Roczny przebieg <strong data-out="km">15 000 km</strong></span>
+      <input type="range" data-in="km" min="3000" max="45000" step="500" value="15000">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Spalanie bazowe (ciepłe trasy) <strong data-out="base">4,6 l/100</strong></span>
+      <input type="range" data-in="base" min="3.0" max="12.0" step="0.1" value="4.6">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Cena paliwa <strong data-out="price">6,20 zł/L</strong></span>
+      <input type="range" data-in="price" min="3.00" max="9.50" step="0.05" value="6.20">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Udział dystansu zimą (XI–III) <strong data-out="winter-share">40%</strong></span>
+      <input type="range" data-in="winter-share" min="0" max="70" step="2" value="40">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Dopłata zimowa (%) <strong data-out="winter-pen">+16%</strong></span>
+      <input type="range" data-in="winter-pen" min="0" max="40" step="1" value="16">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Udział krótkich tras (&lt; 3 km) <strong data-out="short-share">15%</strong></span>
+      <input type="range" data-in="short-share" min="0" max="60" step="2" value="15">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Dopłata krótkich tras (%) <strong data-out="short-pen">+60%</strong></span>
+      <input type="range" data-in="short-pen" min="0" max="120" step="5" value="60">
+    </label>
+  </div>
+  <div class="calc-res-grid">
+    <div class="calc-res-card">
+      <span class="calc-res-lbl">Efektywne spalanie roczne</span>
+      <span class="calc-res-val" data-res="eff-fuel">5,32 l/100</span>
+      <span class="calc-res-sub" data-res="delta-sub">+0,72 l/100 ponad ciepłe trasy</span>
+    </div>
+    <div class="calc-res-card">
+      <span class="calc-res-lbl">Dodatkowy koszt / rok</span>
+      <span class="calc-res-val" data-res="extra-cost" style="color:var(--accent)">+671 zł</span>
+      <span class="calc-res-sub" data-res="extra-split">zima +274 zł · krótkie +397 zł</span>
+    </div>
+    <div class="calc-res-card">
+      <span class="calc-res-lbl">Koszt w 5 lat</span>
+      <span class="calc-res-val" data-res="five-yr">+3 356 zł</span>
+      <span class="calc-res-sub" data-res="liters-sub">+108 L / rok dodatkowo</span>
+    </div>
+  </div>
+  <div class="calc-verdict mid" data-res="verdict">Sprawdź wpływ zimy i krótkich odcinków na Twój budżet</div>
+</div>
+<p class="calc-note"><strong>Źródło presetów:</strong> wartości startowe (+16% zimą i duży skok na odcinkach &lt; 2–3 km) opierają się na naszych 18-miesięcznych pomiarach CSV — zobacz <a href="../../analizy/spalanie-hybrydy-zima-vs-lato/">raport zima vs lato</a> oraz <a href="../../analizy/krotkie-trasy-zimny-silnik-spalanie-hybrydy/">analizę krótkich tras</a>.</p>
+
+{_AD_SLOT_PL}
+
+<h2>1. Dlaczego zima i krótkie trasy kumulują się?</h2>
+<p>Na długiej trasie 100 km silnik spalinowy nagrzewa się w pierwszych 5–8 minutach, a potem pracuje w optymalnej temperaturze. Na krótkim odcinku 1,5–2,5 km <strong>cały przejazd odbywa się w fazie nagrzewania</strong> (wzbogacona mieszanka, gęstszy olej, ogrzewanie kabiny). W hybrydach dochodzi do tego uruchamianie silnika wyłącznie po to, żeby utrzymać temperaturę katalizatora i kabiny.</p>
+
+<h2>2. Przykładowa tabela dopłat rocznych (Pb95 = 6,20 zł/L)</h2>
+<p>Poniższe zestawienie porównuje trzy typowe profile użytkowania dla spalania bazowego <strong>4,6–5,4 l/100 km</strong> na ciepłych trasach (bez jazdy autostradowej 140 km/h):</p>
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr><th>Profil jazdy (15 000 km/rok)</th><th>Baza (lato)</th><th>Efektywna średnia</th><th>Dopłata / rok</th><th>Dopłata / 5 lat</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Głównie trasa</strong> (38% zima +12%, 5% krótkie)</td><td>5,4 l/100</td><td>5,78 l/100</td><td>+357 zł</td><td>+1 787 zł</td></tr>
+      <tr><td><strong>Mieszany (Corolla)</strong> (40% zima +16%, 15% krótkie)</td><td>4,6 l/100</td><td>5,32 l/100</td><td>+671 zł</td><td>+3 356 zł</td></tr>
+      <tr><td><strong>Miasto i krótkie</strong> (42% zima +20%, 35% krótkie)</td><td>5,0 l/100</td><td>6,79 l/100</td><td>+1 662 zł</td><td>+8 312 zł</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Widać wyraźnie, że <strong>sam klimat nie rujnuje budżetu</strong> — największe spustoszenie robi połączenie mrozu z bardzo krótkimi dojazdami poniżej 3 km, które w miejskim profilu potrafią dołożyć ponad <strong>1 660 zł rocznie</strong> względem katalogowego spalania.</p>
+
+<h2>3. Jak realnie ograniczyć ten rachunek bez rezygnowania z ogrzewania?</h2>
+<ul>
+  <li><strong>Łącz drobne sprawy w jedną pętlę:</strong> zamiast 3 osobnych wyjazdów po 2 km w odstępie godziny, zrób jedną pętlę na rozgrzanym silniku.</li>
+  <li><strong>Używaj ogrzewania foteli i kierownicy zamiast wysokiego nawiewu:</strong> szczególnie na pierwszych 5 minutach jazdy w mrozie.</li>
+  <li><strong>Pilnuj ciśnienia w oponach po spadku temperatury:</strong> każde −10°C obniża ciśnienie o ok. 0,1 bara, co zwiększa opory toczenia.</li>
+</ul>
+<p>Chcesz zobaczyć dokładnie, jaki procent Twoich jazd stanowią krótkie odcinki i jak różni się sezon ciepły od chłodnego? Wrzuć swój plik CSV do <a href="../../">kokpitu MyAutoStats</a> — gotowy podział zobaczysz w 1 sekundę, 100% lokalnie.</p>
+
+{_AD_SLOT_PL}""",
+            "faq": [
+                {"q": "Dlaczego dopłata zimowa w kalkulatorze startuje od +16%?", "a": "To dokładnie zmierzona różnica z 18 miesięcy logów MyToyota CSV (714 przejazdów) między sezonem chłodnym (XI–III) a ciepłym (IV–X) w Toyocie Corolli Hybrid."},
+                {"q": "Czy w klasycznej benzynie i dieslu kara na krótkich trasach jest podobna?", "a": "Tak — na zimnym silniku poniżej 3 km spada sprawność każdego silnika spalinowego. W dieslach krótkie trasy dodatkowo obciążają filtr DPF."},
+                {"q": "Czy zmiana opon na zimowe odpowiada za cały wzrost spalania?", "a": "Nie — same opony zimowe to zazwyczaj +0,15–0,4 l/100 km. Resztę generuje chłodne powietrze, ogrzewanie kabiny i dłuższa faza nagrzewania silnika."},
+                {"q": "Jak sprawdzić mój realny podział zima/lato?", "a": "Otwórz kokpit MyAutoStats i wgraj swój eksport CSV (MyToyota, Lexus Link+, Volvo Cars lub dowolny plik przez Universal CSV Mapper) — na zakładce Przegląd zobaczysz osobne kafelki dla sezonu ciepłego i chłodnego."},
+            ],
+        },
+        "en": {
+            "slug": "winter-and-short-trips-fuel-cost-calculator",
+            "card_tag": "Winter & Short",
+            "card_title": "How Much Do Winter & Short Trips Cost You?",
+            "card_desc": "Estimate extra annual litres and euros burned by cold months (Nov–Mar) and short cold-start drives under 3 km.",
+            "seo_title": "Winter & Short Trips Fuel Cost Calculator — MyAutoStats",
+            "title": "Calculator: How Much Do Winter & Short Trips (&lt; 3 km) Really Cost You?",
+            "meta_desc": "Calculate the annual and 5-year fuel penalty from cold winter months (Nov–Mar) and short cold-engine trips using real telemetry presets.",
+            "lead": "Official test cycles assume warm engines and mild weather. In real life, five cold months (Nov–Mar) plus short school and errand hops under 3 km silently add hundreds of euros to your yearly fuel bill. Adjust your mix below to measure the exact penalty.",
+            "body_html": f"""<div class="calc-box" data-calc="winter-short" data-lang="en">
+  <div class="calc-presets">
+    <button type="button" class="calc-pill" data-preset-ws="corolla">Corolla Hybrid (mixed)</button>
+    <button type="button" class="calc-pill" data-preset-ws="city">Heavy city &amp; short hops</button>
+    <button type="button" class="calc-pill" data-preset-ws="highway">Mostly highway</button>
+  </div>
+  <div class="calc-grid">
+    <label class="calc-field">
+      <span class="calc-lbl">Annual distance <strong data-out="km">15,000 km</strong></span>
+      <input type="range" data-in="km" min="3000" max="45000" step="500" value="15000">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Warm baseline fuel use <strong data-out="base">4.6 l/100</strong></span>
+      <input type="range" data-in="base" min="3.0" max="12.0" step="0.1" value="4.6">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Fuel price <strong data-out="price">€1.65/L</strong></span>
+      <input type="range" data-in="price" min="0.80" max="2.60" step="0.05" value="1.65">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Winter share (Nov–Mar) <strong data-out="winter-share">40%</strong></span>
+      <input type="range" data-in="winter-share" min="0" max="70" step="2" value="40">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Winter penalty (%) <strong data-out="winter-pen">+16%</strong></span>
+      <input type="range" data-in="winter-pen" min="0" max="40" step="1" value="16">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Short-trip share (&lt; 3 km) <strong data-out="short-share">15%</strong></span>
+      <input type="range" data-in="short-share" min="0" max="60" step="2" value="15">
+    </label>
+    <label class="calc-field">
+      <span class="calc-lbl">Short-trip penalty (%) <strong data-out="short-pen">+60%</strong></span>
+      <input type="range" data-in="short-pen" min="0" max="120" step="5" value="60">
+    </label>
+  </div>
+  <div class="calc-res-grid">
+    <div class="calc-res-card">
+      <span class="calc-res-lbl">Effective annual average</span>
+      <span class="calc-res-val" data-res="eff-fuel">5.32 l/100</span>
+      <span class="calc-res-sub" data-res="delta-sub">+0.72 l/100 over warm cruising</span>
+    </div>
+    <div class="calc-res-card">
+      <span class="calc-res-lbl">Extra cost / yr</span>
+      <span class="calc-res-val" data-res="extra-cost" style="color:var(--accent)">+€179</span>
+      <span class="calc-res-sub" data-res="extra-split">winter +€73 · short +€106</span>
+    </div>
+    <div class="calc-res-card">
+      <span class="calc-res-lbl">5-year impact</span>
+      <span class="calc-res-val" data-res="five-yr">+€893</span>
+      <span class="calc-res-sub" data-res="liters-sub">+108 L / yr extra</span>
+    </div>
+  </div>
+  <div class="calc-verdict mid" data-res="verdict">Measure how cold weather and short trips affect your fuel budget</div>
+</div>
+<p class="calc-note"><strong>Preset source:</strong> default values (+16% winter penalty and steep short-trip surge) draw from our 18-month CSV telemetry studies — see <a href="../../insights/hybrid-winter-vs-summer-fuel-consumption/">winter vs. summer</a> and <a href="../../insights/short-trips-cold-engine-hybrid-mpg/">short-trip cold-engine analysis</a>.</p>
+
+{_AD_SLOT_EN}
+
+<h2>1. Why Cold Weather and Short Drives Compound Each Other</h2>
+<p>On a 100 km trip, warm-up lasts only the first few minutes. On a 2 km school run, <strong>100% of the trip happens on a cold engine</strong> with enriched fuel mixtures, thicker oil, and cabin heating demand. Hybrids also fire the petrol engine just to protect catalyst and cabin heat.</p>
+
+<h2>2. Annual Penalty Comparison Table (€1.65/L)</h2>
+<p>Notice how cold months alone add a modest penalty, whereas combining cold starts with a high share of sub-3 km drives dramatically inflates annual fuel spend (15,000 km/yr):</p>
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr><th>Driving profile (15,000 km/yr)</th><th>Warm baseline</th><th>Effective average</th><th>Extra / yr</th><th>Extra / 5 yrs</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Mostly highway</strong> (38% winter +12%, 5% short)</td><td>5.4 l/100</td><td>5.78 l/100</td><td>+€95</td><td>+€476</td></tr>
+      <tr><td><strong>Mixed (Corolla)</strong> (40% winter +16%, 15% short)</td><td>4.6 l/100</td><td>5.32 l/100</td><td>+€179</td><td>+€893</td></tr>
+      <tr><td><strong>Heavy city &amp; short hops</strong> (42% winter +20%, 35% short)</td><td>5.0 l/100</td><td>6.79 l/100</td><td>+€442</td><td>+€2,212</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>For a city-heavy driver, the gap between warm cruising and short winter commutes quietly reaches <strong>over €2,200 across five years</strong>—roughly the same order of magnitude as a whole set of tires, insurance, and annual servicing combined.</p>
+
+<h2>3. Practical Ways to Cut the Penalty</h2>
+<ul>
+  <li><strong>Chain errands into one warm loop:</strong> combine three separate 2 km trips into a single warm drive whenever convenient.</li>
+  <li><strong>Prefer heated seats over blasting cabin heat</strong> during the first five minutes on frosty mornings.</li>
+  <li><strong>Top up tire pressure when temperatures drop:</strong> roughly 0.1 bar is lost per 10°C drop, raising rolling resistance.</li>
+</ul>
+<p>Want your own exact warm-vs-cold split and short-trip share? Drop your CSV into the <a href="../../">MyAutoStats cockpit</a> — 100% local in your browser.</p>
+
+{_AD_SLOT_EN}""",
+            "faq": [
+                {"q": "Why does the winter penalty preset default to +16%?", "a": "That matches the measured gap across 18 months of MyToyota CSV logs (714 trips) between cold months (Nov–Mar) and warm months (Apr–Oct) in a Corolla Hybrid."},
+                {"q": "Do petrol and diesel cars face similar short-trip penalties?", "a": "Yes — every combustion engine burns substantially more fuel per km during cold warm-up under 3 km, and diesels additionally face DPF soot stress on short hops."},
+                {"q": "Are winter tires responsible for all the extra fuel?", "a": "No — winter tires alone usually add 0.15–0.4 l/100 km. Dense cold air, cabin heating, and longer warm-up cycles account for most of the remaining surge."},
+                {"q": "How can I check my own warm vs. cold split?", "a": "Open the MyAutoStats cockpit and drop your CSV (MyToyota, Lexus Link+, Volvo Cars, or any file via Universal CSV Mapper) to see separate warm and cold season cards immediately."},
+            ],
+        },
+    },
 ])

@@ -478,4 +478,32 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/calculators/5-year-car-tco-comparison/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/kalkulatory/tco-5-lat-porownanie-napedow/"/>
   </url>
+  <url>
+    <loc>https://myautostats.com/pl/kalkulatory/realne-spalanie-z-dystrybutora-blad-komputera/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/kalkulatory/realne-spalanie-z-dystrybutora-blad-komputera/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/calculators/real-fuel-consumption-pump-vs-dashboard-error/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/kalkulatory/realne-spalanie-z-dystrybutora-blad-komputera/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/en/calculators/real-fuel-consumption-pump-vs-dashboard-error/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/kalkulatory/realne-spalanie-z-dystrybutora-blad-komputera/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/calculators/real-fuel-consumption-pump-vs-dashboard-error/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/kalkulatory/realne-spalanie-z-dystrybutora-blad-komputera/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/pl/kalkulatory/ile-kosztuje-zima-i-krotkie-trasy-kalkulator/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/kalkulatory/ile-kosztuje-zima-i-krotkie-trasy-kalkulator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/calculators/winter-and-short-trips-fuel-cost-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/kalkulatory/ile-kosztuje-zima-i-krotkie-trasy-kalkulator/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/en/calculators/winter-and-short-trips-fuel-cost-calculator/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/kalkulatory/ile-kosztuje-zima-i-krotkie-trasy-kalkulator/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/calculators/winter-and-short-trips-fuel-cost-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/kalkulatory/ile-kosztuje-zima-i-krotkie-trasy-kalkulator/"/>
+  </url>
 </urlset>
