@@ -400,6 +400,63 @@ def gtm_body_noscript(cfg: dict) -> str:
     )
 
 
+def has_active_ad_slots(cfg: dict) -> bool:
+    client = (cfg.get("adsenseClientId") or "").strip()
+    if not client:
+        return False
+    slots = cfg.get("adsenseSlots") or {}
+    return any(str(v or "").strip().isdigit() for v in slots.values())
+
+
+def render_ad_slot(cfg: dict, slot_key: str, lang: str, variant: str = "in-article") -> str:
+    """Emit a CLS-safe manual AdSense slot only when a real numeric data-ad-slot is configured."""
+    client = (cfg.get("adsenseClientId") or "").strip()
+    slot_id = str((cfg.get("adsenseSlots") or {}).get(slot_key, "")).strip()
+    if not client or not slot_id.isdigit():
+        return ""
+    lbl = "Reklama" if lang == "pl" else "Advertisement"
+    safe_var = "horizontal" if variant == "horizontal" else "in-article"
+    ad_fmt = "auto" if safe_var == "horizontal" else "fluid"
+    layout_attr = ' data-ad-layout="in-article"' if safe_var == "in-article" else ""
+    return (
+        f'<aside class="ad-slot ad-slot--{safe_var}" aria-label="{esc(lbl)}">'
+        f'<span class="ad-slot-label">{esc(lbl)}</span>'
+        f'<ins class="adsbygoogle" data-ad-client="{esc(client)}" data-ad-slot="{esc(slot_id)}"'
+        f' data-ad-format="{ad_fmt}"{layout_attr} data-full-width-responsive="true"></ins>'
+        f'</aside>'
+    )
+
+
+def inject_article_ad_slots(body_html: str, cfg: dict, lang: str) -> str:
+    """Insert mid-article manual slot before 3rd <h2> (if >=4 sections) and end slot after prose."""
+    mid_slot = render_ad_slot(cfg, "articleMid", lang, variant="in-article")
+    end_slot = render_ad_slot(cfg, "articleEnd", lang, variant="horizontal")
+    out = body_html
+    if mid_slot:
+        h2_positions = [m.start() for m in re.finditer(r"<h2\b", out, flags=re.IGNORECASE)]
+        if len(h2_positions) >= 4:
+            pos = h2_positions[2]
+            out = out[:pos] + mid_slot + "\n" + out[pos:]
+    if end_slot:
+        out = out + "\n" + end_slot
+    return out
+
+
+def replace_calc_ad_slots(body_html: str, cfg: dict, lang: str) -> str:
+    """Replace placeholder .ad-slot divs in calculator bodies with configured manual slots."""
+    pattern = re.compile(r'<div class="ad-slot"[^>]*></div>')
+    idx = 0
+
+    def _repl(_m: re.Match) -> str:
+        nonlocal idx
+        idx += 1
+        if idx == 1:
+            return render_ad_slot(cfg, "calcMid", lang, variant="in-article")
+        return render_ad_slot(cfg, "calcEnd", lang, variant="horizontal")
+
+    return pattern.sub(_repl, body_html)
+
+
 def analytics_snippet(cfg: dict, include_adsense: bool = True) -> str:
     parts = []
     adsense_id = (cfg.get("adsenseClientId") or "").strip()
@@ -958,6 +1015,11 @@ def render_editorial_shell(
     gtm_ns_line = f"\n{gtm_ns}" if gtm_ns else ""
     effective_robots = robots or "index, follow, max-image-preview:large, max-snippet:-1"
     robots_line = f'\n<meta name="robots" content="{esc(effective_robots)}">'
+    ads_init_script = (
+        f'\n<script defer src="{esc(rel_href("/assets/ads-init.js", depth))}?v={cfg.get("_ads_init_ver", "1")}"></script>'
+        if include_adsense and has_active_ad_slots(cfg)
+        else ""
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="{lang}" data-theme="light">
@@ -1046,7 +1108,7 @@ def render_editorial_shell(
     <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a>{cookies_footer}
   </div>
 </footer>
-<script defer src="{esc(rel_href('/assets/theme-toggle.js', depth))}?v={cfg.get('_fonts_ver', '1')}"></script>{extra_body_scripts}
+<script defer src="{esc(rel_href('/assets/theme-toggle.js', depth))}?v={cfg.get('_fonts_ver', '1')}"></script>{ads_init_script}{extra_body_scripts}
 </body>
 </html>
 """
@@ -1511,6 +1573,7 @@ def build_hub_pages(cfg: dict) -> list[tuple[str, str]]:
   <div class="articles-grid">
     {render_article_cards_html(lang, 2)}
   </div>
+  {render_ad_slot(cfg, "hubBottom", lang, variant="horizontal")}
   <div class="cta-banner">
     <div>
       <div class="cta-banner-title">{esc(cta_t)}</div>
@@ -1619,6 +1682,7 @@ def build_tag_pages(cfg: dict) -> list[tuple[str, str, str]]:
   <div class="articles-grid">
     {render_article_cards_html(lang, 4, articles=tagged_articles)}
   </div>
+  {render_ad_slot(cfg, "hubBottom", lang, variant="horizontal")}
   <div class="cta-banner">
     <div>
       <div class="cta-banner-title">{esc(cta_t)}</div>
@@ -1902,6 +1966,7 @@ def build_article_pages(cfg: dict) -> list[tuple[str, str, str]]:
                 else ""
             )
 
+            body_with_ads = inject_article_ad_slots(body_with_ids, cfg, lang)
             mubi_ctx = MUBI_CONTEXT_BY_ARTICLE.get(art["id"]) if lang == "pl" else None
             mubi_art_html = render_mubi_callout(*mubi_ctx) if mubi_ctx else ""
 
@@ -1931,7 +1996,7 @@ def build_article_pages(cfg: dict) -> list[tuple[str, str, str]]:
 {toc_mobile_html}
     <div class="{'article-body-grid' if toc_items else ''}">
       <div class="prose">
-        {body_with_ids}{mubi_art_html}
+        {body_with_ads}{mubi_art_html}
         <div class="cta-banner">
           <div>
             <div class="cta-banner-title">{esc(cta_t)}</div>
@@ -2268,7 +2333,7 @@ def build_calculator_pages(cfg: dict) -> list[tuple[str, str, str]]:
   <div class="calc-hub-grid">
 {cards_html}
   </div>
-  <div class="ad-slot" data-ad-label="{esc('Reklama' if lang == 'pl' else 'Advertisement')}"></div>
+  {render_ad_slot(cfg, "hubBottom", lang, variant="horizontal")}
   <div class="cta-banner" style="margin-top:26px">
     <div>
       <div class="cta-banner-title">{esc(hub["cta_t"])}</div>
@@ -2358,7 +2423,7 @@ def build_calculator_pages(cfg: dict) -> list[tuple[str, str, str]]:
       <p class="art-lead">{esc(loc["lead"])}</p>
     </header>
     <div class="prose">
-{loc["body_html"]}{mubi_calc_html}
+{replace_calc_ad_slots(loc["body_html"], cfg, lang)}{mubi_calc_html}
       <h2>{esc(faq_title)}</h2>
       <div class="landing-faq-grid">
 {faq_items_html}
@@ -2883,6 +2948,8 @@ def build() -> Path:
         for src in calc_js_srcs
     )
     calc_js = minify_js_safe(calc_js_raw)
+    ads_init_src = SRC_DIR / "js" / "ads-init.js"
+    ads_init_js = minify_js_safe(read_text(ads_init_src)) if ads_init_src.exists() else ""
 
     cfg["_inline_css"] = combined_css
     cfg["_css_ver"] = hashlib.sha256(combined_css.encode("utf-8")).hexdigest()[:8]
@@ -2890,6 +2957,7 @@ def build() -> Path:
     cfg["_wrapped_js_ver"] = hashlib.sha256(wrapped_js.encode("utf-8")).hexdigest()[:8]
     cfg["_fonts_ver"] = hashlib.sha256((fonts_js + theme_toggle_js).encode("utf-8")).hexdigest()[:8]
     cfg["_calc_ver"] = hashlib.sha256(calc_js.encode("utf-8")).hexdigest()[:8]
+    cfg["_ads_init_ver"] = hashlib.sha256(ads_init_js.encode("utf-8")).hexdigest()[:8]
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     for stale_file in (DIST_DIR / "assets" / "redirect.js", DIST_DIR / "assets" / "blog-charts.js"):
@@ -2911,6 +2979,8 @@ def build() -> Path:
     write_text(DIST_DIR / "assets" / "fonts.js", fonts_js)
     write_text(DIST_DIR / "assets" / "theme-toggle.js", theme_toggle_js)
     write_text(DIST_DIR / "assets" / "calc.js", calc_js)
+    if ads_init_js:
+        write_text(DIST_DIR / "assets" / "ads-init.js", ads_init_js)
     write_text(DIST_DIR / "assets" / "og-cover.svg", OG_COVER_SVG)
     src_og_png = SRC_DIR / "assets" / "og-cover.png"
     if src_og_png.exists():

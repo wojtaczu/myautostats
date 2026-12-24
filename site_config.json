@@ -3,5 +3,12 @@
   "siteName": "MyAutoStats",
   "author": "Wojciech Latacz",
   "adsenseClientId": "ca-pub-6500847782092181",
+  "adsenseSlots": {
+    "articleMid": "",
+    "articleEnd": "",
+    "calcMid": "",
+    "calcEnd": "",
+    "hubBottom": ""
+  },
   "gtmId": "GTM-MB9KRK4Z"
 }

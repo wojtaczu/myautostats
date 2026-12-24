@@ -1323,7 +1323,7 @@
   text-decoration: underline;
 }
 
-/* Reserved manual AdSense containers (CLS < 0.1 ready for Phase 2) */
+/* Reserved manual AdSense containers (F2.7 — CLS < 0.1 ready) */
 .ad-slot {
   margin: 28px auto;
   padding: 12px;
@@ -1336,6 +1336,15 @@
   border-radius: 14px;
   background: var(--bg2);
   border: 1px dashed var(--brd);
+  contain: layout;
+}
+
+.ad-slot--in-article {
+  min-height: 268px;
+}
+
+.ad-slot--horizontal {
+  min-height: 124px;
 }
 
 .ad-slot-label {
@@ -1352,7 +1361,12 @@
   min-height: 250px;
 }
 
-.ad-slot:empty {
+.ad-slot--horizontal ins.adsbygoogle {
+  min-height: 90px;
+}
+
+.ad-slot:empty,
+.ad-slot:has(ins[data-ad-status="unfilled"]) {
   display: none;
   margin: 0;
   padding: 0;
@@ -1364,6 +1378,14 @@
   .ad-slot {
     min-height: 260px;
     padding: 8px;
+  }
+
+  .ad-slot--in-article {
+    min-height: 256px;
+  }
+
+  .ad-slot--horizontal {
+    min-height: 112px;
   }
 }
 
