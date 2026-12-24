@@ -238,10 +238,15 @@ html {
   border: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  gap: 6px !important;
+  gap: 5px !important;
   min-height: 38px !important;
   display: flex !important;
   align-items: center !important;
+}
+
+.landing-top-brand .landing-mail,
+.landing-top-brand .footer-sep {
+  display: none !important;
 }
 
 .landing-top-actions .tbtn {
@@ -4116,8 +4121,16 @@ body.wrapped-page .topbar .tbtn.tbtn-support:hover {
 }
 
 /* Year Card Modal Footer Support Link */
-.yc-foot .yc-support-btn {
+.yc-foot .yc-support-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
   margin-right: auto;
+}
+
+.yc-foot .yc-support-btn {
+  margin-right: 0;
 }
 
 /* Prominent Footer Support Button */
@@ -4127,6 +4140,164 @@ body.wrapped-page .topbar .tbtn.tbtn-support:hover {
   justify-content: center;
   gap: 10px 14px;
   flex-wrap: wrap;
+}
+
+.footer-support-actions,
+.wrapped-support-actions,
+.support-callout-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+  flex-wrap: wrap;
+}
+
+/* ── BuyCoffee.to Support Buttons & Mid-Article Callout ── */
+.buycoffee-btn,
+.topbar .buycoffee-btn,
+.landing-top .buycoffee-btn,
+.content-wrap .buycoffee-btn,
+.prose .buycoffee-btn,
+.site-footer .buycoffee-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  line-height: 0 !important;
+  text-decoration: none !important;
+  flex-shrink: 0;
+  border-radius: 999px !important;
+  transition: transform 150ms ease, filter 150ms ease, opacity 150ms ease !important;
+}
+
+.buycoffee-btn:hover,
+.content-wrap .buycoffee-btn:hover,
+.prose .buycoffee-btn:hover,
+.site-footer .buycoffee-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  text-decoration: none !important;
+}
+
+.buycoffee-btn:active {
+  transform: translateY(0);
+}
+
+.buycoffee-btn img,
+.content-wrap .buycoffee-btn img,
+.prose .buycoffee-btn img,
+.site-footer .buycoffee-btn img {
+  display: block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  aspect-ratio: 351 / 92;
+  border-radius: 999px !important;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.16));
+}
+
+.buycoffee-btn--top img,
+.topbar .buycoffee-btn--top img,
+.landing-top .buycoffee-btn--top img {
+  height: 30px !important;
+}
+
+.buycoffee-btn--sm img,
+.content-wrap .buycoffee-btn--top img,
+.topbar .buycoffee-btn--top img,
+.landing-top .buycoffee-btn--top img {
+  height: 30px !important;
+}
+
+.buycoffee-btn--sm img,
+.prose .buycoffee-btn--top img,
+.topbar .buycoffee-btn--top img,
+.landing-top .buycoffee-btn--top img {
+  height: 30px !important;
+}
+
+.buycoffee-btn--sm img,
+.site-footer .buycoffee-btn--sm img {
+  height: 32px !important;
+}
+
+.buycoffee-btn--md img,
+.content-wrap .buycoffee-btn--md img,
+.prose .buycoffee-btn--md img,
+.site-footer .buycoffee-btn--md img {
+  height: 36px !important;
+}
+
+.buycoffee-btn--lg img,
+.content-wrap .buycoffee-btn--lg img,
+.prose .buycoffee-btn--lg img {
+  height: 44px !important;
+}
+
+/* Landing page support strip alignment */
+.landing-support-card {
+  width: min(960px, 100%) !important;
+  box-sizing: border-box !important;
+  margin: 24px auto 0 !important;
+  z-index: 1;
+}
+
+/* Mid-article BuyCoffee.to support callout inside analysis prose */
+.art-coffee-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  flex-wrap: wrap;
+  margin: 26px 0 !important;
+  padding: 16px 20px !important;
+  background-color: var(--support-bg, #E3E0D7) !important;
+  border: 1px dashed var(--support-brd, #A8A29E) !important;
+  border-left: 3px solid #A62B87 !important;
+}
+
+html[data-theme="dark"] .art-coffee-callout {
+  background-color: var(--card2) !important;
+  border-color: var(--brd-strong) !important;
+  border-left-color: #C74BA8 !important;
+}
+
+.art-coffee-copy {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.art-coffee-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.art-coffee-title {
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--tx) !important;
+  line-height: 1.35 !important;
+}
+
+.prose .art-coffee-desc {
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: var(--mu) !important;
+}
+
+.art-coffee-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .site-footer .footer-support-btn {
@@ -4203,6 +4374,7 @@ html[data-theme="dark"] .support-callout {
 @media (max-width: 768px) {
   .mubi-actions {
     width: 100%;
+    justify-content: center;
   }
 
   .mubi-actions .mubi-btn,
@@ -4212,10 +4384,15 @@ html[data-theme="dark"] .support-callout {
     text-align: center;
   }
 
-  .yc-foot .yc-support-btn {
+  .yc-foot .yc-support-group {
     margin-right: 0;
     order: 10;
     width: 100%;
+    justify-content: center;
+  }
+
+  .yc-foot .yc-support-btn {
+    flex: 1 1 auto;
   }
 
   .wrapped-support-strip {
@@ -4223,7 +4400,32 @@ html[data-theme="dark"] .support-callout {
     text-align: center;
   }
 
-  .wrapped-support-btn {
+  .wrapped-support-actions {
     width: 100%;
+    justify-content: center;
+  }
+
+  .wrapped-support-btn {
+    flex: 1 1 auto;
+  }
+
+  .art-coffee-callout {
+    padding: 14px 16px !important;
+  }
+
+  .art-coffee-action {
+    width: 100%;
+  }
+
+  .buycoffee-btn--lg img,
+  .content-wrap .buycoffee-btn--lg img,
+  .prose .buycoffee-btn--lg img {
+    height: 40px !important;
+  }
+
+  .buycoffee-btn--top img,
+  .topbar .buycoffee-btn--top img,
+  .landing-top .buycoffee-btn--top img {
+    height: 28px !important;
   }
 }

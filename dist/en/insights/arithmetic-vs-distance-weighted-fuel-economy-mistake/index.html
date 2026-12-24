@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://cdn.jsdelivr.net &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; https://cloud.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://partner.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com https://fundingchoicesmessages.google.com https://*.googlesyndication.com https://*.gstatic.com; font-src &#x27;self&#x27; https://fonts.gstatic.com data: https://*.gstatic.com; img-src &#x27;self&#x27; data: blob: https:; connect-src &#x27;self&#x27; https://cloud.umami.is https://api-gateway.umami.dev https://gateway.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; frame-src &#x27;self&#x27; https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://www.google.com https://*.google.com https://www.googletagmanager.com; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27; https:">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MB9KRK4Z');</script>
+<title>Arithmetic vs. Distance-Weighted Fuel Economy (+47.9% Excel Error!) — MyAutoStats</title>
+<meta name="description" content="Audited on 501 real MyToyota CSV trips (9,966 km): =AVERAGE() returns 7.62 l/100 km while true distance-weighted consumption is 5.16 l/100 km (+47.9% error!). Exact Excel formulas inside.">
+<meta name="google-adsense-account" content="ca-pub-6500847782092181">
+<link rel="canonical" href="https://myautostats.com/en/insights/arithmetic-vs-distance-weighted-fuel-economy-mistake/">
+<link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/srednia-arytmetyczna-vs-wazona-spalanie-blad-excela/">
+<link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/arithmetic-vs-distance-weighted-fuel-economy-mistake/">
+<link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/srednia-arytmetyczna-vs-wazona-spalanie-blad-excela/">
+<meta property="og:site_name" content="MyAutoStats">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-24">
+<meta property="article:section" content="CSV Math">
+<meta property="article:author" content="Wojciech Latacz">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Arithmetic vs. Distance-Weighted Fuel Economy (+47.9% Excel Error!) — MyAutoStats">
+<meta property="og:description" content="Audited on 501 real MyToyota CSV trips (9,966 km): =AVERAGE() returns 7.62 l/100 km while true distance-weighted consumption is 5.16 l/100 km (+47.9% error!). Exact Excel formulas inside.">
+<meta property="og:url" content="https://myautostats.com/en/insights/arithmetic-vs-distance-weighted-fuel-economy-mistake/">
+<meta property="og:image" content="https://myautostats.com/assets/og/en-arithmetic-vs-distance-weighted-fuel-economy-mistake.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arithmetic vs. Distance-Weighted Fuel Economy (+47.9% Excel Error!) — MyAutoStats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arithmetic vs. Distance-Weighted Fuel Economy (+47.9% Excel Error!) — MyAutoStats">
+<meta name="twitter:description" content="Audited on 501 real MyToyota CSV trips (9,966 km): =AVERAGE() returns 7.62 l/100 km while true distance-weighted consumption is 5.16 l/100 km (+47.9% error!). Exact Excel formulas inside.">
+<meta name="twitter:image" content="https://myautostats.com/assets/og/en-arithmetic-vs-distance-weighted-fuel-economy-mistake.png">
+<meta name="twitter:image:alt" content="Arithmetic vs. Distance-Weighted Fuel Economy (+47.9% Excel Error!) — MyAutoStats">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Arithmetic vs. Distance-Weighted Fuel Economy (ΣL / Σkm × 100): How =AVERAGE() Inflated a Real CSV Log by +2.47 l/100 km", "description": "Audited on 501 real MyToyota CSV trips (9,966 km): =AVERAGE() returns 7.62 l/100 km while true distance-weighted consumption is 5.16 l/100 km (+47.9% error!). Exact Excel formulas inside.", "image": "https://myautostats.com/assets/og/en-arithmetic-vs-distance-weighted-fuel-economy-mistake.png", "datePublished": "2026-12-23", "dateModified": "2026-12-24", "inLanguage": "en", "wordCount": 989, "articleSection": "CSV Math", "keywords": "CSV Guide, Fuel Costs, MyToyota CSV", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".art-h1", ".art-lead", ".key-findings"]}, "author": {"@type": "Person", "name": "Wojciech Latacz", "url": "https://latacz.online", "sameAs": ["https://www.linkedin.com/in/wlatacz"]}, "publisher": {"@type": "Organization", "name": "MyAutoStats", "url": "https://myautostats.com", "email": "info@myautostats.com"}, "mainEntityOfPage": "https://myautostats.com/en/insights/arithmetic-vs-distance-weighted-fuel-economy-mistake/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CSV Cockpit", "item": "https://myautostats.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://myautostats.com/en/insights/"}, {"@type": "ListItem", "position": 3, "name": "Arithmetic vs. Distance-Weighted Fuel Economy (ΣL / Σkm × 100): How =AVERAGE() Inflated a Real CSV Log by +2.47 l/100 km", "item": "https://myautostats.com/en/insights/arithmetic-vs-distance-weighted-fuel-economy-mistake/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the right Excel formula for average fuel consumption from a CSV?", "acceptedAnswer": {"@type": "Answer", "text": "Use =SUMPRODUCT(distance_range, rate_range) / SUM(distance_range) for l/100 km data so every trip is weighted by actual distance rather than row count."}}, {"@type": "Question", "name": "How big is the =AVERAGE() error on a real MyToyota CSV file?", "acceptedAnswer": {"@type": "Answer", "text": "On our audited 501-trip annual log (9,966 km), =AVERAGE() returned 7.62 l/100 km compared with true weighted consumption of 5.16 l/100 km—an inflation of +2.47 l/100 km (+47.9%)."}}, {"@type": "Question", "name": "Is the median a valid substitute for distance-weighted fuel economy?", "acceptedAnswer": {"@type": "Answer", "text": "No—on the same file the median was 5.50 l/100 km vs. 5.16 l/100 km actual. The median describes a typical single journey, not total liters burned per 100 km."}}, {"@type": "Question", "name": "How do I average MPG values accurately?", "acceptedAnswer": {"@type": "Answer", "text": "Compute gallons per trip (=miles / MPG), then divide total miles by total gallons (=SUM(miles) / SUM(gallons))."}}]}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="a752c28b-d738-4d0b-bf54-947404e8ebf6"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6500847782092181" crossorigin="anonymous"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231C1917'/%3E%3Cpath d='M16 42 A18 18 0 1 1 48 42' fill='none' stroke='%23C84B28' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M22 44 V26 L32 36 L42 26 V44' fill='none' stroke='%23EAE8E1' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='21' r='3.5' fill='%23C84B28'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gfonts-css" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../../../assets/style.css?v=9b17a0df">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="../../../en/" class="tbl" style="text-decoration:none">
+      <div class="tlogo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="22" height="22" fill="none">
+          <path d="M8 27 A13 13 0 1 1 32 27" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+          <path d="M12.5 29 V15.5 L20 23 L27.5 15.5 V29" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="12" r="2.8" fill="#bd4a28"/>
+        </svg>
+      </div>
+      <div class="tbl-text">
+        <div class="ttitle">MyAutoStats</div>
+        <div class="tsub">myautostats.com · info@myautostats.com</div>
+      </div>
+    </a>
+
+    <nav class="topbar-actions" aria-label="Primary navigation">
+      <a href="../../../en/re-auto/" class="tbtn tbtn-wrapped" style="text-decoration:none">[re:auto]</a>
+      <a href="../../../en/insights/" class="tbtn tbtn-blog" style="text-decoration:none">Blog &amp; Reports</a>
+      <a href="../../../en/faq/" class="tbtn" style="text-decoration:none">FAQ</a>
+      <a href="../../../en/" class="tbtn primary" style="text-decoration:none">Open CSV Cockpit →</a>
+      <button type="button" class="tbtn icon-only theme-toggle-btn" data-theme-toggle="1" aria-label="Toggle theme" title="Light / dark theme">
+        <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <div class="lang-switch">
+        <a href="../../../pl/analizy/srednia-arytmetyczna-vs-wazona-spalanie-blad-excela/" class="lang-btn" style="text-decoration:none">PL</a>
+        <a href="../../../en/insights/arithmetic-vs-distance-weighted-fuel-economy-mistake/" class="lang-btn on" style="text-decoration:none">EN</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="content-wrap">
+
+  <article class="article-layout article-layout--toc">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../en/">CSV Cockpit</a>
+      <span>/</span>
+      <a href="../../../en/insights/">Insights</a>
+    </nav>
+    <header class="art-header">
+      <div class="art-meta">
+        <span class="art-tag">CSV Math</span>
+        <span class="report-badge-ig">ORIGINAL TELEMETRY STUDY</span>
+        <span>· 8 min read</span>
+      </div>
+      <h1 class="art-h1">Arithmetic vs. Distance-Weighted Fuel Economy (ΣL / Σkm × 100): How =AVERAGE() Inflated a Real CSV Log by +2.47 l/100 km</h1>
+      <p class="art-lead">You export your car&#x27;s trip history CSV, highlight the fuel-consumption column in Excel, type =AVERAGE(), and get a shocking 7.62 l/100 km—even though your car actually burns just over 5 liters. We audited this exact mistake on a real year-long MyToyota CSV file (501 trips, 9,966 km): plain arithmetic averaging inflated the result by +2.47 l/100 km (+47.9%!), inventing 245 liters of phantom fuel. Here is the full numerical proof and copy-paste spreadsheet formulas.</p>
+      <div class="report-byline">
+        <span>Author: <strong>Wojciech Latacz</strong></span>
+        <span>·</span><span>Real CSV audit: <strong>501 trips (9,966 km · 513.75 L)</strong> · <code>=AVERAGE()</code> vs. <code>ΣL / Σkm × 100</code></span>
+        <span>·</span>
+        <span>Updated: 2026-12-24</span>
+      </div>
+    </header>
+    <figure class="art-hero-visual">
+      <img src="../../../assets/charts/en-arithmetic-vs-distance-weighted-fuel-economy-mistake.svg" width="1200" height="630" alt="Arithmetic vs. Distance-Weighted Fuel Economy (ΣL / Σkm × 100): How =AVERAGE() Inflated a Real CSV Log by +2.47 l/100 km" decoding="async">
+      <figcaption>Key metrics overview: Arithmetic vs. Distance-Weighted Fuel Economy (ΣL / Σkm × 100): How =AVERAGE() Inflated a Real CSV Log by +2.47 l/100 km (MyAutoStats)</figcaption>
+    </figure>
+    <details class="toc-mobile">
+      <summary class="toc-mobile-sum">On this page · 5 sections</summary>
+      <nav aria-label="On this page">
+        <ol class="toc-list">
+          <li><a href="#real-world-proof-on-501-mytoyota">1. Real-World Proof on 501 MyToyota CSV Trips (9,966 km)</a></li>
+          <li><a href="#quick-5-trip-mental-check">2. Quick 5-Trip Mental Check</a></li>
+          <li><a href="#exact-formulas-for-excel-google-sheets">3. Exact Formulas for Excel &amp; Google Sheets (l/100 km &amp; MPG)</a></li>
+          <li><a href="#how-stop-stitching-hiding-0-5">4. How Stop-Stitching &amp; Hiding &lt; 0.5 km Moves Affect the Math</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+    </details>
+    <div class="article-body-grid">
+      <div class="prose">
+        
+<div class="report-kpis">
+  <div class="rkpi">
+    <span class="rkpi-lbl">True weighted average</span>
+    <span class="rkpi-val" style="color:var(--grn)">5.16 <small style="font-size:14px">l/100</small></span>
+    <span class="rkpi-sub">513.75 L / 9,966.0 km · matches the pump</span>
+  </div>
+  <div class="rkpi">
+    <span class="rkpi-lbl">Wrong =AVERAGE() in Excel</span>
+    <span class="rkpi-val" style="color:var(--accent)">7.62 <small style="font-size:14px">l/100</small></span>
+    <span class="rkpi-sub">+2.47 l/100 km error (+47.9% inflation!)</span>
+  </div>
+  <div class="rkpi">
+    <span class="rkpi-lbl">Phantom fuel invented</span>
+    <span class="rkpi-val" style="color:var(--gold)">+245.7 L</span>
+    <span class="rkpi-sub">~€381 of nonexistent fuel over 9,966 km</span>
+  </div>
+</div>
+
+<div class="key-findings">
+  <div class="key-findings-title">Key Findings From Auditing 501 Real CSV Trips</div>
+  <ul>
+    <li><strong>Short trips under 5 km made up 47.3% of CSV rows, yet just 5.9% of total kilometers:</strong> under <code>=AVERAGE()</code>, those 237 short cold-start journeys (arithmetic mean 10.33 l/100 km!) received nearly half the weight even though they burned only 42.20 of 513.75 total liters.</li>
+    <li><strong>Long drives ≥ 50 km were just 10.8% of rows, yet 66.1% of all distance driven:</strong> plain averaging nearly drowned them out behind short urban errands.</li>
+    <li><strong>Even the median (5.50 l/100 km) misses true fuel economics:</strong> far better than 7.62 l, yet still off from actual fuel burned per 100 km (5.16 l/100 km) because it ignores trip length.</li>
+    <li><strong>One spreadsheet formula fixes it permanently:</strong> <code>=SUMPRODUCT(B2:B502, C2:C502) / SUM(B2:B502)</code>.</li>
+  </ul>
+</div>
+
+<h2 id="real-world-proof-on-501-mytoyota">1. Real-World Proof on 501 MyToyota CSV Trips (9,966 km)<a class="h2-anchor" href="#real-world-proof-on-501-mytoyota" aria-label="Link to section">#</a></h2>
+<p>Rather than arguing in the abstract, we calculated both metrics directly on a real annual MyToyota CSV export (<code>2025-12-01</code> to <code>2026-11-11</code>, 501 valid journeys with fuel &gt; 0, totaling <strong>9,966.0 km</strong> and <strong>513.75 L</strong>). Breaking the file into four distance brackets reveals exactly why <code>=AVERAGE()</code> explodes:</p>
+
+<div class="data-box">
+  <div class="data-box-title">Same MyToyota CSV file (501 trips · 9,966 km): 3 ways to compute the “average”</div>
+  <svg viewBox="0 0 680 236" role="img" aria-label="Comparison on real CSV file: arithmetic mean 7.62 l/100 km, median 5.50 l/100 km, true distance-weighted average 5.16 l/100 km" style="width:100%;height:auto;display:block;font-family:var(--font-mono),monospace">
+    <line x1="250" y1="22" x2="250" y2="188" stroke="var(--brd-strong)"/>
+    <text x="250" y="206" text-anchor="middle" font-size="10" fill="var(--mu)">0</text>
+    <line x1="338" y1="22" x2="338" y2="188" stroke="var(--brd)" stroke-dasharray="3 4"/>
+    <text x="338" y="206" text-anchor="middle" font-size="10" fill="var(--mu)">2</text>
+    <line x1="426" y1="22" x2="426" y2="188" stroke="var(--brd)" stroke-dasharray="3 4"/>
+    <text x="426" y="206" text-anchor="middle" font-size="10" fill="var(--mu)">4</text>
+    <line x1="514" y1="22" x2="514" y2="188" stroke="var(--brd)" stroke-dasharray="3 4"/>
+    <text x="514" y="206" text-anchor="middle" font-size="10" fill="var(--mu)">6</text>
+    <line x1="602" y1="22" x2="602" y2="188" stroke="var(--brd)" stroke-dasharray="3 4"/>
+    <text x="602" y="206" text-anchor="middle" font-size="10" fill="var(--mu)">8</text>
+    <text x="240" y="54" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--tx)">=AVERAGE() in Excel (+47.9% error)</text>
+    <rect x="250" y="34" width="335.3" height="28" rx="4" fill="var(--accent)"/>
+    <text x="593.3" y="53" font-size="12" font-weight="700" fill="var(--accent)">7.62 l/100</text>
+    <text x="240" y="106" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--tx)">Median of individual trips</text>
+    <rect x="250" y="86" width="242.0" height="28" rx="4" fill="var(--ylw)"/>
+    <text x="500.0" y="105" font-size="12" font-weight="700" fill="var(--ylw)">5.50 l/100</text>
+    <text x="240" y="158" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--tx)">Distance-weighted ΣL / Σkm × 100</text>
+    <rect x="250" y="138" width="227.0" height="28" rx="4" fill="var(--grn)"/>
+    <text x="485.0" y="157" font-size="12" font-weight="700" fill="var(--grn)">5.16 l/100</text>
+    <text x="426" y="226" text-anchor="middle" font-size="10.5" fill="var(--mu)">Result in l/100 km on the exact same 501 real trips (513.75 L / 9,966 km)</text>
+  </svg>
+</div>
+
+
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Distance Bracket</th>
+        <th class="num">Trips (% of rows)</th>
+        <th class="num">Distance (% of km)</th>
+        <th class="num">Fuel Burned</th>
+        <th class="num">Weighted Avg</th>
+        <th class="num">Wrong =AVERAGE()</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-warn">
+        <td data-label="Distance Bracket"><strong>Under 5 km</strong></td>
+        <td class="num" data-label="Trips (% of rows)"><strong>237</strong> (47.3%)</td>
+        <td class="num" data-label="Distance (% of km)">586.6 km (<strong>5.9%</strong>)</td>
+        <td class="num" data-label="Fuel Burned">42.20 L</td>
+        <td class="num" data-label="Weighted Avg">7.19 l/100</td>
+        <td class="num" data-label="Wrong =AVERAGE()"><span class="tbl-pill bad">10.33 l/100</span></td>
+      </tr>
+      <tr>
+        <td data-label="Distance Bracket"><strong>5 – 15 km</strong></td>
+        <td class="num" data-label="Trips (% of rows)">152 (30.3%)</td>
+        <td class="num" data-label="Distance (% of km)">1,159.0 km (11.6%)</td>
+        <td class="num" data-label="Fuel Burned">62.51 L</td>
+        <td class="num" data-label="Weighted Avg">5.39 l/100</td>
+        <td class="num" data-label="Wrong =AVERAGE()">5.54 l/100</td>
+      </tr>
+      <tr>
+        <td data-label="Distance Bracket"><strong>15 – 50 km</strong></td>
+        <td class="num" data-label="Trips (% of rows)">58 (11.6%)</td>
+        <td class="num" data-label="Distance (% of km)">1,636.8 km (16.4%)</td>
+        <td class="num" data-label="Fuel Burned">74.15 L</td>
+        <td class="num" data-label="Weighted Avg">4.53 l/100</td>
+        <td class="num" data-label="Wrong =AVERAGE()">4.53 l/100</td>
+      </tr>
+      <tr class="row-hi">
+        <td data-label="Distance Bracket"><strong>50 km and up</strong></td>
+        <td class="num" data-label="Trips (% of rows)">54 (10.8%)</td>
+        <td class="num" data-label="Distance (% of km)"><strong>6,583.6 km (66.1%)</strong></td>
+        <td class="num" data-label="Fuel Burned">334.90 L</td>
+        <td class="num" data-label="Weighted Avg">5.09 l/100</td>
+        <td class="num" data-label="Wrong =AVERAGE()">4.93 l/100</td>
+      </tr>
+      <tr>
+        <td data-label="Distance Bracket"><strong>FULL FILE (501 trips)</strong></td>
+        <td class="num" data-label="Trips (% of rows)"><strong>501 (100%)</strong></td>
+        <td class="num" data-label="Distance (% of km)"><strong>9,966.0 km (100%)</strong></td>
+        <td class="num" data-label="Fuel Burned"><strong>513.75 L</strong></td>
+        <td class="num" data-label="Weighted Avg"><span class="tbl-pill good">5.16 l/100</span></td>
+        <td class="num" data-label="Wrong =AVERAGE()"><span class="tbl-pill bad">7.62 l/100 (+47.9%)</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Notice the paradox inside the very first row: even restricted strictly to trips <code>&lt; 5 km</code>, arithmetic averaging (<strong>10.33 l/100 km</strong>) overshoots true weighted consumption (<strong>7.19 l/100 km</strong>) by more than 3 liters because tiny 0.3–0.8 km garage/parking moves can log 25–40 l/100 km and wreck an unweighted average.</p>
+
+<h2 id="quick-5-trip-mental-check">2. Quick 5-Trip Mental Check<a class="h2-anchor" href="#quick-5-trip-mental-check" aria-label="Link to section">#</a></h2>
+<p>Want a 15-second illustration you can verify in your head? Imagine four short errands (2–5 km) and one 150 km weekend trip:</p>
+
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Trip</th>
+        <th class="num">Distance (km)</th>
+        <th class="num">Rate (l/100 km)</th>
+        <th class="num">Fuel Burned (L)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td data-label="Trip">1. Grocery run (cold)</td><td class="num" data-label="Distance (km)">2.0 km</td><td class="num" data-label="Rate (l/100 km)">10.50 l/100</td><td class="num" data-label="Fuel Burned (L)">0.210 L</td></tr>
+      <tr><td data-label="Trip">2. School drop-off</td><td class="num" data-label="Distance (km)">3.0 km</td><td class="num" data-label="Rate (l/100 km)">8.80 l/100</td><td class="num" data-label="Fuel Burned (L)">0.264 L</td></tr>
+      <tr><td data-label="Trip">3. Morning commute</td><td class="num" data-label="Distance (km)">5.0 km</td><td class="num" data-label="Rate (l/100 km)">7.20 l/100</td><td class="num" data-label="Fuel Burned (L)">0.360 L</td></tr>
+      <tr><td data-label="Trip">4. Evening return</td><td class="num" data-label="Distance (km)">5.0 km</td><td class="num" data-label="Rate (l/100 km)">5.10 l/100</td><td class="num" data-label="Fuel Burned (L)">0.255 L</td></tr>
+      <tr class="row-hi"><td data-label="Trip">5. Weekend highway leg</td><td class="num" data-label="Distance (km)"><strong>150.0 km</strong></td><td class="num" data-label="Rate (l/100 km)"><strong>4.50 l/100</strong></td><td class="num" data-label="Fuel Burned (L)"><strong>6.750 L</strong></td></tr>
+      <tr><td data-label="Trip"><strong>TRUE TOTAL</strong></td><td class="num" data-label="Distance (km)"><strong>165.0 km</strong></td><td class="num" data-label="Rate (l/100 km)"><span class="tbl-pill good">Weighted: 4.75 l/100</span></td><td class="num" data-label="Fuel Burned (L)"><strong>7.839 L</strong></td></tr>
+      <tr class="row-warn"><td data-label="Trip"><strong>Wrong =AVERAGE()</strong></td><td class="num" data-label="Distance (km)">—</td><td class="num" data-label="Rate (l/100 km)"><span class="tbl-pill bad">7.22 l/100 (+52%)</span></td><td class="num" data-label="Fuel Burned (L)">Error: +2.47 l/100</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="exact-formulas-for-excel-google-sheets">3. Exact Formulas for Excel &amp; Google Sheets (l/100 km &amp; MPG)<a class="h2-anchor" href="#exact-formulas-for-excel-google-sheets" aria-label="Link to section">#</a></h2>
+<p>Assuming column <code>B</code> contains trip distance (<code>B2:B502</code>) and column <code>C</code> contains fuel consumption (<code>C2:C502</code>):</p>
+<ul>
+  <li><strong>Distance-weighted l/100 km:</strong> <code>=SUMPRODUCT(B2:B502, C2:C502) / SUM(B2:B502)</code></li>
+  <li><strong>Total liters burned:</strong> <code>=SUMPRODUCT(B2:B502, C2:C502) / 100</code></li>
+  <li><strong>Bulletproof formula when some rows have blank or <code>N/A</code> fuel cells:</strong> add helper column <code>D</code> with <code>=IF(ISNUMBER(C2), B2*C2/100, 0)</code> and compute <code>=SUM(D2:D502) / SUMIF(C2:C502, ">0", B2:B502) * 100</code>—the exact logic built into MyAutoStats.</li>
+  <li><strong>US/UK MPG note:</strong> because MPG puts fuel in the denominator, plain averaging produces the opposite bias (overstating efficiency). Compute gallons burned per trip (<code>=B2/C2</code>) and divide <code>=SUM(miles) / SUM(gallons)</code> (the harmonic mean).</li>
+</ul>
+
+<h2 id="how-stop-stitching-hiding-0-5">4. How Stop-Stitching &amp; Hiding &lt; 0.5 km Moves Affect the Math<a class="h2-anchor" href="#how-stop-stitching-hiding-0-5" aria-label="Link to section">#</a></h2>
+<ul>
+  <li><strong>Stop-stitching:</strong> does <em>not</em> change global weighted fuel consumption—both <code>ΣL</code> and <code>Σkm</code> are strictly conserved—while cleaning up trip counts, median trip length, and average driving speed.</li>
+  <li><strong>Filtering micro-moves (&lt; 0.5 km):</strong> short 0.2–0.4 km parking maneuvers can log 25–40 l/100 km, yet barely move a true weighted annual average (~0.01–0.03 l/100 km)—whereas they blow up an unweighted arithmetic average by over a full liter.</li>
+</ul>
+
+<div class="signal-box">
+  <div class="signal-box-title">Skip Manual Spreadsheet Formulas</div>
+  Drop your CSV export into the <a href="../../">MyAutoStats cockpit</a> (or click <em>Try Demo</em>) to compute exact <code>ΣL / Σkm × 100</code> averages across months, seasons, and distance buckets locally in 1 second. See also how short cold drives behave in <a href="../short-trips-cold-engine-hybrid-mpg/">Short Trips &amp; Cold Starts</a>.
+</div>
+
+        <div class="cta-banner">
+          <div>
+            <div class="cta-banner-title">Have a MyToyota CSV Export? Benchmark Your Car!</div>
+            <div class="cta-banner-sub">Drop your CSV file to inspect weighted fuel economy, seasonal deltas, and corridors—100% locally.</div>
+          </div>
+          <a class="dbtn" href="../../../en/" style="text-decoration:none">Open MyAutoStats Cockpit →</a>
+        </div>
+        <h2 id="faq">Frequently Asked Questions<a class="h2-anchor" href="#faq" aria-label="Link to FAQ section">#</a></h2><div class="faq-list"><div class="faq-item"><div class="faq-q">What is the right Excel formula for average fuel consumption from a CSV?</div><div class="faq-a">Use =SUMPRODUCT(distance_range, rate_range) / SUM(distance_range) for l/100 km data so every trip is weighted by actual distance rather than row count.</div></div>
+<div class="faq-item"><div class="faq-q">How big is the =AVERAGE() error on a real MyToyota CSV file?</div><div class="faq-a">On our audited 501-trip annual log (9,966 km), =AVERAGE() returned 7.62 l/100 km compared with true weighted consumption of 5.16 l/100 km—an inflation of +2.47 l/100 km (+47.9%).</div></div>
+<div class="faq-item"><div class="faq-q">Is the median a valid substitute for distance-weighted fuel economy?</div><div class="faq-a">No—on the same file the median was 5.50 l/100 km vs. 5.16 l/100 km actual. The median describes a typical single journey, not total liters burned per 100 km.</div></div>
+<div class="faq-item"><div class="faq-q">How do I average MPG values accurately?</div><div class="faq-a">Compute gallons per trip (=miles / MPG), then divide total miles by total gallons (=SUM(miles) / SUM(gallons)).</div></div></div>
+        <div class="art-tags"><span class="tag-bar-lbl">Tags:</span><a class="tag-pill" href="../../../en/insights/tag/csv-guide/">#CSV Guide</a><a class="tag-pill" href="../../../en/insights/tag/fuel-costs/">#Fuel Costs</a><a class="tag-pill" href="../../../en/insights/tag/mytoyota-csv/">#MyToyota CSV</a></div>
+        <div class="author-box"><div class="author-box-title">About the Author &amp; Data Verification</div><p>Researched and authored by <strong>Wojciech Latacz</strong> — dedicated daily to delivering high-quality software, creator of MyAutoStats and personal hub <a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a>. All metrics are computed directly from anonymized Connected-Car CSV trip logs rather than WLTP brochure estimates. Every driver can reproduce the exact same calculations on their own CSV export 100% locally in the browser.</p></div>
+      </div>
+      <aside class="toc-side" aria-label="On this page">
+        <div class="toc-side-title">On this page</div>
+        <ol class="toc-list">
+          <li><a href="#real-world-proof-on-501-mytoyota">1. Real-World Proof on 501 MyToyota CSV Trips (9,966 km)</a></li>
+          <li><a href="#quick-5-trip-mental-check">2. Quick 5-Trip Mental Check</a></li>
+          <li><a href="#exact-formulas-for-excel-google-sheets">3. Exact Formulas for Excel &amp; Google Sheets (l/100 km &amp; MPG)</a></li>
+          <li><a href="#how-stop-stitching-hiding-0-5">4. How Stop-Stitching &amp; Hiding &lt; 0.5 km Moves Affect the Math</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </aside>
+    </div>
+    <section class="related-posts" aria-label="Read next">
+      <div class="related-head">
+        <h2 class="related-title">Read Next: More Telemetry Studies</h2>
+        <a class="related-all" href="../../../en/insights/">All insights →</a>
+      </div>
+      <div class="related-grid">
+        
+      <a class="art-card" href="../../../en/insights/on-board-computer-vs-fuel-pump-mpg-accuracy/">
+        <div class="art-meta">
+          <span class="art-tag">Methodology &amp; Accuracy</span>
+          <span>2026-12-23</span>
+          <span>· 8 min read</span>
+        </div>
+        <div class="art-card-title">On-Board Computer vs. Fuel Pump Accuracy: Why Dash &amp; App MPG Reads 3–8% Optimistic (and How to Calibrate It)</div>
+        <div class="art-card-desc">Why do car dashboards and connected-car CSV logs almost always report 3–8% lower fuel consumption than pump receipts? Five technical causes, nozzle noise math, and calibration guide.</div>
+        <div class="art-card-more">Read analysis →</div>
+      </a>
+
+      <a class="art-card" href="../../../en/insights/mytoyota-app-hybrid-coaching-stats-guide/">
+        <div class="art-meta">
+          <span class="art-tag">MyToyota App Guide</span>
+          <span>2026-12-08</span>
+          <span>· 6 min read</span>
+        </div>
+        <div class="art-card-title">MyToyota App &amp; Hybrid Coaching Explained: What It Shows, What’s Missing, and How to Analyze Your Full Year</div>
+        <div class="art-card-desc">How MyToyota Hybrid Coaching works, what the app doesn’t calculate, why Excel AVERAGE() misleads, and how to analyze your annual CSV locally in browser.</div>
+        <div class="art-card-more">Read analysis →</div>
+      </a>
+
+      <a class="art-card" href="../../../en/insights/re-auto-annual-car-driving-summary-wrapped/">
+        <div class="art-meta">
+          <span class="art-tag">[re:auto] · Year in Review</span>
+          <span>2026-12-08</span>
+          <span>· 6 min read</span>
+        </div>
+        <div class="art-card-title">[re:auto] — How to Turn Your Car&#x27;s CSV Logs Into an Annual Driving Summary Card (Wrapped-Style)</div>
+        <div class="art-card-desc">Free [re:auto] generator turns your car CSV logs into a 1080×1350 PNG Wrapped-style annual summary card with weighted MPG, 6 driver archetypes, and privacy.</div>
+        <div class="art-card-more">Read analysis →</div>
+      </a>
+      </div>
+    </section>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top-row">
+    <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
+    <div class="footer-support-actions">
+      <a class="footer-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Support project · buy a liter of fuel</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="../../../en/"><span>MyAutoStats CSV</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/re-auto/"><span>[re:auto]</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/insights/"><span>Blog &amp; Reports</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/faq/"><span>FAQ</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/about/"><span>About</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/contact/"><span>Contact</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/privacy/"><span>Privacy &amp; guide</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/terms/"><span>Terms</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    
+    <a href="mailto:info@myautostats.com"><span>info@myautostats.com</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://www.linkedin.com/in/wlatacz" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+  </div>
+</footer>
+<script defer src="../../../assets/theme-toggle.js?v=656ba773"></script>
+</body>
+</html>

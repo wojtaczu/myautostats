@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://cdn.jsdelivr.net &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; https://cloud.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://partner.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com https://fundingchoicesmessages.google.com https://*.googlesyndication.com https://*.gstatic.com; font-src &#x27;self&#x27; https://fonts.gstatic.com data: https://*.gstatic.com; img-src &#x27;self&#x27; data: blob: https:; connect-src &#x27;self&#x27; https://cloud.umami.is https://api-gateway.umami.dev https://gateway.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; frame-src &#x27;self&#x27; https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://www.google.com https://*.google.com https://www.googletagmanager.com; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27; https:">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MB9KRK4Z');</script>
+<title>On-Board Computer vs. Fuel Pump MPG Accuracy (3–8% Gap Explained) — MyAutoStats</title>
+<meta name="description" content="Why do car dashboards and connected-car CSV logs almost always report 3–8% lower fuel consumption than pump receipts? Five technical causes, nozzle noise math, and calibration guide.">
+<meta name="google-adsense-account" content="ca-pub-6500847782092181">
+<link rel="canonical" href="https://myautostats.com/en/insights/on-board-computer-vs-fuel-pump-mpg-accuracy/">
+<link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/komputer-pokladowy-vs-dystrybutor-blad-spalania/">
+<link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/on-board-computer-vs-fuel-pump-mpg-accuracy/">
+<link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/komputer-pokladowy-vs-dystrybutor-blad-spalania/">
+<meta property="og:site_name" content="MyAutoStats">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-24">
+<meta property="article:section" content="Methodology &amp; Accuracy">
+<meta property="article:author" content="Wojciech Latacz">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="On-Board Computer vs. Fuel Pump MPG Accuracy (3–8% Gap Explained) — MyAutoStats">
+<meta property="og:description" content="Why do car dashboards and connected-car CSV logs almost always report 3–8% lower fuel consumption than pump receipts? Five technical causes, nozzle noise math, and calibration guide.">
+<meta property="og:url" content="https://myautostats.com/en/insights/on-board-computer-vs-fuel-pump-mpg-accuracy/">
+<meta property="og:image" content="https://myautostats.com/assets/og/en-on-board-computer-vs-fuel-pump-mpg-accuracy.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="On-Board Computer vs. Fuel Pump MPG Accuracy (3–8% Gap Explained) — MyAutoStats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="On-Board Computer vs. Fuel Pump MPG Accuracy (3–8% Gap Explained) — MyAutoStats">
+<meta name="twitter:description" content="Why do car dashboards and connected-car CSV logs almost always report 3–8% lower fuel consumption than pump receipts? Five technical causes, nozzle noise math, and calibration guide.">
+<meta name="twitter:image" content="https://myautostats.com/assets/og/en-on-board-computer-vs-fuel-pump-mpg-accuracy.png">
+<meta name="twitter:image:alt" content="On-Board Computer vs. Fuel Pump MPG Accuracy (3–8% Gap Explained) — MyAutoStats">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "On-Board Computer vs. Fuel Pump Accuracy: Why Dash & App MPG Reads 3–8% Optimistic (and How to Calibrate It)", "description": "Why do car dashboards and connected-car CSV logs almost always report 3–8% lower fuel consumption than pump receipts? Five technical causes, nozzle noise math, and calibration guide.", "image": "https://myautostats.com/assets/og/en-on-board-computer-vs-fuel-pump-mpg-accuracy.png", "datePublished": "2026-12-23", "dateModified": "2026-12-24", "inLanguage": "en", "wordCount": 1151, "articleSection": "Methodology & Accuracy", "keywords": "Fuel Costs, Hybrid Fuel Economy, CSV Guide", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".art-h1", ".art-lead", ".key-findings"]}, "author": {"@type": "Person", "name": "Wojciech Latacz", "url": "https://latacz.online", "sameAs": ["https://www.linkedin.com/in/wlatacz"]}, "publisher": {"@type": "Organization", "name": "MyAutoStats", "url": "https://myautostats.com", "email": "info@myautostats.com"}, "mainEntityOfPage": "https://myautostats.com/en/insights/on-board-computer-vs-fuel-pump-mpg-accuracy/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CSV Cockpit", "item": "https://myautostats.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://myautostats.com/en/insights/"}, {"@type": "ListItem", "position": 3, "name": "On-Board Computer vs. Fuel Pump Accuracy: Why Dash & App MPG Reads 3–8% Optimistic (and How to Calibrate It)", "item": "https://myautostats.com/en/insights/on-board-computer-vs-fuel-pump-mpg-accuracy/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much do car trip computers typically under-report fuel consumption?", "acceptedAnswer": {"@type": "Answer", "text": "Most modern passenger cars read 3% to 6% optimistically compared with pump receipts (roughly 0.15–0.35 l/100 km on a 5–6 l/100 km car), though individual models range from near 1% up to 8%."}}, {"@type": "Question", "name": "Do connected-car apps show pump or ECU figures?", "acceptedAnswer": {"@type": "Answer", "text": "Automaker mobile apps pull telemetry directly from the vehicle's ECU, so they inherit the same 3–6% optimism seen on the dashboard."}}, {"@type": "Question", "name": "Why is a single tank-to-tank calculation unreliable?", "acceptedAnswer": {"@type": "Answer", "text": "Pump auto-shutoff variance of just 2 liters over a 500 km tank shifts your calculated consumption by 0.40 l/100 km. Summing 4–5 consecutive fill-ups shrinks that measurement noise below 0.10 l/100 km."}}, {"@type": "Question", "name": "Should I top off past the first click for a more accurate test?", "acceptedAnswer": {"@type": "Answer", "text": "No—overfilling past the first click can saturate the EVAP charcoal canister and still varies between nozzles. Stopping cleanly at the first click every time is safer and more repeatable."}}]}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="a752c28b-d738-4d0b-bf54-947404e8ebf6"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6500847782092181" crossorigin="anonymous"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231C1917'/%3E%3Cpath d='M16 42 A18 18 0 1 1 48 42' fill='none' stroke='%23C84B28' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M22 44 V26 L32 36 L42 26 V44' fill='none' stroke='%23EAE8E1' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='21' r='3.5' fill='%23C84B28'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gfonts-css" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../../../assets/style.css?v=9b17a0df">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="../../../en/" class="tbl" style="text-decoration:none">
+      <div class="tlogo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="22" height="22" fill="none">
+          <path d="M8 27 A13 13 0 1 1 32 27" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+          <path d="M12.5 29 V15.5 L20 23 L27.5 15.5 V29" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="12" r="2.8" fill="#bd4a28"/>
+        </svg>
+      </div>
+      <div class="tbl-text">
+        <div class="ttitle">MyAutoStats</div>
+        <div class="tsub">myautostats.com · info@myautostats.com</div>
+      </div>
+    </a>
+
+    <nav class="topbar-actions" aria-label="Primary navigation">
+      <a href="../../../en/re-auto/" class="tbtn tbtn-wrapped" style="text-decoration:none">[re:auto]</a>
+      <a href="../../../en/insights/" class="tbtn tbtn-blog" style="text-decoration:none">Blog &amp; Reports</a>
+      <a href="../../../en/faq/" class="tbtn" style="text-decoration:none">FAQ</a>
+      <a href="../../../en/" class="tbtn primary" style="text-decoration:none">Open CSV Cockpit →</a>
+      <button type="button" class="tbtn icon-only theme-toggle-btn" data-theme-toggle="1" aria-label="Toggle theme" title="Light / dark theme">
+        <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <div class="lang-switch">
+        <a href="../../../pl/analizy/komputer-pokladowy-vs-dystrybutor-blad-spalania/" class="lang-btn" style="text-decoration:none">PL</a>
+        <a href="../../../en/insights/on-board-computer-vs-fuel-pump-mpg-accuracy/" class="lang-btn on" style="text-decoration:none">EN</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="content-wrap">
+
+  <article class="article-layout article-layout--toc">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../en/">CSV Cockpit</a>
+      <span>/</span>
+      <a href="../../../en/insights/">Insights</a>
+    </nav>
+    <header class="art-header">
+      <div class="art-meta">
+        <span class="art-tag">Methodology &amp; Accuracy</span>
+        <span class="report-badge-ig">TECHNICAL ANALYSIS</span>
+        <span>· 8 min read</span>
+      </div>
+      <h1 class="art-h1">On-Board Computer vs. Fuel Pump Accuracy: Why Dash &amp; App MPG Reads 3–8% Optimistic (and How to Calibrate It)</h1>
+      <p class="art-lead">Almost every driver who has divided gas-station receipts by odometer distance has noticed the same pattern: the dashboard cluster—and the CSV exported from connected-car apps—almost always looks 0.15 to 0.40 l/100 km better than reality at the pump. It is not unique to one automaker; it stems from how ECUs model injector flow, fuel temperature expansion, and tire rolling circumference. Here is why the gap exists, when a sudden jump points to a fault, and how to calibrate your own car in four fill-ups.</p>
+      <div class="report-byline">
+        <span>Author: <strong>Wojciech Latacz</strong></span>
+        <span>·</span><span>Technical guide: <strong>ECU optimism (+3% to +8%) · injector physics · 4-tank calibration protocol</strong></span>
+        <span>·</span>
+        <span>Updated: 2026-12-24</span>
+      </div>
+    </header>
+    <figure class="art-hero-visual">
+      <img src="../../../assets/charts/en-on-board-computer-vs-fuel-pump-mpg-accuracy.svg" width="1200" height="630" alt="On-Board Computer vs. Fuel Pump Accuracy: Why Dash &amp; App MPG Reads 3–8% Optimistic (and How to Calibrate It)" decoding="async">
+      <figcaption>Key metrics overview: On-Board Computer vs. Fuel Pump Accuracy: Why Dash &amp; App MPG Reads 3–8% Optimistic (and How to Calibrate It) (MyAutoStats)</figcaption>
+    </figure>
+    <details class="toc-mobile">
+      <summary class="toc-mobile-sum">On this page · 6 sections</summary>
+      <nav aria-label="On this page">
+        <ol class="toc-list">
+          <li><a href="#five-technical-reasons-dashboards-differ-from">1. Five Technical Reasons Dashboards Differ From the Pump</a></li>
+          <li><a href="#why-a-single-fill-up-misleads">2. Why a Single Fill-Up Misleads More Than the Trip Computer</a></li>
+          <li><a href="#annual-cost-impact-of-a-3">3. Annual Cost Impact of a 3–8% Optimistic Computer</a></li>
+          <li><a href="#a-worked-4-tank-calibration-protocol">4. A Worked 4-Tank Calibration Protocol</a></li>
+          <li><a href="#when-does-a-widening-pump-gap">5. When Does a Widening Pump Gap Signal a Mechanical Problem?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+    </details>
+    <div class="article-body-grid">
+      <div class="prose">
+        
+<div class="report-kpis">
+  <div class="rkpi">
+    <span class="rkpi-lbl">Typical ECU optimism</span>
+    <span class="rkpi-val" style="color:var(--accent)">+3% to +6%</span>
+    <span class="rkpi-sub">usually +0.15 to +0.35 l/100 km on passenger cars</span>
+  </div>
+  <div class="rkpi">
+    <span class="rkpi-lbl">Annual impact (15k km)</span>
+    <span class="rkpi-val" style="color:var(--gold)">+38 to +60 L</span>
+    <span class="rkpi-sub">at 5.0 l/100 km dash avg with +5% to +8% pump gap</span>
+  </div>
+  <div class="rkpi">
+    <span class="rkpi-lbl">Reliable calibration</span>
+    <span class="rkpi-val" style="color:var(--grn)">3–5 full tanks</span>
+    <span class="rkpi-sub">1,500–2,500 km averages out nozzle shutoff error</span>
+  </div>
+</div>
+
+<div class="key-findings">
+  <div class="key-findings-title">Key Takeaways at a Glance</div>
+  <ul>
+    <li><strong>Cars do not carry a certified flowmeter like a fuel pump:</strong> the engine control unit (ECU) estimates volume indirectly from injector pulse width, rail pressure, and airflow sensors. Small tolerances accumulate to 3–8%.</li>
+    <li><strong>A single tank fill-up can be noisier than the dashboard:</strong> pump shutoff sensitivity, fuel foaming, and forecourt slope easily add ±1.5–2.5 L of variance on one tank (±0.30–0.40 l/100 km).</li>
+    <li><strong>Cumulative multi-tank tracking cancels nozzle noise:</strong> summing 4–5 consecutive full fill-ups (2,000–2,500 km) drives shutoff uncertainty below ±0.10 l/100 km and yields a rock-solid correction factor.</li>
+    <li><strong>Relative trends in CSV logs stay reliable:</strong> because ECU bias is largely systematic, winter vs. summer deltas and 120 vs. 140 km/h comparisons remain trustworthy without pump receipts.</li>
+  </ul>
+</div>
+
+<h2 id="five-technical-reasons-dashboards-differ-from">1. Five Technical Reasons Dashboards Differ From the Pump<a class="h2-anchor" href="#five-technical-reasons-dashboards-differ-from" aria-label="Link to section">#</a></h2>
+<p>Commercial fuel dispensers are legally verified metrology instruments (typically held within ±0.5% volumetric tolerance in the EU and US). Your vehicle estimates fuel usage through a completely indirect chain:</p>
+<ol>
+  <li><strong>Injector pulse-width modeling (ECU / OBD-II):</strong> the ECU counts thousands of millisecond-level injector openings per minute, multiplying open duration by a nominal flow rate at current fuel-rail pressure. Manufacturing scatter (±2–3%), minor injector tip deposits, and voltage variations affecting injector dead-time all shift estimated volume.</li>
+  <li><strong>Thermal expansion of fuel:</strong> gasoline expands by roughly <strong>0.10% per 1°C</strong> (~0.08%/°C for diesel). Underground station storage tanks sit near 8–12°C, while fuel circulating near a hot engine bay easily reaches 35–40°C—creating a 2–3% volumetric divergence on its own.</li>
+  <li><strong>Tire rolling circumference and tread wear:</strong> odometers count wheel revolutions against a factory nominal circumference. Losing 5 mm of tread shrinks wheel radius by ~1.5%, and switching from 17" summer wheels to 16" winter wheels can shift recorded distance by another 1–2%, directly skewing computed <code>l/100 km</code> or MPG.</li>
+  <li><strong>Cold starts, enrichment, and low-load idling:</strong> very small fuel doses during warm-up and winter hybrid recharge cycles fall in the least linear region of an injector's flow curve, where ECU estimation error peaks.</li>
+  <li><strong>Systematic factory calibration bias:</strong> independent testing (<a href="https://www.adac.de/rund-ums-fahrzeug/autokatalog/ecotest/" target="_blank" rel="noopener noreferrer">ADAC Ecotest</a>) and crowdsourced receipt tracking (<a href="https://www.spritmonitor.de/en/" target="_blank" rel="noopener noreferrer">Spritmonitor</a>) consistently show most passenger cars reading 2–7% optimistically on the cluster, whereas pessimistic dashboards are rare.</li>
+</ol>
+
+<h2 id="why-a-single-fill-up-misleads">2. Why a Single Fill-Up Misleads More Than the Trip Computer<a class="h2-anchor" href="#why-a-single-fill-up-misleads" aria-label="Link to section">#</a></h2>
+<p>Drivers who check a single receipt often see erratic swings: “+0.9 l/100 km worse” one week and “better than the dash” the next. The culprit is <strong>inconsistent nozzle shutoff</strong>. Flow rate, foaming, temperature, and forecourt tilt easily shift the first automatic click by <strong>±2 liters</strong>.</p>
+<p>Over a single 500 km tank, ±2 liters creates <strong>±0.40 l/100 km</strong> of pure measurement noise. Sum 4 or 5 consecutive full fill-ups (2,000–2,500 km), however, and shutoff variance only enters at the very first and very last fill—shrinking its impact below <strong>±0.08–0.10 l/100 km</strong>.</p>
+
+<div class="data-box">
+  <div class="data-box-title">Pump-nozzle measurement noise (±2 L shutoff variance) vs. consecutive full tanks</div>
+  <svg viewBox="0 0 680 286" role="img" aria-label="Chart showing fuel-pump measurement error shrinking from ±0.40 l/100 on 1 tank to ±0.08 l/100 across 5 tanks" style="width:100%;height:auto;display:block;font-family:var(--font-mono),monospace">
+    <line x1="165.0" y1="22" x2="165.0" y2="240" stroke="var(--brd-strong)"/>
+    <text x="165.0" y="258" text-anchor="middle" font-size="10" fill="var(--mu)">±0.0</text>
+    <line x1="267.0" y1="22" x2="267.0" y2="240" stroke="var(--brd)" stroke-dasharray="3 4"/>
+    <text x="267.0" y="258" text-anchor="middle" font-size="10" fill="var(--mu)">±0.1</text>
+    <line x1="369.0" y1="22" x2="369.0" y2="240" stroke="var(--brd)" stroke-dasharray="3 4"/>
+    <text x="369.0" y="258" text-anchor="middle" font-size="10" fill="var(--mu)">±0.2</text>
+    <line x1="471.0" y1="22" x2="471.0" y2="240" stroke="var(--brd)" stroke-dasharray="3 4"/>
+    <text x="471.0" y="258" text-anchor="middle" font-size="10" fill="var(--mu)">±0.3</text>
+    <line x1="573.0" y1="22" x2="573.0" y2="240" stroke="var(--brd)" stroke-dasharray="3 4"/>
+    <text x="573.0" y="258" text-anchor="middle" font-size="10" fill="var(--mu)">±0.4</text>
+    <text x="155" y="51" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--tx)">1 tank (500 km)</text>
+    <rect x="165" y="34" width="408.0" height="24" rx="4" fill="var(--accent)"/>
+    <text x="581.0" y="50" font-size="11.5" font-weight="700" fill="var(--accent)">±0.40 l/100</text>
+    <text x="155" y="93" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--tx)">2 tanks (1,000 km)</text>
+    <rect x="165" y="76" width="204.0" height="24" rx="4" fill="var(--ylw)"/>
+    <text x="377.0" y="92" font-size="11.5" font-weight="700" fill="var(--ylw)">±0.20 l/100</text>
+    <text x="155" y="135" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--tx)">3 tanks (1,500 km)</text>
+    <rect x="165" y="118" width="132.6" height="24" rx="4" fill="var(--blu)"/>
+    <text x="305.6" y="134" font-size="11.5" font-weight="700" fill="var(--blu)">±0.13 l/100</text>
+    <text x="155" y="177" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--tx)">4 tanks (2,000 km)</text>
+    <rect x="165" y="160" width="102.0" height="24" rx="4" fill="var(--grn)"/>
+    <text x="275.0" y="176" font-size="11.5" font-weight="700" fill="var(--grn)">±0.10 l/100</text>
+    <text x="155" y="219" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--tx)">5 tanks (2,500 km)</text>
+    <rect x="165" y="202" width="81.6" height="24" rx="4" fill="var(--grn)"/>
+    <text x="254.6" y="218" font-size="11.5" font-weight="700" fill="var(--grn)">±0.08 l/100</text>
+    <text x="369" y="276" text-anchor="middle" font-size="10.5" fill="var(--mu)">Potential error from ±2 L nozzle shutoff variance, l/100 km</text>
+  </svg>
+</div>
+
+
+<h2 id="annual-cost-impact-of-a-3">3. Annual Cost Impact of a 3–8% Optimistic Computer<a class="h2-anchor" href="#annual-cost-impact-of-a-3" aria-label="Link to section">#</a></h2>
+<p>Assuming your car app reports a weighted average of <strong>5.0 l/100 km</strong> and fuel costs <strong>€1.55 / L</strong>, here is what the pump gap adds to your annual bill:</p>
+
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Computer vs. Pump Gap</th>
+        <th class="num">True Pump Rate</th>
+        <th class="num">Extra at 10,000 km</th>
+        <th class="num">Extra at 15,000 km</th>
+        <th class="num">Extra at 25,000 km</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="Computer vs. Pump Gap"><strong>+3%</strong> (very accurate ECU)</td>
+        <td class="num" data-label="True Pump Rate">5.15 l/100 km</td>
+        <td class="num" data-label="Extra at 10,000 km">+15 L (€23)</td>
+        <td class="num" data-label="Extra at 15,000 km">+22.5 L (€35)</td>
+        <td class="num" data-label="Extra at 25,000 km">+37.5 L (€58)</td>
+      </tr>
+      <tr class="row-hi">
+        <td data-label="Computer vs. Pump Gap"><strong>+5%</strong> (typical passenger car)</td>
+        <td class="num" data-label="True Pump Rate"><strong>5.25 l/100 km</strong></td>
+        <td class="num" data-label="Extra at 10,000 km"><strong>+25 L (€39)</strong></td>
+        <td class="num" data-label="Extra at 15,000 km"><strong>+37.5 L (€58)</strong></td>
+        <td class="num" data-label="Extra at 25,000 km"><strong>+62.5 L (€97)</strong></td>
+      </tr>
+      <tr class="row-warn">
+        <td data-label="Computer vs. Pump Gap"><strong>+8%</strong> (optimistic cluster)</td>
+        <td class="num" data-label="True Pump Rate">5.40 l/100 km</td>
+        <td class="num" data-label="Extra at 10,000 km">+40 L (€62)</td>
+        <td class="num" data-label="Extra at 15,000 km">+60 L (€93)</td>
+        <td class="num" data-label="Extra at 25,000 km">+100 L (€155)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="a-worked-4-tank-calibration-protocol">4. A Worked 4-Tank Calibration Protocol<a class="h2-anchor" href="#a-worked-4-tank-calibration-protocol" aria-label="Link to section">#</a></h2>
+<ol>
+  <li><strong>Zero-point fill:</strong> fill to the first automatic click (do not top off past the click—it risks flooding the EVAP charcoal canister and hurts repeatability). Log the date and exact odometer (<code>km_start</code>). Exclude this first receipt's liters.</li>
+  <li><strong>Log 4 consecutive full tanks:</strong> use the same station/pump if convenient, stopping at the first click each time and summing receipt liters.</li>
+  <li><strong>Worked example:</strong> from <code>km_start = 24,000 km</code> to <code>km_end = 26,140 km</code> (<code>2,140 km</code> driven), four receipts total <code>116.42 L</code>. True pump consumption is <code>116.42 / 2,140 × 100 = 5.44 l/100 km</code>.</li>
+  <li><strong>Match the exact dates in your CSV:</strong> filter MyAutoStats to the same window. If distance-weighted CSV consumption reads <code>5.17 l/100 km</code>, your car's personal correction multiplier is <code>5.44 / 5.17 = 1.052</code> (<strong>+5.2%</strong>).</li>
+</ol>
+
+<h2 id="when-does-a-widening-pump-gap">5. When Does a Widening Pump Gap Signal a Mechanical Problem?<a class="h2-anchor" href="#when-does-a-widening-pump-gap" aria-label="Link to section">#</a></h2>
+<p>A steady +3% to +6% offset is completely normal. Investigate, however, if your measured gap <strong>suddenly jumps past 10–12%</strong> compared with your car's previous baseline—common causes include a leaking/dripping injector, drifting MAF or O2 sensor fuel trims (LTFT), a minor EVAP/fuel-line leak, or mismatched replacement tire sizing skewing odometer distance by more than 3%.</p>
+
+<div class="signal-box">
+  <div class="signal-box-title">Practical Budgeting Rule</div>
+  Once you measure your car's multiplier across 4 tanks (typically <code>1.04–1.06</code>), apply it to annual CSV reports without saving every receipt forever. That is why our <a href="../toyota-corolla-hybrid-annual-fuel-cost-10000-km/">annual fuel cost report</a> and <a href="../hybrid-vs-gas-real-fuel-cost-break-even/">hybrid vs. gas break-even study</a> add an explicit <strong>+5%</strong> pump buffer.
+</div>
+
+<div class="method-box">
+  <div class="method-box-title">Sources &amp; Further Reading</div>
+  <ul style="margin:6px 0 0;padding-left:18px">
+    <li><a href="https://www.adac.de/rund-ums-fahrzeug/autokatalog/ecotest/" target="_blank" rel="noopener noreferrer">ADAC Ecotest — independent real-world fuel measurement protocol</a></li>
+    <li><a href="https://www.spritmonitor.de/en/" target="_blank" rel="noopener noreferrer">Spritmonitor — driver-logged fuel receipt database</a></li>
+    <li><a href="https://www.eea.europa.eu/en" target="_blank" rel="noopener noreferrer">European Environment Agency (EEA) — EU on-board fuel consumption monitoring (OBFCM)</a></li>
+  </ul>
+</div>
+
+        <div class="cta-banner">
+          <div>
+            <div class="cta-banner-title">Have a MyToyota CSV Export? Benchmark Your Car!</div>
+            <div class="cta-banner-sub">Drop your CSV file to inspect weighted fuel economy, seasonal deltas, and corridors—100% locally.</div>
+          </div>
+          <a class="dbtn" href="../../../en/" style="text-decoration:none">Open MyAutoStats Cockpit →</a>
+        </div>
+        <h2 id="faq">Frequently Asked Questions<a class="h2-anchor" href="#faq" aria-label="Link to FAQ section">#</a></h2><div class="faq-list"><div class="faq-item"><div class="faq-q">How much do car trip computers typically under-report fuel consumption?</div><div class="faq-a">Most modern passenger cars read 3% to 6% optimistically compared with pump receipts (roughly 0.15–0.35 l/100 km on a 5–6 l/100 km car), though individual models range from near 1% up to 8%.</div></div>
+<div class="faq-item"><div class="faq-q">Do connected-car apps show pump or ECU figures?</div><div class="faq-a">Automaker mobile apps pull telemetry directly from the vehicle&#x27;s ECU, so they inherit the same 3–6% optimism seen on the dashboard.</div></div>
+<div class="faq-item"><div class="faq-q">Why is a single tank-to-tank calculation unreliable?</div><div class="faq-a">Pump auto-shutoff variance of just 2 liters over a 500 km tank shifts your calculated consumption by 0.40 l/100 km. Summing 4–5 consecutive fill-ups shrinks that measurement noise below 0.10 l/100 km.</div></div>
+<div class="faq-item"><div class="faq-q">Should I top off past the first click for a more accurate test?</div><div class="faq-a">No—overfilling past the first click can saturate the EVAP charcoal canister and still varies between nozzles. Stopping cleanly at the first click every time is safer and more repeatable.</div></div></div>
+        <div class="art-tags"><span class="tag-bar-lbl">Tags:</span><a class="tag-pill" href="../../../en/insights/tag/fuel-costs/">#Fuel Costs</a><a class="tag-pill" href="../../../en/insights/tag/hybrid-fuel-economy/">#Hybrid Fuel Economy</a><a class="tag-pill" href="../../../en/insights/tag/csv-guide/">#CSV Guide</a></div>
+        <div class="author-box"><div class="author-box-title">About the Author &amp; Editorial Verification</div><p>Researched and authored by <strong>Wojciech Latacz</strong> — dedicated daily to delivering high-quality software, creator of MyAutoStats and personal hub <a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a>. This guide is grounded in verified technical documentation, official owner manuals, and public standards. To benchmark your own fuel economy on real trip logs, you can load your CSV export in MyAutoStats 100% locally in your browser.</p></div>
+      </div>
+      <aside class="toc-side" aria-label="On this page">
+        <div class="toc-side-title">On this page</div>
+        <ol class="toc-list">
+          <li><a href="#five-technical-reasons-dashboards-differ-from">1. Five Technical Reasons Dashboards Differ From the Pump</a></li>
+          <li><a href="#why-a-single-fill-up-misleads">2. Why a Single Fill-Up Misleads More Than the Trip Computer</a></li>
+          <li><a href="#annual-cost-impact-of-a-3">3. Annual Cost Impact of a 3–8% Optimistic Computer</a></li>
+          <li><a href="#a-worked-4-tank-calibration-protocol">4. A Worked 4-Tank Calibration Protocol</a></li>
+          <li><a href="#when-does-a-widening-pump-gap">5. When Does a Widening Pump Gap Signal a Mechanical Problem?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </aside>
+    </div>
+    <section class="related-posts" aria-label="Read next">
+      <div class="related-head">
+        <h2 class="related-title">Read Next: More Telemetry Studies</h2>
+        <a class="related-all" href="../../../en/insights/">All insights →</a>
+      </div>
+      <div class="related-grid">
+        
+      <a class="art-card" href="../../../en/insights/arithmetic-vs-distance-weighted-fuel-economy-mistake/">
+        <div class="art-meta">
+          <span class="art-tag">CSV Math</span>
+          <span>2026-12-23</span>
+          <span>· 8 min read</span>
+        </div>
+        <div class="art-card-title">Arithmetic vs. Distance-Weighted Fuel Economy (ΣL / Σkm × 100): How =AVERAGE() Inflated a Real CSV Log by +2.47 l/100 km</div>
+        <div class="art-card-desc">Audited on 501 real MyToyota CSV trips (9,966 km): =AVERAGE() returns 7.62 l/100 km while true distance-weighted consumption is 5.16 l/100 km (+47.9% error!). Exact Excel formulas inside.</div>
+        <div class="art-card-more">Read analysis →</div>
+      </a>
+
+      <a class="art-card" href="../../../en/insights/wltp-vs-epa-vs-real-world-fuel-consumption-guide/">
+        <div class="art-meta">
+          <span class="art-tag">WLTP vs. EPA</span>
+          <span>2026-12-22</span>
+          <span>· 8 min read</span>
+        </div>
+        <div class="art-card-title">WLTP vs. EPA vs. Real-World Fuel Consumption: How to Translate Brochure Numbers Before Buying a Car</div>
+        <div class="art-card-desc">Why EU WLTP ratings understate real fuel consumption by 15–22% while US EPA sits closer to reality—WLTP phases, EEA OBFCM fleet data, PHEV traps, and real multipliers.</div>
+        <div class="art-card-more">Read analysis →</div>
+      </a>
+
+      <a class="art-card" href="../../../en/insights/hybrid-vs-gas-real-fuel-cost-break-even/">
+        <div class="art-meta">
+          <span class="art-tag">Hybrid vs. Gas</span>
+          <span>2026-12-17</span>
+          <span>· 7 min read</span>
+        </div>
+        <div class="art-card-title">Hybrid vs. Gas (Petrol): Real Fuel Costs &amp; Break-Even at 10,000, 15,000 &amp; 25,000 km/yr</div>
+        <div class="art-card-desc">Hybrid vs. petrol in plain numbers + break-even calculator: how much you really save in city traffic, mixed driving, and highway miles.</div>
+        <div class="art-card-more">Read analysis →</div>
+      </a>
+      </div>
+    </section>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top-row">
+    <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
+    <div class="footer-support-actions">
+      <a class="footer-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Support project · buy a liter of fuel</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="../../../en/"><span>MyAutoStats CSV</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/re-auto/"><span>[re:auto]</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/insights/"><span>Blog &amp; Reports</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/faq/"><span>FAQ</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/about/"><span>About</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/contact/"><span>Contact</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/privacy/"><span>Privacy &amp; guide</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/terms/"><span>Terms</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    
+    <a href="mailto:info@myautostats.com"><span>info@myautostats.com</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://www.linkedin.com/in/wlatacz" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+  </div>
+</footer>
+<script defer src="../../../assets/theme-toggle.js?v=656ba773"></script>
+</body>
+</html>

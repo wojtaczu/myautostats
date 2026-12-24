@@ -1,5 +1,7 @@
 """Bilingual Original Telemetry Research Reports (Information Gain + E-E-A-T) & Privacy pages for MyAutoStats."""
 
+from content.articles_expansion import EXPANSION_ARTICLES
+
 BLOG_TAGS = {
     "toyota-corolla-hybrid": {
         "pl": {"slug": "toyota-corolla-hybrid", "label": "Toyota Corolla Hybrid"},
@@ -39,7 +41,7 @@ BLOG_TAGS = {
     },
 }
 
-ARTICLES = [
+ARTICLES = EXPANSION_ARTICLES + [
     {
         "id": "hybrid-vs-petrol-real-fuel-cost-break-even",
         "is_csv_study": True,
@@ -6772,6 +6774,7 @@ ARTICLES = [
   <li>When the CSV preview opens, tap the share button / file header and choose <strong>“Save to Files”</strong> (or send it to your computer), then drop the <code>.csv</code> straight into <strong>MyAutoStats</strong>.</li>
 </ol>
 
+<p><small style="color:var(--mu)">Note: the mobile screenshots below were captured in the Polish MyToyota app interface; the layout and icon positions are identical in the English version, and every button label is translated into English above each screen.</small></p>
 <div class="guide-shots-grid">
   <figure class="guide-shot-card">
     <figcaption class="guide-shot-head">
@@ -7054,7 +7057,9 @@ ABOUT_PAGES = {
 <p>Korzystanie z kokpitu MyAutoStats oraz wszystkich raportów jest w 100% darmowe i nie wymaga rejestracji. Koszty domeny, hostingu i czasu poświęconego na rozwój pokrywane są z wyraźnie oznaczonych linków polecających, dobrowolnego wsparcia czytelników oraz reklam na wybranych stronach redakcyjnych (zgodnie z <a href="/pl/prywatnosc/">Polityką prywatności</a>).</p>
 <div class="support-callout">
   <div class="support-callout-copy"><strong>Podoba Ci się MyAutoStats?</strong> Jeśli kokpit lub raporty spalania pomogły Ci lepiej zrozumieć koszty jazdy Twoim autem, możesz symbolicznie dorzucić się na utrzymanie projektu.</div>
-  <a class="paypal-btn paypal-btn-primary" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Wesprzyj projekt · postaw litr paliwa</span><span aria-hidden="true">↗</span></a>
+  <div class="support-callout-actions">
+    <a class="paypal-btn paypal-btn-primary" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Wesprzyj projekt · postaw litr paliwa</span><span aria-hidden="true">↗</span></a>
+  </div>
 </div>
 """
     },
@@ -7087,7 +7092,9 @@ ABOUT_PAGES = {
 <p>The MyAutoStats cockpit and all telemetry reports are 100% free with no login wall. Hosting, domain, and development costs are supported by clearly labeled editorial ads, voluntary reader support, and clearly disclosed referral links (see our <a href="/en/privacy/">Privacy Policy</a>).</p>
 <div class="support-callout">
   <div class="support-callout-copy"><strong>Enjoying MyAutoStats?</strong> If the cockpit or telemetry studies helped you understand your real-world fuel economy, you can leave a voluntary tip to support hosting and new brand parsers.</div>
-  <a class="paypal-btn paypal-btn-primary" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Support project · buy a liter of fuel</span><span aria-hidden="true">↗</span></a>
+  <div class="support-callout-actions">
+    <a class="paypal-btn paypal-btn-primary" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Support project · buy a liter of fuel</span><span aria-hidden="true">↗</span></a>
+  </div>
 </div>
 """
     }
@@ -7620,6 +7627,14 @@ LANDING_OVERVIEW = {
             {
                 "title": "Kokpit, roczne podsumowanie [re:auto] i pełna przejrzystość",
                 "body": "Wszystkie obliczenia z naszych artykułów odtworzysz w 1 sekundę na własnym pliku CSV — albo jednym kliknięciem w trybie Demo. Sprawdź też moduł <a href=\"/pl/re-auto/\">[re:auto]</a> (roczna karta statystyk PNG bez adresów i VIN), szczegółową <a href=\"/pl/o-projekcie/\">metodologię projektu</a> oraz <a href=\"/pl/faq/\">odpowiedzi w FAQ</a>."
+            },
+            {
+                "title": "Błąd =ŚREDNIA() w Excelu i różnica komputer vs dystrybutor",
+                "body": "Na realnym pliku 501 tras (9 966 km) zwykła funkcja <code>=ŚREDNIA()</code> zawyżyła spalanie o <strong>+2,47 l/100 km (+47,9%)</strong>. Zobacz <a href=\"/pl/analizy/srednia-arytmetyczna-vs-wazona-spalanie-blad-excela/\">dowód i gotowe formuły Excela</a> oraz poradnik <a href=\"/pl/analizy/komputer-pokladowy-vs-dystrybutor-blad-spalania/\">kalibracji błędu komputera wobec dystrybutora</a>."
+            },
+            {
+                "title": "WLTP vs EPA oraz wpływ boxu dachowego, klimatyzacji i opon",
+                "body": "Zastanawiasz się, jak przeliczyć katalog WLTP na realny rachunek ze stacji albo ile paliwa dokłada box dachowy przy 130 km/h? Przeczytaj <a href=\"/pl/analizy/wltp-vs-epa-vs-realne-spalanie-jak-czytac-katalogi/\">przewodnik WLTP vs EPA</a> oraz zestawienie <a href=\"/pl/analizy/klimatyzacja-opony-zimowe-box-dachowy-wplyw-na-spalanie/\">wpływu klimatyzacji, opon i boxu dachowego</a>."
             }
         ]
     },
@@ -7643,6 +7658,14 @@ LANDING_OVERVIEW = {
             {
                 "title": "Interactive Cockpit, [re:auto] Cards & Open Methodology",
                 "body": "You can reproduce every metric from our published studies on your own CSV export in 1 second — or explore instantly with Try Demo. Check out <a href=\"/en/re-auto/\">[re:auto]</a> for privacy-safe annual PNG driving cards, our <a href=\"/en/about/\">methodology &amp; About page</a>, and the <a href=\"/en/faq/\">FAQ</a>."
+            },
+            {
+                "title": "The Excel =AVERAGE() Trap & Dash vs. Pump Accuracy",
+                "body": "On a real 501-trip CSV log (9,966 km), plain <code>=AVERAGE()</code> inflated consumption by <strong>+2.47 l/100 km (+47.9%)</strong>. Read our <a href=\"/en/insights/arithmetic-vs-distance-weighted-fuel-economy-mistake/\">distance-weighted formula guide</a> and <a href=\"/en/insights/on-board-computer-vs-fuel-pump-mpg-accuracy/\">on-board computer vs. fuel pump calibration guide</a>."
+            },
+            {
+                "title": "WLTP vs. EPA Ratings & Roof Box, A/C and Tire Penalties",
+                "body": "Need to translate EU WLTP brochure figures into realistic annual costs or quantify roof-box drag at 130 km/h? Explore our <a href=\"/en/insights/wltp-vs-epa-vs-real-world-fuel-consumption-guide/\">WLTP vs. EPA guide</a> and <a href=\"/en/insights/ac-winter-tires-roof-box-fuel-consumption-impact/\">measured A/C, tire, and cargo drag breakdown</a>."
             }
         ]
     }
@@ -7865,6 +7888,219 @@ _CHART_REPLACEMENTS = {
     ),
 }
 
+def _chart_hybrid_gauge(lang):
+    pl = lang == "pl"
+    title = (
+        "Schemat stref wskaźnika mocy hybrydy (CHG / ECO / PWR) i ich rola w oszczędnej jeździe"
+        if pl
+        else "Toyota Hybrid Power Meter zones (CHG / ECO / PWR) and how to use each band"
+    )
+    aria = (
+        "Schemat 4 stref wskaźnika hybrydy: CHG odzysk energii, dolne ECO jazda EV, górne ECO płynne przyspieszanie, PWR pełna moc"
+        if pl
+        else "Diagram of 4 hybrid power meter zones: CHG regeneration, lower ECO EV glide, upper ECO brisk acceleration, PWR full power"
+    )
+    zones = [
+        ("CHG", 24, 150, "var(--blu)", "Odzysk energii" if pl else "Regen braking", "Delikatne, wczesne hamowanie" if pl else "Early, smooth braking"),
+        ("ECO · EV", 184, 154, "var(--grn)", "Toczenie / EV" if pl else "EV glide / cruise", "Utrzymywanie prędkości" if pl else "Holding steady speed"),
+        ("ECO · MAX", 348, 160, "var(--ylw)", "Sprawne ruszanie" if pl else "Brisk acceleration", "Silnik w optymalnym punkcie" if pl else "Engine in sweet spot"),
+        ("PWR", 518, 138, "var(--accent)", "Wyprzedzanie / górki" if pl else "Overtaking / hills", "Krótko, gdy trzeba mocy" if pl else "Short bursts when needed"),
+    ]
+    out = []
+    for tag, x, w, col, sub1, sub2 in zones:
+        out.append(f'<rect x="{x}" y="30" width="{w}" height="48" rx="6" fill="{col}" fill-opacity="0.18" stroke="{col}" stroke-width="2"/>')
+        out.append(f'<text x="{x + w / 2:.1f}" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="{col}">{tag}</text>')
+        out.append(f'<text x="{x + w / 2:.1f}" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tx)">{sub1}</text>')
+        out.append(f'<text x="{x + w / 2:.1f}" y="120" text-anchor="middle" font-size="10" fill="var(--mu)">{sub2}</text>')
+    foot = (
+        "Zasada Pulse &amp; Glide: rozpędź się sprawnie w górnym ECO, potem lekko odpuść gaz i utrzymuj tempo w strefie ECO·EV."
+        if pl
+        else "Pulse &amp; Glide rule: accelerate briskly in upper ECO, then ease off slightly to cruise smoothly in ECO·EV."
+    )
+    out.append(f'<text x="340" y="150" text-anchor="middle" font-size="10.5" fill="var(--tx2)">{foot}</text>')
+    return (
+        '<div class="data-box">\n'
+        f'  <div class="data-box-title">{title}</div>\n'
+        f'  <svg viewBox="0 0 680 166" role="img" aria-label="{aria}" '
+        'style="width:100%;height:auto;display:block;font-family:var(--font-mono),monospace">\n    '
+        + "\n    ".join(out)
+        + "\n  </svg>\n</div>\n"
+    )
+
+
+def _chart_highway_bands(lang):
+    pl = lang == "pl"
+    title = (
+        "Letnie trasy szybkiego ruchu wg średniego tempa przejazdu (średnia ważona + rozpiętość)"
+        if pl
+        else "Summer highway trips by average pace bracket (weighted mean + min–max range)"
+    )
+    aria = (
+        "Wykres słupkowy spalania w trasie: 70–90 km/h 4,69 l/100, 90–105 km/h 5,27 l/100, 105–114 km/h 5,54 l/100"
+        if pl
+        else "Bar chart of highway consumption: 70–90 km/h 4.69 l/100, 90–105 km/h 5.27 l/100, 105–114 km/h 5.54 l/100"
+    )
+    rows = [
+        ("70–90 km/h (8 tras · 989 km)" if pl else "70–90 km/h (8 trips · 989 km)", 4.69, "4,1–5,3" if pl else "4.1–5.3", "var(--grn)"),
+        ("90–105 km/h (13 tras · 2 373 km)" if pl else "90–105 km/h (13 trips · 2,373 km)", 5.27, "4,8–5,9" if pl else "4.8–5.9", "var(--blu)"),
+        ("105–114 km/h (3 trasy · 709 km)" if pl else "105–114 km/h (3 trips · 709 km)", 5.54, "5,2–5,9" if pl else "5.2–5.9", "var(--accent)"),
+    ]
+    x0, scale, y0, step = 235, 58, 30, 50
+    out = []
+    for g in range(0, 7, 1):
+        x = x0 + g * scale
+        stroke = "var(--brd-strong)" if g == 0 else "var(--brd)"
+        dash = "" if g == 0 else ' stroke-dasharray="3 4"'
+        out.append(f'<line x1="{x}" y1="20" x2="{x}" y2="176" stroke="{stroke}"{dash}/>')
+        out.append(f'<text x="{x}" y="194" text-anchor="middle" font-size="10" fill="var(--mu)">{g}</text>')
+    for i, (lbl, val, rng, col) in enumerate(rows):
+        y = y0 + i * step
+        w = val * scale
+        out.append(f'<text x="{x0 - 10}" y="{y + 18}" text-anchor="end" font-size="11" font-weight="600" fill="var(--tx)">{lbl}</text>')
+        out.append(f'<rect x="{x0}" y="{y}" width="{w:.1f}" height="26" rx="4" fill="{col}"/>')
+        out.append(f'<text x="{x0 + w + 8:.1f}" y="{y + 17}" font-size="11.5" font-weight="700" fill="{col}">{_num(val, lang, 2)} l</text>')
+        out.append(f'<text x="{x0 + w + 64:.1f}" y="{y + 17}" font-size="10" fill="var(--mu)">({rng})</text>')
+    axis = "Spalanie ważone z komputera pokładowego, l/100 km (w nawiasie rozpiętość od–do)" if pl else "Weighted trip-computer consumption, l/100 km (min–max range in brackets)"
+    out.append(f'<text x="{x0 + 3 * scale}" y="214" text-anchor="middle" font-size="10.5" fill="var(--mu)">{axis}</text>')
+    return (
+        '<div class="data-box">\n'
+        f'  <div class="data-box-title">{title}</div>\n'
+        f'  <svg viewBox="0 0 680 224" role="img" aria-label="{aria}" '
+        'style="width:100%;height:auto;display:block;font-family:var(--font-mono),monospace">\n    '
+        + "\n    ".join(out)
+        + "\n  </svg>\n</div>\n"
+    )
+
+
+def _chart_breakeven_payback(lang):
+    pl = lang == "pl"
+    title = (
+        "Po ilu tys. km zwraca się dopłata 10 000 zł do hybrydy (przy 6,20 zł/l)?"
+        if pl
+        else "Kilometres needed to pay back a 10,000 PLN / €2,300 hybrid premium on fuel alone"
+    )
+    aria = (
+        "Wykres progu zwrotu hybrydy: miasto 64,5 tys. km (4,3 roku), mieszany 100,8 tys. km (6,7 roku), trasy szybkie 146,6 tys. km (9,8 roku)"
+        if pl
+        else "Break-even distance chart: city 64.5k km (4.3 yr), mixed 100.8k km (6.7 yr), highway 146.6k km (9.8 yr)"
+    )
+    rows = [
+        ("Głównie miasto (−2,5 l/100)" if pl else "Mostly city (−2.5 l/100)", 64.5, "4,3 roku @ 15k/rok" if pl else "4.3 yrs @ 15k/yr", "var(--grn)"),
+        ("Jazda mieszana (−1,6 l/100)" if pl else "Mixed driving (−1.6 l/100)", 100.8, "6,7 roku @ 15k/rok" if pl else "6.7 yrs @ 15k/yr", "var(--blu)"),
+        ("Trasy szybkie (−1,1 l/100)" if pl else "Mostly highway (−1.1 l/100)", 146.6, "9,8 roku @ 15k/rok" if pl else "9.8 yrs @ 15k/yr", "var(--accent)"),
+    ]
+    x0, scale, y0, step = 195, 2.35, 30, 50
+    out = []
+    for g in (0, 50, 100, 150):
+        x = x0 + g * scale
+        stroke = "var(--brd-strong)" if g == 0 else "var(--brd)"
+        dash = "" if g == 0 else ' stroke-dasharray="3 4"'
+        out.append(f'<line x1="{x:.1f}" y1="20" x2="{x:.1f}" y2="176" stroke="{stroke}"{dash}/>')
+        out.append(f'<text x="{x:.1f}" y="194" text-anchor="middle" font-size="10" fill="var(--mu)">{g}k km</text>')
+    for i, (lbl, val, sub, col) in enumerate(rows):
+        y = y0 + i * step
+        w = val * scale
+        out.append(f'<text x="{x0 - 10}" y="{y + 18}" text-anchor="end" font-size="11" font-weight="600" fill="var(--tx)">{lbl}</text>')
+        out.append(f'<rect x="{x0}" y="{y}" width="{w:.1f}" height="26" rx="4" fill="{col}"/>')
+        out.append(f'<text x="{x0 + w + 8:.1f}" y="{y + 13}" font-size="11.5" font-weight="700" fill="{col}">{_num(val, lang)}k km</text>')
+        out.append(f'<text x="{x0 + w + 8:.1f}" y="{y + 26}" font-size="9.5" fill="var(--mu)">{sub}</text>')
+    axis = "Przebieg do zwrotu z samych oszczędności na paliwie (bez uwzględnienia wyższej ceny odsprzedaży)" if pl else "Distance to break even on fuel savings alone (before higher hybrid resale value)"
+    out.append(f'<text x="{x0 + 75 * scale:.1f}" y="214" text-anchor="middle" font-size="10" fill="var(--mu)">{axis}</text>')
+    return (
+        '<div class="data-box">\n'
+        f'  <div class="data-box-title">{title}</div>\n'
+        f'  <svg viewBox="0 0 680 224" role="img" aria-label="{aria}" '
+        'style="width:100%;height:auto;display:block;font-family:var(--font-mono),monospace">\n    '
+        + "\n    ".join(out)
+        + "\n  </svg>\n</div>\n"
+    )
+
+
+def _chart_mytoyota_pipeline(lang):
+    pl = lang == "pl"
+    title = (
+        "Jak surowy plik CSV z MyToyota zamienia się w pełną analizę (100% lokalnie w przeglądarce)"
+        if pl
+        else "How a raw MyToyota CSV export turns into full telemetry analytics (100% browser-local)"
+    )
+    aria = (
+        "Schemat przepływu danych: eksport CSV MyToyota -> deduplikacja i sklejanie postojów -> ważone spalanie ΣL/Σkm -> wykresy i eksport PNG/PDF"
+        if pl
+        else "Data flow diagram: MyToyota CSV export -> deduplication & stop stitching -> weighted ΣL/Σkm -> charts & PNG/PDF export"
+    )
+    steps = [
+        ("01", "Eksport CSV" if pl else "CSV Export", "1 lub wiele plików" if pl else "1 or many files", "var(--blu)"),
+        ("02", "Czyszczenie" if pl else "Local Engine", "Deduplikacja + postoje" if pl else "Dedup + stop stitch", "var(--ylw)"),
+        ("03", "Ważenie" if pl else "True Math", "ΣL / Σkm × 100" if pl else "ΣL / Σkm × 100", "var(--grn)"),
+        ("04", "Raporty" if pl else "Insights", "Sezony · trasy · PNG" if pl else "Seasons · routes · PNG", "var(--accent)"),
+    ]
+    out = []
+    bw, gap, x_start = 144, 18, 25
+    for i, (num, head, sub, col) in enumerate(steps):
+        x = x_start + i * (bw + gap)
+        out.append(f'<rect x="{x}" y="26" width="{bw}" height="86" rx="10" fill="var(--bg2, #F6F4EE)" stroke="{col}" stroke-width="1.8"/>')
+        out.append(f'<text x="{x + 12}" y="48" font-size="10.5" font-weight="700" fill="{col}">STEP {num}</text>')
+        out.append(f'<text x="{x + 12}" y="72" font-size="13" font-weight="700" fill="var(--tx)">{head}</text>')
+        out.append(f'<text x="{x + 12}" y="94" font-size="10.5" fill="var(--mu)">{sub}</text>')
+        if i < len(steps) - 1:
+            ax = x + bw + 4
+            out.append(f'<text x="{ax}" y="74" font-size="15" font-weight="700" fill="var(--mu)">→</text>')
+    foot = (
+        "Zero wysyłki na serwer — pliki przetwarzane są wyłącznie w pamięci RAM i lokalnym IndexedDB."
+        if pl
+        else "Zero server uploads — all parsing runs strictly inside local browser RAM and IndexedDB."
+    )
+    out.append(f'<text x="340" y="138" text-anchor="middle" font-size="10.5" fill="var(--mu)">{foot}</text>')
+    return (
+        '<div class="data-box">\n'
+        f'  <div class="data-box-title">{title}</div>\n'
+        f'  <svg viewBox="0 0 680 154" role="img" aria-label="{aria}" '
+        'style="width:100%;height:auto;display:block;font-family:var(--font-mono),monospace">\n    '
+        + "\n    ".join(out)
+        + "\n  </svg>\n</div>\n"
+    )
+
+
+def _chart_reauto_blocks(lang):
+    pl = lang == "pl"
+    title = (
+        "Architektura rocznej karty [re:auto] (1080×1350 PNG · 6 bloków bez adresów i VIN)"
+        if pl
+        else "Anatomy of a [re:auto] annual card (1080×1350 PNG · 6 privacy-safe blocks)"
+    )
+    aria = (
+        "Schemat 6 bloków karty re:auto: archetyp kierowcy, chronograf 360 stopni, pasek 12 miesięcy, rekordy miast, rytm jazdy, eksport bez danych osobowych"
+        if pl
+        else "Diagram of the 6 re:auto card blocks: driver archetype, 360 chronograph, 12-month strip, city-only records, driving rhythm, zero-PII PNG export"
+    )
+    blocks = [
+        ("01", "Archetyp kierowcy" if pl else "Driver Archetype", "6 profili z logów" if pl else "6 profiles from logs", "var(--accent)"),
+        ("02", "Chronograf 360°" if pl else "360° Chronograph", "km · l/100 · % Ziemi" if pl else "km · l/100 · % Earth", "var(--ylw)"),
+        ("03", "Pasek 12M (F1)" if pl else "12M F1 Strip", "l/100 i litry/mies." if pl else "l/100 & liters/mo", "var(--grn)"),
+        ("04", "Rekordy tras" if pl else "Route Records", "tylko miasta (Start→Meta)" if pl else "cities only (no streets)", "var(--blu)"),
+        ("05", "Rytm jazdy" if pl else "Driving Rhythm", "pn–pt vs weekend · seria" if pl else "weekday vs wknd · streak", "var(--accent)"),
+        ("06", "Prywatność 100%" if pl else "100% Privacy", "zero ulic, dat i VIN" if pl else "zero streets, dates, VIN", "var(--grn)"),
+    ]
+    out = []
+    bw, bh, gx, gy = 204, 62, 16, 14
+    for i, (num, head, sub, col) in enumerate(blocks):
+        col_i = i % 3
+        row_i = i // 3
+        x = 18 + col_i * (bw + gx)
+        y = 18 + row_i * (bh + gy)
+        out.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="9" fill="var(--bg2, #F6F4EE)" stroke="{col}" stroke-width="1.6"/>')
+        out.append(f'<text x="{x + 12}" y="{y + 24}" font-size="11" font-weight="700" fill="{col}">{num} · {head}</text>')
+        out.append(f'<text x="{x + 12}" y="{y + 46}" font-size="10.5" fill="var(--mu)">{sub}</text>')
+    return (
+        '<div class="data-box">\n'
+        f'  <div class="data-box-title">{title}</div>\n'
+        f'  <svg viewBox="0 0 680 172" role="img" aria-label="{aria}" '
+        'style="width:100%;height:auto;display:block;font-family:var(--font-mono),monospace">\n    '
+        + "\n    ".join(out)
+        + "\n  </svg>\n</div>\n"
+    )
+
+
 _CHART_ANCHORS = {
     ("corolla-hybrid-mountains-and-b-mode", "pl"): (
         _chart_mountains,
@@ -7873,6 +8109,46 @@ _CHART_ANCHORS = {
     ("corolla-hybrid-mountains-and-b-mode", "en"): (
         _chart_mountains,
         "<h2>3. What Is Gear B on a Toyota Hybrid? (Plain-English Guide)</h2>",
+    ),
+    ("how-to-drive-a-hybrid-guide", "pl"): (
+        _chart_hybrid_gauge,
+        "<h2>3. Hamowanie w hybrydzie: tu naprawdę „zarabia się” prąd</h2>",
+    ),
+    ("how-to-drive-a-hybrid-guide", "en"): (
+        _chart_hybrid_gauge,
+        "<h2>3. Braking in a Hybrid: Where You Actually Recover Energy</h2>",
+    ),
+    ("corolla-hybrid-highway-120-vs-140", "pl"): (
+        _chart_highway_bands,
+        "<h2>2. Sześć prawdziwych tras: ile zmienia pogoda, wiatr i zima?</h2>",
+    ),
+    ("corolla-hybrid-highway-120-vs-140", "en"): (
+        _chart_highway_bands,
+        "<h2>2. Six Real Journeys: How Much Do Wind, Weather, and Winter Change?</h2>",
+    ),
+    ("hybrid-vs-petrol-real-fuel-cost-break-even", "pl"): (
+        _chart_breakeven_payback,
+        "<h2>4. A jeśli benzyna zdrożeje do 7,00 albo 7,50 zł?</h2>",
+    ),
+    ("hybrid-vs-petrol-real-fuel-cost-break-even", "en"): (
+        _chart_breakeven_payback,
+        "<h2>4. What if fuel prices go up or down?</h2>",
+    ),
+    ("mytoyota-hybrid-coaching-guide", "pl"): (
+        _chart_mytoyota_pipeline,
+        "<h2>4. Jak wyciągnąć z danych MyToyota maksimum (w 1 minutę, bez konta)</h2>",
+    ),
+    ("mytoyota-hybrid-coaching-guide", "en"): (
+        _chart_mytoyota_pipeline,
+        "<h2>4. Getting the Most Out of Your MyToyota Data in 60 Seconds</h2>",
+    ),
+    ("re-auto-annual-driving-summary", "pl"): (
+        _chart_reauto_blocks,
+        "<h2>3. Jak działają 6 archetypów kierowców w [re:auto]?</h2>",
+    ),
+    ("re-auto-annual-driving-summary", "en"): (
+        _chart_reauto_blocks,
+        "<h2>3. How the 6 Driver Archetypes Are Calculated</h2>",
     ),
 }
 

@@ -31,13 +31,12 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "MyAutoStats", "alternateName": "MyAutoStats.com", "url": "https://myautostats.com/en/", "inLanguage": "en"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "MyAutoStats", "alternateName": ["MyAutoStats.com", "MyAutoStats CSV"], "url": "https://myautostats.com/en/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "en", "description": "Turn connected-car CSV trip exports (MyToyota supported today, more brands on request) into an interactive cockpit for weighted fuel consumption, routes, and seasons — 100% locally.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Wojciech Latacz", "url": "https://latacz.online/"}}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a752c28b-d738-4d0b-bf54-947404e8ebf6"></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6500847782092181" crossorigin="anonymous"></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231C1917'/%3E%3Cpath d='M16 42 A18 18 0 1 1 48 42' fill='none' stroke='%23C84B28' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M22 44 V26 L32 36 L42 26 V44' fill='none' stroke='%23EAE8E1' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='21' r='3.5' fill='%23C84B28'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="gfonts-css" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
 <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="../assets/style.css?v=4c09eb2d">
+<link rel="stylesheet" href="../assets/style.css?v=9b17a0df">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -64,10 +63,6 @@
       <a class="tbtn" id="i-btn-help-upload" data-priv-link data-hint-key="helpUpload" href="../en/privacy/" style="text-decoration:none">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
         <span id="i-btn-help-upload-txt">Guide &amp; privacy</span>
-      </a>
-      <a class="tbtn tbtn-support" id="i-btn-support-top" data-hint-key="supportBtn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer" title="Support project · buy a liter of fuel (PayPal)" style="text-decoration:none">
-        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
-        <span id="i-btn-support-top-txt">Support</span>
       </a>
       <button type="button" class="tbtn icon-only hints-toggle-btn on" data-hint-key="hintsToggle" data-onclick="Roadlytics.app.toggleHints()" aria-label="Toggle hint tooltips" aria-pressed="true" title="Toggle hint tooltips">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 8h.01"/><path d="M12 11v2"/></svg>
@@ -216,15 +211,67 @@
         <h3>Interactive Cockpit, [re:auto] Cards &amp; Open Methodology</h3>
         <p>You can reproduce every metric from our published studies on your own CSV export in 1 second — or explore instantly with Try Demo. Check out <a href="/en/re-auto/">[re:auto]</a> for privacy-safe annual PNG driving cards, our <a href="/en/about/">methodology &amp; About page</a>, and the <a href="/en/faq/">FAQ</a>.</p>
       </div>
+      <div class="landing-ed-card">
+        <h3>The Excel =AVERAGE() Trap &amp; Dash vs. Pump Accuracy</h3>
+        <p>On a real 501-trip CSV log (9,966 km), plain <code>=AVERAGE()</code> inflated consumption by <strong>+2.47 l/100 km (+47.9%)</strong>. Read our <a href="/en/insights/arithmetic-vs-distance-weighted-fuel-economy-mistake/">distance-weighted formula guide</a> and <a href="/en/insights/on-board-computer-vs-fuel-pump-mpg-accuracy/">on-board computer vs. fuel pump calibration guide</a>.</p>
+      </div>
+      <div class="landing-ed-card">
+        <h3>WLTP vs. EPA Ratings &amp; Roof Box, A/C and Tire Penalties</h3>
+        <p>Need to translate EU WLTP brochure figures into realistic annual costs or quantify roof-box drag at 130 km/h? Explore our <a href="/en/insights/wltp-vs-epa-vs-real-world-fuel-consumption-guide/">WLTP vs. EPA guide</a> and <a href="/en/insights/ac-winter-tires-roof-box-fuel-consumption-impact/">measured A/C, tire, and cargo drag breakdown</a>.</p>
+      </div>
     </div>
   </section>
   <section class="landing-articles">
     <div class="landing-articles-head">
       <h2 class="landing-articles-title">Latest Real-World Telemetry Studies</h2>
-      <a class="landing-articles-all" href="../en/insights/">All insights (14) →</a>
+      <a class="landing-articles-all" href="../en/insights/">All insights (18) →</a>
     </div>
     <div class="articles-grid">
       
+      <a class="art-card" href="../en/insights/on-board-computer-vs-fuel-pump-mpg-accuracy/">
+        <div class="art-meta">
+          <span class="art-tag">Methodology &amp; Accuracy</span>
+          <span>2026-12-23</span>
+          <span>· 8 min read</span>
+        </div>
+        <div class="art-card-title">On-Board Computer vs. Fuel Pump Accuracy: Why Dash &amp; App MPG Reads 3–8% Optimistic (and How to Calibrate It)</div>
+        <div class="art-card-desc">Why do car dashboards and connected-car CSV logs almost always report 3–8% lower fuel consumption than pump receipts? Five technical causes, nozzle noise math, and calibration guide.</div>
+        <div class="art-card-more">Read analysis →</div>
+      </a>
+
+      <a class="art-card" href="../en/insights/arithmetic-vs-distance-weighted-fuel-economy-mistake/">
+        <div class="art-meta">
+          <span class="art-tag">CSV Math</span>
+          <span>2026-12-23</span>
+          <span>· 8 min read</span>
+        </div>
+        <div class="art-card-title">Arithmetic vs. Distance-Weighted Fuel Economy (ΣL / Σkm × 100): How =AVERAGE() Inflated a Real CSV Log by +2.47 l/100 km</div>
+        <div class="art-card-desc">Audited on 501 real MyToyota CSV trips (9,966 km): =AVERAGE() returns 7.62 l/100 km while true distance-weighted consumption is 5.16 l/100 km (+47.9% error!). Exact Excel formulas inside.</div>
+        <div class="art-card-more">Read analysis →</div>
+      </a>
+
+      <a class="art-card" href="../en/insights/wltp-vs-epa-vs-real-world-fuel-consumption-guide/">
+        <div class="art-meta">
+          <span class="art-tag">WLTP vs. EPA</span>
+          <span>2026-12-22</span>
+          <span>· 8 min read</span>
+        </div>
+        <div class="art-card-title">WLTP vs. EPA vs. Real-World Fuel Consumption: How to Translate Brochure Numbers Before Buying a Car</div>
+        <div class="art-card-desc">Why EU WLTP ratings understate real fuel consumption by 15–22% while US EPA sits closer to reality—WLTP phases, EEA OBFCM fleet data, PHEV traps, and real multipliers.</div>
+        <div class="art-card-more">Read analysis →</div>
+      </a>
+
+      <a class="art-card" href="../en/insights/ac-winter-tires-roof-box-fuel-consumption-impact/">
+        <div class="art-meta">
+          <span class="art-tag">Fuel Economy Factors</span>
+          <span>2026-12-22</span>
+          <span>· 8 min read</span>
+        </div>
+        <div class="art-card-title">How Much Fuel Do A/C, Winter Tires, Low Tire Pressure &amp; a Roof Box Really Add? Test Data &amp; Cost per 1,000 km</div>
+        <div class="art-card-desc">Measured ADAC and US DOE fuel penalties for air conditioning, open windows, underinflated tires, EU tire classes A–E, winter tires, and roof boxes at 130 km/h.</div>
+        <div class="art-card-more">Read analysis →</div>
+      </a>
+
       <a class="art-card" href="../en/insights/hybrid-vs-gas-real-fuel-cost-break-even/">
         <div class="art-meta">
           <span class="art-tag">Hybrid vs. Gas</span>
@@ -246,53 +293,9 @@
         <div class="art-card-desc">Why does a hybrid engine run at red lights in winter and how much does winter really cost? 117 winter trips in a Corolla Hybrid added just 16.5 L of fuel all winter.</div>
         <div class="art-card-more">Read analysis →</div>
       </a>
-
-      <a class="art-card" href="../en/insights/what-speed-gives-best-hybrid-fuel-economy-u-curve-csv/">
-        <div class="art-meta">
-          <span class="art-tag">Speed &amp; Fuel Economy</span>
-          <span>2026-12-14</span>
-          <span>· 6 min read</span>
-        </div>
-        <div class="art-card-title">What Speed Gives the Best Hybrid Fuel Economy? U-Curve From 527 CSV Trips</div>
-        <div class="art-card-desc">What speed gives the best hybrid MPG? A full year in a Toyota Corolla Hybrid shows it is not traffic jams — it is smooth 30–65 km/h driving (around 4.5 l/100 km).</div>
-        <div class="art-card-more">Read analysis →</div>
-      </a>
-
-      <a class="art-card" href="../en/insights/hybrid-under-4-liters-facebook-vs-reality-527-trips-csv/">
-        <div class="art-meta">
-          <span class="art-tag">Myths vs. Reality</span>
-          <span>2026-12-11</span>
-          <span>· 6 min read</span>
-        </div>
-        <div class="art-card-title">“3.5 l/100km on Facebook” vs. Reality: How Often Does a Hybrid Truly Drop Below 4 Liters? (527 CSV Trips)</div>
-        <div class="art-card-desc">How often does a hybrid truly drop below 4 liters per 100 km? Across 527 trips over a full year, over 8 out of 10 kilometers sat between 4.0 and 5.9 l/100 km.</div>
-        <div class="art-card-more">Read analysis →</div>
-      </a>
-
-      <a class="art-card" href="../en/insights/same-route-hybrid-fuel-consumption-outbound-vs-return-csv/">
-        <div class="art-meta">
-          <span class="art-tag">Repeatable Routes</span>
-          <span>2026-12-08</span>
-          <span>· 5 min read</span>
-        </div>
-        <div class="art-card-title">Same Route, Over 2 l/100km Apart: Why the Return Trip Burns Less Fuel Than Going Out (CSV Study)</div>
-        <div class="art-card-desc">Why does the exact same 5 km city route burn 7.5 l going out and just 5.4 l coming home? 15 same-day round trips and 20 longer 70 km drives explained.</div>
-        <div class="art-card-more">Read analysis →</div>
-      </a>
-
-      <a class="art-card" href="../en/insights/mytoyota-app-hybrid-coaching-stats-guide/">
-        <div class="art-meta">
-          <span class="art-tag">MyToyota App Guide</span>
-          <span>2026-12-08</span>
-          <span>· 6 min read</span>
-        </div>
-        <div class="art-card-title">MyToyota App &amp; Hybrid Coaching Explained: What It Shows, What’s Missing, and How to Analyze Your Full Year</div>
-        <div class="art-card-desc">How MyToyota Hybrid Coaching works, what the app doesn’t calculate, why Excel AVERAGE() misleads, and how to analyze your annual CSV locally in browser.</div>
-        <div class="art-card-more">Read analysis →</div>
-      </a>
     </div>
     <div class="landing-articles-foot">
-      <a class="tbtn" href="../en/insights/" style="text-decoration:none">All insights (14) →</a>
+      <a class="tbtn" href="../en/insights/" style="text-decoration:none">All insights (18) →</a>
       <a class="tbtn ghost" href="../en/faq/" style="text-decoration:none">FAQ — Common questions →</a>
     </div>
   </section>
@@ -304,7 +307,7 @@
 <div id="chart-tooltip"><div class="tt-title" id="tt-title"></div><div class="tt-val" id="tt-val"></div><div class="tt-sub" id="tt-sub"></div></div>
 
 <!-- MAIN APP -->
-<div id="app">
+<div id="app" aria-hidden="true">
   <div id="global-drop-overlay" class="global-drop-overlay" aria-hidden="true">
     <div class="global-drop-box">
       <div class="global-drop-title" id="i-global-drop-title">Drop MyToyota CSV files</div>
@@ -652,10 +655,10 @@
             <span class="mubi-badge" id="i-support-badge">Support the project</span>
             <span class="mubi-title" id="i-support-title">Fuel numbers ready — help keep MyAutoStats 100% free &amp; local</span>
           </div>
-          <div class="mubi-sub" id="i-support-sub">Zero ads in the cockpit, zero accounts, zero tracking of your CSV files. If this tool saved you time, you can fuel hosting and development on PayPal.</div>
+          <div class="mubi-sub" id="i-support-sub">Zero ads in the cockpit, zero accounts, zero tracking of your CSV files. If this tool saved you time, you can leave a voluntary tip to support hosting.</div>
         </div>
         <div class="mubi-actions">
-          <a class="mubi-btn" id="ov-mubi-btn" data-pl-only="true" style="display:none" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">Sprawdź Mubi →</a>
+          
           <a class="paypal-btn paypal-btn-primary" id="ov-paypal-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer">
             <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
             <span id="i-support-paypal-txt">Support project · buy a liter of fuel</span>
@@ -731,29 +734,29 @@
         <div class="recent-reports-grid">
           <article class="recent-report-item">
             <div class="recent-report-meta">
-              <span class="recent-report-tag">Hybrid vs. Gas</span>
-              <time datetime="2026-12-17">2026-12-17</time>
+              <span class="recent-report-tag">Methodology &amp; Accuracy</span>
+              <time datetime="2026-12-23">2026-12-23</time>
             </div>
-            <h3 class="recent-report-title"><a href="../en/insights/hybrid-vs-gas-real-fuel-cost-break-even/" style="text-decoration:none">Hybrid vs. Gas (Petrol): Real Fuel Costs &amp; Break-Even at 10,000, 15,000 &amp; 25,000 km/yr</a></h3>
-            <p class="recent-report-summary">Hybrid vs. petrol in plain numbers + break-even calculator: how much you really save in city traffic, mixed driving, and highway miles.</p>
+            <h3 class="recent-report-title"><a href="../en/insights/on-board-computer-vs-fuel-pump-mpg-accuracy/" style="text-decoration:none">On-Board Computer vs. Fuel Pump Accuracy: Why Dash &amp; App MPG Reads 3–8% Optimistic (and How to Calibrate It)</a></h3>
+            <p class="recent-report-summary">Why do car dashboards and connected-car CSV logs almost always report 3–8% lower fuel consumption than pump receipts? Five technical causes, nozzle noise math, and calibration guide.</p>
             <span class="recent-report-link" aria-hidden="true">Read report →</span>
           </article>
           <article class="recent-report-item">
             <div class="recent-report-meta">
-              <span class="recent-report-tag">Winter &amp; Heating</span>
-              <time datetime="2026-12-15">2026-12-15</time>
+              <span class="recent-report-tag">CSV Math</span>
+              <time datetime="2026-12-23">2026-12-23</time>
             </div>
-            <h3 class="recent-report-title"><a href="../en/insights/hybrid-in-winter-heating-engine-idling-fuel-consumption-csv/" style="text-decoration:none">Hybrid in Winter: Engine Idling &amp; Cabin Heating (117-Trip CSV Analysis)</a></h3>
-            <p class="recent-report-summary">Why does a hybrid engine run at red lights in winter and how much does winter really cost? 117 winter trips in a Corolla Hybrid added just 16.5 L of fuel all winter.</p>
+            <h3 class="recent-report-title"><a href="../en/insights/arithmetic-vs-distance-weighted-fuel-economy-mistake/" style="text-decoration:none">Arithmetic vs. Distance-Weighted Fuel Economy (ΣL / Σkm × 100): How =AVERAGE() Inflated a Real CSV Log by +2.47 l/100 km</a></h3>
+            <p class="recent-report-summary">Audited on 501 real MyToyota CSV trips (9,966 km): =AVERAGE() returns 7.62 l/100 km while true distance-weighted consumption is 5.16 l/100 km (+47.9% error!). Exact Excel formulas inside.</p>
             <span class="recent-report-link" aria-hidden="true">Read report →</span>
           </article>
           <article class="recent-report-item">
             <div class="recent-report-meta">
-              <span class="recent-report-tag">Speed &amp; Fuel Economy</span>
-              <time datetime="2026-12-14">2026-12-14</time>
+              <span class="recent-report-tag">WLTP vs. EPA</span>
+              <time datetime="2026-12-22">2026-12-22</time>
             </div>
-            <h3 class="recent-report-title"><a href="../en/insights/what-speed-gives-best-hybrid-fuel-economy-u-curve-csv/" style="text-decoration:none">What Speed Gives the Best Hybrid Fuel Economy? U-Curve From 527 CSV Trips</a></h3>
-            <p class="recent-report-summary">What speed gives the best hybrid MPG? A full year in a Toyota Corolla Hybrid shows it is not traffic jams — it is smooth 30–65 km/h driving (around 4.5 l/100 km).</p>
+            <h3 class="recent-report-title"><a href="../en/insights/wltp-vs-epa-vs-real-world-fuel-consumption-guide/" style="text-decoration:none">WLTP vs. EPA vs. Real-World Fuel Consumption: How to Translate Brochure Numbers Before Buying a Car</a></h3>
+            <p class="recent-report-summary">Why EU WLTP ratings understate real fuel consumption by 15–22% while US EPA sits closer to reality—WLTP phases, EEA OBFCM fleet data, PHEV traps, and real multipliers.</p>
             <span class="recent-report-link" aria-hidden="true">Read report →</span>
           </article>
         </div>
@@ -930,11 +933,13 @@
 <footer class="site-footer no-print">
   <div class="footer-top-row">
     <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
-    <a class="footer-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer">
-      <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
-      <span id="i-footer-support-txt">Support project · buy a liter of fuel</span>
-      <span class="footer-ext" aria-hidden="true">↗</span>
-    </a>
+    <div class="footer-support-actions">
+      <a class="footer-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
+        <span id="i-footer-support-txt">Support project · buy a liter of fuel</span>
+        <span class="footer-ext" aria-hidden="true">↗</span>
+      </a>
+    </div>
   </div>
   <div class="footer-links">
     <a data-wrapped-link href="../en/re-auto/"><span>[re:auto]</span></a><span class="footer-sep" aria-hidden="true">•</span><a data-blog-link href="../en/insights/"><span data-blog-txt>Blog &amp; Reports</span></a><span class="footer-sep" aria-hidden="true">•</span><a data-faq-link href="../en/faq/"><span>FAQ</span></a><span class="footer-sep" aria-hidden="true">•</span><a data-about-link href="../en/about/"><span data-about-txt>About</span></a><span class="footer-sep" aria-hidden="true">•</span><a data-contact-link href="../en/contact/"><span data-contact-txt>Contact</span></a><span class="footer-sep" aria-hidden="true">•</span><a data-priv-link href="../en/privacy/"><span data-priv-txt>Privacy &amp; guide</span></a><span class="footer-sep" aria-hidden="true">•</span><a data-terms-link href="../en/terms/"><span data-terms-txt>Terms</span></a><span class="footer-sep" aria-hidden="true">•</span>
@@ -988,11 +993,13 @@
       </div>
     </div>
     <div class="yc-foot">
-      <a class="tbtn tbtn-support yc-support-btn" id="yc-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
-        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
-        <span id="yc-support-txt">Support project · buy a liter of fuel</span>
-        <span aria-hidden="true">↗</span>
-      </a>
+      <div class="yc-support-group">
+        <a class="tbtn tbtn-support yc-support-btn" id="yc-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
+          <span id="yc-support-txt">Support project · buy a liter of fuel</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
       <button type="button" class="tbtn primary" id="yc-download-btn" data-onclick="Roadlytics.app.downloadYearCardPNG()">
         <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span id="yc-download-txt">Download PNG</span>
@@ -1010,6 +1017,6 @@
   </div>
 </div>
 
-<script defer src="../assets/app.js?v=54dda6d5"></script>
+<script defer src="../assets/app.js?v=3a2d3d2f"></script>
 </body>
 </html>

@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://myautostats.com/pl/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/"/>
   </url>
   <url>
     <loc>https://myautostats.com/en/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/"/>
@@ -28,17 +28,73 @@
   </url>
   <url>
     <loc>https://myautostats.com/pl/analizy/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/"/>
   </url>
   <url>
     <loc>https://myautostats.com/en/insights/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/pl/analizy/komputer-pokladowy-vs-dystrybutor-blad-spalania/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/komputer-pokladowy-vs-dystrybutor-blad-spalania/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/on-board-computer-vs-fuel-pump-mpg-accuracy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/komputer-pokladowy-vs-dystrybutor-blad-spalania/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/en/insights/on-board-computer-vs-fuel-pump-mpg-accuracy/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/komputer-pokladowy-vs-dystrybutor-blad-spalania/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/on-board-computer-vs-fuel-pump-mpg-accuracy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/komputer-pokladowy-vs-dystrybutor-blad-spalania/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/pl/analizy/srednia-arytmetyczna-vs-wazona-spalanie-blad-excela/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/srednia-arytmetyczna-vs-wazona-spalanie-blad-excela/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/arithmetic-vs-distance-weighted-fuel-economy-mistake/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/srednia-arytmetyczna-vs-wazona-spalanie-blad-excela/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/en/insights/arithmetic-vs-distance-weighted-fuel-economy-mistake/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/srednia-arytmetyczna-vs-wazona-spalanie-blad-excela/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/arithmetic-vs-distance-weighted-fuel-economy-mistake/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/srednia-arytmetyczna-vs-wazona-spalanie-blad-excela/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/pl/analizy/wltp-vs-epa-vs-realne-spalanie-jak-czytac-katalogi/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/wltp-vs-epa-vs-realne-spalanie-jak-czytac-katalogi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/wltp-vs-epa-vs-real-world-fuel-consumption-guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/wltp-vs-epa-vs-realne-spalanie-jak-czytac-katalogi/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/en/insights/wltp-vs-epa-vs-real-world-fuel-consumption-guide/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/wltp-vs-epa-vs-realne-spalanie-jak-czytac-katalogi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/wltp-vs-epa-vs-real-world-fuel-consumption-guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/wltp-vs-epa-vs-realne-spalanie-jak-czytac-katalogi/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/pl/analizy/klimatyzacja-opony-zimowe-box-dachowy-wplyw-na-spalanie/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/klimatyzacja-opony-zimowe-box-dachowy-wplyw-na-spalanie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/ac-winter-tires-roof-box-fuel-consumption-impact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/klimatyzacja-opony-zimowe-box-dachowy-wplyw-na-spalanie/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/en/insights/ac-winter-tires-roof-box-fuel-consumption-impact/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/klimatyzacja-opony-zimowe-box-dachowy-wplyw-na-spalanie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/ac-winter-tires-roof-box-fuel-consumption-impact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/klimatyzacja-opony-zimowe-box-dachowy-wplyw-na-spalanie/"/>
   </url>
   <url>
     <loc>https://myautostats.com/pl/analizy/hybryda-czy-benzyna-realne-koszty-paliwa-punkt-zwrotu/</loc>

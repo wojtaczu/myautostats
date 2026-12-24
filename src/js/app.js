@@ -560,15 +560,19 @@
   }
 
   function showUploadView() {
-    document.getElementById('upload').style.display = 'flex';
-    document.getElementById('app').style.display = 'none';
+    const up = document.getElementById('upload');
+    const app = document.getElementById('app');
+    if (up) { up.style.display = 'flex'; up.removeAttribute('aria-hidden'); }
+    if (app) { app.style.display = 'none'; app.setAttribute('aria-hidden', 'true'); }
     syncUploadSavedBanner();
     if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo(0, 0);
   }
 
   function showAppView() {
-    document.getElementById('upload').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
+    const up = document.getElementById('upload');
+    const app = document.getElementById('app');
+    if (up) { up.style.display = 'none'; up.setAttribute('aria-hidden', 'true'); }
+    if (app) { app.style.display = 'block'; app.removeAttribute('aria-hidden'); }
   }
 
   function showUploadError(title, desc, hint) {

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://cdn.jsdelivr.net &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; https://cloud.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://partner.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com https://fundingchoicesmessages.google.com https://*.googlesyndication.com https://*.gstatic.com; font-src &#x27;self&#x27; https://fonts.gstatic.com data: https://*.gstatic.com; img-src &#x27;self&#x27; data: blob: https:; connect-src &#x27;self&#x27; https://cloud.umami.is https://api-gateway.umami.dev https://gateway.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; frame-src &#x27;self&#x27; https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://www.google.com https://*.google.com https://www.googletagmanager.com; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27; https:">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MB9KRK4Z');</script>
+<title>Średnia arytmetyczna vs ważona spalania w Excelu (+47,9% błędu!) — MyAutoStats</title>
+<meta name="description" content="Sprawdziliśmy 501 realnych przejazdów z pliku MyToyota CSV (9 966 km): =ŚREDNIA() daje 7,62 l/100 km, a prawdziwa średnia ważona tylko 5,16 l/100 km (+47,9% błędu!). Gotowe formuły do Excela.">
+<meta name="google-adsense-account" content="ca-pub-6500847782092181">
+<link rel="canonical" href="https://myautostats.com/pl/analizy/srednia-arytmetyczna-vs-wazona-spalanie-blad-excela/">
+<link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/srednia-arytmetyczna-vs-wazona-spalanie-blad-excela/">
+<link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/arithmetic-vs-distance-weighted-fuel-economy-mistake/">
+<link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/srednia-arytmetyczna-vs-wazona-spalanie-blad-excela/">
+<meta property="og:site_name" content="MyAutoStats">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-24">
+<meta property="article:section" content="Matematyka CSV">
+<meta property="article:author" content="Wojciech Latacz">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Średnia arytmetyczna vs ważona spalania w Excelu (+47,9% błędu!) — MyAutoStats">
+<meta property="og:description" content="Sprawdziliśmy 501 realnych przejazdów z pliku MyToyota CSV (9 966 km): =ŚREDNIA() daje 7,62 l/100 km, a prawdziwa średnia ważona tylko 5,16 l/100 km (+47,9% błędu!). Gotowe formuły do Excela.">
+<meta property="og:url" content="https://myautostats.com/pl/analizy/srednia-arytmetyczna-vs-wazona-spalanie-blad-excela/">
+<meta property="og:image" content="https://myautostats.com/assets/og/pl-srednia-arytmetyczna-vs-wazona-spalanie-blad-excela.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Średnia arytmetyczna vs ważona spalania w Excelu (+47,9% błędu!) — MyAutoStats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Średnia arytmetyczna vs ważona spalania w Excelu (+47,9% błędu!) — MyAutoStats">
+<meta name="twitter:description" content="Sprawdziliśmy 501 realnych przejazdów z pliku MyToyota CSV (9 966 km): =ŚREDNIA() daje 7,62 l/100 km, a prawdziwa średnia ważona tylko 5,16 l/100 km (+47,9% błędu!). Gotowe formuły do Excela.">
+<meta name="twitter:image" content="https://myautostats.com/assets/og/pl-srednia-arytmetyczna-vs-wazona-spalanie-blad-excela.png">
+<meta name="twitter:image:alt" content="Średnia arytmetyczna vs ważona spalania w Excelu (+47,9% błędu!) — MyAutoStats">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Średnia arytmetyczna vs ważona dystansem (ΣL / Σkm × 100): jak funkcja =ŚREDNIA() w Excelu zawyżyła spalanie o +2,47 l na realnym pliku CSV", "description": "Sprawdziliśmy 501 realnych przejazdów z pliku MyToyota CSV (9 966 km): =ŚREDNIA() daje 7,62 l/100 km, a prawdziwa średnia ważona tylko 5,16 l/100 km (+47,9% błędu!). Gotowe formuły do Excela.", "image": "https://myautostats.com/assets/og/pl-srednia-arytmetyczna-vs-wazona-spalanie-blad-excela.png", "datePublished": "2026-12-23", "dateModified": "2026-12-24", "inLanguage": "pl", "wordCount": 1040, "articleSection": "Matematyka CSV", "keywords": "Poradnik CSV, Koszty paliwa, MyToyota CSV", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".art-h1", ".art-lead", ".key-findings"]}, "author": {"@type": "Person", "name": "Wojciech Latacz", "url": "https://latacz.online", "sameAs": ["https://www.linkedin.com/in/wlatacz"]}, "publisher": {"@type": "Organization", "name": "MyAutoStats", "url": "https://myautostats.com", "email": "info@myautostats.com"}, "mainEntityOfPage": "https://myautostats.com/pl/analizy/srednia-arytmetyczna-vs-wazona-spalanie-blad-excela/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kokpit CSV", "item": "https://myautostats.com/pl/"}, {"@type": "ListItem", "position": 2, "name": "Analizy", "item": "https://myautostats.com/pl/analizy/"}, {"@type": "ListItem", "position": 3, "name": "Średnia arytmetyczna vs ważona dystansem (ΣL / Σkm × 100): jak funkcja =ŚREDNIA() w Excelu zawyżyła spalanie o +2,47 l na realnym pliku CSV", "item": "https://myautostats.com/pl/analizy/srednia-arytmetyczna-vs-wazona-spalanie-blad-excela/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Jak poprawnie policzyć średnie spalanie z pliku CSV w Excelu?", "acceptedAnswer": {"@type": "Answer", "text": "Użyj średniej ważonej dystansem zamiast =ŚREDNIA(). W polskim Excelu wpisz =SUMA.ILOCZYNÓW(dystans; spalanie) / SUMA(dystans), a w Google Sheets / angielskim Excelu =SUMPRODUCT(distance, fuel_rate) / SUM(distance)."}}, {"@type": "Question", "name": "Jak duży błąd daje zwykła funkcja =ŚREDNIA() na prawdziwym pliku MyToyota?", "acceptedAnswer": {"@type": "Answer", "text": "Na naszym rzeczywistym rocznym pliku 501 przejazdów (9 966 km) zwykła średnia arytmetyczna dała 7,62 l/100 km zamiast prawdziwych 5,16 l/100 km — czyli aż +2,47 l/100 km (+47,9%) zawyżenia."}}, {"@type": "Question", "name": "Czy mediana z kolumny spalania jest poprawną miarą kosztu paliwa?", "acceptedAnswer": {"@type": "Answer", "text": "Nie — na tym samym pliku mediana wyniosła 5,50 l/100 km (wobec prawdziwych 5,16 l/100 km). Mediana opisuje „typowy pojedynczy przejazd”, ale nie pokazuje, ile litrów faktycznie spaliło auto na 100 przejechanych kilometrów."}}, {"@type": "Question", "name": "Dlaczego przy jednostkach MPG trzeba liczyć średnią harmoniczną?", "acceptedAnswer": {"@type": "Answer", "text": "Bo MPG to dystans dzielony przez paliwo (odwrotność l/100 km). Aby dostać prawdziwe średnie MPG z wielu tras, trzeba najpierw wyliczyć galony zużyte na każdą trasę (mile / MPG), a potem podzielić sumę mil przez sumę galonów."}}]}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="a752c28b-d738-4d0b-bf54-947404e8ebf6"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6500847782092181" crossorigin="anonymous"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231C1917'/%3E%3Cpath d='M16 42 A18 18 0 1 1 48 42' fill='none' stroke='%23C84B28' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M22 44 V26 L32 36 L42 26 V44' fill='none' stroke='%23EAE8E1' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='21' r='3.5' fill='%23C84B28'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gfonts-css" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../../../assets/style.css?v=9b17a0df">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="../../../pl/" class="tbl" style="text-decoration:none">
+      <div class="tlogo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="22" height="22" fill="none">
+          <path d="M8 27 A13 13 0 1 1 32 27" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+          <path d="M12.5 29 V15.5 L20 23 L27.5 15.5 V29" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="12" r="2.8" fill="#bd4a28"/>
+        </svg>
+      </div>
+      <div class="tbl-text">
+        <div class="ttitle">MyAutoStats</div>
+        <div class="tsub">myautostats.com · info@myautostats.com</div>
+      </div>
+    </a>
+
+    <nav class="topbar-actions" aria-label="Nawigacja główna">
+      <a href="../../../pl/re-auto/" class="tbtn tbtn-wrapped" style="text-decoration:none">[re:auto]</a>
+      <a href="../../../pl/analizy/" class="tbtn tbtn-blog" style="text-decoration:none">Blog i raporty</a>
+      <a href="../../../pl/faq/" class="tbtn" style="text-decoration:none">FAQ</a>
+      <a href="../../../pl/" class="tbtn primary" style="text-decoration:none">Otwórz kokpit CSV →</a>
+      <button type="button" class="tbtn icon-only theme-toggle-btn" data-theme-toggle="1" aria-label="Toggle theme" title="Motyw jasny / ciemny">
+        <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <div class="lang-switch">
+        <a href="../../../pl/analizy/srednia-arytmetyczna-vs-wazona-spalanie-blad-excela/" class="lang-btn on" style="text-decoration:none">PL</a>
+        <a href="../../../en/insights/arithmetic-vs-distance-weighted-fuel-economy-mistake/" class="lang-btn" style="text-decoration:none">EN</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="content-wrap">
+
+  <article class="article-layout article-layout--toc">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../pl/">Kokpit CSV</a>
+      <span>/</span>
+      <a href="../../../pl/analizy/">Analizy</a>
+    </nav>
+    <header class="art-header">
+      <div class="art-meta">
+        <span class="art-tag">Matematyka CSV</span>
+        <span class="report-badge-ig">RAPORT Z DANYCH PIERWOTNYCH</span>
+        <span>· 8 min czytania</span>
+      </div>
+      <h1 class="art-h1">Średnia arytmetyczna vs ważona dystansem (ΣL / Σkm × 100): jak funkcja =ŚREDNIA() w Excelu zawyżyła spalanie o +2,47 l na realnym pliku CSV</h1>
+      <p class="art-lead">Otwierasz wyeksportowany plik CSV z przejazdów, zaznaczasz kolumnę „Zużycie paliwa (l/100 km)”, wpisujesz w Excelu =ŚREDNIA() i nagle widzisz przerażające 7,62 l/100 km — choć na stacji Twoje auto pali niewiele ponad 5 litrów. Sprawdziliśmy ten błąd na prawdziwym rocznym pliku MyToyota CSV (501 tras, 9 966 km): zwykła średnia arytmetyczna zawyżyła wynik aż o +2,47 l/100 km (+47,9%!), dopisując ponad 1 500 zł nieistniejących wydatków na paliwo. Niżej pełny dowód na liczbach i gotowe formuły.</p>
+      <div class="report-byline">
+        <span>Autor: <strong>Wojciech Łatacz</strong></span>
+        <span>·</span><span>Audyt realnego pliku CSV: <strong>501 tras (9 966 km · 513,75 L)</strong> · porównanie <code>=ŚREDNIA()</code> vs <code>ΣL / Σkm × 100</code></span>
+        <span>·</span>
+        <span>Aktualizacja: 2026-12-24</span>
+      </div>
+    </header>
+    <figure class="art-hero-visual">
+      <img src="../../../assets/charts/pl-srednia-arytmetyczna-vs-wazona-spalanie-blad-excela.svg" width="1200" height="630" alt="Średnia arytmetyczna vs ważona dystansem (ΣL / Σkm × 100): jak funkcja =ŚREDNIA() w Excelu zawyżyła spalanie o +2,47 l na realnym pliku CSV" decoding="async">
+      <figcaption>Podsumowanie kluczowych liczb: Średnia arytmetyczna vs ważona dystansem (ΣL / Σkm × 100): jak funkcja =ŚREDNIA() w Excelu zawyżyła spalanie o +2,47 l na realnym pliku CSV (MyAutoStats)</figcaption>
+    </figure>
+    <details class="toc-mobile">
+      <summary class="toc-mobile-sum">Spis treści · 5 sekcji</summary>
+      <nav aria-label="W tym artykule">
+        <ol class="toc-list">
+          <li><a href="#audyt-na-prawdziwym-rocznym-pliku-csv">1. Audyt na prawdziwym rocznym pliku CSV (501 tras, 9 966 km)</a></li>
+          <li><a href="#intuicyjny-przyklad-na-5-przejazdach-dla">2. Intuicyjny przykład na 5 przejazdach (dla sprawdzenia w głowie)</a></li>
+          <li><a href="#gotowe-formuly-do-excela-i-google">3. Gotowe formuły do Excela i Google Sheets (l/100 km oraz MPG)</a></li>
+          <li><a href="#jak-sklejanie-krotkich-postojow-i-ukrywanie">4. Jak sklejanie krótkich postojów i ukrywanie przejazdów &lt; 0,5 km zmienia wynik?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+    </details>
+    <div class="article-body-grid">
+      <div class="prose">
+        
+<div class="report-kpis">
+  <div class="rkpi">
+    <span class="rkpi-lbl">Prawdziwa średnia ważona</span>
+    <span class="rkpi-val" style="color:var(--grn)">5,16 <small style="font-size:14px">l/100</small></span>
+    <span class="rkpi-sub">513,75 L / 9 966,0 km · zgodna z tankowaniem</span>
+  </div>
+  <div class="rkpi">
+    <span class="rkpi-lbl">Błędna =ŚREDNIA() w Excelu</span>
+    <span class="rkpi-val" style="color:var(--accent)">7,62 <small style="font-size:14px">l/100</small></span>
+    <span class="rkpi-sub">błąd +2,47 l/100 km (+47,9% zawyżenia!)</span>
+  </div>
+  <div class="rkpi">
+    <span class="rkpi-lbl">„Widmowy” koszt paliwa</span>
+    <span class="rkpi-val" style="color:var(--gold)">+1 523 zł</span>
+    <span class="rkpi-sub">+245,7 L nieistniejącego paliwa na 9 966 km</span>
+  </div>
+</div>
+
+<div class="key-findings">
+  <div class="key-findings-title">Najważniejsze wnioski z audytu 501 tras CSV</div>
+  <ul>
+    <li><strong>Krótkie trasy poniżej 5 km stanowiły aż 47,3% wierszy w pliku, ale zaledwie 5,9% kilometrów:</strong> w funkcji <code>=ŚREDNIA()</code> te 237 krótkich odcinków (o średniej arytmetycznej 10,33 l/100 km!) dostało niemal połowę głosu, mimo że spaliło tylko 42,20 z 513,75 litra paliwa.</li>
+    <li><strong>Długie trasy ≥ 50 km to tylko 10,8% wierszy, ale aż 66,1% całego dystansu:</strong> w zwykłej średniej arytmetycznej zostały niemal zagłuszone przez krótkie podjazdy po mieście.</li>
+    <li><strong>Nawet mediana (5,50 l/100 km) nie rozwiązuje problemu:</strong> jest znacznie lepsza niż średnia arytmetyczna (7,62 l), ale nadal mija się z fizyką tankowania (5,16 l/100 km), bo ignoruje długości poszczególnych tras.</li>
+    <li><strong>Jedna formuła w Excelu daje idealny wynik:</strong> <code>=SUMA.ILOCZYNÓW(B2:B502; C2:C502) / SUMA(B2:B502)</code> (po angielsku <code>SUMPRODUCT</code>).</li>
+  </ul>
+</div>
+
+<h2 id="audyt-na-prawdziwym-rocznym-pliku-csv">1. Audyt na prawdziwym rocznym pliku CSV (501 tras, 9 966 km)<a class="h2-anchor" href="#audyt-na-prawdziwym-rocznym-pliku-csv" aria-label="Link do sekcji">#</a></h2>
+<p>Zamiast ograniczać się do teorii, przeliczyliśmy dokładnie surowy roczny plik eksportu z aplikacji MyToyota (<code>01.12.2025 – 11.11.2026</code>, 501 kompletnych przejazdów z niezerowym spalaniem, łącznie <strong>9 966,0 km</strong> i <strong>513,75 L</strong> paliwa wg komputera pokładowego). Rozbicie na cztery przedziały dystansu pokazuje czarno na białym, skąd bierze się gigantyczny błąd funkcji <code>=ŚREDNIA()</code>:</p>
+
+<div class="data-box">
+  <div class="data-box-title">Ten sam plik MyToyota CSV (501 tras · 9 966 km): 3 sposoby policzenia „średniej”</div>
+  <svg viewBox="0 0 680 236" role="img" aria-label="Porównanie na realnym pliku CSV: średnia arytmetyczna 7,62 l/100 km, mediana 5,50 l/100 km, prawdziwa średnia ważona 5,16 l/100 km" style="width:100%;height:auto;display:block;font-family:var(--font-mono),monospace">
+    <line x1="250" y1="22" x2="250" y2="188" stroke="var(--brd-strong)"/>
+    <text x="250" y="206" text-anchor="middle" font-size="10" fill="var(--mu)">0</text>
+    <line x1="338" y1="22" x2="338" y2="188" stroke="var(--brd)" stroke-dasharray="3 4"/>
+    <text x="338" y="206" text-anchor="middle" font-size="10" fill="var(--mu)">2</text>
+    <line x1="426" y1="22" x2="426" y2="188" stroke="var(--brd)" stroke-dasharray="3 4"/>
+    <text x="426" y="206" text-anchor="middle" font-size="10" fill="var(--mu)">4</text>
+    <line x1="514" y1="22" x2="514" y2="188" stroke="var(--brd)" stroke-dasharray="3 4"/>
+    <text x="514" y="206" text-anchor="middle" font-size="10" fill="var(--mu)">6</text>
+    <line x1="602" y1="22" x2="602" y2="188" stroke="var(--brd)" stroke-dasharray="3 4"/>
+    <text x="602" y="206" text-anchor="middle" font-size="10" fill="var(--mu)">8</text>
+    <text x="240" y="54" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--tx)">=ŚREDNIA() w Excelu (błąd +47,9%)</text>
+    <rect x="250" y="34" width="335.3" height="28" rx="4" fill="var(--accent)"/>
+    <text x="593.3" y="53" font-size="12" font-weight="700" fill="var(--accent)">7,62 l/100</text>
+    <text x="240" y="106" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--tx)">Mediana pojedynczych tras</text>
+    <rect x="250" y="86" width="242.0" height="28" rx="4" fill="var(--ylw)"/>
+    <text x="500.0" y="105" font-size="12" font-weight="700" fill="var(--ylw)">5,50 l/100</text>
+    <text x="240" y="158" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--tx)">Średnia ważona ΣL / Σkm × 100</text>
+    <rect x="250" y="138" width="227.0" height="28" rx="4" fill="var(--grn)"/>
+    <text x="485.0" y="157" font-size="12" font-weight="700" fill="var(--grn)">5,16 l/100</text>
+    <text x="426" y="226" text-anchor="middle" font-size="10.5" fill="var(--mu)">Wynik w l/100 km na tym samym pliku 501 realnych tras (513,75 L / 9 966 km)</text>
+  </svg>
+</div>
+
+
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Przedział dystansu</th>
+        <th class="num">Liczba tras (% wierszy)</th>
+        <th class="num">Dystans (% km)</th>
+        <th class="num">Spalone paliwo</th>
+        <th class="num">Śr. ważona</th>
+        <th class="num">Błędna =ŚREDNIA()</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-warn">
+        <td data-label="Przedział dystansu"><strong>Poniżej 5 km</strong></td>
+        <td class="num" data-label="Liczba tras (% wierszy)"><strong>237</strong> (47,3%)</td>
+        <td class="num" data-label="Dystans (% km)">586,6 km (<strong>5,9%</strong>)</td>
+        <td class="num" data-label="Spalone paliwo">42,20 L</td>
+        <td class="num" data-label="Śr. ważona">7,19 l/100</td>
+        <td class="num" data-label="Błędna =ŚREDNIA()"><span class="tbl-pill bad">10,33 l/100</span></td>
+      </tr>
+      <tr>
+        <td data-label="Przedział dystansu"><strong>5 – 15 km</strong></td>
+        <td class="num" data-label="Liczba tras (% wierszy)">152 (30,3%)</td>
+        <td class="num" data-label="Dystans (% km)">1 159,0 km (11,6%)</td>
+        <td class="num" data-label="Spalone paliwo">62,51 L</td>
+        <td class="num" data-label="Śr. ważona">5,39 l/100</td>
+        <td class="num" data-label="Błędna =ŚREDNIA()">5,54 l/100</td>
+      </tr>
+      <tr>
+        <td data-label="Przedział dystansu"><strong>15 – 50 km</strong></td>
+        <td class="num" data-label="Liczba tras (% wierszy)">58 (11,6%)</td>
+        <td class="num" data-label="Dystans (% km)">1 636,8 km (16,4%)</td>
+        <td class="num" data-label="Spalone paliwo">74,15 L</td>
+        <td class="num" data-label="Śr. ważona">4,53 l/100</td>
+        <td class="num" data-label="Błędna =ŚREDNIA()">4,53 l/100</td>
+      </tr>
+      <tr class="row-hi">
+        <td data-label="Przedział dystansu"><strong>50 km i więcej</strong></td>
+        <td class="num" data-label="Liczba tras (% wierszy)">54 (10,8%)</td>
+        <td class="num" data-label="Dystans (% km)"><strong>6 583,6 km (66,1%)</strong></td>
+        <td class="num" data-label="Spalone paliwo">334,90 L</td>
+        <td class="num" data-label="Śr. ważona">5,09 l/100</td>
+        <td class="num" data-label="Błędna =ŚREDNIA()">4,93 l/100</td>
+      </tr>
+      <tr>
+        <td data-label="Przedział dystansu"><strong>CAŁY PLIK (501 tras)</strong></td>
+        <td class="num" data-label="Liczba tras (% wierszy)"><strong>501 (100%)</strong></td>
+        <td class="num" data-label="Dystans (% km)"><strong>9 966,0 km (100%)</strong></td>
+        <td class="num" data-label="Spalone paliwo"><strong>513,75 L</strong></td>
+        <td class="num" data-label="Śr. ważona"><span class="tbl-pill good">5,16 l/100</span></td>
+        <td class="num" data-label="Błędna =ŚREDNIA()"><span class="tbl-pill bad">7,62 l/100 (+47,9%)</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Zwróć uwagę na paradoks w pierwszym wierszu: nawet wewnątrz samych tras <code>&lt; 5 km</code> zwykła średnia arytmetyczna (<strong>10,33 l/100 km</strong>) jest o ponad 3 litry wyższa niż średnia ważona (<strong>7,19 l/100 km</strong>), bo pojedyncze przeparkowania po 0,3–0,8 km potrafią zarejestrować 25–40 l/100 km i natychmiast wywracają zwykłą średnią!</p>
+
+<h2 id="intuicyjny-przyklad-na-5-przejazdach-dla">2. Intuicyjny przykład na 5 przejazdach (dla sprawdzenia w głowie)<a class="h2-anchor" href="#intuicyjny-przyklad-na-5-przejazdach-dla" aria-label="Link do sekcji">#</a></h2>
+<p>Jeśli chcesz wytłumaczyć ten mechanizm znajomemu w 15 sekund, pokaż prosty tydzień jazdy: cztery krótkie podjazdy (2–5 km) i jeden wyjazd 150 km:</p>
+
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Przejazd</th>
+        <th class="num">Dystans (km)</th>
+        <th class="num">Spalanie (l/100 km)</th>
+        <th class="num">Spalone paliwo (L)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td data-label="Przejazd">1. Sklep (zimny start)</td><td class="num" data-label="Dystans (km)">2,0 km</td><td class="num" data-label="Spalanie (l/100 km)">10,50 l/100</td><td class="num" data-label="Spalone paliwo (L)">0,210 L</td></tr>
+      <tr><td data-label="Przejazd">2. Przedszkole</td><td class="num" data-label="Dystans (km)">3,0 km</td><td class="num" data-label="Spalanie (l/100 km)">8,80 l/100</td><td class="num" data-label="Spalone paliwo (L)">0,264 L</td></tr>
+      <tr><td data-label="Przejazd">3. Dojazd do pracy</td><td class="num" data-label="Dystans (km)">5,0 km</td><td class="num" data-label="Spalanie (l/100 km)">7,20 l/100</td><td class="num" data-label="Spalone paliwo (L)">0,360 L</td></tr>
+      <tr><td data-label="Przejazd">4. Powrót z pracy</td><td class="num" data-label="Dystans (km)">5,0 km</td><td class="num" data-label="Spalanie (l/100 km)">5,10 l/100</td><td class="num" data-label="Spalone paliwo (L)">0,255 L</td></tr>
+      <tr class="row-hi"><td data-label="Przejazd">5. Wyjazd weekendowy</td><td class="num" data-label="Dystans (km)"><strong>150,0 km</strong></td><td class="num" data-label="Spalanie (l/100 km)"><strong>4,50 l/100</strong></td><td class="num" data-label="Spalone paliwo (L)"><strong>6,750 L</strong></td></tr>
+      <tr><td data-label="Przejazd"><strong>RAZEM (fizyka)</strong></td><td class="num" data-label="Dystans (km)"><strong>165,0 km</strong></td><td class="num" data-label="Spalanie (l/100 km)"><span class="tbl-pill good">Ważona: 4,75 l/100</span></td><td class="num" data-label="Spalone paliwo (L)"><strong>7,839 L</strong></td></tr>
+      <tr class="row-warn"><td data-label="Przejazd"><strong>Błędna =ŚREDNIA()</strong></td><td class="num" data-label="Dystans (km)">—</td><td class="num" data-label="Spalanie (l/100 km)"><span class="tbl-pill bad">7,22 l/100 (+52%)</span></td><td class="num" data-label="Spalone paliwo (L)">Błąd: +2,47 l/100</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="gotowe-formuly-do-excela-i-google">3. Gotowe formuły do Excela i Google Sheets (l/100 km oraz MPG)<a class="h2-anchor" href="#gotowe-formuly-do-excela-i-google" aria-label="Link do sekcji">#</a></h2>
+<p>Załóżmy, że w kolumnie <code>B</code> masz dystans (<code>B2:B502</code>), a w kolumnie <code>C</code> spalanie z pliku CSV (<code>C2:C502</code>):</p>
+<ul>
+  <li><strong>Polski Excel (l/100 km):</strong> <code>=SUMA.ILOCZYNÓW(B2:B502; C2:C502) / SUMA(B2:B502)</code></li>
+  <li><strong>Angielski Excel / Google Sheets (l/100 km):</strong> <code>=SUMPRODUCT(B2:B502, C2:C502) / SUM(B2:B502)</code></li>
+  <li><strong>Łączne spalone litry:</strong> <code>=SUMA.ILOCZYNÓW(B2:B502; C2:C502) / 100</code></li>
+  <li><strong>Bezpieczna wersja z pustymi wierszami lub tekstem (<code>N/A</code>):</strong> dodaj kolumnę <code>D</code> z formułą <code>=JEŻELI(LICZBA(C2); B2*C2/100; 0)</code>, a średnią ważoną policz jako <code>=SUMA(D2:D502) / SUMA.JEŻELI(C2:C502; ">0"; B2:B502) * 100</code> — dokładnie tak robi silnik obliczeniowy MyAutoStats (w tym przy łączeniu nakładających się plików).</li>
+  <li><strong>Uwaga dla jednostek MPG (USA/UK):</strong> w MPG paliwo stoi w mianowniku (mile na galon), więc zwykła średnia z MPG zaniża zużycie (zawyża wydajność)! Poprawna jest średnia harmoniczna: dla każdego wiersza policz zużyte galony <code>=B2/C2</code>, a potem podziel <code>=SUMA(mile) / SUMA(galony)</code>.</li>
+</ul>
+
+<h2 id="jak-sklejanie-krotkich-postojow-i-ukrywanie">4. Jak sklejanie krótkich postojów i ukrywanie przejazdów &lt; 0,5 km zmienia wynik?<a class="h2-anchor" href="#jak-sklejanie-krotkich-postojow-i-ukrywanie" aria-label="Link do sekcji">#</a></h2>
+<ul>
+  <li><strong>Sklejanie krótkich postojów (Stop Stitching):</strong> nie zmienia globalnej średniej ważonej, ponieważ łączne litry (<code>ΣL</code>) i łączne kilometry (<code>Σkm</code>) pozostają identyczne. Poprawia jednak statystyki tras (liczbę podróży, średnią długość odcinka oraz średnią prędkość).</li>
+  <li><strong>Ukrywanie mikro-przejazdów (&lt; 0,5 km):</strong> w naszym pliku 501 tras mikro-manewry (wyjazd z garażu, przeparkowanie) potrafią mieć spalanie 20–40 l/100 km, ale ponieważ mają po 0,2–0,4 km, w średniej ważonej zmieniają wynik całego roku zaledwie o ~0,01–0,03 l/100 km — podczas gdy w błędnej średniej arytmetycznej psują wynik o ponad 1 litr!</li>
+</ul>
+
+<div class="signal-box">
+  <div class="signal-box-title">Przelicz swój plik bez ręcznych formuł</div>
+  Wgraj swój plik CSV do kokpitu <a href="../../">MyAutoStats</a> (albo kliknij <em>Zobacz Demo</em>) — silnik automatycznie liczy średnią ważoną <code>ΣL / Σkm × 100</code> dla każdego miesiąca, pory roku i przedziału dystansu. Zobacz też, ile kosztują krótkie odcinki na realnych danych w raporcie <a href="../krotkie-trasy-zimny-silnik-spalanie-hybrydy/">Krótkie trasy i zimny silnik</a>.
+</div>
+
+        <div class="cta-banner">
+          <div>
+            <div class="cta-banner-title">Masz plik CSV z MyToyota? Sprawdź własne spalanie!</div>
+            <div class="cta-banner-sub">Przeciągnij plik CSV i zobacz ważone spalanie, sezony i najczęstsze trasy w 100% lokalnie.</div>
+          </div>
+          <a class="dbtn" href="../../../pl/" style="text-decoration:none">Otwórz kokpit MyAutoStats →</a>
+        </div>
+        <h2 id="faq">Najczęstsze pytania (FAQ)<a class="h2-anchor" href="#faq" aria-label="Link do sekcji FAQ">#</a></h2><div class="faq-list"><div class="faq-item"><div class="faq-q">Jak poprawnie policzyć średnie spalanie z pliku CSV w Excelu?</div><div class="faq-a">Użyj średniej ważonej dystansem zamiast =ŚREDNIA(). W polskim Excelu wpisz =SUMA.ILOCZYNÓW(dystans; spalanie) / SUMA(dystans), a w Google Sheets / angielskim Excelu =SUMPRODUCT(distance, fuel_rate) / SUM(distance).</div></div>
+<div class="faq-item"><div class="faq-q">Jak duży błąd daje zwykła funkcja =ŚREDNIA() na prawdziwym pliku MyToyota?</div><div class="faq-a">Na naszym rzeczywistym rocznym pliku 501 przejazdów (9 966 km) zwykła średnia arytmetyczna dała 7,62 l/100 km zamiast prawdziwych 5,16 l/100 km — czyli aż +2,47 l/100 km (+47,9%) zawyżenia.</div></div>
+<div class="faq-item"><div class="faq-q">Czy mediana z kolumny spalania jest poprawną miarą kosztu paliwa?</div><div class="faq-a">Nie — na tym samym pliku mediana wyniosła 5,50 l/100 km (wobec prawdziwych 5,16 l/100 km). Mediana opisuje „typowy pojedynczy przejazd”, ale nie pokazuje, ile litrów faktycznie spaliło auto na 100 przejechanych kilometrów.</div></div>
+<div class="faq-item"><div class="faq-q">Dlaczego przy jednostkach MPG trzeba liczyć średnią harmoniczną?</div><div class="faq-a">Bo MPG to dystans dzielony przez paliwo (odwrotność l/100 km). Aby dostać prawdziwe średnie MPG z wielu tras, trzeba najpierw wyliczyć galony zużyte na każdą trasę (mile / MPG), a potem podzielić sumę mil przez sumę galonów.</div></div></div>
+        <div class="art-tags"><span class="tag-bar-lbl">Tagi:</span><a class="tag-pill" href="../../../pl/analizy/tag/poradnik-csv/">#Poradnik CSV</a><a class="tag-pill" href="../../../pl/analizy/tag/koszty-paliwa/">#Koszty paliwa</a><a class="tag-pill" href="../../../pl/analizy/tag/mytoyota-csv/">#MyToyota CSV</a></div>
+        <div class="author-box"><div class="author-box-title">O autorze i weryfikacji danych</div><p>Opracowanie przygotował <strong>Wojciech Łatacz</strong> — na co dzień odpowiadający za dostarczanie wysokiej jakości oprogramowania, twórca MyAutoStats oraz strony domowej <a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a>. Wszystkie wskaźniki policzono bezpośrednio ze zanonimizowanych logów przejazdów CSV (bez estymacji katalogowych WLTP). Każdy kierowca może powtórzyć identyczne wyliczenia na własnym pliku CSV w 100% lokalnie w przeglądarce.</p></div>
+      </div>
+      <aside class="toc-side" aria-label="W tym artykule">
+        <div class="toc-side-title">W tym artykule</div>
+        <ol class="toc-list">
+          <li><a href="#audyt-na-prawdziwym-rocznym-pliku-csv">1. Audyt na prawdziwym rocznym pliku CSV (501 tras, 9 966 km)</a></li>
+          <li><a href="#intuicyjny-przyklad-na-5-przejazdach-dla">2. Intuicyjny przykład na 5 przejazdach (dla sprawdzenia w głowie)</a></li>
+          <li><a href="#gotowe-formuly-do-excela-i-google">3. Gotowe formuły do Excela i Google Sheets (l/100 km oraz MPG)</a></li>
+          <li><a href="#jak-sklejanie-krotkich-postojow-i-ukrywanie">4. Jak sklejanie krótkich postojów i ukrywanie przejazdów &lt; 0,5 km zmienia wynik?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </aside>
+    </div>
+    <section class="related-posts" aria-label="Kolejne analizy">
+      <div class="related-head">
+        <h2 class="related-title">Przeczytaj kolejne analizy</h2>
+        <a class="related-all" href="../../../pl/analizy/">Wszystkie wpisy →</a>
+      </div>
+      <div class="related-grid">
+        
+      <a class="art-card" href="../../../pl/analizy/komputer-pokladowy-vs-dystrybutor-blad-spalania/">
+        <div class="art-meta">
+          <span class="art-tag">Metodologia i pomiary</span>
+          <span>2026-12-23</span>
+          <span>· 8 min czytania</span>
+        </div>
+        <div class="art-card-title">Spalanie z komputera pokładowego vs dystrybutor (tankowanie pod korek): skąd bierze się błąd 3–8% i jak go skalibrować?</div>
+        <div class="art-card-desc">Dlaczego spalanie z komputera i aplikacji (np. MyToyota) jest zwykle o 3–8% niższe niż przy dystrybutorze? 5 przyczyn technicznych, wpływ na budżet i protokół kalibracji.</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+
+      <a class="art-card" href="../../../pl/analizy/aplikacja-mytoyota-przewodnik-jazdy-hybrydowej-statystyki/">
+        <div class="art-meta">
+          <span class="art-tag">Aplikacja MyToyota</span>
+          <span>2026-12-08</span>
+          <span>· 6 min czytania</span>
+        </div>
+        <div class="art-card-title">Aplikacja MyToyota i Przewodnik jazdy hybrydowej — co pokazuje, czego w niej brakuje i jak przeanalizować cały rok?</div>
+        <div class="art-card-desc">Jak działa Przewodnik jazdy hybrydowej w MyToyota, czego w aplikacji brakuje i jak przeanalizować cały rok z pliku CSV w 100% lokalnie w przeglądarce.</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+
+      <a class="art-card" href="../../../pl/analizy/re-auto-roczne-podsumowanie-jazdy-samochodem/">
+        <div class="art-meta">
+          <span class="art-tag">[re:auto] · Podsumowanie roku</span>
+          <span>2026-12-08</span>
+          <span>· 6 min czytania</span>
+        </div>
+        <div class="art-card-title">[re:auto] — jak zamienić plik CSV z auta w roczne podsumowanie jazdy (w stylu Wrapped)?</div>
+        <div class="art-card-desc">Darmowy generator rocznej karty jazdy [re:auto] (1080×1350 PNG) w stylu Wrapped z pliku CSV: dystans, ważone spalanie, 6 archetypów i 100% prywatności.</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+      </div>
+    </section>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top-row">
+    <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
+    <div class="footer-support-actions">
+      <a class="footer-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Wesprzyj projekt · postaw litr paliwa</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="../../../pl/"><span>MyAutoStats CSV</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/re-auto/"><span>[re:auto]</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/analizy/"><span>Blog i raporty</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/faq/"><span>FAQ</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/o-projekcie/"><span>O projekcie</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/kontakt/"><span>Kontakt</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/prywatnosc/"><span>Prywatność i instrukcja</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/regulamin/"><span>Regulamin</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer"><span>Porównaj OC/AC (Mubi · link polecający)</span><span class="footer-ext" aria-hidden="true">↗</span></a><span class="footer-sep" aria-hidden="true">•</span>
+    <a href="mailto:info@myautostats.com"><span>info@myautostats.com</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://www.linkedin.com/in/wlatacz" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+  </div>
+</footer>
+<script defer src="../../../assets/theme-toggle.js?v=656ba773"></script>
+</body>
+</html>

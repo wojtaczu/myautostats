@@ -419,6 +419,123 @@ def analytics_snippet(cfg: dict, include_adsense: bool = True) -> str:
     return "\n".join(parts)
 
 
+def _wrap_svg_lines(text: str, max_chars: int = 34, max_lines: int = 3) -> list[str]:
+    words = text.split()
+    lines: list[str] = []
+    cur = ""
+    for w in words:
+        cand = f"{cur} {w}".strip()
+        if len(cand) <= max_chars or not cur:
+            cur = cand
+        else:
+            lines.append(cur)
+            cur = w
+            if len(lines) == max_lines - 1:
+                break
+    if cur:
+        rem_idx = len(" ".join(lines + [cur]).split())
+        if rem_idx < len(words) and len(lines) == max_lines - 1:
+            tail = " ".join(words[len(" ".join(lines).split()):])
+            if len(tail) > max_chars:
+                tail = tail[: max_chars - 1].rstrip(" ,;:-") + "…"
+            lines.append(tail)
+        else:
+            lines.append(cur)
+    return lines[:max_lines]
+
+
+def _extract_article_kpi_cards(loc: dict, lang: str) -> list[tuple[str, str, str]]:
+    """Extract up to 3 real KPI cards (label, value, sub) from article body_html .rkpi blocks."""
+    body = loc.get("body_html") or ""
+    cards: list[tuple[str, str, str]] = []
+    for m in re.finditer(r'<div class="rkpi">(.*?)</div>', body, re.DOTALL):
+        blk = m.group(1)
+        lbl_m = re.search(r'class="rkpi-lbl"[^>]*>(.*?)</span>', blk, re.DOTALL)
+        val_m = re.search(r'class="rkpi-val"[^>]*>(.*?)</span>', blk, re.DOTALL)
+        sub_m = re.search(r'class="rkpi-sub"[^>]*>(.*?)</span>', blk, re.DOTALL)
+        if lbl_m and val_m:
+            lbl = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", lbl_m.group(1)))).strip()
+            val = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", val_m.group(1)))).strip()
+            sub = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", sub_m.group(1)))).strip() if sub_m else ""
+            if len(lbl) > 30:
+                lbl = lbl[:29].rstrip() + "…"
+            if len(val) > 18:
+                val = val[:17].rstrip() + "…"
+            if len(sub) > 34:
+                sub = sub[:33].rstrip() + "…"
+            cards.append((lbl, val, sub))
+        if len(cards) == 3:
+            break
+    if not cards:
+        if lang == "pl":
+            cards = [
+                ("METODOLOGIA", "ΣL / Σkm × 100", "Średnia ważona dystansem"),
+                ("PRYWATNOŚĆ", "100% lokalnie", "Zero wysyłki CSV na serwer"),
+                ("ŹRÓDŁO", "Dane i normy", "Bez domysłów katalogowych"),
+            ]
+        else:
+            cards = [
+                ("METHODOLOGY", "ΣL / Σkm × 100", "Distance-weighted average"),
+                ("PRIVACY", "100% Local", "Zero CSV server uploads"),
+                ("SOURCE", "Verified Data", "Real logs & engineering specs"),
+            ]
+    return cards
+
+
+def render_article_visual_svg(art: dict, lang: str) -> str:
+    """Generate a crisp 1200x630 editorial summary infographic SVG unique to each article."""
+    loc = art[lang]
+    tag = (loc.get("tag") or "MyAutoStats").upper()
+    title_lines = _wrap_svg_lines(loc["title"], max_chars=36, max_lines=3)
+    cards = _extract_article_kpi_cards(loc, lang)
+    updated = art.get("updated") or art.get("published") or ""
+    subtitle_meta = (
+        f"MYAUTOSTATS · RAPORT REDAKCYJNY · {updated}"
+        if lang == "pl"
+        else f"MYAUTOSTATS · EDITORIAL REPORT · {updated}"
+    )
+
+    title_svg = []
+    y0 = 178 if len(title_lines) <= 2 else 164
+    for idx, line in enumerate(title_lines):
+        y = y0 + idx * 54
+        title_svg.append(
+            f'  <text x="80" y="{y}" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" '
+            f'font-size="44" font-weight="700" letter-spacing="-0.8">{esc(line)}</text>'
+        )
+
+    card_colors = ["#5F6E2A", "#C84B28", "#9A6B16"]
+    cards_svg = []
+    card_w = 330
+    gap = 25
+    start_x = 80
+    card_y = 356
+    for i, (lbl, val, sub) in enumerate(cards[:3]):
+        cx = start_x + i * (card_w + gap)
+        col = card_colors[i % len(card_colors)]
+        cards_svg.append(
+            f'  <rect x="{cx}" y="{card_y}" width="{card_w}" height="156" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>\n'
+            f'  <rect x="{cx}" y="{card_y}" width="{card_w}" height="5" rx="2.5" fill="{col}"/>\n'
+            f'  <text x="{cx + 22}" y="{card_y + 40}" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="0.8">{esc(lbl.upper())}</text>\n'
+            f'  <text x="{cx + 22}" y="{card_y + 92}" fill="{col}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">{esc(val)}</text>\n'
+            f'  <text x="{cx + 22}" y="{card_y + 130}" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14">{esc(sub)}</text>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="{esc(loc['title'])}">
+  <rect width="1200" height="630" fill="#EAE8E1"/>
+  <rect x="36" y="36" width="1128" height="558" rx="22" fill="#EFEDE6" stroke="#1C1917" stroke-opacity="0.18" stroke-dasharray="6 6" stroke-width="1.5"/>
+  <rect x="80" y="76" width="44" height="4" rx="2" fill="#C84B28"/>
+  <text x="138" y="83" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" letter-spacing="2">{esc(tag)}</text>
+  <text x="1120" y="83" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" letter-spacing="1.4">{esc(subtitle_meta)}</text>
+{chr(10).join(title_svg)}
+{chr(10).join(cards_svg)}
+  <line x1="80" y1="542" x2="1120" y2="542" stroke="#1C1917" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="80" y="572" fill="#44403C" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" font-weight="600">Wojciech Łatacz · MyAutoStats</text>
+  <text x="1120" y="572" text-anchor="end" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700">myautostats.com</text>
+</svg>
+"""
+
+
 def seo_head_block(
     cfg: dict,
     *,
@@ -432,13 +549,15 @@ def seo_head_block(
     json_ld: list[dict] | None = None,
     extra_scripts: str = "",
     include_hreflang: bool = True,
-    article_meta: dict | None = None
+    article_meta: dict | None = None,
+    og_image_path: str | None = None
 ) -> str:
     base = cfg["baseUrl"].rstrip("/")
     canonical = f"{base}{canonical_path}"
     pl_url = f"{base}{alt_pl_path}"
     en_url = f"{base}{alt_en_path}"
-    og_img = f"{base}/assets/og-cover.png"
+    og_img = f"{base}{og_image_path}" if og_image_path else f"{base}/assets/og-cover.png"
+    og_img_type = "image/svg+xml" if og_img.endswith(".svg") else "image/png"
     locale = "pl_PL" if lang == "pl" else "en_US"
 
     hreflang_tags = (
@@ -479,7 +598,7 @@ def seo_head_block(
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(canonical)}">
 <meta property="og:image" content="{esc(og_img)}">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image:type" content="{esc(og_img_type)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{esc(title)}">
@@ -717,7 +836,8 @@ def render_editorial_shell(
     include_adsense: bool = True,
     body_class: str = "",
     extra_body_scripts: str = "",
-    article_meta: dict | None = None
+    article_meta: dict | None = None,
+    og_image_path: str | None = None
 ) -> str:
     csp = build_csp(cfg, is_editorial=True)
     is_noindex = bool(robots and "noindex" in robots.lower())
@@ -733,7 +853,8 @@ def render_editorial_shell(
         json_ld=json_ld,
         extra_scripts=analytics_snippet(cfg, include_adsense=include_adsense),
         include_hreflang=not is_noindex,
-        article_meta=article_meta
+        article_meta=article_meta,
+        og_image_path=og_image_path
     )
     app_href = rel_href("/pl/" if lang == "pl" else "/en/", depth)
     hub_href = rel_href(hub_url(lang), depth)
@@ -821,7 +942,6 @@ def render_editorial_shell(
       <a href="{esc(wrapped_href)}" class="tbtn tbtn-wrapped" style="text-decoration:none">[re:auto]</a>
       <a href="{esc(hub_href)}" class="tbtn tbtn-blog" style="text-decoration:none">{esc(hub_lbl)}</a>
       <a href="{esc(faq_href)}" class="tbtn{faq_on}" style="text-decoration:none">FAQ</a>
-      <a href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer" class="tbtn tbtn-support" title="{esc(support_top_title)}" style="text-decoration:none">{fuel_ico_svg}<span>{esc(support_short_lbl)}</span></a>
       <a href="{esc(app_href)}" class="tbtn primary" style="text-decoration:none">{esc(open_app_lbl)} →</a>
       <button type="button" class="tbtn icon-only theme-toggle-btn" data-theme-toggle="1" aria-label="Toggle theme" title="{esc('Motyw jasny / ciemny' if lang == 'pl' else 'Light / dark theme')}">
         <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -842,7 +962,9 @@ def render_editorial_shell(
 <footer class="site-footer">
   <div class="footer-top-row">
     <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
-    <a class="footer-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer">{fuel_ico_svg}<span>{esc(support_full_lbl)}</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <div class="footer-support-actions">
+      <a class="footer-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer">{fuel_ico_svg}<span>{esc(support_full_lbl)}</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    </div>
   </div>
   <div class="footer-links">
     <a href="{esc(app_href)}"><span>MyAutoStats CSV</span></a>
@@ -941,7 +1063,7 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
         alt_pl_path="/pl/",
         alt_en_path="/en/",
         json_ld=web_app_ld,
-        extra_scripts=analytics_snippet(cfg, include_adsense=True)
+        extra_scripts=analytics_snippet(cfg, include_adsense=False)
     )
 
     css_ver = cfg.get("_css_ver", "1")
@@ -1042,8 +1164,6 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
             ('class="lang-btn on" data-lang="pl"', 'class="lang-btn" data-lang="pl"'),
             ('class="lang-btn" data-lang="en"', 'class="lang-btn on" data-lang="en"'),
             ('id="i-btn-help-upload-txt">Instrukcja i prywatność<', 'id="i-btn-help-upload-txt">Guide &amp; privacy<'),
-            ('title="Wesprzyj projekt · postaw litr paliwa (PayPal)"', 'title="Support project · buy a liter of fuel (PayPal)"'),
-            ('id="i-btn-support-top-txt">Wesprzyj<', 'id="i-btn-support-top-txt">Support<'),
             ('id="i-mob-support">Wesprzyj projekt<', 'id="i-mob-support">Support project<'),
             ('id="i-footer-support-txt">Wesprzyj projekt · postaw litr paliwa<', 'id="i-footer-support-txt">Support project · buy a liter of fuel<'),
             ('id="yc-support-txt">Wesprzyj projekt · postaw litr paliwa<', 'id="yc-support-txt">Support project · buy a liter of fuel<'),
@@ -1054,10 +1174,10 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
                 'id="i-support-title">Fuel numbers ready — help keep MyAutoStats 100% free &amp; local<'
             ),
             (
-                'id="i-support-sub">Porównaj OC/AC przez link polecający Mubi (z bonusem dla nowych klientów) lub postaw autorowi symboliczny litr paliwa na PayPal.<',
-                'id="i-support-sub">Zero ads in the cockpit, zero accounts, zero tracking of your CSV files. If this tool saved you time, you can fuel hosting and development on PayPal.<'
+                'id="i-support-sub">Zero kont, zero paywalla i zero wysyłania plików CSV na serwer. Jeśli narzędzie okazało się pomocne, możesz symbolicznie wesprzeć rozwój projektu.<',
+                'id="i-support-sub">Zero ads in the cockpit, zero accounts, zero tracking of your CSV files. If this tool saved you time, you can leave a voluntary tip to support hosting.<'
             ),
-            ('class="mubi-btn" id="ov-mubi-btn" data-pl-only="true"', 'class="mubi-btn" id="ov-mubi-btn" data-pl-only="true" style="display:none"'),
+            ('<a class="mubi-btn" id="ov-mubi-btn" data-pl-only="true" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">Sprawdź Mubi →</a>', ''),
             ('class="paypal-btn" id="ov-paypal-btn"', 'class="paypal-btn paypal-btn-primary" id="ov-paypal-btn"'),
             ('id="i-support-paypal-txt">Wesprzyj projekt · postaw litr paliwa<', 'id="i-support-paypal-txt">Support project · buy a liter of fuel<'),
             ('id="i-btn-reset-txt">Usuń CSV<', 'id="i-btn-reset-txt">Clear CSV<'),
@@ -1515,6 +1635,30 @@ def build_article_pages(cfg: dict) -> list[tuple[str, str, str]]:
                 if t in BLOG_TAGS and lang in BLOG_TAGS[t]
             ]
 
+            chart_filename = f"{lang}-{loc['slug']}.svg"
+            chart_rel_root = f"/assets/charts/{chart_filename}"
+            write_text(DIST_DIR / "assets" / "charts" / chart_filename, render_article_visual_svg(art, lang))
+            og_png_candidate = SRC_DIR / "assets" / "og" / f"{lang}-{loc['slug']}.png"
+            if og_png_candidate.exists():
+                og_dst = DIST_DIR / "assets" / "og" / og_png_candidate.name
+                og_dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(og_png_candidate, og_dst)
+                art_og_path = f"/assets/og/{og_png_candidate.name}"
+            else:
+                art_og_path = None
+            schema_img = f"{base}{art_og_path}" if art_og_path else f"{base}{chart_rel_root}"
+            hero_fig_caption = (
+                f"Podsumowanie kluczowych liczb: {loc['title']} (MyAutoStats)"
+                if lang == "pl"
+                else f"Key metrics overview: {loc['title']} (MyAutoStats)"
+            )
+            hero_fig_html = (
+                f'    <figure class="art-hero-visual">\n'
+                f'      <img src="{esc(rel_href(chart_rel_root, 3))}" width="1200" height="630" alt="{esc(loc["title"])}" decoding="async">\n'
+                f'      <figcaption>{esc(hero_fig_caption)}</figcaption>\n'
+                f'    </figure>'
+            )
+
             faq_html = ""
             ld_list: list[dict] = [
                 {
@@ -1522,7 +1666,7 @@ def build_article_pages(cfg: dict) -> list[tuple[str, str, str]]:
                     "@type": "TechArticle",
                     "headline": loc["title"],
                     "description": loc["meta_desc"],
-                    "image": f"{base}/assets/og-cover.png",
+                    "image": schema_img,
                     "datePublished": art["published"],
                     "dateModified": art["updated"],
                     "inLanguage": lang,
@@ -1552,21 +1696,6 @@ def build_article_pages(cfg: dict) -> list[tuple[str, str, str]]:
                     ]
                 }
             ]
-            if is_csv_study:
-                ld_list.insert(1, {
-                    "@context": "https://schema.org",
-                    "@type": "Dataset",
-                    "name": loc["title"],
-                    "description": loc["meta_desc"],
-                    "url": f"{base}{cur_path}",
-                    "license": "https://creativecommons.org/licenses/by/4.0/",
-                    "temporalCoverage": art.get("temporal_coverage", "2025-06/2026-11"),
-                    "inLanguage": lang,
-                    "isAccessibleForFree": True,
-                    "creator": {"@type": "Person", "name": "Wojciech Latacz"},
-                    "measurementTechnique": "Connected-Car Trip-by-Trip CSV Telemetry Aggregation (Distance-Weighted Fuel Consumption)"
-                })
-
             body_with_ids, toc_items = _inject_h2_anchors_and_extract_toc(loc["body_html"], lang)
 
             if loc.get("faq"):
@@ -1645,6 +1774,7 @@ def build_article_pages(cfg: dict) -> list[tuple[str, str, str]]:
         <span>{byline_updated}</span>
       </div>
     </header>
+{hero_fig_html}
 {toc_mobile_html}
     <div class="{'article-body-grid' if toc_items else ''}">
       <div class="prose">
@@ -1657,30 +1787,6 @@ def build_article_pages(cfg: dict) -> list[tuple[str, str, str]]:
           <a class="dbtn" href="{esc(app_href)}" style="text-decoration:none">{esc(cta_b)}</a>
         </div>
         {faq_html}
-        {'''<aside class="mubi-card" aria-label="Wsparcie projektu">
-          <div class="mubi-card-body">
-            <div class="mubi-head-line">
-              <span class="mubi-badge">Wsparcie projektu</span>
-              <span class="mubi-title">Paliwo policzone — wesprzyj darmowy rozwój MyAutoStats</span>
-            </div>
-            <div class="mubi-sub">Porównaj OC/AC przez link polecający Mubi (z bonusem dla nowych klientów) lub postaw autorowi symboliczny litr paliwa na PayPal.</div>
-          </div>
-          <div class="mubi-actions">
-            <a class="mubi-btn" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">Sprawdź Mubi →</a>
-            <a class="paypal-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Wesprzyj projekt · postaw litr paliwa</span><span aria-hidden="true">↗</span></a>
-          </div>
-        </aside>''' if lang == "pl" else '''<aside class="mubi-card" aria-label="Support the project">
-          <div class="mubi-card-body">
-            <div class="mubi-head-line">
-              <span class="mubi-badge">Support the project</span>
-              <span class="mubi-title">Found this telemetry study useful?</span>
-            </div>
-            <div class="mubi-sub">MyAutoStats is an independent, 100% free project with no login walls. You can help cover hosting and new car-brand parsers on PayPal.</div>
-          </div>
-          <div class="mubi-actions">
-            <a class="paypal-btn paypal-btn-primary" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Support project · buy a liter of fuel</span><span aria-hidden="true">↗</span></a>
-          </div>
-        </aside>'''}
         {render_article_tags_html(art, lang, 3)}
         <div class="author-box">{author_bio}</div>
       </div>
@@ -1720,7 +1826,8 @@ def build_article_pages(cfg: dict) -> list[tuple[str, str, str]]:
                     "published": art["published"],
                     "updated": art["updated"],
                     "section": loc["tag"]
-                }
+                },
+                og_image_path=art_og_path
             )
             write_text(DIST_DIR / cur_path.strip("/") / "index.html", html_out)
             urls.append((cur_path, pl_path, en_path))
@@ -2108,7 +2215,9 @@ def build_wrapped_pages(cfg: dict) -> list[tuple[str, str, str]]:
       </div>
       <div class="wrapped-support-strip">
         <span class="wrapped-support-text">{esc("Podoba Ci się karta? Projekt jest w 100% darmowy." if lang == "pl" else "Like your card? MyAutoStats is 100% free.")}</span>
-        <a class="wrapped-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>{esc("Wesprzyj projekt · postaw litr paliwa" if lang == "pl" else "Support project · buy a liter of fuel")}</span><span aria-hidden="true">↗</span></a>
+        <div class="wrapped-support-actions">
+          <a class="wrapped-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>{esc("Wesprzyj projekt · postaw litr paliwa" if lang == "pl" else "Support project · buy a liter of fuel")}</span><span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </div>
 
@@ -2189,7 +2298,7 @@ def build_wrapped_pages(cfg: dict) -> list[tuple[str, str, str]]:
             alt_en_path=en_path,
             body_inner_html=body,
             json_ld=ld_list,
-            include_adsense=True,
+            include_adsense=False,
             body_class="wrapped-page",
             extra_body_scripts=wrapped_script_tag
         )
@@ -2237,7 +2346,6 @@ def build_404_page(cfg: dict) -> None:
       <a href="/pl/re-auto/" class="tbtn tbtn-wrapped" style="text-decoration:none"><span>[re:auto]</span></a>
       <a href="/pl/analizy/" class="tbtn tbtn-blog" style="text-decoration:none">Blog i raporty</a>
       <a href="/pl/faq/" class="tbtn" style="text-decoration:none">FAQ</a>
-      <a href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer" class="tbtn tbtn-support" title="Wesprzyj projekt · postaw litr paliwa (PayPal)" style="text-decoration:none"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Wesprzyj</span></a>
       <a href="/pl/" class="tbtn primary" style="text-decoration:none">Otwórz kokpit CSV →</a>
       <button type="button" class="tbtn icon-only theme-toggle-btn" data-theme-toggle="1" aria-label="Toggle theme" title="Motyw jasny / ciemny">
         <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -2265,7 +2373,9 @@ def build_404_page(cfg: dict) -> None:
 <footer class="site-footer">
   <div class="footer-top-row">
     <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
-    <a class="footer-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Wesprzyj projekt · postaw litr paliwa</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <div class="footer-support-actions">
+      <a class="footer-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Wesprzyj projekt · postaw litr paliwa</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    </div>
   </div>
   <div class="footer-links">
     <a href="/pl/"><span>MyAutoStats CSV</span></a>

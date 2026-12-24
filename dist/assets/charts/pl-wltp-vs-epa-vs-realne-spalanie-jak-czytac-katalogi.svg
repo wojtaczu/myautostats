@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="WLTP vs EPA vs realne spalanie na drodze: jak czytać katalogi producentów, żeby się nie rozczarować?">
+  <rect width="1200" height="630" fill="#EAE8E1"/>
+  <rect x="36" y="36" width="1128" height="558" rx="22" fill="#EFEDE6" stroke="#1C1917" stroke-opacity="0.18" stroke-dasharray="6 6" stroke-width="1.5"/>
+  <rect x="80" y="76" width="44" height="4" rx="2" fill="#C84B28"/>
+  <text x="138" y="83" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" letter-spacing="2">NORMY WLTP VS EPA</text>
+  <text x="1120" y="83" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" letter-spacing="1.4">MYAUTOSTATS · RAPORT REDAKCYJNY · 2026-12-24</text>
+  <text x="80" y="164" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8">WLTP vs EPA vs realne spalanie na</text>
+  <text x="80" y="218" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8">drodze: jak czytać katalogi</text>
+  <text x="80" y="272" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8">producentów, żeby się nie rozczarow…</text>
+  <rect x="80" y="356" width="330" height="156" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="80" y="356" width="330" height="5" rx="2.5" fill="#5F6E2A"/>
+  <text x="102" y="396" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="0.8">LUKA WLTP VS DROGA (ICE)</text>
+  <text x="102" y="448" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">+15% do +22%</text>
+  <text x="102" y="486" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14">wg raportów EEA OBFCM z aut w UE</text>
+  <rect x="435" y="356" width="330" height="156" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="435" y="356" width="330" height="5" rx="2.5" fill="#C84B28"/>
+  <text x="457" y="396" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="0.8">WARUNKI TESTU WLTP</text>
+  <text x="457" y="448" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">23°C · bez AC</text>
+  <text x="457" y="486" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14">30 min · 23,25 km · śr. 46,5 km/h…</text>
+  <rect x="790" y="356" width="330" height="156" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="790" y="356" width="330" height="5" rx="2.5" fill="#9A6B16"/>
+  <text x="812" y="396" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="0.8">AMERYKAŃSKI TEST EPA</text>
+  <text x="812" y="448" fill="#9A6B16" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">5 cykli</text>
+  <text x="812" y="486" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14">obejmuje −7°C, upał 35°C z AC i j…</text>
+  <line x1="80" y1="542" x2="1120" y2="542" stroke="#1C1917" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="80" y="572" fill="#44403C" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" font-weight="600">Wojciech Łatacz · MyAutoStats</text>
+  <text x="1120" y="572" text-anchor="end" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700">myautostats.com</text>
+</svg>

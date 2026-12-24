@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://cdn.jsdelivr.net &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; https://cloud.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://partner.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com https://fundingchoicesmessages.google.com https://*.googlesyndication.com https://*.gstatic.com; font-src &#x27;self&#x27; https://fonts.gstatic.com data: https://*.gstatic.com; img-src &#x27;self&#x27; data: blob: https:; connect-src &#x27;self&#x27; https://cloud.umami.is https://api-gateway.umami.dev https://gateway.umami.is https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; frame-src &#x27;self&#x27; https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://www.google.com https://*.google.com https://www.googletagmanager.com; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27; https:">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MB9KRK4Z');</script>
+<title>WLTP vs EPA vs realne spalanie: jak czytać katalogi aut? — MyAutoStats</title>
+<meta name="description" content="Dlaczego norma WLTP zaniża realne spalanie o 15–22%, a amerykańska EPA jest bliżej prawdy? 4 fazy WLTP, dane EEA OBFCM, pułapka PHEV i praktyczna tabela mnożników.">
+<meta name="google-adsense-account" content="ca-pub-6500847782092181">
+<link rel="canonical" href="https://myautostats.com/pl/analizy/wltp-vs-epa-vs-realne-spalanie-jak-czytac-katalogi/">
+<link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/wltp-vs-epa-vs-realne-spalanie-jak-czytac-katalogi/">
+<link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/wltp-vs-epa-vs-real-world-fuel-consumption-guide/">
+<link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/wltp-vs-epa-vs-realne-spalanie-jak-czytac-katalogi/">
+<meta property="og:site_name" content="MyAutoStats">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:modified_time" content="2026-12-24">
+<meta property="article:section" content="Normy WLTP vs EPA">
+<meta property="article:author" content="Wojciech Latacz">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="WLTP vs EPA vs realne spalanie: jak czytać katalogi aut? — MyAutoStats">
+<meta property="og:description" content="Dlaczego norma WLTP zaniża realne spalanie o 15–22%, a amerykańska EPA jest bliżej prawdy? 4 fazy WLTP, dane EEA OBFCM, pułapka PHEV i praktyczna tabela mnożników.">
+<meta property="og:url" content="https://myautostats.com/pl/analizy/wltp-vs-epa-vs-realne-spalanie-jak-czytac-katalogi/">
+<meta property="og:image" content="https://myautostats.com/assets/og/pl-wltp-vs-epa-vs-realne-spalanie-jak-czytac-katalogi.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WLTP vs EPA vs realne spalanie: jak czytać katalogi aut? — MyAutoStats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WLTP vs EPA vs realne spalanie: jak czytać katalogi aut? — MyAutoStats">
+<meta name="twitter:description" content="Dlaczego norma WLTP zaniża realne spalanie o 15–22%, a amerykańska EPA jest bliżej prawdy? 4 fazy WLTP, dane EEA OBFCM, pułapka PHEV i praktyczna tabela mnożników.">
+<meta name="twitter:image" content="https://myautostats.com/assets/og/pl-wltp-vs-epa-vs-realne-spalanie-jak-czytac-katalogi.png">
+<meta name="twitter:image:alt" content="WLTP vs EPA vs realne spalanie: jak czytać katalogi aut? — MyAutoStats">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "WLTP vs EPA vs realne spalanie na drodze: jak czytać katalogi producentów, żeby się nie rozczarować?", "description": "Dlaczego norma WLTP zaniża realne spalanie o 15–22%, a amerykańska EPA jest bliżej prawdy? 4 fazy WLTP, dane EEA OBFCM, pułapka PHEV i praktyczna tabela mnożników.", "image": "https://myautostats.com/assets/og/pl-wltp-vs-epa-vs-realne-spalanie-jak-czytac-katalogi.png", "datePublished": "2026-12-22", "dateModified": "2026-12-24", "inLanguage": "pl", "wordCount": 1042, "articleSection": "Normy WLTP vs EPA", "keywords": "Koszty paliwa, Autostrada i trasy, Spalanie hybrydy", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".art-h1", ".art-lead", ".key-findings"]}, "author": {"@type": "Person", "name": "Wojciech Latacz", "url": "https://latacz.online", "sameAs": ["https://www.linkedin.com/in/wlatacz"]}, "publisher": {"@type": "Organization", "name": "MyAutoStats", "url": "https://myautostats.com", "email": "info@myautostats.com"}, "mainEntityOfPage": "https://myautostats.com/pl/analizy/wltp-vs-epa-vs-realne-spalanie-jak-czytac-katalogi/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kokpit CSV", "item": "https://myautostats.com/pl/"}, {"@type": "ListItem", "position": 2, "name": "Analizy", "item": "https://myautostats.com/pl/analizy/"}, {"@type": "ListItem", "position": 3, "name": "WLTP vs EPA vs realne spalanie na drodze: jak czytać katalogi producentów, żeby się nie rozczarować?", "item": "https://myautostats.com/pl/analizy/wltp-vs-epa-vs-realne-spalanie-jak-czytac-katalogi/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O ile realne spalanie jest wyższe od katalogowego WLTP?", "acceptedAnswer": {"@type": "Answer", "text": "Według masowych danych europejskich OBFCM rzeczywiste spalanie aut benzynowych i diesli jest średnio o 15–24% wyższe od WLTP, a pełnych hybryd o ok. 12–20% w skali całego roku (z uwzględnieniem zimy i tras szybkich)."}}, {"@type": "Question", "name": "Dlaczego amerykańskie wyniki EPA są bardziej realistyczne niż WLTP?", "acceptedAnswer": {"@type": "Answer", "text": "Bo procedura EPA obejmuje 5 różnych cykli — w tym mroźny test przy −7°C, upał +35°C z włączoną klimatyzacją oraz szybszą jazdę autostradową do 129 km/h, podczas gdy WLTP odbywa się wyłącznie w 23°C bez klimatyzacji."}}, {"@type": "Question", "name": "Dlaczego w katalogu WLTP jest podawany przedział (np. 4,5–4,9 l/100 km)?", "acceptedAnswer": {"@type": "Answer", "text": "WLTP uwzględnia indywidualne wyposażenie auta: szersze opony, większe felgi, panoramiczny dach czy wyższa masa bogatszej wersji wyposażenia realnie podnoszą opory toczenia i aerodynamikę, stąd wyższa wartość na końcu przedziału."}}, {"@type": "Question", "name": "Czy można w ogóle zejść poniżej spalania katalogowego WLTP?", "acceptedAnswer": {"@type": "Answer", "text": "Tak — na pojedynczych, płynnych trasach poza miastem (60–85 km/h) w ciepłym sezonie bez klimatyzacji wiele aut, szczególnie hybryd, potrafi zejść poniżej WLTP. Trudno jednak utrzymać taki wynik jako średnią ważoną z pełnych 12 miesięcy."}}]}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="a752c28b-d738-4d0b-bf54-947404e8ebf6"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6500847782092181" crossorigin="anonymous"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231C1917'/%3E%3Cpath d='M16 42 A18 18 0 1 1 48 42' fill='none' stroke='%23C84B28' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M22 44 V26 L32 36 L42 26 V44' fill='none' stroke='%23EAE8E1' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='21' r='3.5' fill='%23C84B28'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gfonts-css" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../../../assets/style.css?v=9b17a0df">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="../../../pl/" class="tbl" style="text-decoration:none">
+      <div class="tlogo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="22" height="22" fill="none">
+          <path d="M8 27 A13 13 0 1 1 32 27" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+          <path d="M12.5 29 V15.5 L20 23 L27.5 15.5 V29" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="12" r="2.8" fill="#bd4a28"/>
+        </svg>
+      </div>
+      <div class="tbl-text">
+        <div class="ttitle">MyAutoStats</div>
+        <div class="tsub">myautostats.com · info@myautostats.com</div>
+      </div>
+    </a>
+
+    <nav class="topbar-actions" aria-label="Nawigacja główna">
+      <a href="../../../pl/re-auto/" class="tbtn tbtn-wrapped" style="text-decoration:none">[re:auto]</a>
+      <a href="../../../pl/analizy/" class="tbtn tbtn-blog" style="text-decoration:none">Blog i raporty</a>
+      <a href="../../../pl/faq/" class="tbtn" style="text-decoration:none">FAQ</a>
+      <a href="../../../pl/" class="tbtn primary" style="text-decoration:none">Otwórz kokpit CSV →</a>
+      <button type="button" class="tbtn icon-only theme-toggle-btn" data-theme-toggle="1" aria-label="Toggle theme" title="Motyw jasny / ciemny">
+        <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <div class="lang-switch">
+        <a href="../../../pl/analizy/wltp-vs-epa-vs-realne-spalanie-jak-czytac-katalogi/" class="lang-btn on" style="text-decoration:none">PL</a>
+        <a href="../../../en/insights/wltp-vs-epa-vs-real-world-fuel-consumption-guide/" class="lang-btn" style="text-decoration:none">EN</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="content-wrap">
+
+  <article class="article-layout article-layout--toc">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../pl/">Kokpit CSV</a>
+      <span>/</span>
+      <a href="../../../pl/analizy/">Analizy</a>
+    </nav>
+    <header class="art-header">
+      <div class="art-meta">
+        <span class="art-tag">Normy WLTP vs EPA</span>
+        <span class="report-badge-ig">ANALIZA TECHNICZNA</span>
+        <span>· 8 min czytania</span>
+      </div>
+      <h1 class="art-h1">WLTP vs EPA vs realne spalanie na drodze: jak czytać katalogi producentów, żeby się nie rozczarować?</h1>
+      <p class="art-lead">Kiedy przeglądasz cennik nowego albo kilkuletniego samochodu, w tabeli zawsze świeci katalogowe spalanie WLTP — często o 1–2 litry niższe niż to, co potem widzisz na co dzień. Tymczasem ten sam model w USA z etykietą EPA ma liczby wyraźnie bliższe rzeczywistości. Wyjaśniamy dokładnie, jak zbudowane są 4 fazy WLTP, co pokazują masowe pomiary Europejskiej Agencji Środowiska (OBFCM) i jak w 10 sekund przeliczyć katalog WLTP na realny roczny rachunek ze stacji.</p>
+      <div class="report-byline">
+        <span>Autor: <strong>Wojciech Łatacz</strong></span>
+        <span>·</span><span>Analiza norm: <strong>4 fazy WLTP (UE) · 5 cykli EPA (USA) · dane flotowe EEA OBFCM · mnożniki</strong></span>
+        <span>·</span>
+        <span>Aktualizacja: 2026-12-24</span>
+      </div>
+    </header>
+    <figure class="art-hero-visual">
+      <img src="../../../assets/charts/pl-wltp-vs-epa-vs-realne-spalanie-jak-czytac-katalogi.svg" width="1200" height="630" alt="WLTP vs EPA vs realne spalanie na drodze: jak czytać katalogi producentów, żeby się nie rozczarować?" decoding="async">
+      <figcaption>Podsumowanie kluczowych liczb: WLTP vs EPA vs realne spalanie na drodze: jak czytać katalogi producentów, żeby się nie rozczarować? (MyAutoStats)</figcaption>
+    </figure>
+    <details class="toc-mobile">
+      <summary class="toc-mobile-sum">Spis treści · 5 sekcji</summary>
+      <nav aria-label="W tym artykule">
+        <ol class="toc-list">
+          <li><a href="#wltp-kontra-epa-dokladne-porownanie-warunkow">1. WLTP kontra EPA — dokładne porównanie warunków testowych</a></li>
+          <li><a href="#jak-wygladaja-4-fazy-wltp-i">2. Jak wyglądają 4 fazy WLTP — i dlaczego faza „autostradowa” myli?</a></li>
+          <li><a href="#co-pokazuja-masowe-dane-obfcm-z">3. Co pokazują masowe dane OBFCM z milionów aut w Europie?</a></li>
+          <li><a href="#tabela-przeliczenia-wltp-na-realny-budzet">4. Tabela przeliczenia WLTP na realny budżet paliwowy (15 tys. km/rok)</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+    </details>
+    <div class="article-body-grid">
+      <div class="prose">
+        
+<div class="report-kpis">
+  <div class="rkpi">
+    <span class="rkpi-lbl">Luka WLTP vs droga (ICE)</span>
+    <span class="rkpi-val" style="color:var(--accent)">+15% do +22%</span>
+    <span class="rkpi-sub">wg raportów EEA OBFCM z aut w UE</span>
+  </div>
+  <div class="rkpi">
+    <span class="rkpi-lbl">Warunki testu WLTP</span>
+    <span class="rkpi-val" style="color:var(--gold)">23°C · bez AC</span>
+    <span class="rkpi-sub">30 min · 23,25 km · śr. 46,5 km/h (brak zimy)</span>
+  </div>
+  <div class="rkpi">
+    <span class="rkpi-lbl">Amerykański test EPA</span>
+    <span class="rkpi-val" style="color:var(--grn)">5 cykli</span>
+    <span class="rkpi-sub">obejmuje −7°C, upał 35°C z AC i jazdę 129 km/h</span>
+  </div>
+</div>
+
+<div class="key-findings">
+  <div class="key-findings-title">Najważniejsze wnioski w skrócie</div>
+  <ul>
+    <li><strong>WLTP to powtarzalny test laboratoryjny do porównywania aut, nie prognoza na cały rok:</strong> trwa 30 minut w stałej temperaturze 23°C, z wyłączoną klimatyzacją, bez bagażu i ze średnią prędkością zaledwie 46,5 km/h.</li>
+    <li><strong>Amerykańska procedura EPA (5 cykli) znacznie lepiej oddaje życie:</strong> obejmuje mroźny rozruch przy −7°C (20°F), pracę klimatyzacji w upale 35°C (95°F) oraz bardziej dynamiczną jazdę autostradową do 129 km/h (80 mph).</li>
+    <li><strong>Największa pułapka katalogowa to hybrydy plug-in (PHEV):</strong> raporty Komisji Europejskiej i EEA (OBFCM) pokazały, że nieładowane regularnie PHEV palą średnio 3–3,5× więcej niż wpisane w katalogu 1,2–1,5 l/100 km.</li>
+    <li><strong>Prosta reguła przed zakupem:</strong> do katalogowego WLTP cyklu mieszanego dodaj <strong>+15–20%</strong> (dla klasycznej hybrydy <strong>+12–20%</strong>, a jeśli jeździsz głównie krótkie zimowe odcinki lub 140 km/h po autostradzie — <strong>+25–30%</strong>).</li>
+  </ul>
+</div>
+
+<h2 id="wltp-kontra-epa-dokladne-porownanie-warunkow">1. WLTP kontra EPA — dokładne porównanie warunków testowych<a class="h2-anchor" href="#wltp-kontra-epa-dokladne-porownanie-warunkow" aria-label="Link do sekcji">#</a></h2>
+<p>Wprowadzenie cyklu WLTP w Europie zastąpiło całkowicie nierealistyczny NEDC, ale wciąż pozostawiło dużą lukę wobec codziennej eksploatacji w polskim klimacie:</p>
+
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Parametr testu</th>
+        <th>WLTP (Europa)</th>
+        <th>EPA 5-cycle (USA)</th>
+        <th>Rzeczywistość na drodze</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="Parametr testu"><strong>Temperatura otoczenia</strong></td>
+        <td data-label="WLTP (Europa)">23°C (stała w komorze)</td>
+        <td data-label="EPA 5-cycle (USA)">Od −7°C do +35°C (osobne cykle)</td>
+        <td data-label="Rzeczywistość na drodze">Od −15°C zimą do +35°C latem</td>
+      </tr>
+      <tr>
+        <td data-label="Parametr testu"><strong>Klimatyzacja i ogrzewanie</strong></td>
+        <td data-label="WLTP (Europa)">Wyłączone</td>
+        <td data-label="EPA 5-cycle (USA)">Włączone w cyklu SC03 (35°C)</td>
+        <td data-label="Rzeczywistość na drodze">Aktywne przez większość roku</td>
+      </tr>
+      <tr>
+        <td data-label="Parametr testu"><strong>Średnia / maks. prędkość</strong></td>
+        <td data-label="WLTP (Europa)">46,5 km/h / krótki szczyt 131 km/h</td>
+        <td data-label="EPA 5-cycle (USA)">Do 129 km/h (80 mph) z mocnym przyspieszaniem</td>
+        <td data-label="Rzeczywistość na drodze">Polskie S/A często stałe 120–140 km/h</td>
+      </tr>
+      <tr>
+        <td data-label="Parametr testu"><strong>Czas i dystans cyklu</strong></td>
+        <td data-label="WLTP (Europa)">23,25 km (30 minut, 4 fazy)</td>
+        <td data-label="EPA 5-cycle (USA)">5 oddzielnych procedur korekcyjnych</td>
+        <td data-label="Rzeczywistość na drodze">Dużo krótkich odcinków &lt; 5 km na zimno</td>
+      </tr>
+      <tr class="row-hi">
+        <td data-label="Parametr testu"><strong>Typowa zgodność z drogą</strong></td>
+        <td data-label="WLTP (Europa)">Zaniża realne o ok. 15–22% (ICE/HEV)</td>
+        <td data-label="EPA 5-cycle (USA)">Zbliżona (±5–10% od realnych paragonów)</td>
+        <td data-label="Rzeczywistość na drodze">Punkt odniesienia: dystrybutor + logi CSV</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="jak-wygladaja-4-fazy-wltp-i">2. Jak wyglądają 4 fazy WLTP — i dlaczego faza „autostradowa” myli?<a class="h2-anchor" href="#jak-wygladaja-4-fazy-wltp-i" aria-label="Link do sekcji">#</a></h2>
+<p>Pełny cykl WLTP (klasa 3b dla większości aut osobowych) składa się z czterech faz: <strong>Low</strong> (do 56,5 km/h — miasto), <strong>Medium</strong> (do 76,6 km/h — podmiejskie), <strong>High</strong> (do 97,4 km/h — drogi krajowe) oraz <strong>Extra-High</strong> (szczyt 131,3 km/h — trasy szybkie). Kluczowy haczyk tkwi w ostatniej fazie: samochód rozpędza się w okolice 131 km/h zaledwie na krótką chwilę, a <strong>średnia prędkość całej fazy Extra-High to tylko ok. 92 km/h</strong>.</p>
+<p>W praktyce oznacza to, że polski kierowca jadący drogą ekspresową S7 albo autostradą A4 stałym tempem 120–140 km/h pokonuje znacznie wyższy opór aerodynamiczny (rosnący z kwadratem prędkości) niż w katalogowej fazie „Extra-High”. Dodatkowo w cennikach WLTP często widzisz przedział (np. <code>4,5 – 4,9 l/100 km</code>): niższa liczba dotyczy bazowej wersji na węższych oponach o niskich oporach toczenia, a wyższa — bogatszej konfiguracji na szerszych felgach 18" i z cięższym wyposażeniem.</p>
+
+<h2 id="co-pokazuja-masowe-dane-obfcm-z">3. Co pokazują masowe dane OBFCM z milionów aut w Europie?<a class="h2-anchor" href="#co-pokazuja-masowe-dane-obfcm-z" aria-label="Link do sekcji">#</a></h2>
+<p>Od 2021 roku każde nowe auto rejestrowane w UE musi mieć system <strong>OBFCM</strong> (On-Board Fuel Consumption Monitoring) zapisujący realne zużycie paliwa i przebieg. Raporty publikowane przez <a href="https://www.eea.europa.eu/en" target="_blank" rel="noopener noreferrer">Europejską Agencję Środowiska (EEA)</a> potwierdziły skalę rozbieżności w całej europejskiej flocie:</p>
+<ul>
+  <li><strong>Auta benzynowe i diesle (ICE):</strong> realne zużycie paliwa przekracza katalog WLTP średnio o <strong>18–24%</strong> (ok. +1,2–1,5 l/100 km).</li>
+  <li><strong>Klasyczne hybrydy (HEV):</strong> w ciepłym półroczu poza autostradą potrafią zejść w okolice katalogu, ale całoroczna średnia z zimą i trasami szybkimi zwykle ląduje o <strong>12–20% wyżej</strong> niż WLTP (w naszym rocznym raporcie Corolli Hybrid: ok. 4,6 l WLTP vs ~5,4 l realnie przy dystrybutorze).</li>
+  <li><strong>Hybrydy plug-in (PHEV):</strong> średnia luka w danych OBFCM wynosi <strong>3–3,5×</strong> wobec katalogu. Powód to tzw. <em>Utility Factor</em> — wzór WLTP zakłada, że 70–85% kilometrów przejedziesz na prądzie z gniazdka. Bez regularnego ładowania w domu lub pracy PHEV wozi 200–300 kg dodatkowej baterii i w trasie pali podobnie do zwykłej benzyny (6,0–7,5 l/100 km).</li>
+</ul>
+
+<div class="data-box">
+  <div class="data-box-title">Katalog WLTP kontra typowe spalanie całoroczne na drodze (przykłady wg napędu)</div>
+  <svg viewBox="0 0 680 298" role="img" aria-label="Porównanie katalogu WLTP z realnym spalaniem na drodze dla benzyny, hybrydy HEV, diesla i nieładowanego PHEV" style="width:100%;height:auto;display:block;font-family:var(--font-mono),monospace">
+    <rect x="185" y="10" width="11" height="11" rx="2" fill="var(--blu)"/><text x="202" y="20" font-size="10.5" fill="var(--tx2)">Katalog WLTP</text>
+    <rect x="335" y="10" width="11" height="11" rx="2" fill="var(--accent)"/><text x="352" y="20" font-size="10.5" fill="var(--tx2)">Realna droga (cały rok)</text>
+    <line x1="185" y1="34" x2="185" y2="254" stroke="var(--brd-strong)"/>
+    <text x="185" y="270" text-anchor="middle" font-size="10" fill="var(--mu)">0</text>
+    <line x1="289" y1="34" x2="289" y2="254" stroke="var(--brd)" stroke-dasharray="3 4"/>
+    <text x="289" y="270" text-anchor="middle" font-size="10" fill="var(--mu)">2</text>
+    <line x1="393" y1="34" x2="393" y2="254" stroke="var(--brd)" stroke-dasharray="3 4"/>
+    <text x="393" y="270" text-anchor="middle" font-size="10" fill="var(--mu)">4</text>
+    <line x1="497" y1="34" x2="497" y2="254" stroke="var(--brd)" stroke-dasharray="3 4"/>
+    <text x="497" y="270" text-anchor="middle" font-size="10" fill="var(--mu)">6</text>
+    <line x1="601" y1="34" x2="601" y2="254" stroke="var(--brd)" stroke-dasharray="3 4"/>
+    <text x="601" y="270" text-anchor="middle" font-size="10" fill="var(--mu)">8</text>
+    <text x="175" y="68" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--tx)">Benzyna turbo (ICE)</text>
+    <rect x="185" y="46" width="312.0" height="16" rx="3" fill="var(--blu)"/>
+    <text x="503.0" y="58" font-size="10.5" font-weight="700" fill="var(--blu)">6,0 l</text>
+    <rect x="185" y="65" width="379.6" height="16" rx="3" fill="var(--accent)"/>
+    <text x="570.6" y="77" font-size="10.5" font-weight="700" fill="var(--accent)">7,3 l</text>
+    <text x="175" y="122" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--tx)">Pełna hybryda (HEV)</text>
+    <rect x="185" y="100" width="239.2" height="16" rx="3" fill="var(--blu)"/>
+    <text x="430.2" y="112" font-size="10.5" font-weight="700" fill="var(--blu)">4,6 l</text>
+    <rect x="185" y="119" width="280.8" height="16" rx="3" fill="var(--accent)"/>
+    <text x="471.8" y="131" font-size="10.5" font-weight="700" fill="var(--accent)">5,4 l</text>
+    <text x="175" y="176" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--tx)">Diesel (TDI / dCi)</text>
+    <rect x="185" y="154" width="260.0" height="16" rx="3" fill="var(--blu)"/>
+    <text x="451.0" y="166" font-size="10.5" font-weight="700" fill="var(--blu)">5,0 l</text>
+    <rect x="185" y="173" width="312.0" height="16" rx="3" fill="var(--accent)"/>
+    <text x="503.0" y="185" font-size="10.5" font-weight="700" fill="var(--accent)">6,0 l</text>
+    <text x="175" y="230" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--tx)">PHEV (bez ładowania)</text>
+    <rect x="185" y="208" width="67.6" height="16" rx="3" fill="var(--blu)"/>
+    <text x="258.6" y="220" font-size="10.5" font-weight="700" fill="var(--blu)">1,3 l</text>
+    <rect x="185" y="227" width="338.0" height="16" rx="3" fill="var(--accent)"/>
+    <text x="529.0" y="239" font-size="10.5" font-weight="700" fill="var(--accent)">6,5 l</text>
+    <text x="393" y="288" text-anchor="middle" font-size="10.5" fill="var(--mu)">Zużycie paliwa, l/100 km</text>
+  </svg>
+</div>
+
+
+<h2 id="tabela-przeliczenia-wltp-na-realny-budzet">4. Tabela przeliczenia WLTP na realny budżet paliwowy (15 tys. km/rok)<a class="h2-anchor" href="#tabela-przeliczenia-wltp-na-realny-budzet" aria-label="Link do sekcji">#</a></h2>
+<p>Zobacz, jak trzy różne liczby z salonowego katalogu przekładają się na realny roczny wydatek przy przebiegu <strong>15 000 km/rok</strong> i cenie paliwa <strong>6,20 zł/l</strong>:</p>
+
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Typ napędu</th>
+        <th class="num">Przykład WLTP</th>
+        <th class="num">Realny mnożnik</th>
+        <th class="num">Realne spalanie</th>
+        <th class="num">Roczny koszt (15 tys. km)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="Typ napędu"><strong>Benzyna turbo (ICE)</strong></td>
+        <td class="num" data-label="Przykład WLTP">6,0 l/100</td>
+        <td class="num" data-label="Realny mnożnik">× 1,18 – 1,25</td>
+        <td class="num" data-label="Realne spalanie"><strong>7,1 – 7,5 l/100</strong></td>
+        <td class="num" data-label="Roczny koszt (15 tys. km)">6 600 – 6 975 zł</td>
+      </tr>
+      <tr class="row-hi">
+        <td data-label="Typ napędu"><strong>Pełna hybryda (HEV)</strong></td>
+        <td class="num" data-label="Przykład WLTP">4,6 l/100</td>
+        <td class="num" data-label="Realny mnożnik">× 1,12 – 1,22</td>
+        <td class="num" data-label="Realne spalanie"><strong>5,2 – 5,6 l/100</strong></td>
+        <td class="num" data-label="Roczny koszt (15 tys. km)">4 835 – 5 210 zł</td>
+      </tr>
+      <tr>
+        <td data-label="Typ napędu"><strong>Diesel (TDI / dCi)</strong></td>
+        <td class="num" data-label="Przykład WLTP">5,0 l/100</td>
+        <td class="num" data-label="Realny mnożnik">× 1,15 – 1,22</td>
+        <td class="num" data-label="Realne spalanie"><strong>5,8 – 6,1 l/100</strong></td>
+        <td class="num" data-label="Roczny koszt (15 tys. km)">5 395 – 5 675 zł</td>
+      </tr>
+      <tr class="row-warn">
+        <td data-label="Typ napędu"><strong>Plug-in Hybrid (PHEV)</strong></td>
+        <td class="num" data-label="Przykład WLTP">1,3 l/100</td>
+        <td class="num" data-label="Realny mnożnik">Zależy od kabla</td>
+        <td class="num" data-label="Realne spalanie"><strong>2,0–3,5 l</strong> (ładowany) / <strong>6,5 l</strong> (bez kabla)</td>
+        <td class="num" data-label="Roczny koszt (15 tys. km)">1 860–3 255 zł (+prąd) / ~6 045 zł</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Chcesz zobaczyć, jak konkretne warunki drogowe zmieniają wynik wobec WLTP na realnych logach? Zajrzyj do analiz <a href="../spalanie-hybrydy-zima-vs-lato/">Zima vs lato (+16% w sezonie chłodnym)</a> oraz <a href="../spalanie-toyota-corolla-hybrid-autostrada-120-vs-140/">Autostrada 120 vs 140 km/h</a>.</p>
+
+<div class="method-box">
+  <div class="method-box-title">Źródła i oficjalne procedury</div>
+  <ul style="margin:6px 0 0;padding-left:18px">
+    <li><a href="https://www.wltpfacts.eu/" target="_blank" rel="noopener noreferrer">WLTP Facts — szczegółowy opis cyklu testowego WLTP w UE</a></li>
+    <li><a href="https://www.fueleconomy.gov/" target="_blank" rel="noopener noreferrer">US EPA / FuelEconomy.gov — oficjalny portal norm i 5-cyklowego testu spalania EPA</a></li>
+    <li><a href="https://www.eea.europa.eu/en" target="_blank" rel="noopener noreferrer">European Environment Agency — raporty OBFCM o różnicy między WLTP a realną jazdą</a></li>
+  </ul>
+</div>
+
+        <div class="cta-banner">
+          <div>
+            <div class="cta-banner-title">Masz plik CSV z MyToyota? Sprawdź własne spalanie!</div>
+            <div class="cta-banner-sub">Przeciągnij plik CSV i zobacz ważone spalanie, sezony i najczęstsze trasy w 100% lokalnie.</div>
+          </div>
+          <a class="dbtn" href="../../../pl/" style="text-decoration:none">Otwórz kokpit MyAutoStats →</a>
+        </div>
+        <h2 id="faq">Najczęstsze pytania (FAQ)<a class="h2-anchor" href="#faq" aria-label="Link do sekcji FAQ">#</a></h2><div class="faq-list"><div class="faq-item"><div class="faq-q">O ile realne spalanie jest wyższe od katalogowego WLTP?</div><div class="faq-a">Według masowych danych europejskich OBFCM rzeczywiste spalanie aut benzynowych i diesli jest średnio o 15–24% wyższe od WLTP, a pełnych hybryd o ok. 12–20% w skali całego roku (z uwzględnieniem zimy i tras szybkich).</div></div>
+<div class="faq-item"><div class="faq-q">Dlaczego amerykańskie wyniki EPA są bardziej realistyczne niż WLTP?</div><div class="faq-a">Bo procedura EPA obejmuje 5 różnych cykli — w tym mroźny test przy −7°C, upał +35°C z włączoną klimatyzacją oraz szybszą jazdę autostradową do 129 km/h, podczas gdy WLTP odbywa się wyłącznie w 23°C bez klimatyzacji.</div></div>
+<div class="faq-item"><div class="faq-q">Dlaczego w katalogu WLTP jest podawany przedział (np. 4,5–4,9 l/100 km)?</div><div class="faq-a">WLTP uwzględnia indywidualne wyposażenie auta: szersze opony, większe felgi, panoramiczny dach czy wyższa masa bogatszej wersji wyposażenia realnie podnoszą opory toczenia i aerodynamikę, stąd wyższa wartość na końcu przedziału.</div></div>
+<div class="faq-item"><div class="faq-q">Czy można w ogóle zejść poniżej spalania katalogowego WLTP?</div><div class="faq-a">Tak — na pojedynczych, płynnych trasach poza miastem (60–85 km/h) w ciepłym sezonie bez klimatyzacji wiele aut, szczególnie hybryd, potrafi zejść poniżej WLTP. Trudno jednak utrzymać taki wynik jako średnią ważoną z pełnych 12 miesięcy.</div></div></div>
+        <div class="art-tags"><span class="tag-bar-lbl">Tagi:</span><a class="tag-pill" href="../../../pl/analizy/tag/koszty-paliwa/">#Koszty paliwa</a><a class="tag-pill" href="../../../pl/analizy/tag/autostrada-i-trasy/">#Autostrada i trasy</a><a class="tag-pill" href="../../../pl/analizy/tag/spalanie-hybrydy/">#Spalanie hybrydy</a></div>
+        <div class="author-box"><div class="author-box-title">O autorze i metodologii opracowania</div><p>Opracowanie przygotował <strong>Wojciech Łatacz</strong> — na co dzień odpowiadający za dostarczanie wysokiej jakości oprogramowania, twórca MyAutoStats oraz strony domowej <a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a>. Artykuł oparto na zweryfikowanej dokumentacji technicznej, oficjalnych instrukcjach oraz publicznych normach — bez niezweryfikowanych założeń. Jeśli chcesz sprawdzić własne spalanie na twardych danych, możesz wgrać plik CSV do MyAutoStats w 100% lokalnie w przeglądarce.</p></div>
+      </div>
+      <aside class="toc-side" aria-label="W tym artykule">
+        <div class="toc-side-title">W tym artykule</div>
+        <ol class="toc-list">
+          <li><a href="#wltp-kontra-epa-dokladne-porownanie-warunkow">1. WLTP kontra EPA — dokładne porównanie warunków testowych</a></li>
+          <li><a href="#jak-wygladaja-4-fazy-wltp-i">2. Jak wyglądają 4 fazy WLTP — i dlaczego faza „autostradowa” myli?</a></li>
+          <li><a href="#co-pokazuja-masowe-dane-obfcm-z">3. Co pokazują masowe dane OBFCM z milionów aut w Europie?</a></li>
+          <li><a href="#tabela-przeliczenia-wltp-na-realny-budzet">4. Tabela przeliczenia WLTP na realny budżet paliwowy (15 tys. km/rok)</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </aside>
+    </div>
+    <section class="related-posts" aria-label="Kolejne analizy">
+      <div class="related-head">
+        <h2 class="related-title">Przeczytaj kolejne analizy</h2>
+        <a class="related-all" href="../../../pl/analizy/">Wszystkie wpisy →</a>
+      </div>
+      <div class="related-grid">
+        
+      <a class="art-card" href="../../../pl/analizy/hybryda-czy-benzyna-realne-koszty-paliwa-punkt-zwrotu/">
+        <div class="art-meta">
+          <span class="art-tag">Hybryda vs benzyna</span>
+          <span>2026-12-17</span>
+          <span>· 7 min czytania</span>
+        </div>
+        <div class="art-card-title">Hybryda czy benzyna? Realne koszty paliwa i punkt zwrotu po 10, 15 i 25 tys. km</div>
+        <div class="art-card-desc">Hybryda czy benzyna? Proste wyliczenia z roku jazdy + kalkulator zwrotu: ile realnie oszczędzasz w mieście, w trasie mieszanej i na autostradzie.</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+
+      <a class="art-card" href="../../../pl/analizy/komputer-pokladowy-vs-dystrybutor-blad-spalania/">
+        <div class="art-meta">
+          <span class="art-tag">Metodologia i pomiary</span>
+          <span>2026-12-23</span>
+          <span>· 8 min czytania</span>
+        </div>
+        <div class="art-card-title">Spalanie z komputera pokładowego vs dystrybutor (tankowanie pod korek): skąd bierze się błąd 3–8% i jak go skalibrować?</div>
+        <div class="art-card-desc">Dlaczego spalanie z komputera i aplikacji (np. MyToyota) jest zwykle o 3–8% niższe niż przy dystrybutorze? 5 przyczyn technicznych, wpływ na budżet i protokół kalibracji.</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+
+      <a class="art-card" href="../../../pl/analizy/klimatyzacja-opony-zimowe-box-dachowy-wplyw-na-spalanie/">
+        <div class="art-meta">
+          <span class="art-tag">Czynniki spalania</span>
+          <span>2026-12-22</span>
+          <span>· 8 min czytania</span>
+        </div>
+        <div class="art-card-title">Ile naprawdę dokładają klimatyzacja, opony zimowe, niskie ciśnienie i box dachowy do spalania? Przegląd pomiarów i koszt na 1 000 km</div>
+        <div class="art-card-desc">Konkretne liczby z pomiarów ADAC i US DOE: ile paliwa zużywa klimatyzacja, otwarte okna, niedopompowane opony, klasy opon A–E, opony zimowe oraz box dachowy przy 130 km/h.</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+      </div>
+    </section>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top-row">
+    <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
+    <div class="footer-support-actions">
+      <a class="footer-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Wesprzyj projekt · postaw litr paliwa</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="../../../pl/"><span>MyAutoStats CSV</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/re-auto/"><span>[re:auto]</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/analizy/"><span>Blog i raporty</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/faq/"><span>FAQ</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/o-projekcie/"><span>O projekcie</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/kontakt/"><span>Kontakt</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/prywatnosc/"><span>Prywatność i instrukcja</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/regulamin/"><span>Regulamin</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer"><span>Porównaj OC/AC (Mubi · link polecający)</span><span class="footer-ext" aria-hidden="true">↗</span></a><span class="footer-sep" aria-hidden="true">•</span>
+    <a href="mailto:info@myautostats.com"><span>info@myautostats.com</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://www.linkedin.com/in/wlatacz" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+  </div>
+</footer>
+<script defer src="../../../assets/theme-toggle.js?v=656ba773"></script>
+</body>
+</html>
