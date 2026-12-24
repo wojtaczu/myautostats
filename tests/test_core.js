@@ -708,6 +708,16 @@
     assertClose(flSum.pumpCo2Kg, 67.03 * 2.31, 0.05, 'FuelLog computes pump CO2 accurately');
     assertClose(flSum.realCo2GPerKm, 5.29 * 2.31 * 10, 0.5, 'FuelLog realCo2GPerKm excludes baseline initial fill-up');
 
+    var mixedCurSum = R.views.fuelLog.computeFuelLogSummary([
+      { id: 'mc1', date: '2026-06-01', liters: 30, cost: 180, currency: 'PLN', fullTank: true },
+      { id: 'mc2', date: '2026-06-10', liters: 30, cost: 50, currency: 'EUR', fullTank: true }
+    ], [], {});
+    assert(mixedCurSum.hasMixedCurrencies === true && mixedCurSum.costCurrency === null, 'FuelLog detects mixed refuel currencies');
+    var singleCurSum = R.views.fuelLog.computeFuelLogSummary([
+      { id: 'sc1', date: '2026-06-01', liters: 30, cost: 180, currency: 'PLN', fullTank: true }
+    ], [], {});
+    assert(singleCurSum.hasMixedCurrencies === false && singleCurSum.costCurrency === 'PLN', 'FuelLog preserves single saved refuel currency');
+
     // F2.6: Static model benchmarks evaluation
     loadScript('src/js/core/benchmarks.js');
     assert(R.benchmarks && Array.isArray(R.benchmarks.MODEL_BENCHMARKS) && R.benchmarks.MODEL_BENCHMARKS.length >= 5, 'F2.6 static benchmarks table exposed');

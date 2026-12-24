@@ -1982,6 +1982,13 @@
       if (document.getElementById('year-card-modal')?.classList.contains('open')) {
         renderYearCardModal();
       }
+    } else if (NS.views && NS.views.fuelLog && typeof NS.views.fuelLog.renderFuelLog === 'function') {
+      NS.views.fuelLog.renderFuelLog(appState.refuels, appState.stitchedTrips, appState.activeStats, {
+        units: NS.utils.getUnits(),
+        fuelType: appState.fuelType,
+        applyFuelCorrection: appState.applyFuelCorrection,
+        manualCorrPct: appState.manualCorrPct
+      });
     }
   }
 

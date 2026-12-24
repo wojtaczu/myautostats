@@ -28,6 +28,7 @@
     let segTotalPumpLiters = 0;
     let totalCost = 0;
     let costCount = 0;
+    const costCurrencies = new Set();
     let totalDistKm = 0;
     let fullSegmentsCount = 0;
 
@@ -56,6 +57,9 @@
       if (hasCost) {
         totalCost += cost;
         costCount++;
+        if (typeof r.currency === 'string' && r.currency.trim()) {
+          costCurrencies.add(r.currency.trim().toUpperCase());
+        }
       }
 
       const row = Object.assign({}, r, {
@@ -142,12 +146,17 @@
     const pumpCo2Kg = totalPumpLiters * co2Factor;
     const realCo2GPerKm = realWeightedL100 !== null ? realWeightedL100 * co2Factor * 10 : null;
 
+    const hasMixedCurrencies = costCurrencies.size > 1;
+    const costCurrency = costCurrencies.size === 1 ? Array.from(costCurrencies)[0] : null;
+
     return {
       count: sorted.length,
       fullSegmentsCount,
       totalPumpLiters,
       totalDistKm,
       totalCost: costCount > 0 ? totalCost : null,
+      costCurrency,
+      hasMixedCurrencies,
       avgPricePerL,
       costPer100Km,
       realWeightedL100,
@@ -178,7 +187,6 @@
     const cDist = km => NS.utils.convertDist(km, u.distUnit);
     const cVol = l => NS.utils.convertVolume(l, u.fuelUnit);
     const cFuelStr = l100 => (l100 !== null && l100 > 0) ? NS.utils.convertFuelEconNum(l100, fDec, u.fuelUnit) : '—';
-    const fmtMoney = amt => (amt !== null && Number.isFinite(amt)) ? NS.utils.formatCurrency(amt, u.currency, lang) : '—';
     const esc = NS.utils.escapeHtml;
 
     const fuelType = opts.fuelType || 'petrol';
@@ -188,6 +196,8 @@
     const applyCorr = Boolean(opts.applyFuelCorrection);
 
     const summary = computeFuelLogSummary(refuels, trips, { fuelType });
+    const displayCurrency = summary.costCurrency || u.currency;
+    const fmtCost = (amt, cur) => (amt !== null && Number.isFinite(amt)) ? NS.utils.formatCurrency(amt, cur || displayCurrency, lang) : '—';
     const activeFactor = Number.isFinite(manualCorrPct) && manualCorrPct !== null
       ? Math.max(0.7, Math.min(1.4, 1 + manualCorrPct / 100))
       : summary.correctionFactor;
@@ -204,6 +214,7 @@
       : 'Stosuj korektę spalania globalnie na wszystkich wykresach');
     setTxt('i-fuel-manual-lbl', isEn ? 'Manual % override (opt.):' : 'Ręczna korekta % (opc.):');
     setTxt('i-fuel-type-lbl', isEn ? 'Fuel type (CO₂):' : 'Paliwo (CO₂):');
+    setTxt('i-rf-cur-lbl', isEn ? 'Currency:' : 'Waluta:');
     setTxt('i-rf-date-lbl', isEn ? 'Date' : 'Data');
     setTxt('i-rf-liters-lbl', isEn ? `Volume (${vLbl})` : `Paliwo (${vLbl})`);
     setTxt('i-rf-cost-lbl', isEn ? `Total cost (${NS.utils.currencySymbol(u.currency)})` : `Kwota (${NS.utils.currencySymbol(u.currency)})`);
@@ -218,6 +229,8 @@
     if (corrCb) corrCb.checked = applyCorr;
     const fuelTypeSel = document.getElementById('fuel-type-sel');
     if (fuelTypeSel) fuelTypeSel.value = fuelType;
+    const curSel = document.getElementById('rf-cur-sel');
+    if (curSel) curSel.value = u.currency;
 
     // 4 KPI Cards
     const errValStr = summary.errorPct !== null
@@ -235,17 +248,21 @@
       ? `${summary.fullSegmentsCount} ${isEn ? (summary.fullSegmentsCount === 1 ? 'full-tank segment' : 'full-tank segments') : plSeg(summary.fullSegmentsCount)} · ${Math.round(cDist(summary.totalDistKm))} ${dLbl}`
       : (isEn ? 'Requires 2 full tanks + odometer or distance' : 'Wymaga min. 2 tankowań do pełna i przebiegu');
 
-    const costVal = summary.totalCost !== null ? fmtMoney(summary.totalCost) : '—';
+    const costVal = summary.totalCost !== null
+      ? (summary.hasMixedCurrencies ? `${summary.totalCost.toFixed(0)}*` : fmtCost(summary.totalCost, displayCurrency))
+      : '—';
     const per100Dist = u.distUnit === 'mi' ? 100 / 1.609344 : 100;
-    const costPer100Val = (summary.costPer100Km !== null)
-      ? fmtMoney(summary.costPer100Km * (u.distUnit === 'mi' ? 1.609344 : 1))
+    const costPer100Val = (summary.costPer100Km !== null && !summary.hasMixedCurrencies)
+      ? fmtCost(summary.costPer100Km * (u.distUnit === 'mi' ? 1.609344 : 1), displayCurrency)
       : null;
-    const avgPriceDisp = summary.avgPricePerL !== null
-      ? fmtMoney(u.fuelUnit === 'l100' ? summary.avgPricePerL : (summary.avgPricePerL * (u.fuelUnit === 'mpg_uk' ? 4.54609 : 3.785411784)))
+    const avgPriceDisp = (summary.avgPricePerL !== null && !summary.hasMixedCurrencies)
+      ? fmtCost(u.fuelUnit === 'l100' ? summary.avgPricePerL : (summary.avgPricePerL * (u.fuelUnit === 'mpg_uk' ? 4.54609 : 3.785411784)), displayCurrency)
       : null;
-    const costSub = costPer100Val
-      ? `${costPer100Val} / 100 ${dLbl}${avgPriceDisp ? ' · ' + avgPriceDisp + '/' + vLbl : ''}`
-      : (avgPriceDisp ? `${isEn ? 'Avg price' : 'Śr. cena'}: ${avgPriceDisp}/${vLbl}` : (isEn ? 'No costs logged yet' : 'Brak wpisanych kwot'));
+    const costSub = summary.hasMixedCurrencies
+      ? (isEn ? '*Mixed currencies — rows keep original currency' : '*Różne waluty — w tabeli każda zachowuje swoją')
+      : (costPer100Val
+        ? `${costPer100Val} / 100 ${dLbl}${avgPriceDisp ? ' · ' + avgPriceDisp + '/' + vLbl : ''}`
+        : (avgPriceDisp ? `${isEn ? 'Avg price' : 'Śr. cena'}: ${avgPriceDisp}/${vLbl}` : (isEn ? 'No costs logged yet' : 'Brak wpisanych kwot')));
 
     const usePumpCo2 = summary.totalPumpLiters > 0;
     const co2Kg = usePumpCo2 ? summary.pumpCo2Kg : (stats ? (stats.co2Kg || 0) : 0);
@@ -318,7 +335,7 @@
       return `<tr>
         <td>${esc(r.date)}${fullTag}</td>
         <td style="text-align:right">${cVol(r.liters).toFixed(2)}</td>
-        <td style="text-align:right">${esc(fmtMoney(r.cost))}</td>
+        <td style="text-align:right">${esc(fmtCost(r.cost, r.currency || u.currency))}</td>
         <td style="text-align:right">${esc(odoTxt)}</td>
         <td style="text-align:right">${esc(cFuelStr(r.realL100))}</td>
         <td style="text-align:right">${esc(cFuelStr(r.compL100))}</td>

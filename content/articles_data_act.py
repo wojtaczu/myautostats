@@ -28,8 +28,8 @@ DATA_ACT_ARTICLES = [
 
 <h2>2. Kto może pobrać dane i które kategorie najczęściej trafiają do eksportu?</h2>
 <p>Prawo do dostępu przysługuje <strong>użytkownikowi pojazdu</strong> — nie tylko właścicielowi z dowodu rejestracyjnego, ale także osobie korzystającej z auta na podstawie leasingu albo najmu długoterminowego (po weryfikacji konta i uprawnień do pojazdu w portalu marki). Użytkownik może też wskazać podmiot trzeci (np. niezależny warsztat, ubezpieczyciela albo firmę flotową), któremu producent przekaże dane na wyraźną zgodę.</p>
-<div class="tbl-wrap">
-  <table>
+<div class="data-table-wrap">
+  <table class="data-table">
     <thead>
       <tr><th>Kategoria danych</th><th>Typowe pola w eksporcie</th><th>Przydatność w analizie kosztów</th></tr>
     </thead>
@@ -46,8 +46,8 @@ DATA_ACT_ARTICLES = [
 
 <h2>3. Porównanie portali największych grup motoryzacyjnych w UE</h2>
 <p>Producenci realizują obowiązki EU Data Act przez dedykowane portale powiązane z kontem kierowcy. Poniższa tabela zbiera najważniejsze ścieżki omówione szczegółowo w pozostałych poradnikach tej serii:</p>
-<div class="tbl-wrap">
-  <table>
+<div class="data-table-wrap">
+  <table class="data-table">
     <thead>
       <tr><th>Grupa / marka</th><th>Nazwa portalu / źródła</th><th>Wsparcie w MyAutoStats</th></tr>
     </thead>
@@ -120,8 +120,8 @@ DATA_ACT_ARTICLES = [
 
 <h2>2. Who Qualifies and What Data Categories Are Usually Included?</h2>
 <p>Access rights apply to the <strong>user of the connected vehicle</strong> — not only registered private owners, but also drivers using a car under a lease or rental contract (once authorized through the manufacturer's account verification flow). You can also designate a third party such as an independent workshop, insurer, or fleet tool.</p>
-<div class="tbl-wrap">
-  <table>
+<div class="data-table-wrap">
+  <table class="data-table">
     <thead>
       <tr><th>Data category</th><th>Typical export fields</th><th>Why it matters for real costs</th></tr>
     </thead>
@@ -138,8 +138,8 @@ DATA_ACT_ARTICLES = [
 
 <h2>3. Overview of Major Automaker EU Data Act Portals</h2>
 <p>OEMs expose EU Data Act workflows through account-authenticated portals rather than open anonymous downloads. Here is how the major groups covered in this guide series compare:</p>
-<div class="tbl-wrap">
-  <table>
+<div class="data-table-wrap">
+  <table class="data-table">
     <thead>
       <tr><th>Group / brand</th><th>Portal / export source</th><th>MyAutoStats support</th></tr>
     </thead>
@@ -218,8 +218,8 @@ DATA_ACT_ARTICLES = [
 <p>Dokładne nazwy zakładek i dostępność konkretnych klastrów mogą różnić się w zależności od marki (np. Škoda vs Audi), kraju, rocznika modelowego oraz tego, czy auto ma aktywny pakiet łączności online.</p>
 
 <h2>2. Zanim złożysz wniosek: lista kontrolna</h2>
-<div class="tbl-wrap">
-  <table>
+<div class="data-table-wrap">
+  <table class="data-table">
     <thead>
       <tr><th>Krok przygotowawczy</th><th>Na co zwrócić uwagę</th></tr>
     </thead>
@@ -299,8 +299,8 @@ DATA_ACT_ARTICLES = [
 <p>Exact navigation labels and available clusters depend on the individual brand, country, model year, and whether online connected services were active during the requested period.</p>
 
 <h2>2. Pre-Request Checklist</h2>
-<div class="tbl-wrap">
-  <table>
+<div class="data-table-wrap">
+  <table class="data-table">
     <thead>
       <tr><th>Preparation step</th><th>What to verify</th></tr>
     </thead>
@@ -381,8 +381,8 @@ DATA_ACT_ARTICLES = [
 <p>Z perspektywy prywatności i bezpieczeństwa to jedno z najbardziej dojrzałych rozwiązań na rynku — jednocześnie warto uważać na to, co i komu udostępniasz, bo archiwa CarData potrafią zawierać bardzo szczegółowe metadane pojazdu.</p>
 
 <h2>2. Jakie grupy danych najczęściej znajdziesz w BMW CarData?</h2>
-<div class="tbl-wrap">
-  <table>
+<div class="data-table-wrap">
+  <table class="data-table">
     <thead>
       <tr><th>Pakiet / grupa danych</th><th>Przykładowe metryki</th><th>Zastosowanie dla kierowcy</th></tr>
     </thead>
@@ -453,8 +453,8 @@ DATA_ACT_ARTICLES = [
 <p>Because CarData archives can be detailed — spanning odometer, battery status, charging logs, and vehicle events — handling exports locally is much safer than uploading raw archives to third-party cloud trackers.</p>
 
 <h2>2. Typical Data Packages Inside BMW CarData</h2>
-<div class="tbl-wrap">
-  <table>
+<div class="data-table-wrap">
+  <table class="data-table">
     <thead>
       <tr><th>Data group</th><th>Example fields</th><th>Driver use case</th></tr>
     </thead>
@@ -528,8 +528,8 @@ DATA_ACT_ARTICLES = [
             "body_html": """
 <h2>1. Dwie drogi do danych: aplikacja mobilna vs portal EU Data Act</h2>
 <p>Jeśli chcesz po prostu sprawdzić spalanie ważone dystansem, wpływ zimy i krótkich odcinków albo wygenerować kartę <code>[re:auto]</code>, <strong>nie musisz składać wniosku w portalu EU Data Act</strong>. Szybki eksport CSV z aplikacji zajmuje zwykle 15–30 sekund. Oficjalne portale EU Data Act przydają się natomiast wtedy, gdy potrzebujesz danych diagnostycznych, zdarzeń bezpieczeństwa albo pełnych pakietów dla podmiotu trzeciego (np. warsztatu lub ubezpieczyciela).</p>
-<div class="tbl-wrap">
-  <table>
+<div class="data-table-wrap">
+  <table class="data-table">
     <thead>
       <tr><th>Kryterium</th><th>Aplikacja (MyToyota / Lexus Link+ / Volvo Cars)</th><th>Portal EU Data Act (My Data Act / Volvo Data Portal)</th></tr>
     </thead>
@@ -597,8 +597,8 @@ DATA_ACT_ARTICLES = [
             "body_html": """
 <h2>1. Two Paths to Your Vehicle Data: App CSV vs EU Data Act Portal</h2>
 <p>If your goal is distance-weighted fuel economy, winter vs summer penalties, short-trip analysis, or a <a href="/en/re-auto/"><strong>[re:auto]</strong></a> annual card, you <strong>do not need to submit a formal portal request</strong>. App CSV exports take seconds and load natively. Official EU Data Act portals shine when you need diagnostics, raw event summaries, or formal third-party sharing permissions.</p>
-<div class="tbl-wrap">
-  <table>
+<div class="data-table-wrap">
+  <table class="data-table">
     <thead>
       <tr><th>Criterion</th><th>Mobile App (MyToyota / Lexus Link+ / Volvo Cars)</th><th>EU Data Act Portal (My Data Act / Volvo Data Portal)</th></tr>
     </thead>

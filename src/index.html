@@ -883,6 +883,15 @@
               <option value="lpg">LPG (1,61 kg/L)</option>
             </select>
           </div>
+          <div class="rf-inline-ctrl">
+            <label for="rf-cur-sel" id="i-rf-cur-lbl">Waluta:</label>
+            <select id="rf-cur-sel" class="f-inp rf-sel-sm" data-onchange="MyAutoStats.app.setUnitOption('currency', this.value)">
+              <option value="PLN">PLN (zł)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="USD">USD ($)</option>
+            </select>
+          </div>
         </div>
 
         <form class="rf-form" id="rf-form" data-onsubmit="MyAutoStats.app.addRefuelFromForm(event)">
