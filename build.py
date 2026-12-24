@@ -458,7 +458,15 @@ def _extract_article_kpi_cards(loc: dict, lang: str) -> list[tuple[str, str, str
 
 
 def render_article_visual_svg(art: dict, lang: str) -> str:
-    """Generate a crisp 1200x630 editorial summary infographic SVG unique to each article with zero ellipsis truncation."""
+    """Generate a crisp 1200x630 editorial summary visual or data-driven chart SVG for top reports."""
+    pl_slug = (art.get("pl") or {}).get("slug", "")
+    try:
+        from content import charts as _charts
+    except ImportError:
+        import charts as _charts
+    data_svg = _charts.render_top_chart_svg(pl_slug, lang)
+    if data_svg is not None:
+        return data_svg
     loc = art[lang]
     tag = (loc.get("tag") or "MyAutoStats").upper()
     raw_title = loc["title"]
@@ -1690,10 +1698,26 @@ def build_article_pages(cfg: dict) -> list[tuple[str, str, str]]:
                 if lang == "pl"
                 else f"Key metrics overview: {loc['title']} (MyAutoStats)"
             )
+            dl_btn_html = ""
+            if art_og_path and art["pl"]["slug"] in {
+                "przy-jakiej-predkosci-hybryda-pali-najmniej-krzywa-u-csv",
+                "spalanie-hybrydy-zima-vs-lato",
+                "krotkie-trasy-zimny-silnik-spalanie-hybrydy",
+                "spalanie-toyota-corolla-hybrid-autostrada-120-vs-140",
+                "hybryda-czy-benzyna-realne-koszty-paliwa-punkt-zwrotu",
+                "spalanie-hybrydy-ponizej-4-litrow-facebook-vs-rzeczywistosc-csv",
+            }:
+                dl_lbl = "Pobierz wykres PNG" if lang == "pl" else "Download chart PNG"
+                dl_btn_html = (
+                    f'<a class="chart-dl-btn" href="{esc(rel_href(art_og_path, 3))}" '
+                    f'download="myautostats-{esc(loc["slug"])}.png" '
+                    f'data-chart-dl="{esc(loc["slug"])}">'
+                    f'<span aria-hidden="true">↓</span> {esc(dl_lbl)}</a>'
+                )
             hero_fig_html = (
                 f'    <figure class="art-hero-visual">\n'
                 f'      <img src="{esc(rel_href(chart_rel_root, 3))}" width="1200" height="630" alt="{esc(loc["title"])}" decoding="async">\n'
-                f'      <figcaption>{esc(hero_fig_caption)}</figcaption>\n'
+                f'      <figcaption class="art-figcap-row"><span>{esc(hero_fig_caption)}</span>{dl_btn_html}</figcaption>\n'
                 f'    </figure>'
             )
 

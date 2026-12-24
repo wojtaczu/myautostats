@@ -1,28 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Toyota Corolla Hybrid (2024 Touring Sports) Highway Fuel Consumption: 70–114 km/h Door-to-Door Analysis (4,883 km CSV)">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Toyota Corolla Hybrid highway fuel consumption by speed">
   <rect width="1200" height="630" fill="#EAE8E1"/>
-  <rect x="36" y="36" width="1128" height="558" rx="22" fill="#EFEDE6" stroke="#1C1917" stroke-opacity="0.18" stroke-dasharray="6 6" stroke-width="1.5"/>
-  <rect x="80" y="76" width="44" height="4" rx="2" fill="#C84B28"/>
-  <text x="138" y="83" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" letter-spacing="2">HIGHWAY DRIVING</text>
-  <text x="1120" y="83" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" letter-spacing="1.4">MYAUTOSTATS · EDITORIAL REPORT · 2026-12-20</text>
-  <text x="80" y="170" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.6">Toyota Corolla Hybrid (2024 Touring Sports) Highway</text>
-  <text x="80" y="214" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.6">Fuel Consumption: 70–114 km/h Door-to-Door Analysis</text>
-  <text x="80" y="258" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.6">(4,883 km CSV)</text>
-  <rect x="80" y="336" width="330" height="178" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
-  <rect x="80" y="336" width="330" height="5" rx="2.5" fill="#5F6E2A"/>
-  <text x="102" y="368" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="0.5">CALM HIGHWAY (70–90 AVG)</text>
-  <text x="102" y="424" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">4.69 l/100</text>
-  <text x="102" y="478" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">8 summer trips · range 4.1–5.3 l</text>
-  <rect x="435" y="336" width="330" height="178" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
-  <rect x="435" y="336" width="330" height="5" rx="2.5" fill="#C84B28"/>
-  <text x="457" y="368" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="0.5">EXPRESSWAY (90–105 AVG)</text>
-  <text x="457" y="424" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">5.27 l/100</text>
-  <text x="457" y="478" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">13 summer trips · range 4.8–5.9 l</text>
-  <rect x="790" y="336" width="330" height="178" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
-  <rect x="790" y="336" width="330" height="5" rx="2.5" fill="#9A6B16"/>
-  <text x="812" y="368" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="0.5">FAST MOTORWAY (105–114 AVG)</text>
-  <text x="812" y="424" fill="#9A6B16" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">5.54 l/100</text>
-  <text x="812" y="478" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">3 summer trips* · range 5.2–5.9 l</text>
-  <line x1="80" y1="542" x2="1120" y2="542" stroke="#1C1917" stroke-opacity="0.12" stroke-width="1"/>
-  <text x="80" y="572" fill="#44403C" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" font-weight="600">Wojciech Latacz · MyAutoStats</text>
-  <text x="1120" y="572" text-anchor="end" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700">myautostats.com</text>
+  <rect x="28" y="28" width="1144" height="574" rx="20" fill="#EFEDE6" stroke="#1C1917" stroke-opacity="0.16" stroke-dasharray="6 6" stroke-width="1.5"/>
+  <rect x="68" y="62" width="38" height="4" rx="2" fill="#C84B28"/>
+  <text x="118" y="69" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="13.5" font-weight="700" letter-spacing="1.8">HIGHWAY · 120 VS 140 KM/H</text>
+  <text x="1132" y="69" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="500" letter-spacing="0.8">24 highway trips · 4,071 km · l/100 km</text>
+  <text x="68" y="114" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="31" font-weight="700" letter-spacing="-0.5">Highway &amp; Motorway Fuel Economy by Average Speed</text>
+  <text x="68" y="142" fill="#57534E" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="400">Moving from 70–90 to 105–114 km/h lifts burn from 4.69 to 5.54 l/100 — winter adds another +0.8 l/100</text>
+  <rect x="68" y="174" width="512" height="344" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="90" y="202" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700">SPEED BRACKETS (AVG + MIN–MAX)</text>
+  <line x1="124" y1="422.7" x2="552" y2="422.7" stroke="rgba(28,25,23,0.12)" stroke-dasharray="3 3" stroke-width="1"/>
+  <text x="116" y="426.7" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5">4.0</text>
+  <line x1="124" y1="389.3" x2="552" y2="389.3" stroke="rgba(28,25,23,0.12)" stroke-dasharray="3 3" stroke-width="1"/>
+  <text x="116" y="393.3" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5">4.5</text>
+  <line x1="124" y1="356.0" x2="552" y2="356.0" stroke="rgba(28,25,23,0.12)" stroke-dasharray="3 3" stroke-width="1"/>
+  <text x="116" y="360.0" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5">5.0</text>
+  <line x1="124" y1="322.7" x2="552" y2="322.7" stroke="rgba(28,25,23,0.12)" stroke-dasharray="3 3" stroke-width="1"/>
+  <text x="116" y="326.7" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5">5.5</text>
+  <line x1="124" y1="289.3" x2="552" y2="289.3" stroke="rgba(28,25,23,0.12)" stroke-dasharray="3 3" stroke-width="1"/>
+  <text x="116" y="293.3" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5">6.0</text>
+  <line x1="124" y1="256.0" x2="552" y2="256.0" stroke="rgba(28,25,23,0.12)" stroke-dasharray="3 3" stroke-width="1"/>
+  <text x="116" y="260.0" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5">6.5</text>
+  <rect x="157.3" y="376.7" width="76" height="79.3" rx="5" fill="#5F6E2A"/>
+  <line x1="195.3" y1="336.0" x2="195.3" y2="416.0" stroke="#1C1917" stroke-width="2.2"/>
+  <line x1="185.3" y1="336.0" x2="205.3" y2="336.0" stroke="#1C1917" stroke-width="2.2"/>
+  <line x1="185.3" y1="416.0" x2="205.3" y2="416.0" stroke="#1C1917" stroke-width="2.2"/>
+  <text x="195.3" y="328.0" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="700">4.69</text>
+  <text x="195.3" y="476" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.2" font-weight="700">70–90 km/h</text>
+  <text x="195.3" y="492" text-anchor="middle" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.8">n = 8 · 989 km</text>
+  <rect x="300.0" y="338.0" width="76" height="118.0" rx="5" fill="#9A6B16"/>
+  <line x1="338.0" y1="296.0" x2="338.0" y2="369.3" stroke="#1C1917" stroke-width="2.2"/>
+  <line x1="328.0" y1="296.0" x2="348.0" y2="296.0" stroke="#1C1917" stroke-width="2.2"/>
+  <line x1="328.0" y1="369.3" x2="348.0" y2="369.3" stroke="#1C1917" stroke-width="2.2"/>
+  <text x="338.0" y="288.0" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="700">5.27</text>
+  <text x="338.0" y="476" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.2" font-weight="700">90–105 km/h</text>
+  <text x="338.0" y="492" text-anchor="middle" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.8">n = 13 · 2,373 km</text>
+  <rect x="442.7" y="320.0" width="76" height="136.0" rx="5" fill="#C84B28"/>
+  <line x1="480.7" y1="296.0" x2="480.7" y2="342.7" stroke="#1C1917" stroke-width="2.2"/>
+  <line x1="470.7" y1="296.0" x2="490.7" y2="296.0" stroke="#1C1917" stroke-width="2.2"/>
+  <line x1="470.7" y1="342.7" x2="490.7" y2="342.7" stroke="#1C1917" stroke-width="2.2"/>
+  <text x="480.7" y="288.0" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="700">5.54</text>
+  <text x="480.7" y="476" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.2" font-weight="700">105–114 km/h*</text>
+  <text x="480.7" y="492" text-anchor="middle" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.8">n = 3 · 709 km</text>
+  <text x="90" y="506" fill="#78716C" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="10.5">*only 3 fast trips — treat as indicative</text>
+  <rect x="604" y="174" width="528" height="344" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.10" stroke-width="1"/>
+  <text x="626" y="202" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700">6 INDIVIDUAL TRIPS (SUMMER VS. WINTER)</text>
+  <line x1="658" y1="414.1" x2="1104" y2="414.1" stroke="rgba(28,25,23,0.12)" stroke-dasharray="3 3" stroke-width="1"/>
+  <text x="650" y="418.1" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5">5.0</text>
+  <line x1="658" y1="361.7" x2="1104" y2="361.7" stroke="rgba(28,25,23,0.12)" stroke-dasharray="3 3" stroke-width="1"/>
+  <text x="650" y="365.7" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5">5.5</text>
+  <line x1="658" y1="309.3" x2="1104" y2="309.3" stroke="rgba(28,25,23,0.12)" stroke-dasharray="3 3" stroke-width="1"/>
+  <text x="650" y="313.3" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5">6.0</text>
+  <line x1="658" y1="257.0" x2="1104" y2="257.0" stroke="rgba(28,25,23,0.12)" stroke-dasharray="3 3" stroke-width="1"/>
+  <text x="650" y="261.0" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5">6.5</text>
+  <line x1="687.7" y1="236" x2="687.7" y2="456" stroke="rgba(28,25,23,0.12)" stroke-dasharray="3 3" stroke-width="1"/>
+  <text x="687.7" y="474" text-anchor="middle" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5">90</text>
+  <line x1="762.1" y1="236" x2="762.1" y2="456" stroke="rgba(28,25,23,0.12)" stroke-dasharray="3 3" stroke-width="1"/>
+  <text x="762.1" y="474" text-anchor="middle" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5">95</text>
+  <line x1="836.4" y1="236" x2="836.4" y2="456" stroke="rgba(28,25,23,0.12)" stroke-dasharray="3 3" stroke-width="1"/>
+  <text x="836.4" y="474" text-anchor="middle" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5">100</text>
+  <line x1="910.7" y1="236" x2="910.7" y2="456" stroke="rgba(28,25,23,0.12)" stroke-dasharray="3 3" stroke-width="1"/>
+  <text x="910.7" y="474" text-anchor="middle" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5">105</text>
+  <line x1="985.1" y1="236" x2="985.1" y2="456" stroke="rgba(28,25,23,0.12)" stroke-dasharray="3 3" stroke-width="1"/>
+  <text x="985.1" y="474" text-anchor="middle" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5">110</text>
+  <line x1="1059.4" y1="236" x2="1059.4" y2="456" stroke="rgba(28,25,23,0.12)" stroke-dasharray="3 3" stroke-width="1"/>
+  <text x="1059.4" y="474" text-anchor="middle" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5">115</text>
+  <text x="881.0" y="492" text-anchor="middle" fill="#57534E" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5">Trip average speed (km/h)</text>
+  <circle cx="726.4" cy="414.1" r="7.5" fill="#5F6E2A" stroke="#F6F4EE" stroke-width="1.5"/>
+  <text x="740.4" y="402.1" text-anchor="start" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700">5.0 (374 km)</text>
+  <circle cx="928.6" cy="393.1" r="7.5" fill="#5F6E2A" stroke="#F6F4EE" stroke-width="1.5"/>
+  <text x="918.6" y="411.1" text-anchor="end" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700">5.2 (162 km)</text>
+  <circle cx="1041.6" cy="372.2" r="7.5" fill="#5F6E2A" stroke="#F6F4EE" stroke-width="1.5"/>
+  <text x="1033.6" y="360.2" text-anchor="end" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700">5.4 (286 km)</text>
+  <circle cx="967.2" cy="319.8" r="7.5" fill="#5F6E2A" stroke="#F6F4EE" stroke-width="1.5"/>
+  <text x="957.2" y="308.8" text-anchor="end" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700">5.9 (260 km)</text>
+  <polygon points="900.3,280.4 908.3,288.4 900.3,296.4 892.3,288.4" fill="#2563EB" stroke="#F6F4EE" stroke-width="1.5"/>
+  <text x="890.3" y="276.4" text-anchor="end" fill="#2563EB" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700">6.2 (186 km)</text>
+  <polygon points="947.9,269.9 955.9,277.9 947.9,285.9 939.9,277.9" fill="#2563EB" stroke="#F6F4EE" stroke-width="1.5"/>
+  <text x="957.9" y="265.9" text-anchor="start" fill="#2563EB" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700">6.3 (160 km)</text>
+  <circle cx="632" cy="502" r="5" fill="#5F6E2A"/>
+  <text x="642" y="506" fill="#44403C" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="11">Summer</text>
+  <polygon points="700,497 705,502 700,507 695,502" fill="#2563EB"/>
+  <text x="710" y="506" fill="#44403C" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="11">Winter (Dec 25, 2025)</text>
+  <line x1="68" y1="550" x2="1132" y2="550" stroke="#1C1917" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="68" y="578" fill="#44403C" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Wojciech Latacz · MyAutoStats · real CSV logs</text>
+  <text x="1132" y="578" text-anchor="end" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="16.5" font-weight="700" letter-spacing="0.4">myautostats.com</text>
 </svg>

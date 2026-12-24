@@ -1,28 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="“3.5 l/100km on Facebook” vs. Reality: How Often Does a Hybrid Truly Drop Below 4 Liters? (527 CSV Trips)">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Hybrid fuel consumption distribution by trips and distance">
   <rect width="1200" height="630" fill="#EAE8E1"/>
-  <rect x="36" y="36" width="1128" height="558" rx="22" fill="#EFEDE6" stroke="#1C1917" stroke-opacity="0.18" stroke-dasharray="6 6" stroke-width="1.5"/>
-  <rect x="80" y="76" width="44" height="4" rx="2" fill="#C84B28"/>
-  <text x="138" y="83" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" letter-spacing="2">MYTHS VS. REALITY</text>
-  <text x="1120" y="83" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" letter-spacing="1.4">MYAUTOSTATS · EDITORIAL REPORT · 2026-12-20</text>
-  <text x="80" y="170" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.6">“3.5 l/100km on Facebook” vs. Reality: How Often</text>
-  <text x="80" y="214" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.6">Does a Hybrid Truly Drop Below 4 Liters? (527 CSV</text>
-  <text x="80" y="258" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.6">Trips)</text>
-  <rect x="80" y="336" width="330" height="178" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
-  <rect x="80" y="336" width="330" height="5" rx="2.5" fill="#5F6E2A"/>
-  <text x="102" y="368" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="0.5">UNDER 4.0 L (TRIPS 3 KM+)</text>
-  <text x="102" y="424" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">7.9%</text>
-  <text x="102" y="478" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">31 of 391 trips · 6.5% of km</text>
-  <rect x="435" y="336" width="330" height="178" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
-  <rect x="435" y="336" width="330" height="5" rx="2.5" fill="#C84B28"/>
-  <text x="457" y="368" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="0.5">UP TO 3.5 L (TRIPS 3 KM+)</text>
-  <text x="457" y="424" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">2.8%</text>
-  <text x="457" y="478" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">11 of 391 trips (7 in mountains)</text>
-  <rect x="790" y="336" width="330" height="178" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
-  <rect x="790" y="336" width="330" height="5" rx="2.5" fill="#9A6B16"/>
-  <text x="812" y="368" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="0.5">EVERYDAY RANGE (4.0–5.9 L)</text>
-  <text x="812" y="424" fill="#9A6B16" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">81.0%</text>
-  <text x="812" y="478" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">over 4/5 of yearly distance</text>
-  <line x1="80" y1="542" x2="1120" y2="542" stroke="#1C1917" stroke-opacity="0.12" stroke-width="1"/>
-  <text x="80" y="572" fill="#44403C" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" font-weight="600">Wojciech Latacz · MyAutoStats</text>
-  <text x="1120" y="572" text-anchor="end" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700">myautostats.com</text>
+  <rect x="28" y="28" width="1144" height="574" rx="20" fill="#EFEDE6" stroke="#1C1917" stroke-opacity="0.16" stroke-dasharray="6 6" stroke-width="1.5"/>
+  <rect x="68" y="62" width="38" height="4" rx="2" fill="#C84B28"/>
+  <text x="118" y="69" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="13.5" font-weight="700" letter-spacing="1.8">MYTH VS. REALITY · CSV</text>
+  <text x="1132" y="69" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="500" letter-spacing="0.8">n = 391 trips ≥3 km · 9,965 km · 510.9 L</text>
+  <text x="68" y="114" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="31" font-weight="700" letter-spacing="-0.5">“3.5 l/100 on Facebook” vs. Full-Year Real Distribution</text>
+  <text x="68" y="142" fill="#57534E" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="400">Sub-3.5 l/100 screenshots are just 1.1% of km (2.8% of trips ≥3 km); 81.0% of all km fall in 4.0–5.9 l/100</text>
+  <rect x="68" y="172" width="1064" height="362" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.10" stroke-width="1"/>
+  <rect x="394.9" y="206" width="278.9" height="276" rx="6" fill="#5F6E2A" fill-opacity="0.10"/>
+  <text x="534.3" y="195" text-anchor="middle" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">81.0% OF ALL KM</text>
+  <line x1="104" y1="482.0" x2="1108" y2="482.0" stroke="rgba(28,25,23,0.12)" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="94" y="486.0" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5">0%</text>
+  <line x1="104" y1="426.8" x2="1108" y2="426.8" stroke="rgba(28,25,23,0.12)" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="94" y="430.8" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5">10%</text>
+  <line x1="104" y1="371.6" x2="1108" y2="371.6" stroke="rgba(28,25,23,0.12)" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="94" y="375.6" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5">20%</text>
+  <line x1="104" y1="316.4" x2="1108" y2="316.4" stroke="rgba(28,25,23,0.12)" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="94" y="320.4" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5">30%</text>
+  <line x1="104" y1="261.2" x2="1108" y2="261.2" stroke="rgba(28,25,23,0.12)" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="94" y="265.2" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5">40%</text>
+  <line x1="104" y1="206.0" x2="1108" y2="206.0" stroke="rgba(28,25,23,0.12)" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="94" y="210.0" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5">50%</text>
+  <rect x="134.7" y="466.5" width="38" height="15.5" rx="4" fill="#9A6B16"/>
+  <rect x="178.7" y="475.9" width="38" height="6.1" rx="4" fill="#C84B28"/>
+  <text x="153.7" y="459.5" text-anchor="middle" fill="#9A6B16" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700">2.8%</text>
+  <text x="197.7" y="468.9" text-anchor="middle" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700">1.1%</text>
+  <text x="175.7" y="506" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="700">≤3.5</text>
+  <text x="175.7" y="524" text-anchor="middle" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.2" font-weight="700">“FB shots”</text>
+  <rect x="278.1" y="453.8" width="38" height="28.2" rx="4" fill="#9A6B16"/>
+  <rect x="322.1" y="452.2" width="38" height="29.8" rx="4" fill="#5F6E2A"/>
+  <text x="297.1" y="446.8" text-anchor="middle" fill="#9A6B16" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700">5.1%</text>
+  <text x="341.1" y="445.2" text-anchor="middle" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700">5.4%</text>
+  <text x="319.1" y="506" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="700">3.6–3.9</text>
+  <rect x="421.6" y="314.2" width="38" height="167.8" rx="4" fill="#9A6B16"/>
+  <rect x="465.6" y="281.1" width="38" height="200.9" rx="4" fill="#5F6E2A"/>
+  <text x="440.6" y="307.2" text-anchor="middle" fill="#9A6B16" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700">30.4%</text>
+  <text x="484.6" y="274.1" text-anchor="middle" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700">36.4%</text>
+  <text x="462.6" y="506" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="700">4.0–4.9</text>
+  <rect x="565.0" y="320.8" width="38" height="161.2" rx="4" fill="#9A6B16"/>
+  <rect x="609.0" y="235.8" width="38" height="246.2" rx="4" fill="#5F6E2A"/>
+  <text x="584.0" y="313.8" text-anchor="middle" fill="#9A6B16" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700">29.2%</text>
+  <text x="628.0" y="228.8" text-anchor="middle" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700">44.6%</text>
+  <text x="606.0" y="506" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="700">5.0–5.9</text>
+  <rect x="708.4" y="401.4" width="38" height="80.6" rx="4" fill="#9A6B16"/>
+  <rect x="752.4" y="432.3" width="38" height="49.7" rx="4" fill="#5F6E2A"/>
+  <text x="727.4" y="394.4" text-anchor="middle" fill="#9A6B16" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700">14.6%</text>
+  <text x="771.4" y="425.3" text-anchor="middle" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700">9.0%</text>
+  <text x="749.4" y="506" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="700">6.0–6.9</text>
+  <rect x="851.9" y="449.4" width="38" height="32.6" rx="4" fill="#9A6B16"/>
+  <rect x="895.9" y="475.9" width="38" height="6.1" rx="4" fill="#5F6E2A"/>
+  <text x="870.9" y="442.4" text-anchor="middle" fill="#9A6B16" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700">5.9%</text>
+  <text x="914.9" y="468.9" text-anchor="middle" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700">1.1%</text>
+  <text x="892.9" y="506" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="700">7.0–7.9</text>
+  <rect x="995.3" y="415.8" width="38" height="66.2" rx="4" fill="#9A6B16"/>
+  <rect x="1039.3" y="469.3" width="38" height="12.7" rx="4" fill="#5F6E2A"/>
+  <text x="1014.3" y="408.8" text-anchor="middle" fill="#9A6B16" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700">12.0%</text>
+  <text x="1058.3" y="462.3" text-anchor="middle" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700">2.3%</text>
+  <text x="1036.3" y="506" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="700">≥8.0</text>
+  <text x="1036.3" y="524" text-anchor="middle" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.2">short cold</text>
+  <rect x="696" y="183" width="12" height="12" rx="3" fill="#9A6B16"/>
+  <text x="714" y="193" fill="#44403C" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">% of trips</text>
+  <rect x="828" y="183" width="12" height="12" rx="3" fill="#5F6E2A"/>
+  <text x="846" y="193" fill="#44403C" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">% of distance (km)</text>
+  <line x1="68" y1="550" x2="1132" y2="550" stroke="#1C1917" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="68" y="578" fill="#44403C" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Wojciech Latacz · MyAutoStats · real CSV logs</text>
+  <text x="1132" y="578" text-anchor="end" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="16.5" font-weight="700" letter-spacing="0.4">myautostats.com</text>
 </svg>

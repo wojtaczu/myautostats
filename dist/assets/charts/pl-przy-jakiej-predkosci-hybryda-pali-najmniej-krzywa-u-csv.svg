@@ -1,27 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Przy jakiej prędkości hybryda pali najmniej? „Krzywa U” z 527 tras CSV">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Krzywa U spalania hybrydy wg prędkości">
   <rect width="1200" height="630" fill="#EAE8E1"/>
-  <rect x="36" y="36" width="1128" height="558" rx="22" fill="#EFEDE6" stroke="#1C1917" stroke-opacity="0.18" stroke-dasharray="6 6" stroke-width="1.5"/>
-  <rect x="80" y="76" width="44" height="4" rx="2" fill="#C84B28"/>
-  <text x="138" y="83" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" letter-spacing="2">PRĘDKOŚĆ I SPALANIE</text>
-  <text x="1120" y="83" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" letter-spacing="1.4">MYAUTOSTATS · RAPORT REDAKCYJNY · 2026-12-20</text>
-  <text x="80" y="194" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="42" font-weight="700" letter-spacing="-0.6">Przy jakiej prędkości hybryda pali</text>
-  <text x="80" y="246" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="42" font-weight="700" letter-spacing="-0.6">najmniej? „Krzywa U” z 527 tras CSV</text>
-  <rect x="80" y="336" width="330" height="178" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
-  <rect x="80" y="336" width="330" height="5" rx="2.5" fill="#5F6E2A"/>
-  <text x="102" y="368" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="0.5">KORKI (PONIŻEJ 20 KM/H)</text>
-  <text x="102" y="424" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">6,28 l/100</text>
-  <text x="102" y="478" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">34 trasy od 5 km · na ciepło: 5,69*</text>
-  <rect x="435" y="336" width="330" height="178" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
-  <rect x="435" y="336" width="330" height="5" rx="2.5" fill="#C84B28"/>
-  <text x="457" y="368" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="0.5">ZŁOTY PUNKT (30–45 KM/H)</text>
-  <text x="457" y="424" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">4,55 l/100</text>
-  <text x="457" y="478" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">64 trasy · na ciepło: 4,29 l/100</text>
-  <rect x="790" y="336" width="330" height="178" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
-  <rect x="790" y="336" width="330" height="5" rx="2.5" fill="#9A6B16"/>
-  <text x="812" y="368" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="0.5">PODMIEJSKIE (45–65 KM/H)</text>
-  <text x="812" y="424" fill="#9A6B16" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">4,58 l/100</text>
-  <text x="812" y="478" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">48 tras · na ciepło: 4,44 l/100</text>
-  <line x1="80" y1="542" x2="1120" y2="542" stroke="#1C1917" stroke-opacity="0.12" stroke-width="1"/>
-  <text x="80" y="572" fill="#44403C" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" font-weight="600">Wojciech Latacz · MyAutoStats</text>
-  <text x="1120" y="572" text-anchor="end" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700">myautostats.com</text>
+  <rect x="28" y="28" width="1144" height="574" rx="20" fill="#EFEDE6" stroke="#1C1917" stroke-opacity="0.16" stroke-dasharray="6 6" stroke-width="1.5"/>
+  <rect x="68" y="62" width="38" height="4" rx="2" fill="#C84B28"/>
+  <text x="118" y="69" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="13.5" font-weight="700" letter-spacing="1.8">KRZYWA U · ANALIZA CSV</text>
+  <text x="1132" y="69" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="500" letter-spacing="0.8">n = 278 tras ≥5 km · 9 509 km · l/100 km</text>
+  <text x="68" y="114" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="31" font-weight="700" letter-spacing="-0.5">Spalanie hybrydy wg średniej prędkości („Krzywa U”)</text>
+  <text x="68" y="142" fill="#57534E" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="400">Toyota Corolla Hybrid kombi 2024 · minimum spalania w przedziale 30–65 km/h (4,55–4,58 l/100)</text>
+  <rect x="68" y="170" width="1064" height="364" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.10" stroke-width="1"/>
+  <rect x="482.0" y="198" width="256.0" height="286" rx="6" fill="#5F6E2A" fill-opacity="0.11"/>
+  <text x="610.0" y="189" text-anchor="middle" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">OPTIMUM 30–65 km/h</text>
+  <line x1="112" y1="466.1" x2="1108" y2="466.1" stroke="rgba(28,25,23,0.12)" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="102" y="470.1" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5">4,0</text>
+  <line x1="112" y1="421.4" x2="1108" y2="421.4" stroke="rgba(28,25,23,0.12)" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="102" y="425.4" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5">4,5</text>
+  <line x1="112" y1="376.8" x2="1108" y2="376.8" stroke="rgba(28,25,23,0.12)" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="102" y="380.8" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5">5,0</text>
+  <line x1="112" y1="332.1" x2="1108" y2="332.1" stroke="rgba(28,25,23,0.12)" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="102" y="336.1" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5">5,5</text>
+  <line x1="112" y1="287.4" x2="1108" y2="287.4" stroke="rgba(28,25,23,0.12)" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="102" y="291.4" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5">6,0</text>
+  <line x1="112" y1="242.7" x2="1108" y2="242.7" stroke="rgba(28,25,23,0.12)" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="102" y="246.7" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5">6,5</text>
+  <line x1="112" y1="198.0" x2="1108" y2="198.0" stroke="rgba(28,25,23,0.12)" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="102" y="202.0" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5">7,0</text>
+  <polyline points="180.0,246.3 352.0,334.7 524.0,405.4 696.0,400.0 868.0,410.7 1040.0,338.3" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-dasharray="6 4" stroke-linejoin="round"/>
+  <polyline points="180.0,315.1 352.0,391.1 524.0,440.2 696.0,426.8 868.0,400.9 1040.0,337.4" fill="none" stroke="#5F6E2A" stroke-width="2.4" stroke-dasharray="6 4" stroke-linejoin="round"/>
+  <polyline points="180.0,262.3 352.0,348.1 524.0,417.0 696.0,414.3 868.0,402.7 1040.0,337.4" fill="none" stroke="#C84B28" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="180.0" cy="246.3" r="4.5" fill="#2563EB" stroke="#F6F4EE" stroke-width="1.5"/>
+  <circle cx="180.0" cy="315.1" r="4.5" fill="#5F6E2A" stroke="#F6F4EE" stroke-width="1.5"/>
+  <circle cx="180.0" cy="262.3" r="6.5" fill="#C84B28" stroke="#F6F4EE" stroke-width="2"/>
+  <text x="180.0" y="235.3" text-anchor="middle" fill="#2563EB" stroke="#F6F4EE" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">6,46</text>
+  <text x="194.0" y="280.3" text-anchor="start" fill="#C84B28" stroke="#F6F4EE" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="700">6,28</text>
+  <text x="180.0" y="334.1" text-anchor="middle" fill="#5F6E2A" stroke="#F6F4EE" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">5,69</text>
+  <text x="180.0" y="512" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="700">0–20 km/h</text>
+  <circle cx="352.0" cy="334.7" r="4.5" fill="#2563EB" stroke="#F6F4EE" stroke-width="1.5"/>
+  <circle cx="352.0" cy="391.1" r="4.5" fill="#5F6E2A" stroke="#F6F4EE" stroke-width="1.5"/>
+  <circle cx="352.0" cy="348.1" r="6.5" fill="#C84B28" stroke="#F6F4EE" stroke-width="2"/>
+  <text x="352.0" y="323.7" text-anchor="middle" fill="#2563EB" stroke="#F6F4EE" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">5,47</text>
+  <text x="366.0" y="368.1" text-anchor="start" fill="#C84B28" stroke="#F6F4EE" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="700">5,32</text>
+  <text x="342.0" y="410.1" text-anchor="end" fill="#5F6E2A" stroke="#F6F4EE" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">4,84</text>
+  <text x="352.0" y="512" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="700">20–30 km/h</text>
+  <circle cx="524.0" cy="405.4" r="4.5" fill="#2563EB" stroke="#F6F4EE" stroke-width="1.5"/>
+  <circle cx="524.0" cy="440.2" r="4.5" fill="#5F6E2A" stroke="#F6F4EE" stroke-width="1.5"/>
+  <circle cx="524.0" cy="417.0" r="6.5" fill="#C84B28" stroke="#F6F4EE" stroke-width="2"/>
+  <text x="524.0" y="394.4" text-anchor="middle" fill="#2563EB" stroke="#F6F4EE" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">4,68</text>
+  <text x="538.0" y="422.0" text-anchor="start" fill="#C84B28" stroke="#F6F4EE" stroke-width="4.5" paint-order="stroke" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="700">4,55</text>
+  <text x="524.0" y="460.2" text-anchor="middle" fill="#5F6E2A" stroke="#F6F4EE" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">4,29</text>
+  <text x="524.0" y="512" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="700">30–45 km/h</text>
+  <circle cx="696.0" cy="400.0" r="4.5" fill="#2563EB" stroke="#F6F4EE" stroke-width="1.5"/>
+  <circle cx="696.0" cy="426.8" r="4.5" fill="#5F6E2A" stroke="#F6F4EE" stroke-width="1.5"/>
+  <circle cx="696.0" cy="414.3" r="6.5" fill="#C84B28" stroke="#F6F4EE" stroke-width="2"/>
+  <text x="696.0" y="389.0" text-anchor="middle" fill="#2563EB" stroke="#F6F4EE" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">4,74</text>
+  <text x="710.0" y="419.3" text-anchor="start" fill="#C84B28" stroke="#F6F4EE" stroke-width="4.5" paint-order="stroke" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="700">4,58</text>
+  <text x="696.0" y="446.8" text-anchor="middle" fill="#5F6E2A" stroke="#F6F4EE" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">4,44</text>
+  <text x="696.0" y="512" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="700">45–65 km/h</text>
+  <circle cx="868.0" cy="410.7" r="4.5" fill="#2563EB" stroke="#F6F4EE" stroke-width="1.5"/>
+  <circle cx="868.0" cy="400.9" r="4.5" fill="#5F6E2A" stroke="#F6F4EE" stroke-width="1.5"/>
+  <circle cx="868.0" cy="402.7" r="6.5" fill="#C84B28" stroke="#F6F4EE" stroke-width="2"/>
+  <text x="868.0" y="388.9" text-anchor="middle" fill="#C84B28" stroke="#F6F4EE" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="700">4,71</text>
+  <text x="868.0" y="430.7" text-anchor="middle" fill="#2563EB" stroke="#F6F4EE" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">4,62*</text>
+  <text x="868.0" y="512" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="700">65–90 km/h</text>
+  <circle cx="1040.0" cy="338.3" r="4.5" fill="#2563EB" stroke="#F6F4EE" stroke-width="1.5"/>
+  <circle cx="1040.0" cy="337.4" r="4.5" fill="#5F6E2A" stroke="#F6F4EE" stroke-width="1.5"/>
+  <circle cx="1040.0" cy="337.4" r="6.5" fill="#C84B28" stroke="#F6F4EE" stroke-width="2"/>
+  <text x="1040.0" y="323.4" text-anchor="middle" fill="#C84B28" stroke="#F6F4EE" stroke-width="4" paint-order="stroke" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="700">5,44</text>
+  <text x="1040.0" y="512" text-anchor="middle" fill="#1C1917" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="700">90+ km/h</text>
+  <line x1="720" y1="210" x2="746" y2="210" stroke="#C84B28" stroke-width="3.6"/>
+  <text x="754" y="214" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600">Wszystkie trasy ≥5 km</text>
+  <line x1="720" y1="232" x2="746" y2="232" stroke="#5F6E2A" stroke-width="2.4" stroke-dasharray="6 4"/>
+  <text x="754" y="236" fill="#57534E" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="12.5">Ciepły silnik (≤60 min)</text>
+  <line x1="720" y1="254" x2="746" y2="254" stroke="#2563EB" stroke-width="2.4" stroke-dasharray="6 4"/>
+  <text x="754" y="258" fill="#57534E" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="12.5">Zimny start (>60 min) · *n=2</text>
+  <line x1="68" y1="550" x2="1132" y2="550" stroke="#1C1917" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="68" y="578" fill="#44403C" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Wojciech Latacz · MyAutoStats · realne logi CSV</text>
+  <text x="1132" y="578" text-anchor="end" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="16.5" font-weight="700" letter-spacing="0.4">myautostats.com</text>
 </svg>
