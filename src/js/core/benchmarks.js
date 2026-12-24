@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const NS = (root.Roadlytics = root.Roadlytics || {});
+  const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 
   // Static reference benchmarks (l/100km) — zero user uploads collected.
   // Corolla Hybrid row is backed by the author's 18-month CSV dataset;

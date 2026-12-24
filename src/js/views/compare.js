@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const NS = (root.Roadlytics = root.Roadlytics || {});
+  const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 
   let lastReport = null;
   let lastAddrMode = 'exact';
@@ -49,7 +49,7 @@
               <div class="file-meta">${escapeHtml(spanStr)} · ${escapeHtml(contribStr)}</div>
             </div>
             <div style="display:flex;gap:8px;align-items:center">
-              <button class="tbtn ghost" data-file-id="${escapeHtml(f.id)}" data-onclick="Roadlytics.app.removeFile(this.dataset.fileId)">✕ ${lang === 'pl' ? 'Usuń' : 'Remove'}</button>
+              <button class="tbtn ghost" data-file-id="${escapeHtml(f.id)}" data-onclick="MyAutoStats.app.removeFile(this.dataset.fileId)">✕ ${lang === 'pl' ? 'Usuń' : 'Remove'}</button>
             </div>
           </div>`;
         }).join('');

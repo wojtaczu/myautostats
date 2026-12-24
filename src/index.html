@@ -50,16 +50,16 @@
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
         <span id="i-btn-help-upload-txt">Instrukcja i prywatność</span>
       </a>
-      <button type="button" class="tbtn icon-only hints-toggle-btn on" data-hint-key="hintsToggle" data-onclick="Roadlytics.app.toggleHints()" aria-label="Włącz / wyłącz dymki podpowiedzi" aria-pressed="true" title="Włącz / wyłącz dymki podpowiedzi">
+      <button type="button" class="tbtn icon-only hints-toggle-btn on" data-hint-key="hintsToggle" data-onclick="MyAutoStats.app.toggleHints()" aria-label="Włącz / wyłącz dymki podpowiedzi" aria-pressed="true" title="Włącz / wyłącz dymki podpowiedzi">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 8h.01"/><path d="M12 11v2"/></svg>
       </button>
-      <button type="button" class="tbtn icon-only theme-toggle-btn" data-hint-key="themeToggle" data-onclick="Roadlytics.app.toggleTheme()" aria-label="Toggle theme" title="Motyw jasny / ciemny">
+      <button type="button" class="tbtn icon-only theme-toggle-btn" data-hint-key="themeToggle" data-onclick="MyAutoStats.app.toggleTheme()" aria-label="Toggle theme" title="Motyw jasny / ciemny">
         <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       </button>
       <div class="lang-switch">
-        <button class="lang-btn on" data-lang="pl" data-onclick="Roadlytics.app.switchLang('pl')">PL</button>
-        <button class="lang-btn" data-lang="en" data-onclick="Roadlytics.app.switchLang('en')">EN</button>
+        <button class="lang-btn on" data-lang="pl" data-onclick="MyAutoStats.app.switchLang('pl')">PL</button>
+        <button class="lang-btn" data-lang="en" data-onclick="MyAutoStats.app.switchLang('en')">EN</button>
       </div>
     </div>
   </header>
@@ -72,8 +72,8 @@
         <span id="upload-saved-txt"></span>
       </div>
       <div class="saved-db-actions">
-        <button type="button" class="tbtn primary" id="i-btn-back-cockpit" data-onclick="Roadlytics.app.showAppView()">Wróć do kokpitu →</button>
-        <button type="button" class="tbtn danger-ghost" id="i-btn-clear-upload" data-onclick="Roadlytics.app.clearAllDatabase()">Wyczyść bazę</button>
+        <button type="button" class="tbtn primary" id="i-btn-back-cockpit" data-onclick="MyAutoStats.app.showAppView()">Wróć do kokpitu →</button>
+        <button type="button" class="tbtn danger-ghost" id="i-btn-clear-upload" data-onclick="MyAutoStats.app.clearAllDatabase()">Wyczyść bazę</button>
       </div>
     </div>
 
@@ -106,7 +106,7 @@
           <div class="dsub" id="i-dsub">Przeciągnij jeden lub kilka plików naraz</div>
           <div class="dropz-actions">
             <label class="dbtn" for="finput" id="i-dbtn">Wybierz pliki CSV</label>
-            <button type="button" class="dbtn-ghost" id="i-demo-btn" data-hint-key="demo" data-onclick="event.stopPropagation(); Roadlytics.app.loadDemoData()">
+            <button type="button" class="dbtn-ghost" id="i-demo-btn" data-hint-key="demo" data-onclick="event.stopPropagation(); MyAutoStats.app.loadDemoData()">
               <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
               <span id="i-demo-btn-txt">Zobacz Demo</span>
             </button>
@@ -171,7 +171,7 @@
         </div>
         <div class="uerr-desc" id="uerr-desc-txt"></div>
         <div class="uerr-hint" id="uerr-hint-txt"></div>
-        <button type="button" class="tbtn primary uerr-mapper-btn" id="uerr-mapper-btn" style="display:none" data-onclick="Roadlytics.app.openMapperForLastFile()">Mapuj kolumny ręcznie →</button>
+        <button type="button" class="tbtn primary uerr-mapper-btn" id="uerr-mapper-btn" style="display:none" data-onclick="MyAutoStats.app.openMapperForLastFile()">Mapuj kolumny ręcznie →</button>
       </div>
     </div>
   </div>
@@ -194,7 +194,7 @@
   <!-- UNIFIED STICKY FROSTED GLASS HEADER -->
   <header class="topbar">
     <div class="topbar-inner">
-    <button type="button" class="tbl tbl-clickable" data-hint-key="brandBack" data-onclick="Roadlytics.app.showUploadView()" title="Wróć do wgrywania CSV" aria-label="Wróć do wgrywania CSV">
+    <button type="button" class="tbl tbl-clickable" data-hint-key="brandBack" data-onclick="MyAutoStats.app.showUploadView()" title="Wróć do wgrywania CSV" aria-label="Wróć do wgrywania CSV">
       <div class="tlogo" aria-hidden="true">
         <svg viewBox="0 0 40 40" width="22" height="22" fill="none">
           <path d="M8 27 A13 13 0 1 1 32 27" stroke="rgba(255,255,255,.55)" stroke-width="2.6" stroke-linecap="round"/>
@@ -211,25 +211,25 @@
 
     <!-- INTEGRATED DESKTOP NAVIGATION TABS -->
     <nav class="tabs" role="tablist" aria-label="Primary navigation">
-      <button type="button" role="tab" aria-selected="true" class="tab on" data-tab="ov" data-hint-key="tabOv" data-onclick="Roadlytics.app.goTab('ov')">
+      <button type="button" role="tab" aria-selected="true" class="tab on" data-tab="ov" data-hint-key="tabOv" data-onclick="MyAutoStats.app.goTab('ov')">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1.5"/><rect width="7" height="5" x="14" y="3" rx="1.5"/><rect width="7" height="9" x="14" y="12" rx="1.5"/><rect width="7" height="5" x="3" y="16" rx="1.5"/></svg>
         <span id="i-tab-ov">Przegląd</span>
       </button>
-      <button type="button" role="tab" aria-selected="false" class="tab" data-tab="tr" data-hint-key="tabTr" data-onclick="Roadlytics.app.goTab('tr')">
+      <button type="button" role="tab" aria-selected="false" class="tab" data-tab="tr" data-hint-key="tabTr" data-onclick="MyAutoStats.app.goTab('tr')">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
         <span id="i-tab-tr">Przejazdy i trasy</span>
         <span class="tab-badge" id="badge-trips">0</span>
       </button>
-      <button type="button" role="tab" aria-selected="false" class="tab" data-tab="an" data-hint-key="tabAn" data-onclick="Roadlytics.app.goTab('an')">
+      <button type="button" role="tab" aria-selected="false" class="tab" data-tab="an" data-hint-key="tabAn" data-onclick="MyAutoStats.app.goTab('an')">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
         <span id="i-tab-an">Analizy</span>
       </button>
-      <button type="button" role="tab" aria-selected="false" class="tab" data-tab="files" data-hint-key="tabFiles" data-onclick="Roadlytics.app.goTab('files')">
+      <button type="button" role="tab" aria-selected="false" class="tab" data-tab="files" data-hint-key="tabFiles" data-onclick="MyAutoStats.app.goTab('files')">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
         <span id="i-tab-files">Pliki i porównanie</span>
         <span class="tab-badge" id="badge-files">0</span>
       </button>
-      <button type="button" role="tab" aria-selected="false" class="tab" data-tab="fuel" data-onclick="Roadlytics.app.goTab('fuel')">
+      <button type="button" role="tab" aria-selected="false" class="tab" data-tab="fuel" data-onclick="MyAutoStats.app.goTab('fuel')">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
         <span id="i-tab-fuel">Tankowania</span>
         <span class="tab-badge" id="badge-refuels">0</span>
@@ -258,20 +258,20 @@
       </a>
 
       <div class="exp-wrap desktop-only" id="expWrap">
-        <button type="button" class="tbtn" id="expBtn" data-hint-key="exportBtn" data-onclick="Roadlytics.app.toggleExpMenu()">
+        <button type="button" class="tbtn" id="expBtn" data-hint-key="exportBtn" data-onclick="MyAutoStats.app.toggleExpMenu()">
           <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span id="i-btn-exp">Eksportuj</span>
           <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         <div class="exp-menu" id="expMenu">
-          <button type="button" class="exp-item" data-onclick="Roadlytics.app.exportPrintPDF()">
+          <button type="button" class="exp-item" data-onclick="MyAutoStats.app.exportPrintPDF()">
             <div class="exp-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg></div>
             <div>
               <div class="exp-item-name" id="i-exp-print">Drukuj / Zapisz PDF</div>
               <div class="exp-item-sub" id="i-exp-print-sub">Aktywna zakładka na jasnym tle</div>
             </div>
           </button>
-          <button type="button" class="exp-item" data-onclick="Roadlytics.app.exportPNG()">
+          <button type="button" class="exp-item" data-onclick="MyAutoStats.app.exportPNG()">
             <div class="exp-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>
             <div>
               <div class="exp-item-name" id="i-exp-png">Karta statystyk (PNG)</div>
@@ -279,14 +279,14 @@
             </div>
           </button>
           <div class="exp-divider"></div>
-          <button type="button" class="exp-item" data-onclick="Roadlytics.app.exportMergedCSV()">
+          <button type="button" class="exp-item" data-onclick="MyAutoStats.app.exportMergedCSV()">
             <div class="exp-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2M8 17h2M14 13h2M14 17h2"/></svg></div>
             <div>
               <div class="exp-item-name" id="i-exp-csv">Przejazdy do Excela (.csv)</div>
               <div class="exp-item-sub" id="i-exp-csv-sub">Odfiltrowane i z lokalnym czasem</div>
             </div>
           </button>
-          <button type="button" class="exp-item" data-onclick="Roadlytics.app.exportMonthlyCSV()">
+          <button type="button" class="exp-item" data-onclick="MyAutoStats.app.exportMonthlyCSV()">
             <div class="exp-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
             <div>
               <div class="exp-item-name" id="i-exp-monthly">Raport miesięczny (.csv)</div>
@@ -294,7 +294,7 @@
             </div>
           </button>
           <div class="exp-divider"></div>
-          <button type="button" class="exp-item" data-onclick="Roadlytics.app.copySummaryText()">
+          <button type="button" class="exp-item" data-onclick="MyAutoStats.app.copySummaryText()">
             <div class="exp-item-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></div>
             <div>
               <div class="exp-item-name" id="i-exp-share">Kopiuj podsumowanie</div>
@@ -304,22 +304,22 @@
         </div>
       </div>
 
-      <button type="button" class="tbtn privacy-btn desktop-only" id="privacy-mask-btn" data-hint-key="privacyMask" data-onclick="Roadlytics.app.togglePrivacyMask()" title="Ukryj ulice, numery domów i VIN do zrzutów ekranu">
+      <button type="button" class="tbtn privacy-btn desktop-only" id="privacy-mask-btn" data-hint-key="privacyMask" data-onclick="MyAutoStats.app.togglePrivacyMask()" title="Ukryj ulice, numery domów i VIN do zrzutów ekranu">
         <svg class="ico ico-sm ico-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
         <span id="i-btn-mask">Ukryj adresy</span>
       </button>
 
-      <button type="button" class="tbtn icon-only hints-toggle-btn on desktop-only" data-hint-key="hintsToggle" data-onclick="Roadlytics.app.toggleHints()" aria-label="Włącz / wyłącz dymki podpowiedzi" aria-pressed="true" title="Włącz / wyłącz dymki podpowiedzi">
+      <button type="button" class="tbtn icon-only hints-toggle-btn on desktop-only" data-hint-key="hintsToggle" data-onclick="MyAutoStats.app.toggleHints()" aria-label="Włącz / wyłącz dymki podpowiedzi" aria-pressed="true" title="Włącz / wyłącz dymki podpowiedzi">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 8h.01"/><path d="M12 11v2"/></svg>
       </button>
 
-      <button type="button" class="tbtn icon-only theme-toggle-btn" data-hint-key="themeToggle" data-onclick="Roadlytics.app.toggleTheme()" aria-label="Toggle theme" title="Motyw jasny / ciemny">
+      <button type="button" class="tbtn icon-only theme-toggle-btn" data-hint-key="themeToggle" data-onclick="MyAutoStats.app.toggleTheme()" aria-label="Toggle theme" title="Motyw jasny / ciemny">
         <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       </button>
 
       <div class="unit-wrap desktop-only" id="unitWrap">
-        <button type="button" class="tbtn unit-btn" id="unitBtn" data-onclick="Roadlytics.app.toggleUnitMenu()" aria-haspopup="true" aria-expanded="false" title="Units &amp; currency">
+        <button type="button" class="tbtn unit-btn" id="unitBtn" data-onclick="MyAutoStats.app.toggleUnitMenu()" aria-haspopup="true" aria-expanded="false" title="Units &amp; currency">
           <span id="unitBtnTxt">l/100 · km</span>
           <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -327,50 +327,50 @@
           <div class="unit-row">
             <div class="unit-lbl" id="i-unit-fuel-lbl">Spalanie</div>
             <div class="unit-pills">
-              <button type="button" class="unit-pill on" data-fuel-unit="l100" data-onclick="Roadlytics.app.setUnitOption('fuelUnit','l100')">l/100</button>
-              <button type="button" class="unit-pill" data-fuel-unit="mpg_uk" data-onclick="Roadlytics.app.setUnitOption('fuelUnit','mpg_uk')">MPG UK</button>
-              <button type="button" class="unit-pill" data-fuel-unit="mpg_us" data-onclick="Roadlytics.app.setUnitOption('fuelUnit','mpg_us')">MPG US</button>
+              <button type="button" class="unit-pill on" data-fuel-unit="l100" data-onclick="MyAutoStats.app.setUnitOption('fuelUnit','l100')">l/100</button>
+              <button type="button" class="unit-pill" data-fuel-unit="mpg_uk" data-onclick="MyAutoStats.app.setUnitOption('fuelUnit','mpg_uk')">MPG UK</button>
+              <button type="button" class="unit-pill" data-fuel-unit="mpg_us" data-onclick="MyAutoStats.app.setUnitOption('fuelUnit','mpg_us')">MPG US</button>
             </div>
           </div>
           <div class="unit-row">
             <div class="unit-lbl" id="i-unit-dist-lbl">Dystans</div>
             <div class="unit-pills">
-              <button type="button" class="unit-pill on" data-dist-unit="km" data-onclick="Roadlytics.app.setUnitOption('distUnit','km')">km</button>
-              <button type="button" class="unit-pill" data-dist-unit="mi" data-onclick="Roadlytics.app.setUnitOption('distUnit','mi')">mi</button>
+              <button type="button" class="unit-pill on" data-dist-unit="km" data-onclick="MyAutoStats.app.setUnitOption('distUnit','km')">km</button>
+              <button type="button" class="unit-pill" data-dist-unit="mi" data-onclick="MyAutoStats.app.setUnitOption('distUnit','mi')">mi</button>
             </div>
           </div>
           <div class="unit-row">
             <div class="unit-lbl" id="i-unit-cur-lbl">Waluta</div>
             <div class="unit-pills">
-              <button type="button" class="unit-pill on" data-currency="PLN" data-onclick="Roadlytics.app.setUnitOption('currency','PLN')">PLN</button>
-              <button type="button" class="unit-pill" data-currency="EUR" data-onclick="Roadlytics.app.setUnitOption('currency','EUR')">EUR</button>
-              <button type="button" class="unit-pill" data-currency="GBP" data-onclick="Roadlytics.app.setUnitOption('currency','GBP')">GBP</button>
-              <button type="button" class="unit-pill" data-currency="USD" data-onclick="Roadlytics.app.setUnitOption('currency','USD')">USD</button>
+              <button type="button" class="unit-pill on" data-currency="PLN" data-onclick="MyAutoStats.app.setUnitOption('currency','PLN')">PLN</button>
+              <button type="button" class="unit-pill" data-currency="EUR" data-onclick="MyAutoStats.app.setUnitOption('currency','EUR')">EUR</button>
+              <button type="button" class="unit-pill" data-currency="GBP" data-onclick="MyAutoStats.app.setUnitOption('currency','GBP')">GBP</button>
+              <button type="button" class="unit-pill" data-currency="USD" data-onclick="MyAutoStats.app.setUnitOption('currency','USD')">USD</button>
             </div>
           </div>
           <div class="unit-row">
             <label class="unit-lbl" for="unit-price-input" id="i-unit-price-lbl">Cena paliwa (opc. / L)</label>
-            <input type="number" step="0.01" min="0" inputmode="decimal" class="unit-price-inp" id="unit-price-input" placeholder="np. 6.00" data-oninput="Roadlytics.app.onFuelPriceInput(this.value)">
+            <input type="number" step="0.01" min="0" inputmode="decimal" class="unit-price-inp" id="unit-price-input" placeholder="np. 6.00" data-oninput="MyAutoStats.app.onFuelPriceInput(this.value)">
           </div>
         </div>
       </div>
 
       <div class="lang-switch desktop-only">
-        <button type="button" class="lang-btn on" data-lang="pl" data-onclick="Roadlytics.app.switchLang('pl')">PL</button>
-        <button type="button" class="lang-btn" data-lang="en" data-onclick="Roadlytics.app.switchLang('en')">EN</button>
+        <button type="button" class="lang-btn on" data-lang="pl" data-onclick="MyAutoStats.app.switchLang('pl')">PL</button>
+        <button type="button" class="lang-btn" data-lang="en" data-onclick="MyAutoStats.app.switchLang('en')">EN</button>
       </div>
 
       <a class="tbtn icon-only desktop-only" id="i-btn-help" data-priv-link data-hint-key="helpApp" href="https://myautostats.com/pl/prywatnosc/" target="_blank" rel="noopener noreferrer" title="Instrukcja i prywatność" aria-label="Help" style="text-decoration:none">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
       </a>
 
-      <button type="button" class="tbtn danger-ghost desktop-only" id="i-btn-reset" data-hint-key="resetDb" data-onclick="Roadlytics.app.clearAllDatabase()" title="Wyczyść bazę" aria-label="Clear database">
+      <button type="button" class="tbtn danger-ghost desktop-only" id="i-btn-reset" data-hint-key="resetDb" data-onclick="MyAutoStats.app.clearAllDatabase()" title="Wyczyść bazę" aria-label="Clear database">
         <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
         <span id="i-btn-reset-txt">Usuń CSV</span>
       </button>
 
       <!-- MOBILE MENU TRIGGER -->
-      <button type="button" class="tbtn icon-only mobile-only" id="mob-menu-btn" data-onclick="Roadlytics.app.toggleMobileMenu()" aria-label="Menu">
+      <button type="button" class="tbtn icon-only mobile-only" id="mob-menu-btn" data-onclick="MyAutoStats.app.toggleMobileMenu()" aria-label="Menu">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
       </button>
     </div>
@@ -381,27 +381,27 @@
       <div class="mob-menu-section">
         <div class="mob-menu-lbl" id="i-mob-export-lbl">Eksport i udostępnianie</div>
         <div class="mob-menu-grid">
-          <a data-wrapped-link href="/pl/re-auto/" class="mob-action" style="text-decoration:none" data-onclick="Roadlytics.app.closeMobileMenu()">
+          <a data-wrapped-link href="/pl/re-auto/" class="mob-action" style="text-decoration:none" data-onclick="MyAutoStats.app.closeMobileMenu()">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 17V9"/><path d="M12 17v-5"/><path d="M16 17v-3"/></svg>
             <span id="i-mob-yearcard">[re:auto]</span>
           </a>
-          <button type="button" class="mob-action" data-onclick="Roadlytics.app.closeMobileMenu(); Roadlytics.app.exportPNG()">
+          <button type="button" class="mob-action" data-onclick="MyAutoStats.app.closeMobileMenu(); MyAutoStats.app.exportPNG()">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
             <span id="i-mob-png">Karta PNG</span>
           </button>
-          <button type="button" class="mob-action" data-onclick="Roadlytics.app.closeMobileMenu(); Roadlytics.app.exportPrintPDF()">
+          <button type="button" class="mob-action" data-onclick="MyAutoStats.app.closeMobileMenu(); MyAutoStats.app.exportPrintPDF()">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
             <span id="i-mob-pdf">Drukuj / PDF</span>
           </button>
-          <button type="button" class="mob-action" data-onclick="Roadlytics.app.closeMobileMenu(); Roadlytics.app.exportMergedCSV()">
+          <button type="button" class="mob-action" data-onclick="MyAutoStats.app.closeMobileMenu(); MyAutoStats.app.exportMergedCSV()">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
             <span id="i-mob-csv">Excel CSV</span>
           </button>
-          <button type="button" class="mob-action" data-onclick="Roadlytics.app.closeMobileMenu(); Roadlytics.app.exportMonthlyCSV()">
+          <button type="button" class="mob-action" data-onclick="MyAutoStats.app.closeMobileMenu(); MyAutoStats.app.exportMonthlyCSV()">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             <span id="i-mob-monthly">Miesięczny CSV</span>
           </button>
-          <button type="button" class="mob-action" data-onclick="Roadlytics.app.closeMobileMenu(); Roadlytics.app.copySummaryText()">
+          <button type="button" class="mob-action" data-onclick="MyAutoStats.app.closeMobileMenu(); MyAutoStats.app.copySummaryText()">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
             <span id="i-mob-copy">Kopiuj tekst</span>
           </button>
@@ -410,45 +410,45 @@
       <div class="mob-menu-section mob-units-section">
         <div class="mob-menu-lbl" id="i-mob-units-lbl">Jednostki i waluta</div>
         <div class="unit-pills mob-unit-pills">
-          <button type="button" class="unit-pill on" data-fuel-unit="l100" data-onclick="Roadlytics.app.setUnitOption('fuelUnit','l100')">l/100</button>
-          <button type="button" class="unit-pill" data-fuel-unit="mpg_uk" data-onclick="Roadlytics.app.setUnitOption('fuelUnit','mpg_uk')">MPG UK</button>
-          <button type="button" class="unit-pill" data-fuel-unit="mpg_us" data-onclick="Roadlytics.app.setUnitOption('fuelUnit','mpg_us')">MPG US</button>
-          <button type="button" class="unit-pill on" data-dist-unit="km" data-onclick="Roadlytics.app.setUnitOption('distUnit','km')">km</button>
-          <button type="button" class="unit-pill" data-dist-unit="mi" data-onclick="Roadlytics.app.setUnitOption('distUnit','mi')">mi</button>
+          <button type="button" class="unit-pill on" data-fuel-unit="l100" data-onclick="MyAutoStats.app.setUnitOption('fuelUnit','l100')">l/100</button>
+          <button type="button" class="unit-pill" data-fuel-unit="mpg_uk" data-onclick="MyAutoStats.app.setUnitOption('fuelUnit','mpg_uk')">MPG UK</button>
+          <button type="button" class="unit-pill" data-fuel-unit="mpg_us" data-onclick="MyAutoStats.app.setUnitOption('fuelUnit','mpg_us')">MPG US</button>
+          <button type="button" class="unit-pill on" data-dist-unit="km" data-onclick="MyAutoStats.app.setUnitOption('distUnit','km')">km</button>
+          <button type="button" class="unit-pill" data-dist-unit="mi" data-onclick="MyAutoStats.app.setUnitOption('distUnit','mi')">mi</button>
         </div>
         <div class="unit-pills mob-unit-pills" style="margin-top:6px">
-          <button type="button" class="unit-pill on" data-currency="PLN" data-onclick="Roadlytics.app.setUnitOption('currency','PLN')">PLN</button>
-          <button type="button" class="unit-pill" data-currency="EUR" data-onclick="Roadlytics.app.setUnitOption('currency','EUR')">EUR</button>
-          <button type="button" class="unit-pill" data-currency="GBP" data-onclick="Roadlytics.app.setUnitOption('currency','GBP')">GBP</button>
-          <button type="button" class="unit-pill" data-currency="USD" data-onclick="Roadlytics.app.setUnitOption('currency','USD')">USD</button>
+          <button type="button" class="unit-pill on" data-currency="PLN" data-onclick="MyAutoStats.app.setUnitOption('currency','PLN')">PLN</button>
+          <button type="button" class="unit-pill" data-currency="EUR" data-onclick="MyAutoStats.app.setUnitOption('currency','EUR')">EUR</button>
+          <button type="button" class="unit-pill" data-currency="GBP" data-onclick="MyAutoStats.app.setUnitOption('currency','GBP')">GBP</button>
+          <button type="button" class="unit-pill" data-currency="USD" data-onclick="MyAutoStats.app.setUnitOption('currency','USD')">USD</button>
         </div>
       </div>
       <div class="mob-menu-row">
-        <button type="button" class="tbtn privacy-btn" id="mob-privacy-btn" data-onclick="Roadlytics.app.togglePrivacyMask()">
+        <button type="button" class="tbtn privacy-btn" id="mob-privacy-btn" data-onclick="MyAutoStats.app.togglePrivacyMask()">
           <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
           <span id="i-mob-mask">Ukryj adresy</span>
         </button>
-        <button type="button" class="tbtn icon-only theme-toggle-btn" data-onclick="Roadlytics.app.toggleTheme()" aria-label="Toggle theme" title="Motyw jasny / ciemny">
+        <button type="button" class="tbtn icon-only theme-toggle-btn" data-onclick="MyAutoStats.app.toggleTheme()" aria-label="Toggle theme" title="Motyw jasny / ciemny">
           <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
         <div class="lang-switch">
-          <button type="button" class="lang-btn on" data-lang="pl" data-onclick="Roadlytics.app.switchLang('pl')">PL</button>
-          <button type="button" class="lang-btn" data-lang="en" data-onclick="Roadlytics.app.switchLang('en')">EN</button>
+          <button type="button" class="lang-btn on" data-lang="pl" data-onclick="MyAutoStats.app.switchLang('pl')">PL</button>
+          <button type="button" class="lang-btn" data-lang="en" data-onclick="MyAutoStats.app.switchLang('en')">EN</button>
         </div>
-        <a class="tbtn" id="mob-faq-link" data-faq-link href="./pl/faq/" data-onclick="Roadlytics.app.closeMobileMenu()" style="text-decoration:none">
+        <a class="tbtn" id="mob-faq-link" data-faq-link href="./pl/faq/" data-onclick="MyAutoStats.app.closeMobileMenu()" style="text-decoration:none">
           <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
           <span>FAQ</span>
         </a>
-        <a class="tbtn" data-priv-link href="https://myautostats.com/pl/prywatnosc/" target="_blank" rel="noopener noreferrer" data-onclick="Roadlytics.app.closeMobileMenu()" style="text-decoration:none">
+        <a class="tbtn" data-priv-link href="https://myautostats.com/pl/prywatnosc/" target="_blank" rel="noopener noreferrer" data-onclick="MyAutoStats.app.closeMobileMenu()" style="text-decoration:none">
           <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
           <span id="i-mob-help">Instrukcja</span>
         </a>
-        <a class="tbtn tbtn-support" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer" data-onclick="Roadlytics.app.closeMobileMenu()" style="text-decoration:none">
+        <a class="tbtn tbtn-support" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer" data-onclick="MyAutoStats.app.closeMobileMenu()" style="text-decoration:none">
           <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
           <span id="i-mob-support">Wesprzyj projekt</span>
         </a>
-        <button type="button" class="tbtn danger-ghost" data-onclick="Roadlytics.app.closeMobileMenu(); Roadlytics.app.clearAllDatabase()">
+        <button type="button" class="tbtn danger-ghost" data-onclick="MyAutoStats.app.closeMobileMenu(); MyAutoStats.app.clearAllDatabase()">
           <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
           <span id="i-mob-reset">Wyczyść bazę</span>
         </button>
@@ -459,7 +459,7 @@
   <div class="pg">
     <div id="csv-import-status" class="csv-import-status" role="status" aria-live="polite">
       <span id="csv-import-status-txt"></span>
-      <button type="button" class="csv-import-status-close" data-onclick="Roadlytics.app.hideImportStatus()" aria-label="Zamknij komunikat">✕</button>
+      <button type="button" class="csv-import-status-close" data-onclick="MyAutoStats.app.hideImportStatus()" aria-label="Zamknij komunikat">✕</button>
     </div>
 
     <!-- SLIM COLLAPSIBLE GLOBAL FILTER BAR -->
@@ -467,25 +467,25 @@
       <div class="filter-main-row">
         <div class="search-wrap" id="searchWrap">
           <svg class="ico search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" id="f-search" class="f-inp search" autocomplete="off" placeholder="Szukaj ulicy, miasta lub kodu…" data-oninput="Roadlytics.app.onSearchInput()" data-onfocus="Roadlytics.app.onSearchFocus()" data-onkeydown="Roadlytics.app.onSearchKeyDown(event)">
-          <button type="button" class="search-clear" id="search-clear-btn" aria-label="Clear" style="display:none" data-onclick="Roadlytics.app.clearSearchInput()">✕</button>
+          <input type="text" id="f-search" class="f-inp search" autocomplete="off" placeholder="Szukaj ulicy, miasta lub kodu…" data-oninput="MyAutoStats.app.onSearchInput()" data-onfocus="MyAutoStats.app.onSearchFocus()" data-onkeydown="MyAutoStats.app.onSearchKeyDown(event)">
+          <button type="button" class="search-clear" id="search-clear-btn" aria-label="Clear" style="display:none" data-onclick="MyAutoStats.app.clearSearchInput()">✕</button>
           <div class="search-suggest" id="searchSuggest" role="listbox"></div>
         </div>
 
         <div class="chip-group">
-          <button class="chip on" data-preset="all" id="preset-all" data-onclick="Roadlytics.app.applyDatePreset('all')">Wszystko</button>
-          <button class="chip" data-preset="30d" id="preset-30" data-onclick="Roadlytics.app.applyDatePreset('30d')">30 dni</button>
-          <button class="chip" data-preset="90d" id="preset-90" data-onclick="Roadlytics.app.applyDatePreset('90d')">90 dni</button>
-          <button class="chip" data-preset="year" id="preset-year" data-onclick="Roadlytics.app.applyDatePreset('year')">Ten rok</button>
+          <button class="chip on" data-preset="all" id="preset-all" data-onclick="MyAutoStats.app.applyDatePreset('all')">Wszystko</button>
+          <button class="chip" data-preset="30d" id="preset-30" data-onclick="MyAutoStats.app.applyDatePreset('30d')">30 dni</button>
+          <button class="chip" data-preset="90d" id="preset-90" data-onclick="MyAutoStats.app.applyDatePreset('90d')">90 dni</button>
+          <button class="chip" data-preset="year" id="preset-year" data-onclick="MyAutoStats.app.applyDatePreset('year')">Ten rok</button>
         </div>
 
-        <button type="button" class="chip filter-drawer-toggle" id="f-drawer-btn" aria-expanded="false" aria-controls="f-drawer" data-hint-key="filtersBtn" data-onclick="Roadlytics.app.toggleFilterDrawer()">
+        <button type="button" class="chip filter-drawer-toggle" id="f-drawer-btn" aria-expanded="false" aria-controls="f-drawer" data-hint-key="filtersBtn" data-onclick="MyAutoStats.app.toggleFilterDrawer()">
           <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><circle cx="12" cy="4" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="14" cy="20" r="2"/></svg>
           <span id="i-btn-filters">Filtry</span>
           <span class="filter-count-badge" id="f-active-count" style="display:none">0</span>
         </button>
 
-        <button class="chip clear-chip" id="f-clear-btn" style="display:none" data-onclick="Roadlytics.app.resetAllFilters()">Wyczyść</button>
+        <button class="chip clear-chip" id="f-clear-btn" style="display:none" data-onclick="MyAutoStats.app.resetAllFilters()">Wyczyść</button>
         <div class="filter-summary"><span id="f-summary-txt"></span></div>
       </div>
 
@@ -498,7 +498,7 @@
           <div class="mode-pills">
             <div class="ctrl-pill active">
               <span class="f-lbl" id="i-stitch-lbl">Sklejanie postojów:</span>
-              <select id="stitch-select" data-onchange="Roadlytics.app.onStitchSettingChange()">
+              <select id="stitch-select" data-onchange="MyAutoStats.app.onStitchSettingChange()">
                 <option value="off" id="i-stitch-off">Wyłączone</option>
                 <option value="5" id="i-stitch-5">Przerwa ≤ 5 min</option>
                 <option value="10" id="i-stitch-10" selected>Przerwa ≤ 10 min</option>
@@ -507,7 +507,7 @@
               </select>
             </div>
             <label class="ctrl-pill" id="stitch-area-wrap" style="cursor:pointer">
-              <input type="checkbox" id="stitch-area-cb" checked data-onchange="Roadlytics.app.onStitchSettingChange()">
+              <input type="checkbox" id="stitch-area-cb" checked data-onchange="MyAutoStats.app.onStitchSettingChange()">
               <span id="i-stitch-area">Ten sam rejon postoju</span>
             </label>
             <span class="stitch-badge" id="stitch-pill-info" style="display:none"></span>
@@ -516,11 +516,11 @@
 
         <div class="filter-row">
           <span class="f-lbl" id="i-f-from">Od</span>
-          <input type="date" id="f-date-from" class="f-inp" data-onchange="Roadlytics.app.onDateInputChange()">
+          <input type="date" id="f-date-from" class="f-inp" data-onchange="MyAutoStats.app.onDateInputChange()">
           <span class="f-lbl" id="i-f-to">Do</span>
-          <input type="date" id="f-date-to" class="f-inp" data-onchange="Roadlytics.app.onDateInputChange()">
+          <input type="date" id="f-date-to" class="f-inp" data-onchange="MyAutoStats.app.onDateInputChange()">
 
-          <select id="f-dist" class="f-inp" data-onchange="Roadlytics.app.onFilterFieldChange()">
+          <select id="f-dist" class="f-inp" data-onchange="MyAutoStats.app.onFilterFieldChange()">
             <option value="all" id="i-dist-all">Każdy dystans</option>
             <option value="lt5" id="i-dist-lt5">&lt; 5 km</option>
             <option value="5_20" id="i-dist-5_20">5–20 km</option>
@@ -528,15 +528,15 @@
             <option value="gt50" id="i-dist-gt50">&gt; 50 km</option>
           </select>
 
-          <select id="f-fuel" class="f-inp" data-onchange="Roadlytics.app.onFilterFieldChange()">
+          <select id="f-fuel" class="f-inp" data-onchange="MyAutoStats.app.onFilterFieldChange()">
             <option value="all" id="i-fuel-all">Każde spalanie</option>
             <option value="eco" id="i-fuel-eco">Eco (&lt;5.5)</option>
             <option value="mid" id="i-fuel-mid">Średnie (5.5–8)</option>
             <option value="high" id="i-fuel-high">Wysokie (&gt;8)</option>
           </select>
 
-          <button class="chip" id="f-short-btn" data-onclick="Roadlytics.app.toggleHideShortMoves()">Ukryj &lt; 0.5 km</button>
-          <button class="chip" id="f-adv-btn" data-onclick="Roadlytics.app.toggleAdvFilters()">Rok / Miesiąc / Dzień</button>
+          <button class="chip" id="f-short-btn" data-onclick="MyAutoStats.app.toggleHideShortMoves()">Ukryj &lt; 0.5 km</button>
+          <button class="chip" id="f-adv-btn" data-onclick="MyAutoStats.app.toggleAdvFilters()">Rok / Miesiąc / Dzień</button>
         </div>
 
         <div class="f-adv-panel" id="f-adv-panel">
@@ -544,8 +544,8 @@
             <div class="f-adv-head">
               <span id="i-adv-year">Rok</span>
               <div class="f-adv-links">
-                <span data-act="all" data-onclick="Roadlytics.app.selectAllAdvGroup('years', true)">✓</span>
-                <span data-act="none" data-onclick="Roadlytics.app.selectAllAdvGroup('years', false)">✕</span>
+                <span data-act="all" data-onclick="MyAutoStats.app.selectAllAdvGroup('years', true)">✓</span>
+                <span data-act="none" data-onclick="MyAutoStats.app.selectAllAdvGroup('years', false)">✕</span>
               </div>
             </div>
             <div class="cb-list" id="cb-year"></div>
@@ -554,8 +554,8 @@
             <div class="f-adv-head">
               <span id="i-adv-month">Miesiąc</span>
               <div class="f-adv-links">
-                <span data-act="all" data-onclick="Roadlytics.app.selectAllAdvGroup('months', true)">✓</span>
-                <span data-act="none" data-onclick="Roadlytics.app.selectAllAdvGroup('months', false)">✕</span>
+                <span data-act="all" data-onclick="MyAutoStats.app.selectAllAdvGroup('months', true)">✓</span>
+                <span data-act="none" data-onclick="MyAutoStats.app.selectAllAdvGroup('months', false)">✕</span>
               </div>
             </div>
             <div class="cb-grid" id="cb-month"></div>
@@ -564,8 +564,8 @@
             <div class="f-adv-head">
               <span id="i-adv-dow">Dzień tygodnia</span>
               <div class="f-adv-links">
-                <span data-act="all" data-onclick="Roadlytics.app.selectAllAdvGroup('dows', true)">✓</span>
-                <span data-act="none" data-onclick="Roadlytics.app.selectAllAdvGroup('dows', false)">✕</span>
+                <span data-act="all" data-onclick="MyAutoStats.app.selectAllAdvGroup('dows', true)">✓</span>
+                <span data-act="none" data-onclick="MyAutoStats.app.selectAllAdvGroup('dows', false)">✕</span>
               </div>
             </div>
             <div class="cb-list" id="cb-dow"></div>
@@ -607,9 +607,9 @@
           <div class="ctitle">
             <span class="ctitle-left" id="i-card-monthly">Aktywność miesięczna</span>
             <div class="mini-seg" id="ov-month-seg" data-hint-key="ovMonthSeg">
-              <button type="button" class="mini-seg-btn on" data-metric="dist" id="i-seg-m-dist" data-onclick="Roadlytics.views.overview.setMonthlyMetric('dist')">km</button>
-              <button type="button" class="mini-seg-btn" data-metric="fuel" id="i-seg-m-fuel" data-onclick="Roadlytics.views.overview.setMonthlyMetric('fuel')">l/100</button>
-              <button type="button" class="mini-seg-btn" data-metric="count" id="i-seg-m-count" data-onclick="Roadlytics.views.overview.setMonthlyMetric('count')">jazdy</button>
+              <button type="button" class="mini-seg-btn on" data-metric="dist" id="i-seg-m-dist" data-onclick="MyAutoStats.views.overview.setMonthlyMetric('dist')">km</button>
+              <button type="button" class="mini-seg-btn" data-metric="fuel" id="i-seg-m-fuel" data-onclick="MyAutoStats.views.overview.setMonthlyMetric('fuel')">l/100</button>
+              <button type="button" class="mini-seg-btn" data-metric="count" id="i-seg-m-count" data-onclick="MyAutoStats.views.overview.setMonthlyMetric('count')">jazdy</button>
             </div>
           </div>
           <div class="chart-wrap">
@@ -631,8 +631,8 @@
           <div class="ctitle">
             <span class="ctitle-left" id="i-card-hours">Godziny wyjazdu (cała doba 0–23)</span>
             <div class="mini-seg" id="ov-act-seg" data-hint-key="ovActSeg">
-              <button type="button" class="mini-seg-btn on" data-metric="count" id="i-seg-a-count" data-onclick="Roadlytics.views.overview.setActivityMetric('count')">jazdy</button>
-              <button type="button" class="mini-seg-btn" data-metric="dist" id="i-seg-a-dist" data-onclick="Roadlytics.views.overview.setActivityMetric('dist')">km</button>
+              <button type="button" class="mini-seg-btn on" data-metric="count" id="i-seg-a-count" data-onclick="MyAutoStats.views.overview.setActivityMetric('count')">jazdy</button>
+              <button type="button" class="mini-seg-btn" data-metric="dist" id="i-seg-a-dist" data-onclick="MyAutoStats.views.overview.setActivityMetric('dist')">km</button>
             </div>
           </div>
           <div class="chart-wrap">
@@ -656,7 +656,7 @@
       <div class="card">
         <div class="ctitle">
           <span class="ctitle-left" id="i-card-corridors">Najczęstsze korytarze (Tam ↔ Z powrotem)</span>
-          <button type="button" class="tbtn ghost" id="i-btn-see-routes" data-onclick="Roadlytics.app.goTab('tr')">Wszystkie przejazdy i trasy →</button>
+          <button type="button" class="tbtn ghost" id="i-btn-see-routes" data-onclick="MyAutoStats.app.goTab('tr')">Wszystkie przejazdy i trasy →</button>
         </div>
         <div class="corridor-list" id="corridors-box"></div>
       </div>
@@ -710,8 +710,8 @@
             <span id="routes-count-badge" class="tab-badge" style="margin-left:4px">0</span>
           </span>
           <div class="routes-controls">
-            <select id="route-city-select" class="f-inp" style="min-width:210px" data-onchange="Roadlytics.views.trips.setRouteCityFilter(this.value)"></select>
-            <button type="button" class="tbtn ghost" id="routes-collapse-btn" data-onclick="Roadlytics.views.trips.toggleRoutesCollapsed()">▾ Ukryj</button>
+            <select id="route-city-select" class="f-inp" style="min-width:210px" data-onchange="MyAutoStats.views.trips.setRouteCityFilter(this.value)"></select>
+            <button type="button" class="tbtn ghost" id="routes-collapse-btn" data-onclick="MyAutoStats.views.trips.toggleRoutesCollapsed()">▾ Ukryj</button>
           </div>
         </div>
         <div id="routes-cards-body">
@@ -744,12 +744,12 @@
           <span class="ctitle-left" id="i-card-scatter">Spalanie według długości trasy</span>
           <div class="scatter-controls">
             <div class="mini-seg" id="an-scatter-mode-seg" aria-label="Tryb wykresu">
-              <button type="button" class="mini-seg-btn on" data-mode="bars" id="i-sc-m-bars" data-onclick="Roadlytics.views.analytics.setScatterMode('bars')">Słupki</button>
-              <button type="button" class="mini-seg-btn" data-mode="scatter" id="i-sc-m-scatter" data-onclick="Roadlytics.views.analytics.setScatterMode('scatter')">Rozrzut</button>
+              <button type="button" class="mini-seg-btn on" data-mode="bars" id="i-sc-m-bars" data-onclick="MyAutoStats.views.analytics.setScatterMode('bars')">Słupki</button>
+              <button type="button" class="mini-seg-btn" data-mode="scatter" id="i-sc-m-scatter" data-onclick="MyAutoStats.views.analytics.setScatterMode('scatter')">Rozrzut</button>
             </div>
             <div class="mini-seg" id="an-scatter-seg" aria-label="Skala osi X" style="display:none">
-              <button type="button" class="mini-seg-btn on" data-scale="log" id="i-seg-sc-log" data-onclick="Roadlytics.views.analytics.setScatterScale('log')">Log</button>
-              <button type="button" class="mini-seg-btn" data-scale="linear" id="i-seg-sc-linear" data-onclick="Roadlytics.views.analytics.setScatterScale('linear')">Lin</button>
+              <button type="button" class="mini-seg-btn on" data-scale="log" id="i-seg-sc-log" data-onclick="MyAutoStats.views.analytics.setScatterScale('log')">Log</button>
+              <button type="button" class="mini-seg-btn" data-scale="linear" id="i-seg-sc-linear" data-onclick="MyAutoStats.views.analytics.setScatterScale('linear')">Lin</button>
             </div>
           </div>
         </div>
@@ -799,7 +799,7 @@
       <div class="card" id="triplist-card" style="display:none">
         <div class="ctitle">
           <span class="ctitle-left" id="triplist-title">—</span>
-          <button class="tbtn ghost" data-onclick="Roadlytics.views.analytics.closeDrill()">✕</button>
+          <button class="tbtn ghost" data-onclick="MyAutoStats.views.analytics.closeDrill()">✕</button>
         </div>
         <div class="drill-summary" id="triplist-summary"></div>
         <div class="rtbl-wrap">
@@ -830,7 +830,7 @@
           <select id="cmp-select-a" class="f-inp" style="min-width:220px"></select>
           <span style="color:var(--mu);font-size:12px">vs</span>
           <select id="cmp-select-b" class="f-inp" style="min-width:220px"></select>
-          <button class="tbtn primary" id="i-compare-run-btn" data-onclick="Roadlytics.views.compare.runCompareFromSelects()">Porównaj wybrane pliki</button>
+          <button class="tbtn primary" id="i-compare-run-btn" data-onclick="MyAutoStats.views.compare.runCompareFromSelects()">Porównaj wybrane pliki</button>
           <input type="file" id="finput-cmp" accept=".csv,text/csv,text/plain" multiple style="display:none">
           <label class="tbtn" for="finput-cmp" role="button" tabindex="0" id="i-compare-drop-btn" style="cursor:pointer">Porównaj 2 nowe pliki z dysku</label>
         </div>
@@ -842,7 +842,7 @@
         <p class="rf-sub" id="i-backup-sub">Eksportuj lub przywróć całą lokalną bazę (pliki CSV, dziennik tankowań, profile mappera i ustawienia) jednym plikiem .json. Zero wysyłki na serwer.</p>
         <div class="backup-row">
           <div class="backup-actions">
-            <button type="button" class="tbtn primary" id="i-backup-export-btn" data-onclick="Roadlytics.app.exportJsonBackup()">Pobierz backup (.json)</button>
+            <button type="button" class="tbtn primary" id="i-backup-export-btn" data-onclick="MyAutoStats.app.exportJsonBackup()">Pobierz backup (.json)</button>
             <input type="file" id="finput-backup" accept=".json,application/json" style="display:none">
             <label class="tbtn" for="finput-backup" role="button" tabindex="0" id="i-backup-import-btn" style="cursor:pointer">Przywróć z .json</label>
             <select id="backup-restore-mode" class="f-inp rf-sel-sm" aria-label="Restore mode">
@@ -862,22 +862,22 @@
       <div class="card">
         <div class="ctitle">
           <span class="ctitle-left" id="i-fuel-title">Dziennik tankowań — komputer vs dystrybutor</span>
-          <button type="button" class="tbtn danger-ghost" id="i-rf-clear-btn" data-onclick="Roadlytics.app.clearAllRefuels()">Wyczyść tankowania</button>
+          <button type="button" class="tbtn danger-ghost" id="i-rf-clear-btn" data-onclick="MyAutoStats.app.clearAllRefuels()">Wyczyść tankowania</button>
         </div>
         <p class="rf-sub" id="i-fuel-sub">Dodawaj tankowania lokalnie (IndexedDB), żeby policzyć błąd komputera pokładowego, realny koszt paliwa i emisję CO₂.</p>
 
         <div class="rf-ctrl-bar">
           <label class="rf-check">
-            <input type="checkbox" id="fuel-corr-cb" data-onchange="Roadlytics.app.onFuelCorrToggle(this.checked)">
+            <input type="checkbox" id="fuel-corr-cb" data-onchange="MyAutoStats.app.onFuelCorrToggle(this.checked)">
             <span id="i-fuel-corr-lbl">Stosuj korektę spalania globalnie na wszystkich wykresach</span>
           </label>
           <div class="rf-inline-ctrl">
             <label for="fuel-manual-corr" id="i-fuel-manual-lbl">Ręczna korekta % (opc.):</label>
-            <input type="number" step="0.1" min="-30" max="40" id="fuel-manual-corr" class="f-inp rf-num-sm" placeholder="np. 5.8" data-oninput="Roadlytics.app.onManualFuelCorrInput(this.value)">
+            <input type="number" step="0.1" min="-30" max="40" id="fuel-manual-corr" class="f-inp rf-num-sm" placeholder="np. 5.8" data-oninput="MyAutoStats.app.onManualFuelCorrInput(this.value)">
           </div>
           <div class="rf-inline-ctrl">
             <label for="fuel-type-sel" id="i-fuel-type-lbl">Paliwo (CO₂):</label>
-            <select id="fuel-type-sel" class="f-inp rf-sel-sm" data-onchange="Roadlytics.app.onFuelTypeChange(this.value)">
+            <select id="fuel-type-sel" class="f-inp rf-sel-sm" data-onchange="MyAutoStats.app.onFuelTypeChange(this.value)">
               <option value="petrol">Pb95 / E10 (2,31 kg/L)</option>
               <option value="diesel">Diesel (2,68 kg/L)</option>
               <option value="lpg">LPG (1,61 kg/L)</option>
@@ -885,7 +885,7 @@
           </div>
         </div>
 
-        <form class="rf-form" id="rf-form" data-onsubmit="Roadlytics.app.addRefuelFromForm(event)">
+        <form class="rf-form" id="rf-form" data-onsubmit="MyAutoStats.app.addRefuelFromForm(event)">
           <div class="rf-field">
             <label for="rf-date" id="i-rf-date-lbl">Data</label>
             <input type="date" id="rf-date" class="f-inp" required>
@@ -927,29 +927,29 @@
 
   <!-- NATIVE-STYLE FROSTED GLASS MOBILE BOTTOM NAV -->
   <nav class="mobile-bottom-nav no-print" aria-label="Mobile navigation">
-    <button type="button" class="mob-tab on" data-tab="ov" data-onclick="Roadlytics.app.goTab('ov')">
+    <button type="button" class="mob-tab on" data-tab="ov" data-onclick="MyAutoStats.app.goTab('ov')">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1.5"/><rect width="7" height="5" x="14" y="3" rx="1.5"/><rect width="7" height="9" x="14" y="12" rx="1.5"/><rect width="7" height="5" x="3" y="16" rx="1.5"/></svg>
       <span id="i-mtab-ov">Przegląd</span>
     </button>
-    <button type="button" class="mob-tab" data-tab="tr" data-onclick="Roadlytics.app.goTab('tr')">
+    <button type="button" class="mob-tab" data-tab="tr" data-onclick="MyAutoStats.app.goTab('tr')">
       <span class="mob-tab-ico-wrap">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
         <span class="mob-badge" id="mob-badge-trips">0</span>
       </span>
       <span id="i-mtab-tr">Przejazdy</span>
     </button>
-    <button type="button" class="mob-tab" data-tab="an" data-onclick="Roadlytics.app.goTab('an')">
+    <button type="button" class="mob-tab" data-tab="an" data-onclick="MyAutoStats.app.goTab('an')">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
       <span id="i-mtab-an">Analizy</span>
     </button>
-    <button type="button" class="mob-tab" data-tab="files" data-onclick="Roadlytics.app.goTab('files')">
+    <button type="button" class="mob-tab" data-tab="files" data-onclick="MyAutoStats.app.goTab('files')">
       <span class="mob-tab-ico-wrap">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
         <span class="mob-badge" id="mob-badge-files">0</span>
       </span>
       <span id="i-mtab-files">Pliki</span>
     </button>
-    <button type="button" class="mob-tab" data-tab="fuel" data-onclick="Roadlytics.app.goTab('fuel')">
+    <button type="button" class="mob-tab" data-tab="fuel" data-onclick="MyAutoStats.app.goTab('fuel')">
       <span class="mob-tab-ico-wrap">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
         <span class="mob-badge" id="mob-badge-refuels">0</span>
@@ -982,33 +982,33 @@
 </footer>
 
 <!-- HELP & OPTIONS GUIDE MODAL -->
-<div id="help-modal" class="help-backdrop no-print" data-onclick="if (event.target === this) Roadlytics.app.closeHelpModal()">
+<div id="help-modal" class="help-backdrop no-print" data-onclick="if (event.target === this) MyAutoStats.app.closeHelpModal()">
   <div class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="i-help-title">
     <div class="help-head">
       <div>
         <div class="help-title" id="i-help-title">Instrukcja korzystania i wyjaśnienie opcji</div>
         <div class="help-sub"><span id="i-help-sub">Jak działa MyAutoStats, co oznaczają metryki i jak chroniona jest Twoja prywatność</span> · <a href="mailto:info@myautostats.com" class="help-mail-link">info@myautostats.com</a></div>
       </div>
-      <button type="button" class="tbtn ghost" data-onclick="Roadlytics.app.closeHelpModal()" aria-label="Close">✕</button>
+      <button type="button" class="tbtn ghost" data-onclick="MyAutoStats.app.closeHelpModal()" aria-label="Close">✕</button>
     </div>
     <div class="help-body" id="help-modal-body"></div>
   </div>
 </div>
 
 <!-- YEAR SUMMARY CARD MODAL (MyAutoStats {rok}) -->
-<div id="year-card-modal" class="yc-backdrop no-print" data-onclick="if (event.target === this) Roadlytics.app.closeYearCardModal()">
+<div id="year-card-modal" class="yc-backdrop no-print" data-onclick="if (event.target === this) MyAutoStats.app.closeYearCardModal()">
   <div class="yc-dialog" role="dialog" aria-modal="true" aria-labelledby="yc-title">
     <div class="yc-head">
       <div>
         <div class="yc-title" id="yc-title">MyAutoStats</div>
         <div class="yc-sub" id="yc-sub">1080 × 1350 px · 100% lokalnie</div>
       </div>
-      <button type="button" class="tbtn ghost" data-onclick="Roadlytics.app.closeYearCardModal()" aria-label="Close">✕</button>
+      <button type="button" class="tbtn ghost" data-onclick="MyAutoStats.app.closeYearCardModal()" aria-label="Close">✕</button>
     </div>
     <div class="yc-presets" id="yc-presets">
-      <button type="button" class="chip" id="yc-preset-year" data-preset="year" data-onclick="Roadlytics.app.setYearCardPreset('year')"></button>
-      <button type="button" class="chip" id="yc-preset-12m" data-preset="12m" data-onclick="Roadlytics.app.setYearCardPreset('12m')"></button>
-      <button type="button" class="chip" id="yc-preset-active" data-preset="active" style="display:none" data-onclick="Roadlytics.app.setYearCardPreset('active')"></button>
+      <button type="button" class="chip" id="yc-preset-year" data-preset="year" data-onclick="MyAutoStats.app.setYearCardPreset('year')"></button>
+      <button type="button" class="chip" id="yc-preset-12m" data-preset="12m" data-onclick="MyAutoStats.app.setYearCardPreset('12m')"></button>
+      <button type="button" class="chip" id="yc-preset-active" data-preset="active" style="display:none" data-onclick="MyAutoStats.app.setYearCardPreset('active')"></button>
     </div>
     <div class="yc-body">
       <div class="yc-canvas-wrap" id="yc-canvas-wrap">
@@ -1030,32 +1030,32 @@
           <span aria-hidden="true">↗</span>
         </a>
       </div>
-      <button type="button" class="tbtn primary" id="yc-download-btn" data-onclick="Roadlytics.app.downloadYearCardPNG()">
+      <button type="button" class="tbtn primary" id="yc-download-btn" data-onclick="MyAutoStats.app.downloadYearCardPNG()">
         <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span id="yc-download-txt">Pobierz PNG</span>
       </button>
-      <button type="button" class="tbtn accent-pill" id="yc-share-btn" style="display:none" data-onclick="Roadlytics.app.shareYearCardPNG()">
+      <button type="button" class="tbtn accent-pill" id="yc-share-btn" style="display:none" data-onclick="MyAutoStats.app.shareYearCardPNG()">
         <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         <span id="yc-share-txt">Udostępnij</span>
       </button>
-      <button type="button" class="tbtn" id="yc-copy-btn" style="display:none" data-onclick="Roadlytics.app.copyYearCardPNG()">
+      <button type="button" class="tbtn" id="yc-copy-btn" style="display:none" data-onclick="MyAutoStats.app.copyYearCardPNG()">
         <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
         <span id="yc-copy-txt">Kopiuj obraz</span>
       </button>
-      <button type="button" class="tbtn ghost" id="yc-close-btn" data-onclick="Roadlytics.app.closeYearCardModal()">Zamknij</button>
+      <button type="button" class="tbtn ghost" id="yc-close-btn" data-onclick="MyAutoStats.app.closeYearCardModal()">Zamknij</button>
     </div>
   </div>
 </div>
 
 <!-- UNIVERSAL CSV MAPPER MODAL (F2.1) -->
-<div id="csv-mapper-modal" class="yc-backdrop no-print" data-onclick="if (event.target === this) Roadlytics.app.closeCsvMapper()">
+<div id="csv-mapper-modal" class="yc-backdrop no-print" data-onclick="if (event.target === this) MyAutoStats.app.closeCsvMapper()">
   <div class="yc-dialog mapper-dialog" role="dialog" aria-modal="true" aria-labelledby="mapper-title">
     <div class="yc-head">
       <div>
         <div class="yc-title" id="mapper-title">Mapowanie kolumn CSV (dowolna marka / aplikacja)</div>
         <div class="yc-sub" id="mapper-sub">Fuelio, Drivvo, Spritmonitor, Hyundai/Kia/VW oraz eksporty EU Data Act — 100% lokalnie w przeglądarce</div>
       </div>
-      <button type="button" class="tbtn ghost" data-onclick="Roadlytics.app.closeCsvMapper()" aria-label="Close">✕</button>
+      <button type="button" class="tbtn ghost" data-onclick="MyAutoStats.app.closeCsvMapper()" aria-label="Close">✕</button>
     </div>
     <div class="mapper-body">
       <div class="mapper-meta-row">
@@ -1065,22 +1065,22 @@
         </div>
         <div class="mapper-delim-group">
           <span id="mapper-delim-lbl">Separator:</span>
-          <button type="button" class="unit-pill" data-mapper-delim=";" data-onclick="Roadlytics.app.setMapperDelimiter(';')">;</button>
-          <button type="button" class="unit-pill" data-mapper-delim="," data-onclick="Roadlytics.app.setMapperDelimiter(',')">,</button>
-          <button type="button" class="unit-pill" data-mapper-delim="tab" data-onclick="Roadlytics.app.setMapperDelimiter('tab')">Tab</button>
+          <button type="button" class="unit-pill" data-mapper-delim=";" data-onclick="MyAutoStats.app.setMapperDelimiter(';')">;</button>
+          <button type="button" class="unit-pill" data-mapper-delim="," data-onclick="MyAutoStats.app.setMapperDelimiter(',')">,</button>
+          <button type="button" class="unit-pill" data-mapper-delim="tab" data-onclick="MyAutoStats.app.setMapperDelimiter('tab')">Tab</button>
         </div>
       </div>
 
       <div class="mapper-grid">
         <div class="mapper-field">
           <label for="map-fromTime"><span id="ml-fromTime">Data startu / przejazdu</span> <span class="mapper-req">*</span></label>
-          <select id="map-fromTime" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
+          <select id="map-fromTime" class="mapper-select" data-onchange="MyAutoStats.app.onMapperFieldChange()"></select>
         </div>
         <div class="mapper-field">
           <label for="map-dist"><span id="ml-dist">Dystans</span> <span class="mapper-req">*</span></label>
           <div class="mapper-row-inline">
-            <select id="map-dist" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
-            <select id="map-distUnit" class="mapper-select mapper-unit-sel" data-onchange="Roadlytics.app.onMapperFieldChange()">
+            <select id="map-dist" class="mapper-select" data-onchange="MyAutoStats.app.onMapperFieldChange()"></select>
+            <select id="map-distUnit" class="mapper-select mapper-unit-sel" data-onchange="MyAutoStats.app.onMapperFieldChange()">
               <option value="km">km</option>
               <option value="mi">mi</option>
             </select>
@@ -1089,8 +1089,8 @@
         <div class="mapper-field">
           <label for="map-fuel" id="ml-fuel">Paliwo (opcjonalnie)</label>
           <div class="mapper-row-inline">
-            <select id="map-fuel" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
-            <select id="map-fuelMode" class="mapper-select mapper-unit-sel" data-onchange="Roadlytics.app.onMapperFieldChange()">
+            <select id="map-fuel" class="mapper-select" data-onchange="MyAutoStats.app.onMapperFieldChange()"></select>
+            <select id="map-fuelMode" class="mapper-select mapper-unit-sel" data-onchange="MyAutoStats.app.onMapperFieldChange()">
               <option value="l100">l/100</option>
               <option value="liters">L</option>
               <option value="mpg_uk">MPG UK</option>
@@ -1102,31 +1102,31 @@
         </div>
         <div class="mapper-field">
           <label for="map-kwh" id="ml-kwh">Energia kWh (PHEV/EV)</label>
-          <select id="map-kwh" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
+          <select id="map-kwh" class="mapper-select" data-onchange="MyAutoStats.app.onMapperFieldChange()"></select>
         </div>
         <div class="mapper-field">
           <label for="map-toTime" id="ml-toTime">Data zakończenia</label>
-          <select id="map-toTime" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
+          <select id="map-toTime" class="mapper-select" data-onchange="MyAutoStats.app.onMapperFieldChange()"></select>
         </div>
         <div class="mapper-field">
           <label for="map-duration" id="ml-duration">Czas trwania (HH:MM:SS)</label>
-          <select id="map-duration" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
+          <select id="map-duration" class="mapper-select" data-onchange="MyAutoStats.app.onMapperFieldChange()"></select>
         </div>
         <div class="mapper-field">
           <label for="map-fromAddr" id="ml-fromAddr">Adres wyjazdu / miasto</label>
-          <select id="map-fromAddr" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
+          <select id="map-fromAddr" class="mapper-select" data-onchange="MyAutoStats.app.onMapperFieldChange()"></select>
         </div>
         <div class="mapper-field">
           <label for="map-toAddr" id="ml-toAddr">Adres celu</label>
-          <select id="map-toAddr" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
+          <select id="map-toAddr" class="mapper-select" data-onchange="MyAutoStats.app.onMapperFieldChange()"></select>
         </div>
         <div class="mapper-field">
           <label for="map-cat" id="ml-cat">Kategoria / notatki</label>
-          <select id="map-cat" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
+          <select id="map-cat" class="mapper-select" data-onchange="MyAutoStats.app.onMapperFieldChange()"></select>
         </div>
         <div class="mapper-field">
           <label for="map-odometer" id="ml-odometer">Licznik (odometer)</label>
-          <select id="map-odometer" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
+          <select id="map-odometer" class="mapper-select" data-onchange="MyAutoStats.app.onMapperFieldChange()"></select>
         </div>
       </div>
 
@@ -1148,8 +1148,8 @@
       <div class="mapper-note" id="mapper-privacy-note">Plik oraz zapisany układ kolumn pozostają wyłącznie na Twoim urządzeniu (localStorage + IndexedDB). Zero wysyłki na serwer.</div>
     </div>
     <div class="yc-foot">
-      <button type="button" class="tbtn ghost" id="mapper-cancel-btn" data-onclick="Roadlytics.app.closeCsvMapper()">Anuluj</button>
-      <button type="button" class="tbtn primary" id="mapper-apply-btn" data-onclick="Roadlytics.app.applyCsvMapper()">Importuj zmapowany CSV →</button>
+      <button type="button" class="tbtn ghost" id="mapper-cancel-btn" data-onclick="MyAutoStats.app.closeCsvMapper()">Anuluj</button>
+      <button type="button" class="tbtn primary" id="mapper-apply-btn" data-onclick="MyAutoStats.app.applyCsvMapper()">Importuj zmapowany CSV →</button>
     </div>
   </div>
 </div>

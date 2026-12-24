@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const NS = (root.Roadlytics = root.Roadlytics || {});
+  const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 
   const DICT = {
     pl: {
@@ -537,11 +537,11 @@
           ]
         },
         {
-          title: 'Annual Summary Card — MyAutoStats {year} (Wrapped PNG)',
+          title: 'Annual Summary Card — [re:auto] (Wrapped PNG)',
           items: [
             {
               lbl: '1080 × 1350 px (4:5) card optimized for mobile & social sharing',
-              desc: 'Click “MyAutoStats {year}” in the top bar to preview a 6-block card: header & driver archetype, big three (distance + Earth circumference, weighted fuel, driving time), best vs worst full month, records (lowest fuel ≥15 km & longest trip), Mon–Fri vs weekend rhythm + DST-safe day streak, and range footer.'
+              desc: 'Click “[re:auto]” in the top bar to preview a 6-block card: header & driver archetype, big three (distance + Earth circumference, weighted fuel, driving time), best vs worst full month, records (lowest fuel ≥15 km & longest trip), Mon–Fri vs weekend rhythm + DST-safe day streak, and range footer.'
             },
             {
               lbl: 'Date range, minimum data & sharing',

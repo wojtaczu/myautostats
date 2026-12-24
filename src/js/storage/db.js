@@ -1,9 +1,9 @@
 (function (root) {
   'use strict';
 
-  const NS = (root.Roadlytics = root.Roadlytics || {});
+  const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 
-  const DB_NAME = 'roadlytics_v2';
+  const DB_NAME = 'roadlytics_v2'; // Kept unchanged to preserve existing user IndexedDB stores
   const DB_VERSION = 2;
   const STORES = {
     FILES: 'files',

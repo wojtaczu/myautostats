@@ -1,6 +1,7 @@
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
+root.Roadlytics = NS;
 function parseNum(s) {
 if (s === undefined || s === null) return NaN;
 const raw = String(s).trim().replace(/^["']|["']$/g, '').replace(/[\s\u00A0]/g, '');
@@ -497,7 +498,7 @@ formatRangeBucketLabel
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 function splitCSVLine(line, delimiter) {
 const cells = [];
 let cur = '';
@@ -933,7 +934,7 @@ parseCSV
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 function tripPrecisionScore(t) {
 let score = 0;
 if (t.distDec >= 0) score += t.distDec * 10;
@@ -1155,7 +1156,7 @@ compareFiles
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 function isSameStopArea(addrA, addrB) {
 if (!addrA || !addrB) return true;
 if (addrA.raw && addrB.raw && addrA.raw === addrB.raw) return true;
@@ -1341,7 +1342,7 @@ stitchTrips
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 const YEAR_CARD_CONFIG = {
 canvasWidth: 1080,
 canvasHeight: 1350,
@@ -3297,7 +3298,7 @@ yearCardCanvasToBlob
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 const DB_NAME = 'roadlytics_v2';
 const DB_VERSION = 2;
 const STORES = {
@@ -3597,7 +3598,7 @@ importBackupData
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 function getLang() {
 const htmlLang = (document.documentElement && document.documentElement.lang) || 'pl';
 return htmlLang.toLowerCase().startsWith('en') ? 'en' : 'pl';

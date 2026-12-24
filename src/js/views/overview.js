@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const NS = (root.Roadlytics = root.Roadlytics || {});
+  const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 
   const viewState = {
     monthlyMetric: 'dist',   // 'dist' | 'fuel' | 'count'
@@ -760,7 +760,7 @@
         ? formatCorridorDir('loop', c.ab, fuelColor, lang)
         : formatCorridorDir('ab', c.ab, fuelColor, lang) + formatCorridorDir('ba', c.ba, fuelColor, lang);
 
-      return `<button type="button" class="corridor-item corridor-clickable" data-idx="${idx}" data-onclick="Roadlytics.views.overview.openCorridor(this.dataset.idx)" title="${escapeHtml(clickHint)}">
+      return `<button type="button" class="corridor-item corridor-clickable" data-idx="${idx}" data-onclick="MyAutoStats.views.overview.openCorridor(this.dataset.idx)" title="${escapeHtml(clickHint)}">
         <div class="corridor-top">
           <div class="corridor-head-row">
             <span class="corridor-name">${escapeHtml(title)}</span>

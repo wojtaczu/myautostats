@@ -7291,7 +7291,7 @@ LANDING_EDITORIAL = {
             },
             {
                 "q": "How can I share my stats without revealing my home address or VIN?",
-                "a": "Toggle “Hide addresses” in the top bar to mask street names, house numbers, postal codes, and VINs down to city names. The vertical annual PNG summary card (“MyAutoStats {year}”) enforces privacy automatically and never includes addresses, cities, VINs, or specific dates."
+                "a": "Toggle “Hide addresses” in the top bar to mask street names, house numbers, postal codes, and VINs down to city names. The vertical annual PNG summary card ([re:auto]) enforces privacy automatically and never includes addresses, cities, VINs, or specific dates."
             },
             {
                 "q": "Can I try the cockpit without uploading my own CSV file?",

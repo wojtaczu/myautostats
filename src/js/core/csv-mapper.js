@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const NS = (root.Roadlytics = root.Roadlytics || {});
+  const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 
   const PROFILES_KEY = 'myautostats_csv_profiles';
   const MAX_PROFILES = 25;

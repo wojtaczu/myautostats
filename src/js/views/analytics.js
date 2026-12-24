@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const NS = (root.Roadlytics = root.Roadlytics || {});
+  const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 
   let lastTripsRef = [];
   let lastStatsRef = null;
@@ -159,7 +159,7 @@
       const cntLbl = `${b.count} ${NS.utils.pluralTrips(b.count, lang)}`;
       const bLbl = NS.utils.formatRangeBucketLabel(b.label, u.distUnit);
       const ttSub = `${cntLbl} · ${Math.round(NS.utils.convertDist(b.sumDist, u.distUnit))} ${dLbl} · ${NS.utils.convertVolume(b.sumLiters, u.fuelUnit).toFixed(1)} ${vLbl}`;
-      return `<g style="cursor:pointer" data-onclick="Roadlytics.views.analytics.openDrillProfileBand(${b.binIdx})"
+      return `<g style="cursor:pointer" data-onclick="MyAutoStats.views.analytics.openDrillProfileBand(${b.binIdx})"
         data-tt-title="${escapeHtml(bLbl)}" data-tt-val="${dispFuel.toFixed(fDec)} ${fLbl}" data-tt-sub="${escapeHtml(ttSub)}">
         <rect x="${(cx - barW / 2).toFixed(1)}" y="${topY.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}"/>
         <text x="${cx.toFixed(1)}" y="${(topY - 7).toFixed(1)}" text-anchor="middle" fill="var(--tx)" font-family="var(--font-mono)" font-size="11" font-weight="600">${dispFuel.toFixed(fDec)}</text>
@@ -529,7 +529,7 @@
       const bLbl = NS.utils.formatRangeBucketLabel(b.label, u.distUnit);
       const meta = `${b.count} ${NS.utils.pluralTrips(b.count, NS.i18n.getLang())} (${pctCnt}%) · ${Math.round(NS.utils.convertDist(b.dist, u.distUnit))} ${dLbl} (${pctDist}%)`;
 
-      return `<div class="bitem clickable" data-onclick="Roadlytics.views.analytics.openDrillBucket('${kind}',${b.origIdx})"
+      return `<div class="bitem clickable" data-onclick="MyAutoStats.views.analytics.openDrillBucket('${kind}',${b.origIdx})"
         data-tt-title="${escapeHtml(bLbl)}"
         data-tt-val="${escapeHtml(valStr)}"
         data-tt-sub="${escapeHtml(meta)}">
@@ -715,7 +715,7 @@
       for (let h = 0; h < 24; h++) {
         const v = stats.heatmap[d][h];
         const bg = heatmapStepColor(v, maxHm);
-        const clickAttr = v > 0 ? `data-onclick="Roadlytics.views.analytics.openDrillHeat(${d},${h})"` : '';
+        const clickAttr = v > 0 ? `data-onclick="MyAutoStats.views.analytics.openDrillHeat(${d},${h})"` : '';
         hmHtml += `<div class="hm-cell${v > 0 ? ' hasdata' : ''}" style="background:${bg}" ${clickAttr}
           data-tt-title="${escapeHtml(daysFull[d])}, ${String(h).padStart(2, '0')}:00"
           data-tt-val="${v} ${escapeHtml(NS.utils.pluralTrips(v, lang))}"
@@ -797,7 +797,7 @@
         const km = rec ? rec.dist : 0;
         const cnt = rec ? rec.count : 0;
         const bg = cnt > 0 ? heatmapStepColor(km, maxDayKm) : 'var(--hm-empty)';
-        const clickAttr = cnt > 0 ? `data-onclick="Roadlytics.views.analytics.openDrillDay('${dk}')"` : '';
+        const clickAttr = cnt > 0 ? `data-onclick="MyAutoStats.views.analytics.openDrillDay('${dk}')"` : '';
         return `<div class="cal-cell${cnt > 0 ? ' hasdata' : ''}" style="background:${bg}" ${clickAttr}
           data-tt-title="${escapeHtml(formatDate(d, lang))}"
           data-tt-val="${cnt} ${escapeHtml(NS.utils.pluralTrips(cnt, lang))}"
@@ -1000,7 +1000,7 @@
 
     const rem = drillTrips.length - slice.length;
     document.getElementById('triplist-more').innerHTML = rem > 0
-      ? `<button class="tbtn" data-onclick="Roadlytics.views.analytics.showMoreDrill()">+${rem} ${lang === 'pl' ? 'więcej' : 'more'}</button>`
+      ? `<button class="tbtn" data-onclick="MyAutoStats.views.analytics.showMoreDrill()">+${rem} ${lang === 'pl' ? 'więcej' : 'more'}</button>`
       : '';
   }
 

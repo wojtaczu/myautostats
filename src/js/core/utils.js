@@ -1,7 +1,8 @@
 (function (root) {
   'use strict';
 
-  const NS = (root.Roadlytics = root.Roadlytics || {});
+  const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
+  root.Roadlytics = NS; // Legacy alias kept for backward compatibility
 
   function parseNum(s) {
     if (s === undefined || s === null) return NaN;

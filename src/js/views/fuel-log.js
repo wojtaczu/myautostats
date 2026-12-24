@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const NS = (root.Roadlytics = root.Roadlytics || {});
+  const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 
   function parseRefuelDateMs(dateStr, endOfDay) {
     if (!dateStr) return NaN;
@@ -324,7 +324,7 @@
         <td style="text-align:right">${esc(cFuelStr(r.compL100))}</td>
         <td style="text-align:right;${errCol}">${esc(errTxt)}</td>
         <td>${esc(r.note || '')}</td>
-        <td style="text-align:right"><button type="button" class="tbtn ghost rf-del-btn" data-id="${esc(r.id)}" data-onclick="Roadlytics.app.deleteRefuel(this.dataset.id)" aria-label="Delete">✕</button></td>
+        <td style="text-align:right"><button type="button" class="tbtn ghost rf-del-btn" data-id="${esc(r.id)}" data-onclick="MyAutoStats.app.deleteRefuel(this.dataset.id)" aria-label="Delete">✕</button></td>
       </tr>`;
     }).join('');
 

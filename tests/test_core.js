@@ -29,7 +29,7 @@
   loadScript('src/js/core/export.js');
   loadScript('src/js/core/year-card.js');
 
-  var R = globalThis.Roadlytics;
+  var R = globalThis.MyAutoStats;
   var passed = 0;
   var failed = 0;
 
@@ -41,6 +41,8 @@
       passed++;
     }
   }
+
+  assert(Boolean(R && globalThis.Roadlytics === R), 'MyAutoStats namespace exposes legacy Roadlytics alias');
 
   function assertClose(a, b, eps, msg) {
     if (Math.abs(a - b) > eps) {

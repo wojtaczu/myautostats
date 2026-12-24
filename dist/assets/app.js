@@ -1,6 +1,7 @@
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
+root.Roadlytics = NS;
 function parseNum(s) {
 if (s === undefined || s === null) return NaN;
 const raw = String(s).trim().replace(/^["']|["']$/g, '').replace(/[\s\u00A0]/g, '');
@@ -497,7 +498,7 @@ formatRangeBucketLabel
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 function splitCSVLine(line, delimiter) {
 const cells = [];
 let cur = '';
@@ -933,7 +934,7 @@ parseCSV
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 const PROFILES_KEY = 'myautostats_csv_profiles';
 const MAX_PROFILES = 25;
 const MI_TO_KM = 1.609344;
@@ -1337,7 +1338,7 @@ sanitizeMapping
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 const MODEL_BENCHMARKS = [
 {
 id: 'corolla-hev-18',
@@ -1479,7 +1480,7 @@ renderBenchmarkCard
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 function tripPrecisionScore(t) {
 let score = 0;
 if (t.distDec >= 0) score += t.distDec * 10;
@@ -1701,7 +1702,7 @@ compareFiles
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 function isSameStopArea(addrA, addrB) {
 if (!addrA || !addrB) return true;
 if (addrA.raw && addrB.raw && addrA.raw === addrB.raw) return true;
@@ -1887,7 +1888,7 @@ stitchTrips
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 const LEN_BUCKETS = [
 { id: 'lt2', label: '< 2 km', test: d => d < 2 },
 { id: '2_5', label: '2–5 km', test: d => d >= 2 && d < 5 },
@@ -2415,7 +2416,7 @@ summarizeSubset
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 const PL_CHAR_MAP = {
 'ą': 'a', 'ć': 'c', 'ę': 'e', 'ł': 'l', 'ń': 'n',
 'ó': 'o', 'ś': 's', 'ź': 'z', 'ż': 'z'
@@ -2689,7 +2690,7 @@ isFilterActive
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 function csvCell(val, delimiter) {
 const sep = delimiter || ';';
 if (val === null || val === undefined) return '';
@@ -3237,7 +3238,7 @@ drawSummaryCard
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 const YEAR_CARD_CONFIG = {
 canvasWidth: 1080,
 canvasHeight: 1350,
@@ -5193,7 +5194,7 @@ yearCardCanvasToBlob
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 const DB_NAME = 'roadlytics_v2';
 const DB_VERSION = 2;
 const STORES = {
@@ -5493,7 +5494,7 @@ importBackupData
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 const DICT = {
 pl: {
 appSub: 'MyAutoStats · Telemetria CSV · 100% lokalnie',
@@ -6001,11 +6002,11 @@ desc: 'Questions, feedback, or CSV format requests for other car brands? Email i
 ]
 },
 {
-title: 'Annual Summary Card — MyAutoStats {year} (Wrapped PNG)',
+title: 'Annual Summary Card — [re:auto] (Wrapped PNG)',
 items: [
 {
 lbl: '1080 × 1350 px (4:5) card optimized for mobile & social sharing',
-desc: 'Click “MyAutoStats {year}” in the top bar to preview a 6-block card: header & driver archetype, big three (distance + Earth circumference, weighted fuel, driving time), best vs worst full month, records (lowest fuel ≥15 km & longest trip), Mon–Fri vs weekend rhythm + DST-safe day streak, and range footer.'
+desc: 'Click “[re:auto]” in the top bar to preview a 6-block card: header & driver archetype, big three (distance + Earth circumference, weighted fuel, driving time), best vs worst full month, records (lowest fuel ≥15 km & longest trip), Mon–Fri vs weekend rhythm + DST-safe day streak, and range footer.'
 },
 {
 lbl: 'Date range, minimum data & sharing',
@@ -6070,7 +6071,7 @@ NS.i18n = { DICT, setLang, getLang, t };
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 function svgIco(paths, cls) {
 const c = cls ? `ico ${cls}` : 'ico';
 return `<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
@@ -6244,7 +6245,7 @@ showToast
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 const viewState = {
 monthlyMetric: 'dist',
 activityMetric: 'count',
@@ -6935,7 +6936,7 @@ const tripsWord = NS.utils.pluralTrips(c.totalCount, lang);
 const dirsHtml = c.isLoop
 ? formatCorridorDir('loop', c.ab, fuelColor, lang)
 : formatCorridorDir('ab', c.ab, fuelColor, lang) + formatCorridorDir('ba', c.ba, fuelColor, lang);
-return `<button type="button" class="corridor-item corridor-clickable" data-idx="${idx}" data-onclick="Roadlytics.views.overview.openCorridor(this.dataset.idx)" title="${escapeHtml(clickHint)}">
+return `<button type="button" class="corridor-item corridor-clickable" data-idx="${idx}" data-onclick="MyAutoStats.views.overview.openCorridor(this.dataset.idx)" title="${escapeHtml(clickHint)}">
 <div class="corridor-top">
 <div class="corridor-head-row">
 <span class="corridor-name">${escapeHtml(title)}</span>
@@ -7050,7 +7051,7 @@ openCorridor
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 const state = {
 sortBy: 'fromMs',
 sortDir: 'desc',
@@ -7292,7 +7293,7 @@ const totD = NS.utils.convertDist(c.dist, u.distUnit);
 const footSummary = lang === 'pl'
 ? `śr. ${avgTimeStr} · łącznie ${totD.toFixed(1)} ${dLbl}`
 : `avg ${avgTimeStr} · ${totD.toFixed(1)} ${dLbl} total`;
-return `<div class="mcard${isSelected ? ' active' : ''}" title="${escapeHtml(filterTitle)}" data-onclick="Roadlytics.views.trips.selectRouteCard(${idx})">
+return `<div class="mcard${isSelected ? ' active' : ''}" title="${escapeHtml(filterTitle)}" data-onclick="MyAutoStats.views.trips.selectRouteCard(${idx})">
 <div class="mthumb">${makeRouteCardSvg(c, lang)}</div>
 <div class="mcbody">
 <div class="mcfrom" title="${escapeHtml(c.fromLabel)}">${NS.ui.ICONS.pin} ${escapeHtml(c.fromLabel)}</div>
@@ -7306,7 +7307,7 @@ return `<div class="mcard${isSelected ? ' active' : ''}" title="${escapeHtml(fil
 </div>`;
 }).join('') + (rem > 0
 ? `<div style="grid-column:1/-1;text-align:center;padding-top:8px">
-<button type="button" class="tbtn" data-onclick="Roadlytics.views.trips.showMoreRouteCards()">${lang === 'pl' ? `Pokaż więcej (+${rem})` : `Show more (+${rem})`}</button>
+<button type="button" class="tbtn" data-onclick="MyAutoStats.views.trips.showMoreRouteCards()">${lang === 'pl' ? `Pokaż więcej (+${rem})` : `Show more (+${rem})`}</button>
 </div>`
 : '');
 }
@@ -7365,7 +7366,7 @@ const slice = sorted.slice(startIdx, startIdx + state.pageSize);
 const { totalDist: sumDist, totalLiters: sumLiters, weightedFuel: wFuel, hasElectric: sumHasEv, totalKwh: sumKwh, weightedKwh: wKwh } = NS.stats.summarizeSubset(working);
 if (toolbarEl) {
 const routePill = state.selectedRoute
-? `<button type="button" class="route-filter-pill" data-onclick="Roadlytics.views.trips.clearRouteFilter()">
+? `<button type="button" class="route-filter-pill" data-onclick="MyAutoStats.views.trips.clearRouteFilter()">
 <span>📍 ${escapeHtml(state.selectedRoute.fromLabel)} → ${escapeHtml(state.selectedRoute.toLabel)}</span>
 <strong>✕</strong>
 </button>`
@@ -7384,7 +7385,7 @@ toolbarEl.innerHTML = `
 ${routePill}
 ${stitchedCount > 0 ? `
 <label class="cb-item" style="background:var(--card2);border:1px solid var(--brd);padding:4px 10px;border-radius:7px">
-<input type="checkbox" ${state.onlyStitched ? 'checked' : ''} data-onchange="Roadlytics.views.trips.toggleOnlyStitched(this.checked)">
+<input type="checkbox" ${state.onlyStitched ? 'checked' : ''} data-onchange="MyAutoStats.views.trips.toggleOnlyStitched(this.checked)">
 <span>${lang === 'pl' ? `Tylko sklejone (${stitchedCount})` : `Only stitched (${stitchedCount})`}</span>
 </label>` : ''}
 </div>
@@ -7413,7 +7414,7 @@ if (headEl) {
 headEl.innerHTML = `<tr>${cols.map(c => {
 if (!c.key) return `<th style="text-align:${c.align}">${escapeHtml(c.label)}</th>`;
 const activeCls = state.sortBy === c.key ? ' sorted' : '';
-return `<th class="sortable${activeCls}" style="text-align:${c.align}" data-onclick="Roadlytics.views.trips.setSort('${c.key}')">${escapeHtml(c.label)}${sortArrow(c.key)}</th>`;
+return `<th class="sortable${activeCls}" style="text-align:${c.align}" data-onclick="MyAutoStats.views.trips.setSort('${c.key}')">${escapeHtml(c.label)}${sortArrow(c.key)}</th>`;
 }).join('')}</tr>`;
 }
 if (!slice.length) {
@@ -7429,7 +7430,7 @@ const toLbl = placeLabel(tr, 'to', addrMode);
 const isExpanded = state.expandedIds.has(tr.id);
 const safeId = escapeHtml(tr.id);
 const segCell = tr.segmentCount > 1
-? `<button type="button" class="stitched-pill" data-trip-id="${safeId}" data-onclick="Roadlytics.views.trips.toggleExpand(this.dataset.tripId)">${isExpanded ? '▾' : '▸'} ${tr.segmentCount} odc.</button>`
+? `<button type="button" class="stitched-pill" data-trip-id="${safeId}" data-onclick="MyAutoStats.views.trips.toggleExpand(this.dataset.tripId)">${isExpanded ? '▾' : '▸'} ${tr.segmentCount} odc.</button>`
 : `<span style="color:var(--mu);font-size:10px">1</span>`;
 const stopInfo = tr.stopMs > 0
 ? `<div style="font-size:9px;color:var(--mu)">+${formatDuration(tr.stopMs)} ${lang === 'pl' ? 'postój' : 'stop'}</div>`
@@ -7482,8 +7483,8 @@ if (pagEl) {
 pagEl.innerHTML = `
 <span>${lang === 'pl' ? 'Strona' : 'Page'} ${state.page} / ${totalPages} (${startIdx + 1}–${Math.min(startIdx + state.pageSize, sorted.length)} z ${sorted.length})</span>
 <div style="display:flex;gap:6px">
-<button class="chip" ${state.page <= 1 ? 'disabled style="opacity:.4;cursor:not-allowed"' : `data-onclick="Roadlytics.views.trips.setPage(${state.page - 1})"`}>←</button>
-<button class="chip" ${state.page >= totalPages ? 'disabled style="opacity:.4;cursor:not-allowed"' : `data-onclick="Roadlytics.views.trips.setPage(${state.page + 1})"`}>→</button>
+<button class="chip" ${state.page <= 1 ? 'disabled style="opacity:.4;cursor:not-allowed"' : `data-onclick="MyAutoStats.views.trips.setPage(${state.page - 1})"`}>←</button>
+<button class="chip" ${state.page >= totalPages ? 'disabled style="opacity:.4;cursor:not-allowed"' : `data-onclick="MyAutoStats.views.trips.setPage(${state.page + 1})"`}>→</button>
 </div>`;
 }
 }
@@ -7503,7 +7504,7 @@ clearRouteFilter
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 let lastTripsRef = [];
 let lastStatsRef = null;
 let lastOptionsRef = {};
@@ -7649,7 +7650,7 @@ const col = b.wFuel < 5.5 ? 'var(--grn)' : b.wFuel <= 8.0 ? 'var(--ylw)' : 'var(
 const cntLbl = `${b.count} ${NS.utils.pluralTrips(b.count, lang)}`;
 const bLbl = NS.utils.formatRangeBucketLabel(b.label, u.distUnit);
 const ttSub = `${cntLbl} · ${Math.round(NS.utils.convertDist(b.sumDist, u.distUnit))} ${dLbl} · ${NS.utils.convertVolume(b.sumLiters, u.fuelUnit).toFixed(1)} ${vLbl}`;
-return `<g style="cursor:pointer" data-onclick="Roadlytics.views.analytics.openDrillProfileBand(${b.binIdx})"
+return `<g style="cursor:pointer" data-onclick="MyAutoStats.views.analytics.openDrillProfileBand(${b.binIdx})"
 data-tt-title="${escapeHtml(bLbl)}" data-tt-val="${dispFuel.toFixed(fDec)} ${fLbl}" data-tt-sub="${escapeHtml(ttSub)}">
 <rect x="${(cx - barW / 2).toFixed(1)}" y="${topY.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}"/>
 <text x="${cx.toFixed(1)}" y="${(topY - 7).toFixed(1)}" text-anchor="middle" fill="var(--tx)" font-family="var(--font-mono)" font-size="11" font-weight="600">${dispFuel.toFixed(fDec)}</text>
@@ -7989,7 +7990,7 @@ const pctCnt = totalCount > 0 ? ((b.count / totalCount) * 100).toFixed(0) : '0';
 const valStr = hasFuel && dispFuel !== null ? `${dispFuel.toFixed(fDec)} ${fShort}` : '–';
 const bLbl = NS.utils.formatRangeBucketLabel(b.label, u.distUnit);
 const meta = `${b.count} ${NS.utils.pluralTrips(b.count, NS.i18n.getLang())} (${pctCnt}%) · ${Math.round(NS.utils.convertDist(b.dist, u.distUnit))} ${dLbl} (${pctDist}%)`;
-return `<div class="bitem clickable" data-onclick="Roadlytics.views.analytics.openDrillBucket('${kind}',${b.origIdx})"
+return `<div class="bitem clickable" data-onclick="MyAutoStats.views.analytics.openDrillBucket('${kind}',${b.origIdx})"
 data-tt-title="${escapeHtml(bLbl)}"
 data-tt-val="${escapeHtml(valStr)}"
 data-tt-sub="${escapeHtml(meta)}">
@@ -8156,7 +8157,7 @@ hmHtml += `<div class="hm-daylbl">${escapeHtml(daysShort[d])}</div>`;
 for (let h = 0; h < 24; h++) {
 const v = stats.heatmap[d][h];
 const bg = heatmapStepColor(v, maxHm);
-const clickAttr = v > 0 ? `data-onclick="Roadlytics.views.analytics.openDrillHeat(${d},${h})"` : '';
+const clickAttr = v > 0 ? `data-onclick="MyAutoStats.views.analytics.openDrillHeat(${d},${h})"` : '';
 hmHtml += `<div class="hm-cell${v > 0 ? ' hasdata' : ''}" style="background:${bg}" ${clickAttr}
 data-tt-title="${escapeHtml(daysFull[d])}, ${String(h).padStart(2, '0')}:00"
 data-tt-val="${v} ${escapeHtml(NS.utils.pluralTrips(v, lang))}"
@@ -8226,7 +8227,7 @@ const rec = stats.byDay[dk];
 const km = rec ? rec.dist : 0;
 const cnt = rec ? rec.count : 0;
 const bg = cnt > 0 ? heatmapStepColor(km, maxDayKm) : 'var(--hm-empty)';
-const clickAttr = cnt > 0 ? `data-onclick="Roadlytics.views.analytics.openDrillDay('${dk}')"` : '';
+const clickAttr = cnt > 0 ? `data-onclick="MyAutoStats.views.analytics.openDrillDay('${dk}')"` : '';
 return `<div class="cal-cell${cnt > 0 ? ' hasdata' : ''}" style="background:${bg}" ${clickAttr}
 data-tt-title="${escapeHtml(formatDate(d, lang))}"
 data-tt-val="${cnt} ${escapeHtml(NS.utils.pluralTrips(cnt, lang))}"
@@ -8409,7 +8410,7 @@ return `
 }).join('');
 const rem = drillTrips.length - slice.length;
 document.getElementById('triplist-more').innerHTML = rem > 0
-? `<button class="tbtn" data-onclick="Roadlytics.views.analytics.showMoreDrill()">+${rem} ${lang === 'pl' ? 'więcej' : 'more'}</button>`
+? `<button class="tbtn" data-onclick="MyAutoStats.views.analytics.showMoreDrill()">+${rem} ${lang === 'pl' ? 'więcej' : 'more'}</button>`
 : '';
 }
 function openDrillHeat(dow, hour) {
@@ -8447,7 +8448,7 @@ showMoreDrill
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 let lastReport = null;
 let lastAddrMode = 'exact';
 function renderFilesAndCompare(fileRecords, mergeSummary, options) {
@@ -8490,7 +8491,7 @@ return `<div class="file-row">
 <div class="file-meta">${escapeHtml(spanStr)} · ${escapeHtml(contribStr)}</div>
 </div>
 <div style="display:flex;gap:8px;align-items:center">
-<button class="tbtn ghost" data-file-id="${escapeHtml(f.id)}" data-onclick="Roadlytics.app.removeFile(this.dataset.fileId)">✕ ${lang === 'pl' ? 'Usuń' : 'Remove'}</button>
+<button class="tbtn ghost" data-file-id="${escapeHtml(f.id)}" data-onclick="MyAutoStats.app.removeFile(this.dataset.fileId)">✕ ${lang === 'pl' ? 'Usuń' : 'Remove'}</button>
 </div>
 </div>`;
 }).join('');
@@ -8700,7 +8701,7 @@ compareTwoDiskFiles
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 function parseRefuelDateMs(dateStr, endOfDay) {
 if (!dateStr) return NaN;
 const m = String(dateStr).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -8991,7 +8992,7 @@ return `<tr>
 <td style="text-align:right">${esc(cFuelStr(r.compL100))}</td>
 <td style="text-align:right;${errCol}">${esc(errTxt)}</td>
 <td>${esc(r.note || '')}</td>
-<td style="text-align:right"><button type="button" class="tbtn ghost rf-del-btn" data-id="${esc(r.id)}" data-onclick="Roadlytics.app.deleteRefuel(this.dataset.id)" aria-label="Delete">✕</button></td>
+<td style="text-align:right"><button type="button" class="tbtn ghost rf-del-btn" data-id="${esc(r.id)}" data-onclick="MyAutoStats.app.deleteRefuel(this.dataset.id)" aria-label="Delete">✕</button></td>
 </tr>`;
 }).join('');
 wrap.innerHTML = `<div class="rtbl-wrap"><table class="rtbl">${head}<tbody>${body}</tbody></table></div>`;
@@ -9004,11 +9005,7 @@ renderFuelLog
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
 'use strict';
-if (typeof document !== 'undefined') {
-const gf = document.getElementById('gfonts-css');
-if (gf && gf.media !== 'all') gf.media = 'all';
-}
-const NS = (root.Roadlytics = root.Roadlytics || {});
+const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 const appState = {
 files: [],
 mergeSummary: null,
@@ -9425,10 +9422,10 @@ if (clickMatch) {
 document.getElementById(clickMatch[1])?.click();
 continue;
 }
-const callMatch = stmt.match(/^Roadlytics\.([A-Za-z0-9_.]+)\((.*)\)$/);
+const callMatch = stmt.match(/^(?:MyAutoStats|Roadlytics)\.([A-Za-z0-9_.]+)\((.*)\)$/);
 if (callMatch) {
 const pathParts = callMatch[1].split('.');
-let ctx = root.Roadlytics;
+let ctx = root.MyAutoStats || root.Roadlytics;
 let fn = ctx;
 for (let i = 0; i < pathParts.length; i++) {
 ctx = fn;
@@ -9994,7 +9991,7 @@ if (yEl) {
 yEl.innerHTML = years.map(y => {
 const chk = !appState.filterState.years || appState.filterState.years.has(y) ? 'checked' : '';
 return `<label class="cb-item">
-<input type="checkbox" value="${y}" ${chk} data-onchange="Roadlytics.app.onAdvCbChange('years')">
+<input type="checkbox" value="${y}" ${chk} data-onchange="MyAutoStats.app.onAdvCbChange('years')">
 <span>${y}</span><span class="cb-count">${yCount[y]}</span>
 </label>`;
 }).join('');
@@ -10004,7 +10001,7 @@ if (mEl) {
 mEl.innerHTML = Array.from({ length: 12 }, (_, m) => {
 const chk = !appState.filterState.months || appState.filterState.months.has(m) ? 'checked' : '';
 return `<label class="cb-item">
-<input type="checkbox" value="${m}" ${chk} data-onchange="Roadlytics.app.onAdvCbChange('months')">
+<input type="checkbox" value="${m}" ${chk} data-onchange="MyAutoStats.app.onAdvCbChange('months')">
 <span>${monthsLoc[m]}</span><span class="cb-count">${mCount[m] || 0}</span>
 </label>`;
 }).join('');
@@ -10015,7 +10012,7 @@ const dowOrder = [1, 2, 3, 4, 5, 6, 0];
 dEl.innerHTML = dowOrder.map(d => {
 const chk = !appState.filterState.dows || appState.filterState.dows.has(d) ? 'checked' : '';
 return `<label class="cb-item">
-<input type="checkbox" value="${d}" ${chk} data-onchange="Roadlytics.app.onAdvCbChange('dows')">
+<input type="checkbox" value="${d}" ${chk} data-onchange="MyAutoStats.app.onAdvCbChange('dows')">
 <span>${daysLoc[d]}</span><span class="cb-count">${dCount[d] || 0}</span>
 </label>`;
 }).join('');
@@ -10178,7 +10175,7 @@ box.innerHTML = `<div class="search-suggest-hd">${escapeHtml(hdText)}</div>` +
 list.map((item, idx) => {
 const isSel = lockedNorm && lockedNorm === item.norm;
 return `
-<button type="button" class="search-opt${isSel ? ' selected' : ''}" data-idx="${idx}" data-onclick="Roadlytics.app.pickSearchSuggestion(${idx})">
+<button type="button" class="search-opt${isSel ? ' selected' : ''}" data-idx="${idx}" data-onclick="MyAutoStats.app.pickSearchSuggestion(${idx})">
 <span class="search-opt-main">
 <span class="search-opt-kind k-${escapeHtml(item.kind)}">${escapeHtml(kindLabels[item.kind] || '')}</span>
 <span class="search-opt-lbl">${highlightSearchMatch(item.label, q)}</span>
@@ -10373,32 +10370,32 @@ const esc = NS.utils.escapeHtml;
 const pills = [];
 let drawerActiveCount = 0;
 if (appState.addressMode === 'masked') {
-pills.push(`<span class="active-pill pill-privacy">${esc(NS.i18n.t('pillPrivacy'))} <button type="button" data-onclick="Roadlytics.app.removeFilterPill('privacy')" aria-label="Show addresses">✕</button></span>`);
+pills.push(`<span class="active-pill pill-privacy">${esc(NS.i18n.t('pillPrivacy'))} <button type="button" data-onclick="MyAutoStats.app.removeFilterPill('privacy')" aria-label="Show addresses">✕</button></span>`);
 }
 if (f.dateFrom || f.dateTo) {
 if (f.preset === 'custom' || !f.preset) drawerActiveCount++;
 const range = `${f.dateFrom || '…'} – ${f.dateTo || '…'}`;
-pills.push(`<span class="active-pill">${esc(range)} <button type="button" data-onclick="Roadlytics.app.removeFilterPill('date')" aria-label="Clear">✕</button></span>`);
+pills.push(`<span class="active-pill">${esc(range)} <button type="button" data-onclick="MyAutoStats.app.removeFilterPill('date')" aria-label="Clear">✕</button></span>`);
 }
 if (f.distBucket && f.distBucket !== 'all') {
 drawerActiveCount++;
 const sel = document.getElementById('f-dist');
 const txt = sel && sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent : f.distBucket;
-pills.push(`<span class="active-pill">${esc(txt)} <button type="button" data-onclick="Roadlytics.app.removeFilterPill('dist')" aria-label="Clear">✕</button></span>`);
+pills.push(`<span class="active-pill">${esc(txt)} <button type="button" data-onclick="MyAutoStats.app.removeFilterPill('dist')" aria-label="Clear">✕</button></span>`);
 }
 if (f.fuelTier && f.fuelTier !== 'all') {
 drawerActiveCount++;
 const sel = document.getElementById('f-fuel');
 const txt = sel && sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent : f.fuelTier;
-pills.push(`<span class="active-pill">${esc(txt)} <button type="button" data-onclick="Roadlytics.app.removeFilterPill('fuel')" aria-label="Clear">✕</button></span>`);
+pills.push(`<span class="active-pill">${esc(txt)} <button type="button" data-onclick="MyAutoStats.app.removeFilterPill('fuel')" aria-label="Clear">✕</button></span>`);
 }
 if (f.hideShortMoves) {
 drawerActiveCount++;
-pills.push(`<span class="active-pill">${esc(NS.i18n.t('hideShortMoves'))} <button type="button" data-onclick="Roadlytics.app.removeFilterPill('short')" aria-label="Clear">✕</button></span>`);
+pills.push(`<span class="active-pill">${esc(NS.i18n.t('hideShortMoves'))} <button type="button" data-onclick="MyAutoStats.app.removeFilterPill('short')" aria-label="Clear">✕</button></span>`);
 }
 if (f.years || f.months || f.dows) {
 drawerActiveCount++;
-pills.push(`<span class="active-pill">${esc(NS.i18n.t('advFilters'))} <button type="button" data-onclick="Roadlytics.app.removeFilterPill('adv')" aria-label="Clear">✕</button></span>`);
+pills.push(`<span class="active-pill">${esc(NS.i18n.t('advFilters'))} <button type="button" data-onclick="MyAutoStats.app.removeFilterPill('adv')" aria-label="Clear">✕</button></span>`);
 }
 if (btnLbl) {
 const baseLbl = NS.i18n.t('btnFilters');

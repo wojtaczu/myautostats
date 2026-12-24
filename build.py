@@ -1580,8 +1580,8 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
             ('class="paypal-btn" id="ov-paypal-btn"', 'class="paypal-btn paypal-btn-primary" id="ov-paypal-btn"'),
             ('id="i-support-paypal-txt">Wesprzyj projekt · postaw litr paliwa<', 'id="i-support-paypal-txt">Support project · buy a liter of fuel<'),
             ('id="i-btn-reset-txt">Usuń CSV<', 'id="i-btn-reset-txt">Clear CSV<'),
-            ('id="i-btn-back-cockpit" data-onclick="Roadlytics.app.showAppView()">Wróć do kokpitu →<', 'id="i-btn-back-cockpit" data-onclick="Roadlytics.app.showAppView()">Return to cockpit →<'),
-            ('id="i-btn-clear-upload" data-onclick="Roadlytics.app.clearAllDatabase()">Wyczyść bazę<', 'id="i-btn-clear-upload" data-onclick="Roadlytics.app.clearAllDatabase()">Clear database<'),
+            ('id="i-btn-back-cockpit" data-onclick="MyAutoStats.app.showAppView()">Wróć do kokpitu →<', 'id="i-btn-back-cockpit" data-onclick="MyAutoStats.app.showAppView()">Return to cockpit →<'),
+            ('id="i-btn-clear-upload" data-onclick="MyAutoStats.app.clearAllDatabase()">Wyczyść bazę<', 'id="i-btn-clear-upload" data-onclick="MyAutoStats.app.clearAllDatabase()">Clear database<'),
             ('aria-label="Włącz / wyłącz dymki podpowiedzi"', 'aria-label="Toggle hint tooltips"'),
             ('title="Włącz / wyłącz dymki podpowiedzi"', 'title="Toggle hint tooltips"'),
             ('title="Motyw jasny / ciemny"', 'title="Light / dark theme"'),
@@ -1668,12 +1668,12 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
             ('id="i-mob-reset">Wyczyść bazę<', 'id="i-mob-reset">Clear database<'),
             ('aria-label="Zamknij komunikat"', 'aria-label="Dismiss notice"'),
             ('placeholder="Szukaj ulicy, miasta lub kodu…"', 'placeholder="Search street, city, or postal code…"'),
-            ('id="preset-all" data-onclick="Roadlytics.app.applyDatePreset(\'all\')">Wszystko<', 'id="preset-all" data-onclick="Roadlytics.app.applyDatePreset(\'all\')">All<'),
-            ('id="preset-30" data-onclick="Roadlytics.app.applyDatePreset(\'30d\')">30 dni<', 'id="preset-30" data-onclick="Roadlytics.app.applyDatePreset(\'30d\')">30 days<'),
-            ('id="preset-90" data-onclick="Roadlytics.app.applyDatePreset(\'90d\')">90 dni<', 'id="preset-90" data-onclick="Roadlytics.app.applyDatePreset(\'90d\')">90 days<'),
-            ('id="preset-year" data-onclick="Roadlytics.app.applyDatePreset(\'year\')">Ten rok<', 'id="preset-year" data-onclick="Roadlytics.app.applyDatePreset(\'year\')">This year<'),
+            ('id="preset-all" data-onclick="MyAutoStats.app.applyDatePreset(\'all\')">Wszystko<', 'id="preset-all" data-onclick="MyAutoStats.app.applyDatePreset(\'all\')">All<'),
+            ('id="preset-30" data-onclick="MyAutoStats.app.applyDatePreset(\'30d\')">30 dni<', 'id="preset-30" data-onclick="MyAutoStats.app.applyDatePreset(\'30d\')">30 days<'),
+            ('id="preset-90" data-onclick="MyAutoStats.app.applyDatePreset(\'90d\')">90 dni<', 'id="preset-90" data-onclick="MyAutoStats.app.applyDatePreset(\'90d\')">90 days<'),
+            ('id="preset-year" data-onclick="MyAutoStats.app.applyDatePreset(\'year\')">Ten rok<', 'id="preset-year" data-onclick="MyAutoStats.app.applyDatePreset(\'year\')">This year<'),
             ('id="i-btn-filters">Filtry<', 'id="i-btn-filters">Filters<'),
-            ('id="f-clear-btn" style="display:none" data-onclick="Roadlytics.app.resetAllFilters()">Wyczyść<', 'id="f-clear-btn" style="display:none" data-onclick="Roadlytics.app.resetAllFilters()">Clear<'),
+            ('id="f-clear-btn" style="display:none" data-onclick="MyAutoStats.app.resetAllFilters()">Wyczyść<', 'id="f-clear-btn" style="display:none" data-onclick="MyAutoStats.app.resetAllFilters()">Clear<'),
             ('id="i-stitch-lbl">Sklejanie postojów:<', 'id="i-stitch-lbl">Stop stitching:<'),
             ('id="i-stitch-off">Wyłączone<', 'id="i-stitch-off">Off<'),
             ('id="i-stitch-5">Przerwa ≤ 5 min<', 'id="i-stitch-5">Gap ≤ 5 min<'),
@@ -1687,29 +1687,29 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
             ('id="i-fuel-all">Każde spalanie<', 'id="i-fuel-all">Any fuel<'),
             ('id="i-fuel-mid">Średnie (5.5–8)<', 'id="i-fuel-mid">Medium (5.5–8)<'),
             ('id="i-fuel-high">Wysokie (&gt;8)<', 'id="i-fuel-high">High (&gt;8)<'),
-            ('id="f-short-btn" data-onclick="Roadlytics.app.toggleHideShortMoves()">Ukryj &lt; 0.5 km<', 'id="f-short-btn" data-onclick="Roadlytics.app.toggleHideShortMoves()">Hide &lt; 0.5 km<'),
-            ('id="f-adv-btn" data-onclick="Roadlytics.app.toggleAdvFilters()">Rok / Miesiąc / Dzień<', 'id="f-adv-btn" data-onclick="Roadlytics.app.toggleAdvFilters()">Year / Month / Day<'),
+            ('id="f-short-btn" data-onclick="MyAutoStats.app.toggleHideShortMoves()">Ukryj &lt; 0.5 km<', 'id="f-short-btn" data-onclick="MyAutoStats.app.toggleHideShortMoves()">Hide &lt; 0.5 km<'),
+            ('id="f-adv-btn" data-onclick="MyAutoStats.app.toggleAdvFilters()">Rok / Miesiąc / Dzień<', 'id="f-adv-btn" data-onclick="MyAutoStats.app.toggleAdvFilters()">Year / Month / Day<'),
             ('id="i-adv-year">Rok<', 'id="i-adv-year">Year<'),
             ('id="i-adv-month">Miesiąc<', 'id="i-adv-month">Month<'),
             ('id="i-adv-dow">Dzień tygodnia<', 'id="i-adv-dow">Day of week<'),
             ('id="i-card-monthly">Aktywność miesięczna<', 'id="i-card-monthly">Monthly Activity<'),
-            ('id="i-seg-m-count" data-onclick="Roadlytics.views.overview.setMonthlyMetric(\'count\')">jazdy<', 'id="i-seg-m-count" data-onclick="Roadlytics.views.overview.setMonthlyMetric(\'count\')">trips<'),
+            ('id="i-seg-m-count" data-onclick="MyAutoStats.views.overview.setMonthlyMetric(\'count\')">jazdy<', 'id="i-seg-m-count" data-onclick="MyAutoStats.views.overview.setMonthlyMetric(\'count\')">trips<'),
             ('id="i-card-fuel">Udział spalania i sezony<', 'id="i-card-fuel">Fuel Share &amp; Seasons<'),
             ('id="i-card-hours">Godziny wyjazdu (cała doba 0–23)<', 'id="i-card-hours">Departure Hours (24h)<'),
-            ('id="i-seg-a-count" data-onclick="Roadlytics.views.overview.setActivityMetric(\'count\')">jazdy<', 'id="i-seg-a-count" data-onclick="Roadlytics.views.overview.setActivityMetric(\'count\')">trips<'),
+            ('id="i-seg-a-count" data-onclick="MyAutoStats.views.overview.setActivityMetric(\'count\')">jazdy<', 'id="i-seg-a-count" data-onclick="MyAutoStats.views.overview.setActivityMetric(\'count\')">trips<'),
             ('id="hbars-axis-y">jazdy<', 'id="hbars-axis-y">trips<'),
             ('id="i-card-dow">Aktywność wg dnia tygodnia<', 'id="i-card-dow">Activity by Day of Week<'),
             ('id="dbars-axis-y">jazdy<', 'id="dbars-axis-y">trips<'),
             ('id="i-card-corridors">Najczęstsze korytarze (Tam ↔ Z powrotem)<', 'id="i-card-corridors">Top Corridors (Outbound ↔ Return)<'),
-            ('id="i-btn-see-routes" data-onclick="Roadlytics.app.goTab(\'tr\')">Wszystkie przejazdy i trasy →<', 'id="i-btn-see-routes" data-onclick="Roadlytics.app.goTab(\'tr\')">All trips &amp; routes →<'),
+            ('id="i-btn-see-routes" data-onclick="MyAutoStats.app.goTab(\'tr\')">Wszystkie przejazdy i trasy →<', 'id="i-btn-see-routes" data-onclick="MyAutoStats.app.goTab(\'tr\')">All trips &amp; routes →<'),
             ('id="i-card-freqroutes">Najczęstsze trasy<', 'id="i-card-freqroutes">Frequent Routes<'),
-            ('id="routes-collapse-btn" data-onclick="Roadlytics.views.trips.toggleRoutesCollapsed()">▾ Ukryj<', 'id="routes-collapse-btn" data-onclick="Roadlytics.views.trips.toggleRoutesCollapsed()">▾ Hide<'),
+            ('id="routes-collapse-btn" data-onclick="MyAutoStats.views.trips.toggleRoutesCollapsed()">▾ Ukryj<', 'id="routes-collapse-btn" data-onclick="MyAutoStats.views.trips.toggleRoutesCollapsed()">▾ Hide<'),
             ('id="i-card-triplist">Wszystkie przejazdy<', 'id="i-card-triplist">All Trips<'),
             ('id="i-card-records">Rekordy<', 'id="i-card-records">Records<'),
             ('id="i-card-scatter">Spalanie według długości trasy<', 'id="i-card-scatter">Fuel Consumption by Trip Distance<'),
             ('aria-label="Tryb wykresu"', 'aria-label="Chart mode"'),
-            ('id="i-sc-m-bars" data-onclick="Roadlytics.views.analytics.setScatterMode(\'bars\')">Słupki<', 'id="i-sc-m-bars" data-onclick="Roadlytics.views.analytics.setScatterMode(\'bars\')">Bars<'),
-            ('id="i-sc-m-scatter" data-onclick="Roadlytics.views.analytics.setScatterMode(\'scatter\')">Rozrzut<', 'id="i-sc-m-scatter" data-onclick="Roadlytics.views.analytics.setScatterMode(\'scatter\')">Scatter<'),
+            ('id="i-sc-m-bars" data-onclick="MyAutoStats.views.analytics.setScatterMode(\'bars\')">Słupki<', 'id="i-sc-m-bars" data-onclick="MyAutoStats.views.analytics.setScatterMode(\'bars\')">Bars<'),
+            ('id="i-sc-m-scatter" data-onclick="MyAutoStats.views.analytics.setScatterMode(\'scatter\')">Rozrzut<', 'id="i-sc-m-scatter" data-onclick="MyAutoStats.views.analytics.setScatterMode(\'scatter\')">Scatter<'),
             ('aria-label="Skala osi X"', 'aria-label="X-axis scale"'),
             ('aria-label="Wykres słupkowy spalania według długości trasy"', 'aria-label="Fuel consumption by trip distance chart"'),
             ('id="i-card-lenfuel">Długość trasy a ważone spalanie<', 'id="i-card-lenfuel">Distance vs. Weighted Fuel<'),
@@ -1725,7 +1725,7 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
             ('id="i-files-title">Zaimportowane pliki CSV<', 'id="i-files-title">Imported CSV Files<'),
             ('id="i-files-add-btn" style="cursor:pointer">+ Dodaj kolejne pliki CSV<', 'id="i-files-add-btn" style="cursor:pointer">+ Add more CSV files<'),
             ('id="i-compare-title">Porównywarka plików CSV<', 'id="i-compare-title">CSV File Comparator<'),
-            ('id="i-compare-run-btn" data-onclick="Roadlytics.views.compare.runCompareFromSelects()">Porównaj wybrane pliki<', 'id="i-compare-run-btn" data-onclick="Roadlytics.views.compare.runCompareFromSelects()">Compare selected files<'),
+            ('id="i-compare-run-btn" data-onclick="MyAutoStats.views.compare.runCompareFromSelects()">Porównaj wybrane pliki<', 'id="i-compare-run-btn" data-onclick="MyAutoStats.views.compare.runCompareFromSelects()">Compare selected files<'),
             ('id="i-compare-drop-btn" style="cursor:pointer">Porównaj 2 nowe pliki z dysku<', 'id="i-compare-drop-btn" style="cursor:pointer">Compare 2 new files from disk<'),
             ('id="i-mtab-ov">Przegląd<', 'id="i-mtab-ov">Overview<'),
             ('id="i-mtab-tr">Przejazdy<', 'id="i-mtab-tr">Trips<'),
@@ -1737,7 +1737,7 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
             ('id="yc-download-txt">Pobierz PNG<', 'id="yc-download-txt">Download PNG<'),
             ('id="yc-share-txt">Udostępnij<', 'id="yc-share-txt">Share<'),
             ('id="yc-copy-txt">Kopiuj obraz<', 'id="yc-copy-txt">Copy image<'),
-            ('id="yc-close-btn" data-onclick="Roadlytics.app.closeYearCardModal()">Zamknij<', 'id="yc-close-btn" data-onclick="Roadlytics.app.closeYearCardModal()">Close<'),
+            ('id="yc-close-btn" data-onclick="MyAutoStats.app.closeYearCardModal()">Zamknij<', 'id="yc-close-btn" data-onclick="MyAutoStats.app.closeYearCardModal()">Close<'),
         ]
         for old_s, new_s in en_swaps:
             page = page.replace(old_s, new_s)
@@ -3120,10 +3120,9 @@ def build() -> Path:
     )
     wrapped_js = minify_js_safe(wrapped_js_raw)
 
-    fonts_js = "(function(){var l=document.getElementById('gfonts-css');if(l)l.media='all';})();\n"
+    fonts_js = "(function(){})();\n"
     theme_toggle_js = (
         "(function(){"
-        "var gf=document.getElementById('gfonts-css');if(gf&&gf.media!=='all')gf.media='all';"
         "function apply(t){var r=t==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',r);"
         "try{localStorage.setItem('myautostats_theme',r);}catch(_){}}"
         "try{var s=localStorage.getItem('myautostats_theme');if(s==='dark'||s==='light')apply(s);}catch(_){}"

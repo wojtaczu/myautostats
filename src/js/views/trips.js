@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const NS = (root.Roadlytics = root.Roadlytics || {});
+  const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 
   const state = {
     sortBy: 'fromMs',   // 'fromMs' | 'dist' | 'fuel' | 'liters' | 'dms' | 'avgSpd'
@@ -278,7 +278,7 @@
       const footSummary = lang === 'pl'
         ? `śr. ${avgTimeStr} · łącznie ${totD.toFixed(1)} ${dLbl}`
         : `avg ${avgTimeStr} · ${totD.toFixed(1)} ${dLbl} total`;
-      return `<div class="mcard${isSelected ? ' active' : ''}" title="${escapeHtml(filterTitle)}" data-onclick="Roadlytics.views.trips.selectRouteCard(${idx})">
+      return `<div class="mcard${isSelected ? ' active' : ''}" title="${escapeHtml(filterTitle)}" data-onclick="MyAutoStats.views.trips.selectRouteCard(${idx})">
         <div class="mthumb">${makeRouteCardSvg(c, lang)}</div>
         <div class="mcbody">
           <div class="mcfrom" title="${escapeHtml(c.fromLabel)}">${NS.ui.ICONS.pin} ${escapeHtml(c.fromLabel)}</div>
@@ -292,7 +292,7 @@
       </div>`;
     }).join('') + (rem > 0
       ? `<div style="grid-column:1/-1;text-align:center;padding-top:8px">
-          <button type="button" class="tbtn" data-onclick="Roadlytics.views.trips.showMoreRouteCards()">${lang === 'pl' ? `Pokaż więcej (+${rem})` : `Show more (+${rem})`}</button>
+          <button type="button" class="tbtn" data-onclick="MyAutoStats.views.trips.showMoreRouteCards()">${lang === 'pl' ? `Pokaż więcej (+${rem})` : `Show more (+${rem})`}</button>
         </div>`
       : '');
   }
@@ -364,7 +364,7 @@
 
     if (toolbarEl) {
       const routePill = state.selectedRoute
-        ? `<button type="button" class="route-filter-pill" data-onclick="Roadlytics.views.trips.clearRouteFilter()">
+        ? `<button type="button" class="route-filter-pill" data-onclick="MyAutoStats.views.trips.clearRouteFilter()">
             <span>📍 ${escapeHtml(state.selectedRoute.fromLabel)} → ${escapeHtml(state.selectedRoute.toLabel)}</span>
             <strong>✕</strong>
           </button>`
@@ -385,7 +385,7 @@
           ${routePill}
           ${stitchedCount > 0 ? `
             <label class="cb-item" style="background:var(--card2);border:1px solid var(--brd);padding:4px 10px;border-radius:7px">
-              <input type="checkbox" ${state.onlyStitched ? 'checked' : ''} data-onchange="Roadlytics.views.trips.toggleOnlyStitched(this.checked)">
+              <input type="checkbox" ${state.onlyStitched ? 'checked' : ''} data-onchange="MyAutoStats.views.trips.toggleOnlyStitched(this.checked)">
               <span>${lang === 'pl' ? `Tylko sklejone (${stitchedCount})` : `Only stitched (${stitchedCount})`}</span>
             </label>` : ''}
         </div>
@@ -417,7 +417,7 @@
       headEl.innerHTML = `<tr>${cols.map(c => {
         if (!c.key) return `<th style="text-align:${c.align}">${escapeHtml(c.label)}</th>`;
         const activeCls = state.sortBy === c.key ? ' sorted' : '';
-        return `<th class="sortable${activeCls}" style="text-align:${c.align}" data-onclick="Roadlytics.views.trips.setSort('${c.key}')">${escapeHtml(c.label)}${sortArrow(c.key)}</th>`;
+        return `<th class="sortable${activeCls}" style="text-align:${c.align}" data-onclick="MyAutoStats.views.trips.setSort('${c.key}')">${escapeHtml(c.label)}${sortArrow(c.key)}</th>`;
       }).join('')}</tr>`;
     }
 
@@ -436,7 +436,7 @@
       const safeId = escapeHtml(tr.id);
 
       const segCell = tr.segmentCount > 1
-        ? `<button type="button" class="stitched-pill" data-trip-id="${safeId}" data-onclick="Roadlytics.views.trips.toggleExpand(this.dataset.tripId)">${isExpanded ? '▾' : '▸'} ${tr.segmentCount} odc.</button>`
+        ? `<button type="button" class="stitched-pill" data-trip-id="${safeId}" data-onclick="MyAutoStats.views.trips.toggleExpand(this.dataset.tripId)">${isExpanded ? '▾' : '▸'} ${tr.segmentCount} odc.</button>`
         : `<span style="color:var(--mu);font-size:10px">1</span>`;
 
       const stopInfo = tr.stopMs > 0
@@ -495,8 +495,8 @@
       pagEl.innerHTML = `
         <span>${lang === 'pl' ? 'Strona' : 'Page'} ${state.page} / ${totalPages} (${startIdx + 1}–${Math.min(startIdx + state.pageSize, sorted.length)} z ${sorted.length})</span>
         <div style="display:flex;gap:6px">
-          <button class="chip" ${state.page <= 1 ? 'disabled style="opacity:.4;cursor:not-allowed"' : `data-onclick="Roadlytics.views.trips.setPage(${state.page - 1})"`}>←</button>
-          <button class="chip" ${state.page >= totalPages ? 'disabled style="opacity:.4;cursor:not-allowed"' : `data-onclick="Roadlytics.views.trips.setPage(${state.page + 1})"`}>→</button>
+          <button class="chip" ${state.page <= 1 ? 'disabled style="opacity:.4;cursor:not-allowed"' : `data-onclick="MyAutoStats.views.trips.setPage(${state.page - 1})"`}>←</button>
+          <button class="chip" ${state.page >= totalPages ? 'disabled style="opacity:.4;cursor:not-allowed"' : `data-onclick="MyAutoStats.views.trips.setPage(${state.page + 1})"`}>→</button>
         </div>`;
     }
   }

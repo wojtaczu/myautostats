@@ -1,12 +1,7 @@
 (function (root) {
   'use strict';
 
-  if (typeof document !== 'undefined') {
-    const gf = document.getElementById('gfonts-css');
-    if (gf && gf.media !== 'all') gf.media = 'all';
-  }
-
-  const NS = (root.Roadlytics = root.Roadlytics || {});
+  const NS = (root.MyAutoStats = root.MyAutoStats || root.Roadlytics || {});
 
   const appState = {
     files: [], // [{ id, name, size, addedAt, rawText, trips }]
@@ -460,10 +455,10 @@
         document.getElementById(clickMatch[1])?.click();
         continue;
       }
-      const callMatch = stmt.match(/^Roadlytics\.([A-Za-z0-9_.]+)\((.*)\)$/);
+      const callMatch = stmt.match(/^(?:MyAutoStats|Roadlytics)\.([A-Za-z0-9_.]+)\((.*)\)$/);
       if (callMatch) {
         const pathParts = callMatch[1].split('.');
-        let ctx = root.Roadlytics;
+        let ctx = root.MyAutoStats || root.Roadlytics;
         let fn = ctx;
         for (let i = 0; i < pathParts.length; i++) {
           ctx = fn;
@@ -1084,7 +1079,7 @@
       yEl.innerHTML = years.map(y => {
         const chk = !appState.filterState.years || appState.filterState.years.has(y) ? 'checked' : '';
         return `<label class="cb-item">
-          <input type="checkbox" value="${y}" ${chk} data-onchange="Roadlytics.app.onAdvCbChange('years')">
+          <input type="checkbox" value="${y}" ${chk} data-onchange="MyAutoStats.app.onAdvCbChange('years')">
           <span>${y}</span><span class="cb-count">${yCount[y]}</span>
         </label>`;
       }).join('');
@@ -1095,7 +1090,7 @@
       mEl.innerHTML = Array.from({ length: 12 }, (_, m) => {
         const chk = !appState.filterState.months || appState.filterState.months.has(m) ? 'checked' : '';
         return `<label class="cb-item">
-          <input type="checkbox" value="${m}" ${chk} data-onchange="Roadlytics.app.onAdvCbChange('months')">
+          <input type="checkbox" value="${m}" ${chk} data-onchange="MyAutoStats.app.onAdvCbChange('months')">
           <span>${monthsLoc[m]}</span><span class="cb-count">${mCount[m] || 0}</span>
         </label>`;
       }).join('');
@@ -1107,7 +1102,7 @@
       dEl.innerHTML = dowOrder.map(d => {
         const chk = !appState.filterState.dows || appState.filterState.dows.has(d) ? 'checked' : '';
         return `<label class="cb-item">
-          <input type="checkbox" value="${d}" ${chk} data-onchange="Roadlytics.app.onAdvCbChange('dows')">
+          <input type="checkbox" value="${d}" ${chk} data-onchange="MyAutoStats.app.onAdvCbChange('dows')">
           <span>${daysLoc[d]}</span><span class="cb-count">${dCount[d] || 0}</span>
         </label>`;
       }).join('');
@@ -1292,7 +1287,7 @@
       list.map((item, idx) => {
         const isSel = lockedNorm && lockedNorm === item.norm;
         return `
-        <button type="button" class="search-opt${isSel ? ' selected' : ''}" data-idx="${idx}" data-onclick="Roadlytics.app.pickSearchSuggestion(${idx})">
+        <button type="button" class="search-opt${isSel ? ' selected' : ''}" data-idx="${idx}" data-onclick="MyAutoStats.app.pickSearchSuggestion(${idx})">
           <span class="search-opt-main">
             <span class="search-opt-kind k-${escapeHtml(item.kind)}">${escapeHtml(kindLabels[item.kind] || '')}</span>
             <span class="search-opt-lbl">${highlightSearchMatch(item.label, q)}</span>
@@ -1503,33 +1498,33 @@
     let drawerActiveCount = 0;
 
     if (appState.addressMode === 'masked') {
-      pills.push(`<span class="active-pill pill-privacy">${esc(NS.i18n.t('pillPrivacy'))} <button type="button" data-onclick="Roadlytics.app.removeFilterPill('privacy')" aria-label="Show addresses">✕</button></span>`);
+      pills.push(`<span class="active-pill pill-privacy">${esc(NS.i18n.t('pillPrivacy'))} <button type="button" data-onclick="MyAutoStats.app.removeFilterPill('privacy')" aria-label="Show addresses">✕</button></span>`);
     }
 
     if (f.dateFrom || f.dateTo) {
       if (f.preset === 'custom' || !f.preset) drawerActiveCount++;
       const range = `${f.dateFrom || '…'} – ${f.dateTo || '…'}`;
-      pills.push(`<span class="active-pill">${esc(range)} <button type="button" data-onclick="Roadlytics.app.removeFilterPill('date')" aria-label="Clear">✕</button></span>`);
+      pills.push(`<span class="active-pill">${esc(range)} <button type="button" data-onclick="MyAutoStats.app.removeFilterPill('date')" aria-label="Clear">✕</button></span>`);
     }
     if (f.distBucket && f.distBucket !== 'all') {
       drawerActiveCount++;
       const sel = document.getElementById('f-dist');
       const txt = sel && sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent : f.distBucket;
-      pills.push(`<span class="active-pill">${esc(txt)} <button type="button" data-onclick="Roadlytics.app.removeFilterPill('dist')" aria-label="Clear">✕</button></span>`);
+      pills.push(`<span class="active-pill">${esc(txt)} <button type="button" data-onclick="MyAutoStats.app.removeFilterPill('dist')" aria-label="Clear">✕</button></span>`);
     }
     if (f.fuelTier && f.fuelTier !== 'all') {
       drawerActiveCount++;
       const sel = document.getElementById('f-fuel');
       const txt = sel && sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent : f.fuelTier;
-      pills.push(`<span class="active-pill">${esc(txt)} <button type="button" data-onclick="Roadlytics.app.removeFilterPill('fuel')" aria-label="Clear">✕</button></span>`);
+      pills.push(`<span class="active-pill">${esc(txt)} <button type="button" data-onclick="MyAutoStats.app.removeFilterPill('fuel')" aria-label="Clear">✕</button></span>`);
     }
     if (f.hideShortMoves) {
       drawerActiveCount++;
-      pills.push(`<span class="active-pill">${esc(NS.i18n.t('hideShortMoves'))} <button type="button" data-onclick="Roadlytics.app.removeFilterPill('short')" aria-label="Clear">✕</button></span>`);
+      pills.push(`<span class="active-pill">${esc(NS.i18n.t('hideShortMoves'))} <button type="button" data-onclick="MyAutoStats.app.removeFilterPill('short')" aria-label="Clear">✕</button></span>`);
     }
     if (f.years || f.months || f.dows) {
       drawerActiveCount++;
-      pills.push(`<span class="active-pill">${esc(NS.i18n.t('advFilters'))} <button type="button" data-onclick="Roadlytics.app.removeFilterPill('adv')" aria-label="Clear">✕</button></span>`);
+      pills.push(`<span class="active-pill">${esc(NS.i18n.t('advFilters'))} <button type="button" data-onclick="MyAutoStats.app.removeFilterPill('adv')" aria-label="Clear">✕</button></span>`);
     }
 
     if (btnLbl) {
