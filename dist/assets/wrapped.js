@@ -373,6 +373,209 @@ col.includes('mpg') ||
 col.includes('consumption')
 );
 }
+function isBatteryHeader(col) {
+return (
+col.includes('battery') ||
+col.includes('kwh') ||
+col.includes('bateri') ||
+col.includes('akumulator') ||
+col.includes('energi') ||
+col.includes('electric') ||
+col.includes('elektr')
+);
+}
+function isOdometerHeader(col) {
+return col.includes('odometer') || col.includes('licznik') || col.includes('przebieg');
+}
+function parseUnitNum(rawStr) {
+const { parseNum, countDecimals } = NS.utils;
+if (rawStr === undefined || rawStr === null) return { value: NaN, decimals: -1 };
+const cleaned = String(rawStr)
+.trim()
+.replace(/^["']|["']$/g, '')
+.replace(/\s*(?:kwh|wh|litres|liters|litrów|litrow|litry|litr|l|km|mi)\s*$/i, '')
+.trim();
+if (!cleaned || cleaned === '-' || cleaned === '—') return { value: NaN, decimals: -1 };
+if (/[a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/.test(cleaned)) return { value: NaN, decimals: -1 };
+const val = parseNum(cleaned);
+return {
+value: val,
+decimals: Number.isNaN(val) ? -1 : countDecimals(cleaned)
+};
+}
+function parseDurationMs(rawStr) {
+if (!rawStr) return 0;
+const s = String(rawStr).trim().replace(/^["']|["']$/g, '');
+const m3 = s.match(/^(\d+):(\d{1,2}):(\d{1,2})$/);
+if (m3) return ((+m3[1]) * 3600 + (+m3[2]) * 60 + (+m3[3])) * 1000;
+const m2 = s.match(/^(\d{1,2}):(\d{1,2})$/);
+if (m2) return ((+m2[1]) * 60 + (+m2[2])) * 1000;
+return 0;
+}
+function detectVolvoColumns(headerCells) {
+const h = headerCells.map(s => s.trim().toLowerCase());
+const startedIdx = h.findIndex(s => s === 'started' || s.startsWith('started') || s.includes('początek') || s.includes('poczatek') || s.includes('data rozpoczęcia') || s.includes('data rozpoczecia'));
+const stoppedIdx = h.findIndex(s => s === 'stopped' || s.startsWith('stopped') || s.includes('koniec') || s.includes('data zakończenia') || s.includes('data zakonczenia'));
+const durIdx = h.findIndex(s => s.includes('duration') || s.includes('czas trwania'));
+const kwhIdx = h.findIndex(s => isBatteryHeader(s));
+const fuelIdx = h.findIndex((s, idx) => idx !== kwhIdx && !isBatteryHeader(s) && isFuelHeader(s));
+const distIdx = h.findIndex((s, idx) => {
+if (idx === fuelIdx || idx === kwhIdx || isFuelHeader(s) || isBatteryHeader(s) || isOdometerHeader(s)) return false;
+return s.includes('distance') || s.includes('dystans') || s.includes('trip length');
+});
+const fromIdx = h.findIndex(s => s.includes('start address') || s.includes('adres początkowy') || s.includes('adres poczatkowy') || s === 'wyjazd' || s === 'from');
+const toIdx = h.findIndex(s => s.includes('end address') || s.includes('adres końcowy') || s.includes('adres koncowy') || s === 'cel' || s === 'to');
+const startOdoIdx = h.findIndex(s => isOdometerHeader(s) && (s.includes('start') || s.includes('pocz')));
+const endOdoIdx = h.findIndex(s => isOdometerHeader(s) && (s.includes('end') || s.includes('końc') || s.includes('konc')));
+const catIdx = h.findIndex(s => s.includes('category') || s.includes('kategoria') || s === 'type');
+const fuelColHdr = fuelIdx >= 0 ? h[fuelIdx] : '';
+const fuelIsLiters = fuelIdx >= 0
+&& (fuelColHdr.includes('litre') || fuelColHdr.includes('liter') || fuelColHdr.includes('litr') || /\(l\)/.test(fuelColHdr))
+&& !fuelColHdr.includes('l/100')
+&& !fuelColHdr.includes('mpg');
+const hasVolvoSignature = kwhIdx >= 0 || startOdoIdx >= 0 || endOdoIdx >= 0 || (startedIdx >= 0 && stoppedIdx >= 0 && (durIdx >= 0 || fuelIsLiters));
+return {
+brand: 'volvo',
+started: startedIdx,
+stopped: stoppedIdx,
+duration: durIdx,
+dist: distIdx,
+fromAddr: fromIdx,
+toAddr: toIdx,
+startOdo: startOdoIdx,
+endOdo: endOdoIdx,
+fuel: fuelIdx,
+fuelIsLiters,
+kwh: kwhIdx,
+cat: catIdx,
+detected: hasVolvoSignature && startedIdx >= 0 && distIdx >= 0
+};
+}
+function detectFormat(headerCells) {
+const volvo = detectVolvoColumns(headerCells);
+if (volvo.detected) return 'volvo';
+return 'toyota';
+}
+function parseVolvoCSV(rawText, fileName) {
+const { parseDate, parseAddress } = NS.utils;
+const cleanText = String(rawText || '').replace(/^\uFEFF/, '');
+const firstLineEnd = cleanText.search(/\r?\n/);
+const headerSample = firstLineEnd >= 0 ? cleanText.slice(0, firstLineEnd) : cleanText;
+if (!headerSample.trim()) {
+return { brand: 'volvo', trips: [], totalRows: 0, badDateRows: 0, colsDetected: false };
+}
+const delimiter = detectDelimiter(headerSample);
+const records = parseCSVRecords(cleanText, delimiter);
+if (records.length < 2) {
+return { brand: 'volvo', trips: [], totalRows: 0, badDateRows: 0, colsDetected: false };
+}
+const cols = detectVolvoColumns(records[0]);
+const dataRows = records.slice(1);
+let badDateRows = 0;
+const trips = [];
+for (let i = 0; i < dataRows.length; i++) {
+const cells = dataRows[i];
+if (cells.length < 4) continue;
+const fromIso = (cells[cols.started] || '').trim();
+const fromTime = parseDate(fromIso);
+if (!fromTime) {
+badDateRows++;
+continue;
+}
+const toTimeRaw = cols.stopped >= 0 ? parseDate(cells[cols.stopped]) : null;
+const durMsFallback = cols.duration >= 0 ? parseDurationMs(cells[cols.duration]) : 0;
+const fromMs = fromTime.getTime();
+const toMs = toTimeRaw ? toTimeRaw.getTime() : (durMsFallback > 0 ? fromMs + durMsFallback : fromMs);
+const toTime = toTimeRaw || new Date(toMs);
+const dms = Math.max(0, toMs - fromMs);
+const distParsed = parseUnitNum(cells[cols.dist]);
+const dist = distParsed.value;
+if (Number.isNaN(dist) || dist < 0) continue;
+const fuelParsed = cols.fuel >= 0 ? parseUnitNum(cells[cols.fuel]) : { value: NaN, decimals: -1 };
+const hasFuel = !Number.isNaN(fuelParsed.value) && fuelParsed.value >= 0;
+let fuelLiters = NaN;
+let fuel = NaN;
+if (hasFuel) {
+if (cols.fuelIsLiters) {
+fuelLiters = fuelParsed.value;
+fuel = dist > 0 ? (fuelLiters / dist) * 100 : 0;
+} else {
+fuel = fuelParsed.value;
+fuelLiters = dist > 0 ? (dist * fuel) / 100 : 0;
+}
+}
+const kwhParsed = cols.kwh >= 0 ? parseUnitNum(cells[cols.kwh]) : { value: NaN, decimals: -1 };
+const hasKwh = !Number.isNaN(kwhParsed.value) && kwhParsed.value >= 0;
+const kwh = hasKwh ? kwhParsed.value : NaN;
+const kwhPer100 = hasKwh && dist > 0 ? (kwh / dist) * 100 : NaN;
+const startOdoParsed = cols.startOdo >= 0 ? parseUnitNum(cells[cols.startOdo]) : { value: NaN };
+const endOdoParsed = cols.endOdo >= 0 ? parseUnitNum(cells[cols.endOdo]) : { value: NaN };
+const startOdo = !Number.isNaN(startOdoParsed.value) && startOdoParsed.value >= 0 ? startOdoParsed.value : null;
+const endOdo = !Number.isNaN(endOdoParsed.value) && endOdoParsed.value >= 0 ? endOdoParsed.value : null;
+const fromAddr = cols.fromAddr >= 0 ? (cells[cols.fromAddr] || '').trim() : '';
+const toAddr = cols.toAddr >= 0 ? (cells[cols.toAddr] || '').trim() : '';
+const fromParsed = parseAddress(fromAddr);
+const toParsed = parseAddress(toAddr);
+const mins = dms / 60000;
+const avgSpd = mins > 0 && dist > 0 ? (dist / mins) * 60 : 0;
+const isEvZero = hasFuel && fuelLiters === 0;
+const rawCat = cols.cat >= 0 ? (cells[cols.cat] || '').trim() : '';
+const cat = rawCat || (hasKwh ? (isEvZero ? 'EV' : 'PHEV') : 'Prywatne');
+trips.push({
+id: `${fromMs}_${toMs}`,
+brand: 'volvo',
+fromIso,
+fromAddr,
+toAddr,
+fromParsed,
+toParsed,
+fromTime,
+fromMs,
+toTime,
+toMs,
+dist,
+distDec: distParsed.decimals,
+fuel,
+fuelDec: hasFuel ? (cols.fuelIsLiters ? Math.max(fuelParsed.decimals, 2) : fuelParsed.decimals) : -1,
+hasFuel,
+fuelLiters,
+isEvZero,
+hasKwh,
+kwh,
+kwhDec: kwhParsed.decimals,
+kwhPer100,
+startOdo,
+endOdo,
+dms,
+avgSpd,
+cat,
+sourceFile: fileName || 'CSV'
+});
+}
+return {
+brand: 'volvo',
+trips,
+totalRows: dataRows.length,
+badDateRows,
+colsDetected: cols.detected
+};
+}
+function parseCSV(rawText, fileName) {
+const cleanText = String(rawText || '').replace(/^\uFEFF/, '');
+const firstLineEnd = cleanText.search(/\r?\n/);
+const headerSample = firstLineEnd >= 0 ? cleanText.slice(0, firstLineEnd) : cleanText;
+if (!headerSample.trim()) {
+return { brand: 'unknown', trips: [], totalRows: 0, badDateRows: 0, colsDetected: false };
+}
+const delimiter = detectDelimiter(headerSample);
+const records = parseCSVRecords(headerSample, delimiter);
+const headerCells = records.length ? records[0] : [];
+const format = detectFormat(headerCells);
+if (format === 'volvo') {
+return parseVolvoCSV(rawText, fileName);
+}
+return parseToyotaCSV(rawText, fileName);
+}
 function isDateHeader(col) {
 return (
 col === '' ||
@@ -479,6 +682,7 @@ const fromParsed = parseAddress(fromAddr);
 const toParsed = parseAddress(toAddr);
 trips.push({
 id: `${fromMs}_${toMs}`,
+brand: 'toyota',
 fromIso,
 fromAddr,
 toAddr,
@@ -514,7 +718,13 @@ splitCSVLine,
 parseCSVRecords,
 detectDelimiter,
 detectToyotaColumns,
-parseToyotaCSV
+parseToyotaCSV,
+detectVolvoColumns,
+parseVolvoCSV,
+detectFormat,
+parseUnitNum,
+parseDurationMs,
+parseCSV
 };
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {
@@ -525,6 +735,8 @@ let score = 0;
 if (t.distDec >= 0) score += t.distDec * 10;
 if (t.fuelDec >= 0) score += t.fuelDec * 10;
 if (t.hasFuel) score += 6;
+if (t.hasKwh) score += 4;
+if (t.endOdo > 0) score += 1;
 if (t.fromParsed && t.fromParsed.street) score += 2;
 if (t.toParsed && t.toParsed.street) score += 2;
 return score;
@@ -566,6 +778,14 @@ clone.hasFuel = other.hasFuel;
 clone.fuelLiters = clone.dist > 0 ? (clone.dist * other.fuel) / 100 : 0;
 clone.isEvZero = other.isEvZero;
 }
+if (!clone.hasKwh && other.hasKwh) {
+clone.kwh = other.kwh;
+clone.kwhDec = other.kwhDec;
+clone.hasKwh = other.hasKwh;
+clone.kwhPer100 = clone.dist > 0 ? (other.kwh / clone.dist) * 100 : NaN;
+}
+if (clone.startOdo == null && other.startOdo != null) clone.startOdo = other.startOdo;
+if (clone.endOdo == null && other.endOdo != null) clone.endOdo = other.endOdo;
 clone.sourceFiles = Array.from(mergedSources);
 clone.sourceFile = clone.sourceFiles.join(', ');
 clone.hadDuplicate = true;
@@ -769,6 +989,9 @@ let fuelCoveredDist = 0;
 let missingFuelDist = 0;
 let hasAnyFuel = false;
 let allEvZero = true;
+let totalKwh = 0;
+let kwhCoveredDist = 0;
+let hasAnyKwh = false;
 let prevToMs = -Infinity;
 const sources = new Set();
 for (const seg of segments) {
@@ -794,16 +1017,24 @@ allEvZero = false;
 } else if (!seg.hasFuel && seg.dist > 0) {
 missingFuelDist += seg.dist;
 }
+if (seg.hasKwh && seg.dist > 0) {
+hasAnyKwh = true;
+kwhCoveredDist += seg.dist;
+totalKwh += seg.kwh;
+}
 }
 const totalElapsedMs = Math.max(totalDriveMs, last.toMs - first.fromMs);
 const stopMs = Math.max(0, totalElapsedMs - totalDriveMs);
 const isFakeEvWithMissing = allEvZero && totalLiters === 0 && missingFuelDist > 0;
 const effectiveHasFuel = hasAnyFuel && fuelCoveredDist > 0 && !isFakeEvWithMissing;
 const weightedFuel = effectiveHasFuel ? (totalLiters / fuelCoveredDist) * 100 : NaN;
+const effectiveHasKwh = hasAnyKwh && kwhCoveredDist > 0;
+const weightedKwh = effectiveHasKwh ? (totalKwh / kwhCoveredDist) * 100 : NaN;
 const mins = totalDriveMs / 60000;
 const avgSpd = mins > 0 && totalDist > 0 ? (totalDist / mins) * 60 : 0;
 return {
 id: `${first.fromMs}_${last.toMs}_stitched_${segments.length}`,
+brand: first.brand || 'toyota',
 fromAddr: first.fromAddr,
 toAddr: last.toAddr,
 fromParsed: first.fromParsed,
@@ -820,6 +1051,12 @@ hasFuel: effectiveHasFuel,
 fuelLiters: effectiveHasFuel ? totalLiters : NaN,
 fuelCoveredDist: effectiveHasFuel ? fuelCoveredDist : 0,
 isEvZero: effectiveHasFuel && allEvZero && totalLiters === 0 && missingFuelDist === 0,
+hasKwh: effectiveHasKwh,
+kwh: effectiveHasKwh ? totalKwh : NaN,
+kwhCoveredDist: effectiveHasKwh ? kwhCoveredDist : 0,
+kwhPer100: weightedKwh,
+startOdo: first.startOdo != null ? first.startOdo : null,
+endOdo: last.endOdo != null ? last.endOdo : null,
 dms: totalDriveMs,
 stopMs,
 totalElapsedMs,
@@ -3248,10 +3485,12 @@ return;
 try {
 const existingSaved = (NS.db && typeof NS.db.getAllFiles === 'function') ? (await NS.db.getAllFiles()) : [];
 const byId = new Map();
+const brandsSet = new Set();
 for (const rec of existingSaved) {
 if (!rec || !rec.rawText) continue;
-const parsedSaved = NS.csvParser.parseToyotaCSV(rec.rawText, rec.name);
+const parsedSaved = NS.csvParser.parseCSV(rec.rawText, rec.name);
 if (parsedSaved.trips.length) {
+brandsSet.add(parsedSaved.brand || 'unknown');
 byId.set(rec.id, { id: rec.id, name: rec.name, size: rec.size, addedAt: rec.addedAt, rawText: rec.rawText, trips: parsedSaved.trips });
 }
 }
@@ -3259,9 +3498,10 @@ let addedAny = false;
 for (let i = 0; i < files.length; i++) {
 const f = files[i];
 const text = await f.text();
-const parsed = NS.csvParser.parseToyotaCSV(text, f.name);
+const parsed = NS.csvParser.parseCSV(text, f.name);
 if (parsed.trips.length) {
 addedAny = true;
+brandsSet.add(parsed.brand || 'unknown');
 const match = existingSaved.find(rec => rec.name === f.name && rec.size === f.size);
 const id = match ? match.id : `${Date.now()}_${i}_${Math.random().toString(36).slice(2, 7)}`;
 const rec = { id, name: f.name, size: f.size, addedAt: Date.now(), rawText: text, trips: parsed.trips };
@@ -3275,8 +3515,8 @@ if (!addedAny) {
 trackEvent('csv_upload_err', { source: 're-auto', reason: 'no_trips' });
 setError(
 isEn
-? 'No valid trip rows found in the selected CSV. Make sure it is a MyToyota trip export (or email us a sample from another brand).'
-: 'Nie znaleziono poprawnych wierszy przejazdów w wybranym CSV. Upewnij się, że to eksport z MyToyota (albo podeślij plik z innej marki na info@myautostats.com).'
+? 'No valid trip rows found in the selected CSV. Supported formats: MyToyota and Volvo Cars (or email us a sample from another brand).'
+: 'Nie znaleziono poprawnych wierszy przejazdów w wybranym CSV. Obsługiwane formaty: MyToyota oraz Volvo Cars (albo podeślij plik z innej marki na info@myautostats.com).'
 );
 if (errEl && typeof errEl.scrollIntoView === 'function') {
 errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -3294,7 +3534,8 @@ state.fileCount = records.length;
 state.trips = stitched.trips;
 const ok = await render({ autoFallback: true, scrollOnDone: true });
 if (ok) {
-trackEvent('csv_upload_ok', { source: 're-auto', brand: 'toyota', files: records.length });
+const bLabel = brandsSet.size === 1 ? Array.from(brandsSet)[0] : 'mixed';
+trackEvent('csv_upload_ok', { source: 're-auto', brand: bLabel, files: records.length });
 showToast(isEn ? 'Your [re:auto] card is ready!' : 'Twoja karta [re:auto] jest gotowa!');
 }
 } catch (e) {
@@ -3460,7 +3701,7 @@ const saved = await NS.db.getAllFiles();
 if (!saved || !saved.length) return;
 const records = [];
 for (const rec of saved) {
-const parsed = NS.csvParser.parseToyotaCSV(rec.rawText, rec.name);
+const parsed = NS.csvParser.parseCSV(rec.rawText, rec.name);
 if (parsed.trips.length) records.push({ id: rec.id, name: rec.name, trips: parsed.trips });
 }
 if (!records.length) return;

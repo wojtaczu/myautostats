@@ -307,8 +307,8 @@
     const savedFiles = await NS.db.getAllFiles();
     if (savedFiles && savedFiles.length) {
       appState.files = savedFiles.map(rec => {
-        const parsed = NS.csvParser.parseToyotaCSV(rec.rawText, rec.name);
-        return { ...rec, trips: parsed.trips };
+        const parsed = NS.csvParser.parseCSV(rec.rawText, rec.name);
+        return { ...rec, brand: parsed.brand, trips: parsed.trips };
       }).filter(f => f.trips.length > 0);
 
       if (appState.files.length) {
@@ -652,16 +652,16 @@
           reader.readAsText(file, 'UTF-8');
         });
 
-        const parsed = NS.csvParser.parseToyotaCSV(rawText, file.name);
+        const parsed = NS.csvParser.parseCSV(rawText, file.name);
         if (!parsed.trips.length) {
           lastError = NS.i18n.getLang() === 'pl'
-            ? `Nie znaleziono prawidłowych przejazdów MyToyota w "${file.name}".`
-            : `No valid MyToyota trips found in "${file.name}".`;
+            ? `Nie znaleziono prawidłowych przejazdów (MyToyota / Volvo Cars) w "${file.name}".`
+            : `No valid trips (MyToyota / Volvo Cars) found in "${file.name}".`;
           lastErrorCode = 'no_trips';
           continue;
         }
 
-        parsedBatch.push({ file, rawText, trips: parsed.trips });
+        parsedBatch.push({ file, rawText, brand: parsed.brand, trips: parsed.trips });
         uploadedRawRows += parsed.trips.length;
       }
 
@@ -754,7 +754,9 @@
       : `Added ${newAdded} new ${newAdded === 1 ? 'trip' : 'trips'}, skipped ${skippedDups} ${skippedDups === 1 ? 'duplicate' : 'duplicates'}`;
     showImportStatus(msg);
     NS.ui.showToast('✅', msg, 4500);
-    trackEvent('csv_upload_ok', { source: 'app', brand: 'toyota', files: addedCount });
+    const batchBrands = new Set(parsedBatch.map(it => it.brand || 'unknown'));
+    const batchBrand = batchBrands.size === 1 ? Array.from(batchBrands)[0] : 'mixed';
+    trackEvent('csv_upload_ok', { source: 'app', brand: batchBrand, files: addedCount });
 
     if (typeof window !== 'undefined' && window.scrollTo) {
       window.scrollTo({ top: 0, behavior: 'smooth' });

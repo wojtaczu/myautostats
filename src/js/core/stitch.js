@@ -46,6 +46,9 @@
     let missingFuelDist = 0;
     let hasAnyFuel = false;
     let allEvZero = true;
+    let totalKwh = 0;
+    let kwhCoveredDist = 0;
+    let hasAnyKwh = false;
     let prevToMs = -Infinity;
 
     const sources = new Set();
@@ -74,6 +77,11 @@
       } else if (!seg.hasFuel && seg.dist > 0) {
         missingFuelDist += seg.dist;
       }
+      if (seg.hasKwh && seg.dist > 0) {
+        hasAnyKwh = true;
+        kwhCoveredDist += seg.dist;
+        totalKwh += seg.kwh;
+      }
     }
 
     const totalElapsedMs = Math.max(totalDriveMs, last.toMs - first.fromMs);
@@ -82,11 +90,14 @@
     const isFakeEvWithMissing = allEvZero && totalLiters === 0 && missingFuelDist > 0;
     const effectiveHasFuel = hasAnyFuel && fuelCoveredDist > 0 && !isFakeEvWithMissing;
     const weightedFuel = effectiveHasFuel ? (totalLiters / fuelCoveredDist) * 100 : NaN;
+    const effectiveHasKwh = hasAnyKwh && kwhCoveredDist > 0;
+    const weightedKwh = effectiveHasKwh ? (totalKwh / kwhCoveredDist) * 100 : NaN;
     const mins = totalDriveMs / 60000;
     const avgSpd = mins > 0 && totalDist > 0 ? (totalDist / mins) * 60 : 0;
 
     return {
       id: `${first.fromMs}_${last.toMs}_stitched_${segments.length}`,
+      brand: first.brand || 'toyota',
       fromAddr: first.fromAddr,
       toAddr: last.toAddr,
       fromParsed: first.fromParsed,
@@ -103,6 +114,12 @@
       fuelLiters: effectiveHasFuel ? totalLiters : NaN,
       fuelCoveredDist: effectiveHasFuel ? fuelCoveredDist : 0,
       isEvZero: effectiveHasFuel && allEvZero && totalLiters === 0 && missingFuelDist === 0,
+      hasKwh: effectiveHasKwh,
+      kwh: effectiveHasKwh ? totalKwh : NaN,
+      kwhCoveredDist: effectiveHasKwh ? kwhCoveredDist : 0,
+      kwhPer100: weightedKwh,
+      startOdo: first.startOdo != null ? first.startOdo : null,
+      endOdo: last.endOdo != null ? last.endOdo : null,
       dms: totalDriveMs,
       stopMs,
       totalElapsedMs,

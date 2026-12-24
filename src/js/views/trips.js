@@ -343,7 +343,7 @@
     const slice = sorted.slice(startIdx, startIdx + state.pageSize);
 
     // Quick summary of filtered rows
-    const { totalDist: sumDist, totalLiters: sumLiters, weightedFuel: wFuel } = NS.stats.summarizeSubset(working);
+    const { totalDist: sumDist, totalLiters: sumLiters, weightedFuel: wFuel, hasElectric: sumHasEv, totalKwh: sumKwh, weightedKwh: wKwh } = NS.stats.summarizeSubset(working);
 
     if (toolbarEl) {
       const routePill = state.selectedRoute
@@ -353,12 +353,16 @@
           </button>`
         : '';
 
+      const evSummary = sumHasEv
+        ? ` · <strong style="color:var(--blu)">${wKwh.toFixed(2)}</strong> kWh/100km (${sumKwh.toFixed(1)} kWh)`
+        : '';
+
       toolbarEl.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           <span style="font-family:var(--font-mono);font-size:11px;color:var(--tx)">
             <strong>${working.length}</strong> ${escapeHtml(NS.utils.pluralTrips(working.length, lang))} ·
             <strong>${sumDist.toFixed(1)}</strong> km ·
-            <strong>${wFuel.toFixed(2)}</strong> l/100km (${sumLiters.toFixed(1)} L)
+            <strong>${wFuel.toFixed(2)}</strong> l/100km (${sumLiters.toFixed(1)} L)${evSummary}
           </span>
           ${routePill}
           ${stitchedCount > 0 ? `
@@ -436,8 +440,8 @@
         <td><div class="raddr" title="${escapeHtml(fromTip)}">${escapeHtml(fromLbl)}</div></td>
         <td><div class="raddr" title="${escapeHtml(toTip)}">${escapeHtml(toLbl)}</div></td>
         <td style="text-align:right;font-family:var(--font-mono);font-weight:600">${tr.dist.toFixed(2)} km</td>
-        <td style="text-align:right;font-family:var(--font-mono)">${formatFuelCell(tr)}</td>
-        <td style="text-align:right;font-family:var(--font-mono);color:var(--mu)">${tr.hasFuel ? tr.fuelLiters.toFixed(2) + ' L' : '–'}</td>
+        <td style="text-align:right;font-family:var(--font-mono)">${formatFuelCell(tr)}${tr.hasKwh && Number.isFinite(tr.kwhPer100) ? `<div style="font-size:10px;color:var(--blu)">${tr.kwhPer100.toFixed(1)} kWh/100</div>` : ''}</td>
+        <td style="text-align:right;font-family:var(--font-mono);color:var(--mu)">${tr.hasFuel ? tr.fuelLiters.toFixed(2) + ' L' : '–'}${tr.hasKwh ? `<div style="font-size:10px;color:var(--blu)">${tr.kwh.toFixed(2)} kWh</div>` : ''}</td>
         <td style="text-align:right;font-family:var(--font-mono);color:var(--mu)">${formatDuration(tr.dms)}${stopInfo}</td>
         <td style="text-align:right;font-family:var(--font-mono);color:var(--mu)">${tr.avgSpd > 0 ? tr.avgSpd.toFixed(0) : '–'}</td>
         <td style="text-align:center">${segCell}</td>

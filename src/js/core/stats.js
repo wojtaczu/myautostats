@@ -101,6 +101,14 @@
         weightedFuel: 0,
         totalLiters: 0,
         fuelCoveredDist: 0,
+        hasElectric: false,
+        totalKwh: 0,
+        kwhCoveredDist: 0,
+        weightedKwh: 0,
+        evOnlyTrips: 0,
+        odometerMin: null,
+        odometerMax: null,
+        brands: [],
         minFuel: 0,
         maxFuel: 0,
         fuelMinDistThreshold: 5,
@@ -142,6 +150,12 @@
     let longestTrip = sortedDesc[0];
     let totalLiters = 0;
     let fuelCoveredDist = 0;
+    let totalKwh = 0;
+    let kwhCoveredDist = 0;
+    let evOnlyTrips = 0;
+    let odometerMin = null;
+    let odometerMax = null;
+    const brandsSet = new Set();
 
     let ecoCount = 0, midCount = 0, highCount = 0;
     let ecoDist = 0, midDist = 0, highDist = 0;
@@ -165,6 +179,16 @@
       const driveMs = t.dms > 0 ? t.dms : 0;
       const fDist = (t.fuelCoveredDist > 0) ? t.fuelCoveredDist : t.dist;
       const validFuel = t.hasFuel && fDist > 0;
+      const kDist = (t.kwhCoveredDist > 0) ? t.kwhCoveredDist : t.dist;
+      const validKwh = t.hasKwh && kDist > 0;
+      if (t.brand) brandsSet.add(t.brand);
+      if (t.isEvZero) evOnlyTrips++;
+      if (typeof t.startOdo === 'number' && Number.isFinite(t.startOdo)) {
+        odometerMin = odometerMin === null ? t.startOdo : Math.min(odometerMin, t.startOdo);
+      }
+      if (typeof t.endOdo === 'number' && Number.isFinite(t.endOdo)) {
+        odometerMax = odometerMax === null ? t.endOdo : Math.max(odometerMax, t.endOdo);
+      }
       totalDist += t.dist;
       totalDriveMs += driveMs;
       if (t.dist > maxDist) {
@@ -205,13 +229,17 @@
           }
         }
       }
+      if (validKwh) {
+        kwhCoveredDist += kDist;
+        totalKwh += t.kwh;
+      }
 
       // Monthly
       const yr = t.fromTime.getFullYear();
       const mo = t.fromTime.getMonth();
       const mk = yr * 100 + mo;
       if (!monthlyMap[mk]) {
-        monthlyMap[mk] = { key: mk, year: yr, month: mo, dist: 0, count: 0, liters: 0, fuelDist: 0, driveMs: 0 };
+        monthlyMap[mk] = { key: mk, year: yr, month: mo, dist: 0, count: 0, liters: 0, fuelDist: 0, kwh: 0, kwhDist: 0, driveMs: 0 };
       }
       monthlyMap[mk].dist += t.dist;
       monthlyMap[mk].count++;
@@ -219,6 +247,10 @@
       if (validFuel) {
         monthlyMap[mk].liters += t.fuelLiters;
         monthlyMap[mk].fuelDist += fDist;
+      }
+      if (validKwh) {
+        monthlyMap[mk].kwh += t.kwh;
+        monthlyMap[mk].kwhDist += kDist;
       }
 
       // Seasonal (Warm: Apr–Oct [3..9], Cold: Nov–Mar)
@@ -304,7 +336,8 @@
       .sort((a, b) => a.key - b.key)
       .map(m => ({
         ...m,
-        weightedFuel: m.fuelDist > 0 ? (m.liters / m.fuelDist) * 100 : null
+        weightedFuel: m.fuelDist > 0 ? (m.liters / m.fuelDist) * 100 : null,
+        weightedKwh: m.kwhDist > 0 ? (m.kwh / m.kwhDist) * 100 : null
       }));
 
     for (const b of lenAcc) {
@@ -391,6 +424,14 @@
       weightedFuel,
       totalLiters,
       fuelCoveredDist,
+      hasElectric: kwhCoveredDist > 0,
+      totalKwh,
+      kwhCoveredDist,
+      weightedKwh: kwhCoveredDist > 0 ? (totalKwh / kwhCoveredDist) * 100 : 0,
+      evOnlyTrips,
+      odometerMin,
+      odometerMax,
+      brands: Array.from(brandsSet),
       minFuel,
       maxFuel,
       fuelMinDistThreshold,
@@ -457,15 +498,22 @@
     let totalDist = 0;
     let totalLiters = 0;
     let fuelCoveredDist = 0;
+    let totalKwh = 0;
+    let kwhCoveredDist = 0;
     let totalDriveMs = 0;
     const list = trips || [];
     for (let i = 0; i < list.length; i++) {
       const t = list[i];
       const fDist = (t.fuelCoveredDist > 0) ? t.fuelCoveredDist : t.dist;
+      const kDist = (t.kwhCoveredDist > 0) ? t.kwhCoveredDist : t.dist;
       totalDist += t.dist;
       if (t.hasFuel && fDist > 0) {
         totalLiters += t.fuelLiters;
         fuelCoveredDist += fDist;
+      }
+      if (t.hasKwh && kDist > 0) {
+        totalKwh += t.kwh;
+        kwhCoveredDist += kDist;
       }
       if (t.dms > 0) totalDriveMs += t.dms;
     }
@@ -475,6 +523,10 @@
       totalLiters,
       fuelCoveredDist,
       weightedFuel: fuelCoveredDist > 0 ? (totalLiters / fuelCoveredDist) * 100 : 0,
+      hasElectric: kwhCoveredDist > 0,
+      totalKwh,
+      kwhCoveredDist,
+      weightedKwh: kwhCoveredDist > 0 ? (totalKwh / kwhCoveredDist) * 100 : 0,
       totalDriveMs
     };
   }

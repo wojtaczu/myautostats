@@ -479,6 +479,54 @@
   assert(yc.yearCardFormatNumber(24850, 'pl', 0).replace(/\u00A0/g, ' ') === '24 850' && yc.yearCardFormatNumber(24850, 'en', 0) === '24,850', '5-digit PL/EN formatting');
   assert(yc.yearCardCityOnly('Marszałkowska 10, 00-590 Warszawa, Polska') === 'Warszawa' && yc.yearCardCityOnly('ul. Polna 15A') === '', 'yearCardCityOnly never leaks street names');
 
+  // ── Volvo Cars PHEV/EV dual-fuel parser, merge, stitch & stats tests ──
+  assertClose(R.csvParser.parseUnitNum('1,2 l').value, 1.2, 0.0001, 'parseUnitNum "1,2 l" -> 1.2');
+  assertClose(R.csvParser.parseUnitNum('2,5 kWh').value, 2.5, 0.0001, 'parseUnitNum "2,5 kWh" -> 2.5');
+  assert(Number.isNaN(R.csvParser.parseUnitNum('1,2 foo').value), 'parseUnitNum rejects unknown unit suffix');
+  assert(R.csvParser.parseDurationMs('0:30:00') === 1800000, 'parseDurationMs 0:30:00 -> 1800000');
+  assert(R.csvParser.parseDurationMs('1:05:10') === 3910000, 'parseDurationMs 1:05:10 -> 3910000');
+
+  var volvoCsv = [
+    'Started;Stopped;Duration;Distance (km);Start address;End address;Start odometer;End odometer;Fuel consumption (litres);Battery consumption (kWh)',
+    '2024-05-01 08:00;2024-05-01 08:20;0:20:00;10,0;Testowa 1, Warszawa;Prosta 2, Warszawa;10000;10010,0;0,8 l;1,5',
+    '2024-05-01 08:25;;0:20:00;10,0;Prosta 2, Warszawa;Testowa 1, Warszawa;10010,0;10020,0;0 l;3,0',
+    '2024-05-02 09:00;2024-05-02 09:30;0:30:00;20,0;Testowa 1, Warszawa;Nowa 5, Kraków;10020,0;10040,0;1,2 l;2,0'
+  ].join('\n');
+  var volvoParsed = R.csvParser.parseCSV(volvoCsv, 'volvo_test.csv');
+  assert(volvoParsed.brand === 'volvo', 'parseCSV auto-detects Volvo format');
+  assert(volvoParsed.colsDetected === true, 'Volvo columns detected');
+  assert(volvoParsed.trips.length === 3, 'Volvo parsed 3 synthetic trips');
+  var vt0 = volvoParsed.trips[0];
+  assertClose(vt0.fuelLiters, 0.8, 0.0001, 'Volvo trip 0 fuelLiters = 0.8');
+  assertClose(vt0.fuel, 8.0, 0.0001, 'Volvo trip 0 derived l/100km = 8.0');
+  assert(vt0.hasKwh === true && Math.abs(vt0.kwh - 1.5) < 0.0001, 'Volvo trip 0 kWh = 1.5');
+  assertClose(vt0.kwhPer100, 15.0, 0.0001, 'Volvo trip 0 kWh/100km = 15.0');
+  assert(vt0.startOdo === 10000 && vt0.endOdo === 10010, 'Volvo trip 0 odometer parsed');
+  var vt1 = volvoParsed.trips[1];
+  assert(vt1.dms === 1200000, 'Volvo missing Stopped uses Duration fallback (20 min)');
+  assert(vt1.isEvZero === true && vt1.cat === 'EV', 'Volvo 0 l + kWh trip flagged as EV');
+
+  var volvoStitched = R.stitch.stitchTrips(volvoParsed.trips, { enabled: true, maxGapMinutes: 10, requireSameArea: true });
+  assert(volvoStitched.trips.length === 2, 'Volvo short stop stitched into 2 trips');
+  var vSt = volvoStitched.trips.find(function (t) { return t.isStitched; });
+  assert(vSt && vSt.hasKwh === true && Math.abs(vSt.kwh - 4.5) < 0.0001, 'Volvo stitched kWh summed (1.5 + 3.0 = 4.5)');
+  assertClose(vSt.kwhPer100, 22.5, 0.0001, 'Volvo stitched kWh/100km weighted (4.5 / 20 * 100 = 22.5)');
+  assert(vSt.startOdo === 10000 && vSt.endOdo === 10020, 'Volvo stitched odometer spans first->last');
+
+  var volvoStats = R.stats.computeStats(volvoStitched.trips, { addressMode: 'exact' });
+  assert(volvoStats.hasElectric === true, 'Volvo stats.hasElectric is true');
+  assertClose(volvoStats.totalKwh, 6.5, 0.0001, 'Volvo stats.totalKwh = 6.5');
+  assertClose(volvoStats.weightedKwh, 16.25, 0.0001, 'Volvo stats.weightedKwh = 16.25');
+  assertClose(volvoStats.weightedFuel, 5.0, 0.0001, 'Volvo stats.weightedFuel = 5.0');
+  assert(volvoStats.odometerMin === 10000 && volvoStats.odometerMax === 10040, 'Volvo odometer span 10000->10040');
+  assert(volvoStats.brands.indexOf('volvo') !== -1, 'Volvo stats.brands includes volvo');
+  assert(volvoStats.monthly[0].weightedKwh !== null, 'Volvo monthly[0].weightedKwh populated');
+
+  // Verify Toyota format stays untouched by Volvo auto-detection
+  var toyStats = R.stats.computeStats(p1.trips, { addressMode: 'exact' });
+  assert(toyStats.hasElectric === false && toyStats.odometerMin === null, 'Toyota stats keep hasElectric=false and odometerMin=null');
+  assert(R.csvParser.parseCSV(csv1Rows.join('\n'), 't.csv').brand === 'toyota', 'parseCSV keeps MyToyota as toyota');
+
   // Verify [re:auto] EN card renders EARTH CIRCUMFERENCE (not EARTH ORBIT) and discloses 43L tank
   var ycEnData = yc.yearCardComputeData(yr2026Trips, 'year', 'en');
   var ycTexts = [];

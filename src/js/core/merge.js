@@ -8,6 +8,8 @@
     if (t.distDec >= 0) score += t.distDec * 10;
     if (t.fuelDec >= 0) score += t.fuelDec * 10;
     if (t.hasFuel) score += 6;
+    if (t.hasKwh) score += 4;
+    if (t.endOdo > 0) score += 1;
     if (t.fromParsed && t.fromParsed.street) score += 2;
     if (t.toParsed && t.toParsed.street) score += 2;
     return score;
@@ -54,6 +56,14 @@
       clone.fuelLiters = clone.dist > 0 ? (clone.dist * other.fuel) / 100 : 0;
       clone.isEvZero = other.isEvZero;
     }
+    if (!clone.hasKwh && other.hasKwh) {
+      clone.kwh = other.kwh;
+      clone.kwhDec = other.kwhDec;
+      clone.hasKwh = other.hasKwh;
+      clone.kwhPer100 = clone.dist > 0 ? (other.kwh / clone.dist) * 100 : NaN;
+    }
+    if (clone.startOdo == null && other.startOdo != null) clone.startOdo = other.startOdo;
+    if (clone.endOdo == null && other.endOdo != null) clone.endOdo = other.endOdo;
     clone.sourceFiles = Array.from(mergedSources);
     clone.sourceFile = clone.sourceFiles.join(', ');
     clone.hadDuplicate = true;

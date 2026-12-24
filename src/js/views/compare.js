@@ -222,8 +222,8 @@
     });
     try {
       const [txtA, txtB] = await Promise.all([readText(picked[0]), readText(picked[1])]);
-      const pA = NS.csvParser.parseToyotaCSV(txtA, picked[0].name);
-      const pB = NS.csvParser.parseToyotaCSV(txtB, picked[1].name);
+      const pA = NS.csvParser.parseCSV(txtA, picked[0].name);
+      const pB = NS.csvParser.parseCSV(txtB, picked[1].name);
       const rep = NS.merge.compareFiles(pA.trips, pB.trips, picked[0].name, picked[1].name);
       renderComparisonReport(rep);
       const out = document.getElementById('compare-result');

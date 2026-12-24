@@ -2257,6 +2257,52 @@ body.wrapped-page #wrapped-toast.show {
   margin-bottom: 16px !important;
 }
 
+.ev-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 12px 18px;
+  margin-bottom: 16px;
+  background: var(--card);
+  border: 1px solid var(--brd);
+  border-left: 3px solid var(--blu);
+  border-radius: 14px;
+}
+
+.ev-strip-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 110px;
+}
+
+.ev-strip-lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--mu);
+}
+
+.ev-strip-val {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tx);
+  font-variant-numeric: tabular-nums;
+}
+
+.ev-strip-val small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--mu);
+}
+
+.ev-badge {
+  color: var(--blu);
+}
+
 .kcard {
   display: flex !important;
   flex-direction: column !important;

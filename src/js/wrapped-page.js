@@ -320,10 +320,12 @@
       try {
         const existingSaved = (NS.db && typeof NS.db.getAllFiles === 'function') ? (await NS.db.getAllFiles()) : [];
         const byId = new Map();
+        const brandsSet = new Set();
         for (const rec of existingSaved) {
           if (!rec || !rec.rawText) continue;
-          const parsedSaved = NS.csvParser.parseToyotaCSV(rec.rawText, rec.name);
+          const parsedSaved = NS.csvParser.parseCSV(rec.rawText, rec.name);
           if (parsedSaved.trips.length) {
+            brandsSet.add(parsedSaved.brand || 'unknown');
             byId.set(rec.id, { id: rec.id, name: rec.name, size: rec.size, addedAt: rec.addedAt, rawText: rec.rawText, trips: parsedSaved.trips });
           }
         }
@@ -331,9 +333,10 @@
         for (let i = 0; i < files.length; i++) {
           const f = files[i];
           const text = await f.text();
-          const parsed = NS.csvParser.parseToyotaCSV(text, f.name);
+          const parsed = NS.csvParser.parseCSV(text, f.name);
           if (parsed.trips.length) {
             addedAny = true;
+            brandsSet.add(parsed.brand || 'unknown');
             const match = existingSaved.find(rec => rec.name === f.name && rec.size === f.size);
             const id = match ? match.id : `${Date.now()}_${i}_${Math.random().toString(36).slice(2, 7)}`;
             const rec = { id, name: f.name, size: f.size, addedAt: Date.now(), rawText: text, trips: parsed.trips };
@@ -347,8 +350,8 @@
           trackEvent('csv_upload_err', { source: 're-auto', reason: 'no_trips' });
           setError(
             isEn
-              ? 'No valid trip rows found in the selected CSV. Make sure it is a MyToyota trip export (or email us a sample from another brand).'
-              : 'Nie znaleziono poprawnych wierszy przejazdów w wybranym CSV. Upewnij się, że to eksport z MyToyota (albo podeślij plik z innej marki na info@myautostats.com).'
+              ? 'No valid trip rows found in the selected CSV. Supported formats: MyToyota and Volvo Cars (or email us a sample from another brand).'
+              : 'Nie znaleziono poprawnych wierszy przejazdów w wybranym CSV. Obsługiwane formaty: MyToyota oraz Volvo Cars (albo podeślij plik z innej marki na info@myautostats.com).'
           );
           if (errEl && typeof errEl.scrollIntoView === 'function') {
             errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -366,7 +369,8 @@
         state.trips = stitched.trips;
         const ok = await render({ autoFallback: true, scrollOnDone: true });
         if (ok) {
-          trackEvent('csv_upload_ok', { source: 're-auto', brand: 'toyota', files: records.length });
+          const bLabel = brandsSet.size === 1 ? Array.from(brandsSet)[0] : 'mixed';
+          trackEvent('csv_upload_ok', { source: 're-auto', brand: bLabel, files: records.length });
           showToast(isEn ? 'Your [re:auto] card is ready!' : 'Twoja karta [re:auto] jest gotowa!');
         }
       } catch (e) {
@@ -546,7 +550,7 @@
         if (!saved || !saved.length) return;
         const records = [];
         for (const rec of saved) {
-          const parsed = NS.csvParser.parseToyotaCSV(rec.rawText, rec.name);
+          const parsed = NS.csvParser.parseCSV(rec.rawText, rec.name);
           if (parsed.trips.length) records.push({ id: rec.id, name: rec.name, trips: parsed.trips });
         }
         if (!records.length) return;

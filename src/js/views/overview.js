@@ -365,6 +365,39 @@
       </div>`;
     }).join('');
     bindSparklineInteractions(kgridEl);
+
+    // Optional PHEV / EV dual-fuel telemetry strip (shown only for datasets with kWh or odometer data, e.g. Volvo Cars)
+    let evStrip = document.getElementById('ev-strip');
+    if (stats.hasElectric || (stats.odometerMin !== null && stats.odometerMax !== null)) {
+      if (!evStrip) {
+        evStrip = document.createElement('div');
+        evStrip.id = 'ev-strip';
+        evStrip.className = 'ev-strip';
+        kgridEl.insertAdjacentElement('afterend', evStrip);
+      }
+      const brandLabel = stats.brands && stats.brands.includes('volvo')
+        ? (stats.hasElectric ? 'Volvo Cars · PHEV / EV' : 'Volvo Cars')
+        : (stats.hasElectric ? (lang === 'pl' ? 'Napęd PHEV / EV' : 'PHEV / EV Drive') : '');
+      const fmtOdo = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'pl' ? ' ' : ',');
+      const items = [];
+      if (brandLabel) {
+        items.push(`<div class="ev-strip-item"><span class="ev-strip-lbl">${lang === 'pl' ? 'Format' : 'Format'}</span><strong class="ev-strip-val ev-badge">${escapeHtml(brandLabel)}</strong></div>`);
+      }
+      if (stats.hasElectric) {
+        items.push(`<div class="ev-strip-item"><span class="ev-strip-lbl">${lang === 'pl' ? 'Energia ważona' : 'Weighted energy'}</span><strong class="ev-strip-val">${stats.weightedKwh.toFixed(2)} <small>kWh/100km</small></strong></div>`);
+        items.push(`<div class="ev-strip-item"><span class="ev-strip-lbl">${lang === 'pl' ? 'Łącznie z baterii' : 'Total battery'}</span><strong class="ev-strip-val">${stats.totalKwh.toFixed(1)} <small>kWh</small></strong></div>`);
+        if (stats.evOnlyTrips > 0) {
+          items.push(`<div class="ev-strip-item"><span class="ev-strip-lbl">${lang === 'pl' ? 'Czyste EV (0 l)' : 'Pure EV (0 L)'}</span><strong class="ev-strip-val">${stats.evOnlyTrips}</strong></div>`);
+        }
+      }
+      if (stats.odometerMin !== null && stats.odometerMax !== null) {
+        items.push(`<div class="ev-strip-item"><span class="ev-strip-lbl">${lang === 'pl' ? 'Licznik' : 'Odometer'}</span><strong class="ev-strip-val">${fmtOdo(stats.odometerMin)} → ${fmtOdo(stats.odometerMax)} <small>km</small></strong></div>`);
+      }
+      evStrip.innerHTML = items.join('');
+      evStrip.style.display = 'flex';
+    } else if (evStrip) {
+      evStrip.style.display = 'none';
+    }
   }
 
   function renderMonthlySection(stats, lang) {
