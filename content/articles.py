@@ -1,6 +1,7 @@
 """Bilingual Original Telemetry Research Reports (Information Gain + E-E-A-T) & Privacy pages for MyAutoStats."""
 
 from content.articles_expansion import EXPANSION_ARTICLES
+from content.articles_data_act import DATA_ACT_ARTICLES
 
 BLOG_TAGS = {
     "toyota-corolla-hybrid": {
@@ -39,9 +40,13 @@ BLOG_TAGS = {
         "pl": {"slug": "gory-i-bieg-b", "label": "Góry i bieg B"},
         "en": {"slug": "mountains-and-b-mode", "label": "Mountains & Gear B"},
     },
+    "eu-data-act": {
+        "pl": {"slug": "eu-data-act", "label": "EU Data Act"},
+        "en": {"slug": "eu-data-act", "label": "EU Data Act"},
+    },
 }
 
-ARTICLES = EXPANSION_ARTICLES + [
+ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
     {
         "id": "hybrid-vs-petrol-real-fuel-cost-break-even",
         "is_csv_study": True,

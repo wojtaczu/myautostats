@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="EU Data Act (2023/2854): jak bezpłatnie pobrać dane ze swojego auta w UE i przeanalizować je lokalnie">
+  <rect width="1200" height="630" fill="#EAE8E1"/>
+  <rect x="36" y="36" width="1128" height="558" rx="22" fill="#EFEDE6" stroke="#1C1917" stroke-opacity="0.18" stroke-dasharray="6 6" stroke-width="1.5"/>
+  <rect x="80" y="76" width="44" height="4" rx="2" fill="#C84B28"/>
+  <text x="138" y="83" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" letter-spacing="2">EU DATA ACT</text>
+  <text x="1120" y="83" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" letter-spacing="1.4">MYAUTOSTATS · RAPORT REDAKCYJNY · 2026-12-24</text>
+  <text x="80" y="194" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.6">EU Data Act (2023/2854): jak bezpłatnie pobrać dane</text>
+  <text x="80" y="238" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.6">ze swojego auta w UE i przeanalizować je lokalnie</text>
+  <rect x="80" y="336" width="330" height="178" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="80" y="336" width="330" height="5" rx="2.5" fill="#5F6E2A"/>
+  <text x="102" y="368" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="0.5">METODOLOGIA</text>
+  <text x="102" y="424" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="28" font-weight="700">ΣL / Σkm × 100</text>
+  <text x="102" y="478" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">Średnia ważona dystansem</text>
+  <rect x="435" y="336" width="330" height="178" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="435" y="336" width="330" height="5" rx="2.5" fill="#C84B28"/>
+  <text x="457" y="368" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="0.5">PRYWATNOŚĆ</text>
+  <text x="457" y="424" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="28" font-weight="700">100% lokalnie</text>
+  <text x="457" y="478" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">Zero wysyłki CSV na serwer</text>
+  <rect x="790" y="336" width="330" height="178" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="790" y="336" width="330" height="5" rx="2.5" fill="#9A6B16"/>
+  <text x="812" y="368" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="0.5">ŹRÓDŁO</text>
+  <text x="812" y="424" fill="#9A6B16" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">Dane i normy</text>
+  <text x="812" y="478" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">Bez domysłów katalogowych</text>
+  <line x1="80" y1="542" x2="1120" y2="542" stroke="#1C1917" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="80" y="572" fill="#44403C" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" font-weight="600">Wojciech Latacz · MyAutoStats</text>
+  <text x="1120" y="572" text-anchor="end" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700">myautostats.com</text>
+</svg>

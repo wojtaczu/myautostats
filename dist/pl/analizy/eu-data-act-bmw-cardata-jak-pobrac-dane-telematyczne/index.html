@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://cdn.jsdelivr.net &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://partner.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fundingchoicesmessages.google.com https://*.googlesyndication.com https://*.gstatic.com; font-src &#x27;self&#x27; data: https://*.gstatic.com; img-src &#x27;self&#x27; data: blob: https:; connect-src &#x27;self&#x27; https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; frame-src &#x27;self&#x27; https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://www.google.com https://*.google.com https://www.googletagmanager.com; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27; https:">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MB9KRK4Z');</script>
+<title>BMW CarData i EU Data Act: jak pobrać dane auta — MyAutoStats</title>
+<meta name="description" content="Jak działa BMW CarData w kontekście rozporządzenia EU Data Act (UE) 2023/2854: jakie pakiety danych możesz pobrać, jak chronić prywatność i jak analizować pliki CSV w MyAutoStats.">
+<meta name="google-adsense-account" content="ca-pub-6500847782092181">
+<link rel="canonical" href="https://myautostats.com/pl/analizy/eu-data-act-bmw-cardata-jak-pobrac-dane-telematyczne/">
+<link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/eu-data-act-bmw-cardata-jak-pobrac-dane-telematyczne/">
+<link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/eu-data-act-bmw-cardata-telematics-data-guide/">
+<link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/eu-data-act-bmw-cardata-jak-pobrac-dane-telematyczne/">
+<meta property="og:site_name" content="MyAutoStats">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:modified_time" content="2026-12-24">
+<meta property="article:section" content="EU Data Act · BMW CarData">
+<meta property="article:author" content="Wojciech Latacz">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="BMW CarData i EU Data Act: jak pobrać dane auta — MyAutoStats">
+<meta property="og:description" content="Jak działa BMW CarData w kontekście rozporządzenia EU Data Act (UE) 2023/2854: jakie pakiety danych możesz pobrać, jak chronić prywatność i jak analizować pliki CSV w MyAutoStats.">
+<meta property="og:url" content="https://myautostats.com/pl/analizy/eu-data-act-bmw-cardata-jak-pobrac-dane-telematyczne/">
+<meta property="og:image" content="https://myautostats.com/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BMW CarData i EU Data Act: jak pobrać dane auta — MyAutoStats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BMW CarData i EU Data Act: jak pobrać dane auta — MyAutoStats">
+<meta name="twitter:description" content="Jak działa BMW CarData w kontekście rozporządzenia EU Data Act (UE) 2023/2854: jakie pakiety danych możesz pobrać, jak chronić prywatność i jak analizować pliki CSV w MyAutoStats.">
+<meta name="twitter:image" content="https://myautostats.com/assets/og-cover.png">
+<meta name="twitter:image:alt" content="BMW CarData i EU Data Act: jak pobrać dane auta — MyAutoStats">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "BMW CarData i EU Data Act: jak pobrać telemetrię, dane baterii i historię pojazdu", "description": "Jak działa BMW CarData w kontekście rozporządzenia EU Data Act (UE) 2023/2854: jakie pakiety danych możesz pobrać, jak chronić prywatność i jak analizować pliki CSV w MyAutoStats.", "image": "https://myautostats.com/assets/charts/pl-eu-data-act-bmw-cardata-jak-pobrac-dane-telematyczne.svg", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "inLanguage": "pl", "wordCount": 650, "articleSection": "EU Data Act · BMW CarData", "keywords": "EU Data Act, Poradnik CSV, Koszty paliwa", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".art-h1", ".art-lead", ".key-findings"]}, "author": {"@type": "Person", "name": "Wojciech Latacz", "url": "https://latacz.online", "sameAs": ["https://www.linkedin.com/in/wlatacz"]}, "publisher": {"@type": "Organization", "name": "MyAutoStats", "url": "https://myautostats.com", "email": "info@myautostats.com"}, "mainEntityOfPage": "https://myautostats.com/pl/analizy/eu-data-act-bmw-cardata-jak-pobrac-dane-telematyczne/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kokpit CSV", "item": "https://myautostats.com/pl/"}, {"@type": "ListItem", "position": 2, "name": "Analizy", "item": "https://myautostats.com/pl/analizy/"}, {"@type": "ListItem", "position": 3, "name": "BMW CarData i EU Data Act: jak pobrać telemetrię, dane baterii i historię pojazdu", "item": "https://myautostats.com/pl/analizy/eu-data-act-bmw-cardata-jak-pobrac-dane-telematyczne/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy BMW CarData jest bezpłatne?", "acceptedAnswer": {"@type": "Answer", "text": "Tak — pobieranie własnych danych z pojazdu przez BMW CarData w ramach EU Data Act jest bezpłatne dla uprawnionego użytkownika konta ConnectedDrive."}}, {"@type": "Question", "name": "Czy MyAutoStats potrafi wczytać bezpośrednio surowy JSON z BMW CarData?", "acceptedAnswer": {"@type": "Answer", "text": "Aktualnie kokpit oraz Universal CSV Mapper wczytują pliki tabelaryczne CSV (z dowolnym separatorem). Jeśli archiwum CarData zawiera zagnieżdżony JSON, wyodrębnij z niego lokalnie płaską tabelę CSV bez wysyłania pliku na serwery zewnętrzne — bezpośredni parser JSON jest kandydatem na kolejne aktualizacje."}}, {"@type": "Question", "name": "Czy CarData działa także dla MINI?", "acceptedAnswer": {"@type": "Answer", "text": "Systemy telematyczne grupy BMW (BMW i MINI) wykorzystują pokrewną infrastrukturę kont Connected / EU Data Act, jednak dostępność konkretnych pól zależy od modelu, rocznika oraz kraju."}}, {"@type": "Question", "name": "Czy mogę potem porównać koszty posiadania mojego BMW z hybrydą lub EV?", "acceptedAnswer": {"@type": "Answer", "text": "Tak — użyj naszego kalkulatora TCO na 5 lat (/pl/kalkulatory/tco-5-lat-porownanie-napedow/) albo kalkulatora hybryda vs benzyna, wpisując własne realne spalanie i przebieg."}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6500847782092181" crossorigin="anonymous"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231C1917'/%3E%3Cpath d='M16 42 A18 18 0 1 1 48 42' fill='none' stroke='%23C84B28' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M22 44 V26 L32 36 L42 26 V44' fill='none' stroke='%23EAE8E1' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='21' r='3.5' fill='%23C84B28'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1C1917">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../assets/style.css?v=74734cd2">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="../../../pl/" class="tbl" style="text-decoration:none">
+      <div class="tlogo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="22" height="22" fill="none">
+          <path d="M8 27 A13 13 0 1 1 32 27" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+          <path d="M12.5 29 V15.5 L20 23 L27.5 15.5 V29" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="12" r="2.8" fill="#bd4a28"/>
+        </svg>
+      </div>
+      <div class="tbl-text">
+        <div class="ttitle">MyAutoStats</div>
+        <div class="tsub">myautostats.com · info@myautostats.com</div>
+      </div>
+    </a>
+
+    <nav class="topbar-actions" aria-label="Nawigacja główna">
+      <a href="../../../pl/re-auto/" class="tbtn tbtn-wrapped" style="text-decoration:none">[re:auto]</a>
+      <a href="../../../pl/kalkulatory/" class="tbtn" style="text-decoration:none">Kalkulatory</a>
+      <a href="../../../pl/analizy/" class="tbtn tbtn-blog" style="text-decoration:none">Blog i raporty</a>
+      <a href="../../../pl/faq/" class="tbtn" style="text-decoration:none">FAQ</a>
+      <a href="../../../pl/" class="tbtn primary" style="text-decoration:none">Otwórz kokpit CSV →</a>
+      <button type="button" class="tbtn icon-only theme-toggle-btn" data-theme-toggle="1" aria-label="Toggle theme" title="Motyw jasny / ciemny">
+        <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <div class="lang-switch">
+        <a href="../../../pl/analizy/eu-data-act-bmw-cardata-jak-pobrac-dane-telematyczne/" class="lang-btn on" style="text-decoration:none">PL</a>
+        <a href="../../../en/insights/eu-data-act-bmw-cardata-telematics-data-guide/" class="lang-btn" style="text-decoration:none">EN</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="content-wrap">
+
+  <article class="article-layout article-layout--toc">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../pl/">Kokpit CSV</a>
+      <span>/</span>
+      <a href="../../../pl/analizy/">Analizy</a>
+    </nav>
+    <header class="art-header">
+      <div class="art-meta">
+        <span class="art-tag">EU Data Act · BMW CarData</span>
+        <span class="report-badge-ig">ANALIZA TECHNICZNA</span>
+        <span>· 8 min czytania</span>
+      </div>
+      <h1 class="art-h1">BMW CarData i EU Data Act: jak pobrać telemetrię, dane baterii i historię pojazdu</h1>
+      <p class="art-lead">BMW jako jeden z pierwszych producentów w Europie rozwinęło platformę CarData, którą następnie dostosowało do wymogów rozporządzenia EU Data Act. Dzięki temu kierowcy BMW i MINI mogą pobrać pakiety danych telemetrycznych, dane baterii wysokonapięciowej i sesje ładowania bezpośrednio ze swojego konta ConnectedDrive — bez instalowania dodatkowych modułów OBD2. Poniżej pokazuję, co dokładnie zawiera CarData i jak bezpiecznie pracować z wyeksportowanymi plikami.</p>
+      <div class="report-byline">
+        <span>Autor: <strong>Wojciech Latacz</strong></span>
+        <span>·</span><span>Platforma: <strong>BMW CarData / ConnectedDrive</strong> · Zakres: <strong>telemetria, bateria HV, ładowanie, przebieg</strong> · Analiza: <strong>lokalnie w przeglądarce</strong></span>
+        <span>·</span>
+        <span>Aktualizacja: 2026-12-24</span>
+      </div>
+    </header>
+    <figure class="art-hero-visual">
+      <img src="../../../assets/charts/pl-eu-data-act-bmw-cardata-jak-pobrac-dane-telematyczne.svg" width="1200" height="630" alt="BMW CarData i EU Data Act: jak pobrać telemetrię, dane baterii i historię pojazdu" decoding="async">
+      <figcaption class="art-figcap-row"><span>Podsumowanie kluczowych liczb: BMW CarData i EU Data Act: jak pobrać telemetrię, dane baterii i historię pojazdu (MyAutoStats)</span></figcaption>
+    </figure>
+    <details class="toc-mobile">
+      <summary class="toc-mobile-sum">Spis treści · 6 sekcji</summary>
+      <nav aria-label="W tym artykule">
+        <ol class="toc-list">
+          <li><a href="#bmw-cardata-a-wymogi-eu-data">1. BMW CarData a wymogi EU Data Act (2023/2854)</a></li>
+          <li><a href="#jakie-grupy-danych-najczesciej-znajdziesz-w">2. Jakie grupy danych najczęściej znajdziesz w BMW CarData?</a></li>
+          <li><a href="#archiwum-bmw-cardata-json-csv-a">3. Archiwum BMW CarData (JSON / CSV) a lokalna analiza w MyAutoStats</a></li>
+          <li><a href="#kiedy-warto-polaczyc-cardata-z-dziennikiem">4. Kiedy warto połączyć CarData z dziennikiem tankowań?</a></li>
+          <li><a href="#najczestsze-pulapki-z-prywatnoscia-w-cardata">5. Najczęstsze pułapki z prywatnością w CarData</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+    </details>
+    <div class="article-body-grid">
+      <div class="prose">
+        
+<h2 id="bmw-cardata-a-wymogi-eu-data">1. BMW CarData a wymogi EU Data Act (2023/2854)<a class="h2-anchor" href="#bmw-cardata-a-wymogi-eu-data" aria-label="Link do sekcji">#</a></h2>
+<p>Platforma <strong>BMW CarData</strong> (dostępna po zalogowaniu w portalu <strong>BMW ConnectedDrive</strong>) powstała pierwotnie po to, by umożliwić kierowcom przejrzysty wgląd w dane zapisywane przez moduł SIM samochodu oraz przekazywanie ich wybranym firmom trzecim (np. ubezpieczycielowi, warsztatowi czy integracji smart-home). Wraz z wejściem w życie EU Data Act od września 2025 r. BMW rozszerzyło platformę o dostęp do szerszych pakietów danych surowych i telematycznych zgodnie z art. 4 i 5 rozporządzenia.</p>
+<p>Z perspektywy prywatności i bezpieczeństwa to jedno z najbardziej dojrzałych rozwiązań na rynku — jednocześnie warto uważać na to, co i komu udostępniasz, bo archiwa CarData potrafią zawierać bardzo szczegółowe metadane pojazdu.</p>
+
+<h2 id="jakie-grupy-danych-najczesciej-znajdziesz-w">2. Jakie grupy danych najczęściej znajdziesz w BMW CarData?<a class="h2-anchor" href="#jakie-grupy-danych-najczesciej-znajdziesz-w" aria-label="Link do sekcji">#</a></h2>
+<div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr><th>Pakiet / grupa danych</th><th>Przykładowe metryki</th><th>Zastosowanie dla kierowcy</th></tr>
+    </thead>
+    <tbody>
+      <tr><td data-label="Pakiet / grupa danych"><strong>Status pojazdu i przebieg</strong></td><td data-label="Przykładowe metryki">Odometer (km/mi), zasięg, poziom paliwa w baku, status serwisu</td><td data-label="Zastosowanie dla kierowcy">Śledzenie przebiegu, walidacja przy odsprzedaży auta</td></tr>
+      <tr><td data-label="Pakiet / grupa danych"><strong>Bateria HV i ładowanie (PHEV/EV)</strong></td><td data-label="Przykładowe metryki">Stan naładowania (SoC), sesje ładowania, energia w kWh</td><td data-label="Zastosowanie dla kierowcy">Realny koszt ładowania, porównanie zima vs lato</td></tr>
+      <tr><td data-label="Pakiet / grupa danych"><strong>Dane przejazdów / telemetria</strong></td><td data-label="Przykładowe metryki">Dystanse, prędkości, zużycie energii lub paliwa (zależnie od rocznika)</td><td data-label="Zastosowanie dla kierowcy">Analiza nawyków jazdy i wpływu krótkich odcinków</td></tr>
+      <tr><td data-label="Pakiet / grupa danych"><strong>Dane surowe i zdarzenia</strong></td><td data-label="Przykładowe metryki">Wybrane wskaźniki diagnostyczne i komunikaty stanu</td><td data-label="Zastosowanie dla kierowcy">Kontrola kondycji auta przed przeglądem</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Pamiętaj: dokładna lista dostępnych kluczy i struktura archiwum różnią się w zależności od generacji iDrive / Operating System, kraju rejestracji konta ConnectedDrive oraz tego, czy pojazd ma aktywne usługi zdalne.</p>
+
+<h2 id="archiwum-bmw-cardata-json-csv-a">3. Archiwum BMW CarData (JSON / CSV) a lokalna analiza w MyAutoStats<a class="h2-anchor" href="#archiwum-bmw-cardata-json-csv-a" aria-label="Link do sekcji">#</a></h2>
+<p>BMW CarData dostarcza archiwa w ustrukturyzowanych formatach maszynowych (często <strong>JSON</strong> i/lub tabele). Ponieważ MyAutoStats stawia na zasadę <strong>100% lokalnie w przeglądarce</strong>, nie prosi Cię o logowanie tokenem ConnectedDrive ani nie pobiera danych z Twojego auta przez żaden serwer.</p>
+<p>Aby przeanalizować tabelę przejazdów lub ładowań z archiwum CarData w MyAutoStats:</p>
+<ol>
+  <li>Zaloguj się bezpośrednio na swoim oficjalnym portalu <strong>BMW ConnectedDrive / CarData</strong>, wygeneruj archiwum dla swojego pojazdu i pobierz je na dysk.</li>
+  <li>Sprawdź zawartość archiwum lokalnie: odszukaj plik <code>.csv</code> z wierszami przejazdów/sesji (lub jeśli masz tablicę obiektów JSON, spłaszcz ją lokalnie do CSV w arkuszu albo krótkim skrypcie Python — bez wysyłania VIN-u do zewnętrznych konwerterów!).</li>
+  <li>Wrzuć plik <code>.csv</code> do <a href="/pl/"><strong>kokpitu MyAutoStats (Universal CSV Mapper) →</strong></a>.</li>
+  <li>Zmapuj kolumny: datę, dystans (<code>km</code> lub <code>mi</code>), opcjonalnie paliwo (<code>l/100</code>, <code>L</code> lub <code>MPG</code>), energię <code>kWh</code> oraz przebieg (<code>odometer</code>).</li>
+  <li>Sprawdź podgląd pierwszych 5 wierszy i zaznacz zapamiętanie układu kolumn w przeglądarce.</li>
+</ol>
+
+<h2 id="kiedy-warto-polaczyc-cardata-z-dziennikiem">4. Kiedy warto połączyć CarData z dziennikiem tankowań?<a class="h2-anchor" href="#kiedy-warto-polaczyc-cardata-z-dziennikiem" aria-label="Link do sekcji">#</a></h2>
+<p>W wielu modelach BMW (szczególnie benzynowych i dieslach oraz starszych hybrydach plug-in) dane z archiwum CarData pokazują stan pojazdu i przebieg, a nie zawsze pełną historię każdej wizyty na stacji. W MyAutoStats możesz połączyć oba światy lokalnie:</p>
+<ul>
+  <li>Dodaj paragony z dystrybutora w zakładce <strong>Tankowania</strong> (data, litry, kwota, przebieg, checkbox <em>Do pełna</em>).</li>
+  <li>Jeśli wgrywasz też przejazdy CSV, kokpit automatycznie policzy <strong>błąd komputera pokładowego (%)</strong>, realny koszt na 100 km oraz emisję CO₂ (osobne przeliczniki dla Pb95/E10 <code>2,31</code>, Diesla <code>2,68</code> i LPG <code>1,61 kg CO₂/L</code>).</li>
+  <li>Wszystkie tankowania i pliki CSV zabezpieczysz jednym kliknięciem przez eksport backupu <code>.json</code> w zakładce <em>Pliki i porównanie</em>.</li>
+</ul>
+
+<h2 id="najczestsze-pulapki-z-prywatnoscia-w-cardata">5. Najczęstsze pułapki z prywatnością w CarData<a class="h2-anchor" href="#najczestsze-pulapki-z-prywatnoscia-w-cardata" aria-label="Link do sekcji">#</a></h2>
+<p>Jeśli korzystasz z funkcji <em>udostępniania danych podmiotom trzecim</em> w CarData (np. dla aplikacji smart-home albo ubezpieczyciela), raz na kwartał przejrzyj listę aktywnych odbiorców i cofnij zgody dla usług, których już nie używasz. Pamiętaj też, by nie publikować surowego pliku archiwum z numerem VIN i danymi lokalizacyjnymi na grupach dyskusyjnych — do dzielenia się podsumowaniem roku użyj karty <a href="/pl/re-auto/"><strong>[re:auto]</strong></a>.</p>
+<p>Zobacz też pozostałe poradniki z tej serii: <a href="../eu-data-act-jak-bezplatnie-pobrac-dane-z-auta-csv/">główny przewodnik EU Data Act</a>, <a href="../eu-data-act-vw-group-skoda-audi-seat-cupra-dane-auta/">VW Group (VW/Škoda/Audi/Cupra)</a> oraz <a href="../eu-data-act-toyota-lexus-volvo-dane-auta-csv/">Toyota, Lexus &amp; Volvo</a>.</p>
+
+        <div class="cta-banner">
+          <div>
+            <div class="cta-banner-title">Masz plik CSV (MyToyota, Lexus Link+, Volvo)? Sprawdź własne spalanie!</div>
+            <div class="cta-banner-sub">Przeciągnij plik CSV i zobacz ważone spalanie, sezony i najczęstsze trasy w 100% lokalnie.</div>
+          </div>
+          <a class="dbtn" href="../../../pl/" style="text-decoration:none">Otwórz kokpit MyAutoStats →</a>
+        </div>
+        <h2 id="faq">Najczęstsze pytania (FAQ)<a class="h2-anchor" href="#faq" aria-label="Link do sekcji FAQ">#</a></h2><div class="faq-list"><div class="faq-item"><div class="faq-q">Czy BMW CarData jest bezpłatne?</div><div class="faq-a">Tak — pobieranie własnych danych z pojazdu przez BMW CarData w ramach EU Data Act jest bezpłatne dla uprawnionego użytkownika konta ConnectedDrive.</div></div>
+<div class="faq-item"><div class="faq-q">Czy MyAutoStats potrafi wczytać bezpośrednio surowy JSON z BMW CarData?</div><div class="faq-a">Aktualnie kokpit oraz Universal CSV Mapper wczytują pliki tabelaryczne CSV (z dowolnym separatorem). Jeśli archiwum CarData zawiera zagnieżdżony JSON, wyodrębnij z niego lokalnie płaską tabelę CSV bez wysyłania pliku na serwery zewnętrzne — bezpośredni parser JSON jest kandydatem na kolejne aktualizacje.</div></div>
+<div class="faq-item"><div class="faq-q">Czy CarData działa także dla MINI?</div><div class="faq-a">Systemy telematyczne grupy BMW (BMW i MINI) wykorzystują pokrewną infrastrukturę kont Connected / EU Data Act, jednak dostępność konkretnych pól zależy od modelu, rocznika oraz kraju.</div></div>
+<div class="faq-item"><div class="faq-q">Czy mogę potem porównać koszty posiadania mojego BMW z hybrydą lub EV?</div><div class="faq-a">Tak — użyj naszego kalkulatora TCO na 5 lat (/pl/kalkulatory/tco-5-lat-porownanie-napedow/) albo kalkulatora hybryda vs benzyna, wpisując własne realne spalanie i przebieg.</div></div></div>
+        <div class="art-tags"><span class="tag-bar-lbl">Tagi:</span><a class="tag-pill" href="../../../pl/analizy/tag/eu-data-act/">#EU Data Act</a><a class="tag-pill" href="../../../pl/analizy/tag/poradnik-csv/">#Poradnik CSV</a><a class="tag-pill" href="../../../pl/analizy/tag/koszty-paliwa/">#Koszty paliwa</a></div>
+        <div class="author-box"><div class="author-box-title">O autorze i metodologii opracowania</div><p>Opracowanie przygotował <strong>Wojciech Latacz</strong> — na co dzień odpowiadający za dostarczanie wysokiej jakości oprogramowania, twórca MyAutoStats oraz strony domowej <a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a>. Artykuł oparto na zweryfikowanej dokumentacji technicznej, oficjalnych instrukcjach oraz publicznych normach — bez niezweryfikowanych założeń. Jeśli chcesz sprawdzić własne spalanie na twardych danych, możesz wgrać plik CSV do MyAutoStats w 100% lokalnie w przeglądarce.</p></div>
+      </div>
+      <aside class="toc-side" aria-label="W tym artykule">
+        <div class="toc-side-title">W tym artykule</div>
+        <ol class="toc-list">
+          <li><a href="#bmw-cardata-a-wymogi-eu-data">1. BMW CarData a wymogi EU Data Act (2023/2854)</a></li>
+          <li><a href="#jakie-grupy-danych-najczesciej-znajdziesz-w">2. Jakie grupy danych najczęściej znajdziesz w BMW CarData?</a></li>
+          <li><a href="#archiwum-bmw-cardata-json-csv-a">3. Archiwum BMW CarData (JSON / CSV) a lokalna analiza w MyAutoStats</a></li>
+          <li><a href="#kiedy-warto-polaczyc-cardata-z-dziennikiem">4. Kiedy warto połączyć CarData z dziennikiem tankowań?</a></li>
+          <li><a href="#najczestsze-pulapki-z-prywatnoscia-w-cardata">5. Najczęstsze pułapki z prywatnością w CarData</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </aside>
+    </div>
+    <section class="related-posts" aria-label="Kolejne analizy">
+      <div class="related-head">
+        <h2 class="related-title">Przeczytaj kolejne analizy</h2>
+        <a class="related-all" href="../../../pl/analizy/">Wszystkie wpisy →</a>
+      </div>
+      <div class="related-grid">
+        
+      <a class="art-card" href="../../../pl/analizy/eu-data-act-jak-bezplatnie-pobrac-dane-z-auta-csv/">
+        <div class="art-meta">
+          <span class="art-tag">EU Data Act</span>
+          <span>2026-12-24</span>
+          <span>· 9 min czytania</span>
+        </div>
+        <div class="art-card-title">EU Data Act (2023/2854): jak bezpłatnie pobrać dane ze swojego auta w UE i przeanalizować je lokalnie</div>
+        <div class="art-card-desc">Praktyczny poradnik po rozporządzeniu EU Data Act (UE) 2023/2854 dla kierowców: jakie dane z auta przysługują za darmo, jak je pobrać i wrzucić do analizatora bez chmury.</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+
+      <a class="art-card" href="../../../pl/analizy/eu-data-act-vw-group-skoda-audi-seat-cupra-dane-auta/">
+        <div class="art-meta">
+          <span class="art-tag">EU Data Act · VW Group</span>
+          <span>2026-12-24</span>
+          <span>· 8 min czytania</span>
+        </div>
+        <div class="art-card-title">EU Data Act w grupie VW (Volkswagen, Škoda, Audi, SEAT, Cupra): jak pobrać i przeanalizować dane pojazdu</div>
+        <div class="art-card-desc">Poradnik EU Data Act dla właścicieli i leasingobiorców aut VW, Škoda, Audi, SEAT i Cupra: czym jest Volkswagen Group EU Data Act Portal, jakie paczki danych oferuje i jak wrzucić CSV do MyAutoStats.</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+
+      <a class="art-card" href="../../../pl/analizy/eu-data-act-toyota-lexus-volvo-dane-auta-csv/">
+        <div class="art-meta">
+          <span class="art-tag">EU Data Act · Toyota / Volvo</span>
+          <span>2026-12-24</span>
+          <span>· 8 min czytania</span>
+        </div>
+        <div class="art-card-title">EU Data Act w Toyota, Lexus i Volvo: aplikacja (CSV) vs portal danych pojazdu</div>
+        <div class="art-card-desc">Porównanie dwóch ścieżek pobierania danych w Toyota, Lexus i Volvo: szybki eksport CSV z aplikacji (natywnie w MyAutoStats) vs oficjalne portale EU Data Act (My Data Act / Volvo Data Portal).</div>
+        <div class="art-card-more">Czytaj analizę →</div>
+      </a>
+      </div>
+    </section>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top-row">
+    <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
+    <div class="footer-support-actions">
+      <a class="footer-support-btn" data-cta-loc="footer" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Wesprzyj projekt · postaw litr paliwa</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="../../../pl/"><span>MyAutoStats CSV</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/re-auto/"><span>[re:auto]</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/kalkulatory/"><span>Kalkulatory</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/analizy/"><span>Blog i raporty</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/faq/"><span>FAQ</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/o-projekcie/"><span>O projekcie</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/kontakt/"><span>Kontakt</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/prywatnosc/"><span>Prywatność i instrukcja</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../pl/regulamin/"><span>Regulamin</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a data-cta-loc="footer" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer"><span>Porównaj OC/AC (Mubi · link polecający)</span><span class="footer-ext" aria-hidden="true">↗</span></a><span class="footer-sep" aria-hidden="true">•</span>
+    <a href="mailto:info@myautostats.com"><span>info@myautostats.com</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://www.linkedin.com/in/wlatacz" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a><span class="footer-sep" aria-hidden="true">•</span>
+    <button type="button" class="footer-link-btn" data-consent-settings="1">Ustawienia prywatności / Cookies</button>
+  </div>
+</footer>
+<script defer src="../../../assets/theme-toggle.js?v=784daad4"></script>
+</body>
+</html>
