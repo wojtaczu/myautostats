@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="gfonts-css" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
 <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="../assets/style.css?v=3bc157aa">
+<link rel="stylesheet" href="../assets/style.css?v=cf723110">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -352,6 +352,11 @@
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
         <span id="i-tab-files">Pliki i porównanie</span>
         <span class="tab-badge" id="badge-files">0</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="tab" data-tab="fuel" data-onclick="Roadlytics.app.goTab('fuel')">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
+        <span id="i-tab-fuel">Tankowania</span>
+        <span class="tab-badge" id="badge-refuels">0</span>
       </button>
       <a class="tab tab-ext" id="tab-blog-link" data-hint-key="tabBlog" href="../pl/analizy/" style="text-decoration:none">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
@@ -954,6 +959,74 @@
       </div>
     </div>
 
+    <!-- ════════ TAB 5: REFUEL LOG & CALIBRATION (F2.2) ════════ -->
+    <div class="panel" id="p-fuel">
+      <div class="kgrid rf-kgrid" id="fuel-kpis"></div>
+
+      <div class="card">
+        <div class="ctitle">
+          <span class="ctitle-left" id="i-fuel-title">Dziennik tankowań — komputer vs dystrybutor</span>
+          <button type="button" class="tbtn danger-ghost" id="i-rf-clear-btn" data-onclick="Roadlytics.app.clearAllRefuels()">Wyczyść tankowania</button>
+        </div>
+        <p class="rf-sub" id="i-fuel-sub">Dodawaj tankowania lokalnie (IndexedDB), żeby policzyć błąd komputera pokładowego, realny koszt paliwa i emisję CO₂.</p>
+
+        <div class="rf-ctrl-bar">
+          <label class="rf-check">
+            <input type="checkbox" id="fuel-corr-cb" data-onchange="Roadlytics.app.onFuelCorrToggle(this.checked)">
+            <span id="i-fuel-corr-lbl">Stosuj korektę spalania globalnie na wszystkich wykresach</span>
+          </label>
+          <div class="rf-inline-ctrl">
+            <label for="fuel-manual-corr" id="i-fuel-manual-lbl">Ręczna korekta % (opc.):</label>
+            <input type="number" step="0.1" min="-30" max="40" id="fuel-manual-corr" class="f-inp rf-num-sm" placeholder="np. 5.8" data-oninput="Roadlytics.app.onManualFuelCorrInput(this.value)">
+          </div>
+          <div class="rf-inline-ctrl">
+            <label for="fuel-type-sel" id="i-fuel-type-lbl">Paliwo (CO₂):</label>
+            <select id="fuel-type-sel" class="f-inp rf-sel-sm" data-onchange="Roadlytics.app.onFuelTypeChange(this.value)">
+              <option value="petrol">Pb95 / E10 (2,31 kg/L)</option>
+              <option value="diesel">Diesel (2,68 kg/L)</option>
+              <option value="lpg">LPG (1,61 kg/L)</option>
+            </select>
+          </div>
+        </div>
+
+        <form class="rf-form" id="rf-form" data-onsubmit="Roadlytics.app.addRefuelFromForm(event)">
+          <div class="rf-field">
+            <label for="rf-date" id="i-rf-date-lbl">Data</label>
+            <input type="date" id="rf-date" class="f-inp" required>
+          </div>
+          <div class="rf-field">
+            <label for="rf-liters" id="i-rf-liters-lbl">Paliwo (L)</label>
+            <input type="number" step="0.01" min="0.1" inputmode="decimal" id="rf-liters" class="f-inp" required placeholder="36.50">
+          </div>
+          <div class="rf-field">
+            <label for="rf-cost" id="i-rf-cost-lbl">Kwota</label>
+            <input type="number" step="0.01" min="0" inputmode="decimal" id="rf-cost" class="f-inp" placeholder="225.00">
+          </div>
+          <div class="rf-field">
+            <label for="rf-odo" id="i-rf-odo-lbl">Przebieg (km)</label>
+            <input type="number" step="1" min="0" inputmode="numeric" id="rf-odo" class="f-inp" placeholder="18500">
+          </div>
+          <div class="rf-field">
+            <label for="rf-dist" id="i-rf-dist-lbl">Lub dystans (km)</label>
+            <input type="number" step="0.1" min="0" inputmode="decimal" id="rf-dist" class="f-inp" placeholder="680">
+          </div>
+          <div class="rf-field rf-field-note">
+            <label for="rf-note" id="i-rf-note-lbl">Stacja / notatka</label>
+            <input type="text" id="rf-note" class="f-inp" maxlength="60" placeholder="Orlen / Shell…">
+          </div>
+          <div class="rf-form-actions">
+            <label class="rf-check">
+              <input type="checkbox" id="rf-full" checked>
+              <span id="i-rf-full-lbl">Do pełna</span>
+            </label>
+            <button type="submit" class="tbtn primary" id="i-rf-add-btn">+ Dodaj tankowanie</button>
+          </div>
+        </form>
+
+        <div id="fuel-table-wrap" style="margin-top:16px"></div>
+      </div>
+    </div>
+
   </div><!-- /pg -->
 
   <!-- NATIVE-STYLE FROSTED GLASS MOBILE BOTTOM NAV -->
@@ -979,6 +1052,13 @@
         <span class="mob-badge" id="mob-badge-files">0</span>
       </span>
       <span id="i-mtab-files">Pliki</span>
+    </button>
+    <button type="button" class="mob-tab" data-tab="fuel" data-onclick="Roadlytics.app.goTab('fuel')">
+      <span class="mob-tab-ico-wrap">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
+        <span class="mob-badge" id="mob-badge-refuels">0</span>
+      </span>
+      <span id="i-mtab-fuel">Paliwo</span>
     </button>
   </nav>
 </div><!-- /app -->
@@ -1178,6 +1258,6 @@
   </div>
 </div>
 
-<script defer src="../assets/app.js?v=3d5e4e38"></script>
+<script defer src="../assets/app.js?v=ac2c40bc"></script>
 </body>
 </html>

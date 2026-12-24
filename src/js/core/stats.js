@@ -84,8 +84,40 @@
     return { pool: any, minDistThreshold: 0 };
   }
 
-  function computeStats(trips, options) {
-    const opts = Object.assign({ addressMode: 'exact' }, options || {});
+  const CO2_KG_PER_LITER = {
+    petrol: 2.31,
+    diesel: 2.68,
+    lpg: 1.61
+  };
+
+  function getCo2Factor(fuelType) {
+    return CO2_KG_PER_LITER[fuelType] || CO2_KG_PER_LITER.petrol;
+  }
+
+  function applyFuelCorrection(trips, factor) {
+    const f = Number(factor);
+    if (!trips || !trips.length || !Number.isFinite(f) || f <= 0 || Math.abs(f - 1) < 0.0001) {
+      return trips || [];
+    }
+    return trips.map(t => {
+      if (!t || !t.hasFuel || !(t.fuel > 0)) return t;
+      const nextFuel = t.fuel * f;
+      const nextLiters = Number.isFinite(t.fuelLiters) ? t.fuelLiters * f : (t.dist > 0 ? (t.dist * nextFuel) / 100 : 0);
+      return Object.assign({}, t, {
+        fuel: nextFuel,
+        fuelLiters: nextLiters,
+        fuelCorrected: true
+      });
+    });
+  }
+
+  function computeStats(rawTrips, options) {
+    const opts = Object.assign({ addressMode: 'exact', fuelCorrectionFactor: 1, fuelType: 'petrol' }, options || {});
+    const corrFactor = Number.isFinite(Number(opts.fuelCorrectionFactor)) && Number(opts.fuelCorrectionFactor) > 0
+      ? Number(opts.fuelCorrectionFactor)
+      : 1;
+    const trips = Math.abs(corrFactor - 1) >= 0.0001 ? applyFuelCorrection(rawTrips, corrFactor) : rawTrips;
+    const co2Factor = getCo2Factor(opts.fuelType);
     const { placeLabel } = NS.utils;
 
     if (!trips || !trips.length) {
@@ -101,6 +133,9 @@
         weightedFuel: 0,
         totalLiters: 0,
         fuelCoveredDist: 0,
+        fuelCorrectionFactor: corrFactor,
+        co2Kg: 0,
+        co2PerKm: 0,
         hasElectric: false,
         totalKwh: 0,
         kwhCoveredDist: 0,
@@ -424,6 +459,9 @@
       weightedFuel,
       totalLiters,
       fuelCoveredDist,
+      fuelCorrectionFactor: corrFactor,
+      co2Kg: totalLiters * co2Factor,
+      co2PerKm: fuelCoveredDist > 0 ? (totalLiters * co2Factor * 1000) / fuelCoveredDist : 0,
       hasElectric: kwhCoveredDist > 0,
       totalKwh,
       kwhCoveredDist,
@@ -534,6 +572,9 @@
   NS.stats = {
     LEN_BUCKETS,
     SPD_BUCKETS,
+    CO2_KG_PER_LITER,
+    getCo2Factor,
+    applyFuelCorrection,
     computeStats,
     summarizeSubset
   };

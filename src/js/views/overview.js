@@ -317,6 +317,12 @@
 
     const estCost = NS.utils.estimateFuelCost(stats.totalLiters, u);
     const estCostStr = estCost !== null ? ` · ≈ ${NS.utils.formatCurrency(estCost, u.currency, lang)}` : '';
+    const corrPct = stats.fuelCorrectionFactor && Math.abs(stats.fuelCorrectionFactor - 1) >= 0.0005
+      ? (stats.fuelCorrectionFactor - 1) * 100
+      : 0;
+    const corrStr = corrPct !== 0
+      ? ` · ${lang === 'pl' ? 'skalibrowano' : 'calibrated'} ${corrPct >= 0 ? '+' : ''}${corrPct.toFixed(1)}%`
+      : '';
     const fMinDisp = u.fuelUnit === 'l100' ? cFuelStr(stats.minFuel) : cFuelStr(stats.maxFuel);
     const fMaxDisp = u.fuelUnit === 'l100' ? cFuelStr(stats.maxFuel) : cFuelStr(stats.minFuel);
     const fRangeSub = u.fuelUnit === 'l100'
@@ -336,7 +342,7 @@
         label: t('kpiFuelWeighted'),
         value: cFuelStr(stats.weightedFuel),
         unit: fLbl,
-        sub: `${cVol(stats.totalLiters).toFixed(1)} ${vLbl}${estCostStr} · ${fRangeSub}${thr ? ' (' + thr + ')' : ''}`,
+        sub: `${cVol(stats.totalLiters).toFixed(1)} ${vLbl}${estCostStr}${corrStr} · ${fRangeSub}${thr ? ' (' + thr + ')' : ''}`,
         gauge: fuelGaugePct,
         gaugeColor: fuelCol,
         shortSplit: shortSplitHtml,

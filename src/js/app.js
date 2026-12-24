@@ -32,7 +32,11 @@
     yearCardData: null,
     lastImportCounts: null,
     pendingMapperFile: null,
-    mapperState: null
+    mapperState: null,
+    refuels: [],
+    applyFuelCorrection: false,
+    manualCorrPct: null,
+    fuelType: 'petrol'
   };
 
   function applyTheme(theme) {
@@ -298,7 +302,17 @@
     if (settings.privacyMask) {
       appState.addressMode = 'masked';
     }
+    if (settings.applyFuelCorrection) appState.applyFuelCorrection = true;
+    if (settings.manualCorrPct !== undefined && settings.manualCorrPct !== null && settings.manualCorrPct !== '') {
+      appState.manualCorrPct = Number(settings.manualCorrPct);
+    }
+    if (settings.fuelType === 'diesel' || settings.fuelType === 'lpg' || settings.fuelType === 'petrol') {
+      appState.fuelType = settings.fuelType;
+    }
     NS.ui.setHintsEnabled(settings.hintsEnabled !== false);
+    if (NS.db && typeof NS.db.getAllRefuels === 'function') {
+      appState.refuels = await NS.db.getAllRefuels();
+    }
 
     syncSettingsControls();
     applyI18nToDOM();
@@ -424,7 +438,8 @@
       ['change', 'data-onchange'],
       ['input', 'data-oninput'],
       ['keydown', 'data-onkeydown'],
-      ['focusin', 'data-onfocus']
+      ['focusin', 'data-onfocus'],
+      ['submit', 'data-onsubmit']
     ];
     for (const [evName, attrName] of bindings) {
       document.addEventListener(evName, e => {
@@ -882,19 +897,46 @@
     applyFiltersAndRender();
   }
 
+  function getActiveFuelCorrectionFactor() {
+    if (!appState.applyFuelCorrection) return 1;
+    if (appState.manualCorrPct !== null && Number.isFinite(appState.manualCorrPct)) {
+      return Math.max(0.7, Math.min(1.4, 1 + appState.manualCorrPct / 100));
+    }
+    if (NS.views && NS.views.fuelLog && typeof NS.views.fuelLog.computeFuelLogSummary === 'function') {
+      return NS.views.fuelLog.computeFuelLogSummary(appState.refuels, appState.stitchedTrips, { fuelType: appState.fuelType }).correctionFactor;
+    }
+    return 1;
+  }
+
   function applyFiltersAndRender() {
     appState.filteredTrips = NS.filters.applyGlobalFilters(appState.stitchedTrips, appState.filterState);
-    appState.activeStats = NS.stats.computeStats(appState.filteredTrips, { addressMode: appState.addressMode });
+    const corrFactor = getActiveFuelCorrectionFactor();
+    const displayTrips = (corrFactor !== 1 && NS.stats.applyFuelCorrection)
+      ? NS.stats.applyFuelCorrection(appState.filteredTrips, corrFactor)
+      : appState.filteredTrips;
+    appState.activeStats = NS.stats.computeStats(appState.filteredTrips, {
+      addressMode: appState.addressMode,
+      fuelCorrectionFactor: corrFactor,
+      fuelType: appState.fuelType
+    });
 
     updateTopbarAndBadges();
     updateStitchUI();
     updateFilterUI();
 
     const opts = { addressMode: appState.addressMode, units: NS.utils.getUnits(), isDemo: appState.isDemo };
-    NS.views.overview.renderOverview(appState.filteredTrips, appState.activeStats, opts);
-    NS.views.trips.renderTripsTable(appState.filteredTrips, opts);
-    NS.views.analytics.renderAnalytics(appState.filteredTrips, appState.activeStats, opts);
+    NS.views.overview.renderOverview(displayTrips, appState.activeStats, opts);
+    NS.views.trips.renderTripsTable(displayTrips, opts);
+    NS.views.analytics.renderAnalytics(displayTrips, appState.activeStats, opts);
     NS.views.compare.renderFilesAndCompare(appState.files, appState.mergeSummary, opts);
+    if (NS.views && NS.views.fuelLog && typeof NS.views.fuelLog.renderFuelLog === 'function') {
+      NS.views.fuelLog.renderFuelLog(appState.refuels, appState.stitchedTrips, appState.activeStats, {
+        units: opts.units,
+        fuelType: appState.fuelType,
+        applyFuelCorrection: appState.applyFuelCorrection,
+        manualCorrPct: appState.manualCorrPct
+      });
+    }
   }
 
   function updateTopbarAndBadges() {
@@ -909,12 +951,16 @@
     }
     const bt = document.getElementById('badge-trips');
     const bf = document.getElementById('badge-files');
+    const br = document.getElementById('badge-refuels');
     const mbt = document.getElementById('mob-badge-trips');
     const mbf = document.getElementById('mob-badge-files');
+    const mbr = document.getElementById('mob-badge-refuels');
     if (bt) bt.textContent = String(appState.filteredTrips.length);
     if (bf) bf.textContent = String(appState.files.length);
+    if (br) br.textContent = String(appState.refuels.length);
     if (mbt) mbt.textContent = String(appState.filteredTrips.length);
     if (mbf) mbf.textContent = String(appState.files.length);
+    if (mbr) mbr.textContent = String(appState.refuels.length);
   }
 
   function updateStitchUI() {
@@ -1664,6 +1710,19 @@
       syncMapperLabels();
       if (appState.mapperState) renderMapperPreview();
     }
+    const tabFuelEl = document.getElementById('i-tab-fuel');
+    if (tabFuelEl) tabFuelEl.textContent = getLang() === 'en' ? 'Fuel Log' : 'Tankowania';
+    const mtabFuelEl = document.getElementById('i-mtab-fuel');
+    if (mtabFuelEl) mtabFuelEl.textContent = getLang() === 'en' ? 'Fuel' : 'Paliwo';
+    const rfDateInp = document.getElementById('rf-date');
+    if (rfDateInp && !rfDateInp.value) {
+      const now = new Date();
+      rfDateInp.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+    const rfManualInp = document.getElementById('fuel-manual-corr');
+    if (rfManualInp && appState.manualCorrPct !== null && Number.isFinite(appState.manualCorrPct) && document.activeElement !== rfManualInp) {
+      rfManualInp.value = String(appState.manualCorrPct);
+    }
     const mapperBtn = document.getElementById('uerr-mapper-btn');
     if (mapperBtn) {
       mapperBtn.textContent = getLang() === 'pl' ? 'Mapuj kolumny ręcznie →' : 'Map CSV columns manually →';
@@ -2395,6 +2454,102 @@
     }
   }
 
+  async function addRefuelFromForm(e) {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    const isEn = NS.i18n.getLang() === 'en';
+    const u = NS.utils.getUnits();
+    const dateVal = document.getElementById('rf-date')?.value || '';
+    const rawVol = Number(String(document.getElementById('rf-liters')?.value || '').replace(',', '.'));
+    if (!dateVal || !Number.isFinite(rawVol) || rawVol <= 0) {
+      NS.ui.showToast('⚠️', isEn ? 'Enter a valid date and fuel volume.' : 'Podaj poprawną datę i ilość paliwa.', 3000);
+      return;
+    }
+    // Convert entered volume to canonical liters (matching active unit switcher)
+    const liters = u.fuelUnit === 'mpg_uk' ? rawVol * 4.54609 : (u.fuelUnit === 'mpg_us' ? rawVol * 3.785411784 : rawVol);
+    const rawCostStr = String(document.getElementById('rf-cost')?.value || '').trim().replace(',', '.');
+    const costVal = rawCostStr === '' ? null : Number(rawCostStr);
+    const rawOdoStr = String(document.getElementById('rf-odo')?.value || '').trim().replace(',', '.');
+    const odoVal = rawOdoStr === '' ? null : Number(rawOdoStr);
+    const odoKm = (odoVal !== null && Number.isFinite(odoVal) && odoVal > 0)
+      ? (u.distUnit === 'mi' ? odoVal * 1.609344 : odoVal)
+      : null;
+    const rawDistStr = String(document.getElementById('rf-dist')?.value || '').trim().replace(',', '.');
+    const distVal = rawDistStr === '' ? null : Number(rawDistStr);
+    const distKm = (distVal !== null && Number.isFinite(distVal) && distVal > 0)
+      ? (u.distUnit === 'mi' ? distVal * 1.609344 : distVal)
+      : null;
+    const fullTank = Boolean(document.getElementById('rf-full')?.checked);
+    const note = String(document.getElementById('rf-note')?.value || '').trim().slice(0, 60);
+
+    const rec = {
+      id: `rf_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      date: dateVal,
+      liters: Number(liters.toFixed(3)),
+      cost: costVal !== null && Number.isFinite(costVal) && costVal >= 0 ? Number(costVal.toFixed(2)) : null,
+      currency: u.currency,
+      odo: odoKm !== null ? Number(odoKm.toFixed(1)) : null,
+      dist: distKm !== null ? Number(distKm.toFixed(1)) : null,
+      fullTank,
+      note
+    };
+    appState.refuels.push(rec);
+    await NS.db.saveRefuel(rec);
+    ['rf-liters', 'rf-cost', 'rf-odo', 'rf-dist', 'rf-note'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    trackEvent('fuel_log_add', { source: 'app', hasOdo: rec.odo !== null, fullTank });
+    applyFiltersAndRender();
+    NS.ui.showToast('✅', isEn ? 'Refuel saved locally' : 'Zapisano tankowanie lokalnie', 2400);
+  }
+
+  async function deleteRefuel(id) {
+    if (!id) return;
+    appState.refuels = appState.refuels.filter(r => r.id !== id);
+    await NS.db.deleteRefuel(id);
+    applyFiltersAndRender();
+  }
+
+  async function clearAllRefuels() {
+    if (!appState.refuels.length) return;
+    const isEn = NS.i18n.getLang() === 'en';
+    if (typeof confirm === 'function' && !confirm(isEn ? 'Delete all saved refuels from this browser?' : 'Usunąć wszystkie zapisane tankowania z tej przeglądarki?')) return;
+    appState.refuels = [];
+    await NS.db.clearRefuels();
+    applyFiltersAndRender();
+    NS.ui.showToast('🗑️', isEn ? 'Refuel log cleared' : 'Wyczyszczono dziennik tankowań', 2400);
+  }
+
+  function onFuelCorrToggle(checked) {
+    appState.applyFuelCorrection = Boolean(checked);
+    NS.db.saveSetting('applyFuelCorrection', appState.applyFuelCorrection);
+    trackEvent('fuel_corr_toggle', { source: 'app', enabled: appState.applyFuelCorrection });
+    applyFiltersAndRender();
+  }
+
+  function onManualFuelCorrInput(rawVal) {
+    const s = String(rawVal || '').trim().replace(',', '.');
+    if (s === '') {
+      appState.manualCorrPct = null;
+      NS.db.saveSetting('manualCorrPct', null);
+    } else {
+      const n = Number(s);
+      if (Number.isFinite(n) && n >= -30 && n <= 40) {
+        appState.manualCorrPct = n;
+        NS.db.saveSetting('manualCorrPct', n);
+      }
+    }
+    applyFiltersAndRender();
+  }
+
+  function onFuelTypeChange(val) {
+    if (val === 'petrol' || val === 'diesel' || val === 'lpg') {
+      appState.fuelType = val;
+      NS.db.saveSetting('fuelType', val);
+      applyFiltersAndRender();
+    }
+  }
+
   NS.app = {
     init,
     showUploadView,
@@ -2445,6 +2600,12 @@
     onMapperFieldChange,
     closeCsvMapper,
     applyCsvMapper,
+    addRefuelFromForm,
+    deleteRefuel,
+    clearAllRefuels,
+    onFuelCorrToggle,
+    onManualFuelCorrInput,
+    onFuelTypeChange,
     toggleExpMenu,
     exportPNG,
     exportPrintPDF,

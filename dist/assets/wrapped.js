@@ -3299,15 +3299,17 @@ yearCardCanvasToBlob
 'use strict';
 const NS = (root.Roadlytics = root.Roadlytics || {});
 const DB_NAME = 'roadlytics_v2';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const STORES = {
 FILES: 'files',
-SETTINGS: 'settings'
+SETTINGS: 'settings',
+REFUELS: 'refuels'
 };
 let dbPromise = null;
 const memoryFallback = {
 files: new Map(),
-settings: new Map()
+settings: new Map(),
+refuels: new Map()
 };
 function openDB() {
 if (dbPromise) return dbPromise;
@@ -3326,6 +3328,9 @@ db.createObjectStore(STORES.FILES, { keyPath: 'id' });
 if (!db.objectStoreNames.contains(STORES.SETTINGS)) {
 db.createObjectStore(STORES.SETTINGS, { keyPath: 'key' });
 }
+if (!db.objectStoreNames.contains(STORES.REFUELS)) {
+db.createObjectStore(STORES.REFUELS, { keyPath: 'id' });
+}
 };
 req.onsuccess = () => resolve(req.result);
 req.onerror = () => resolve(null);
@@ -3339,6 +3344,7 @@ async function idbGetAll(storeName) {
 const db = await openDB();
 if (!db) {
 if (storeName === STORES.FILES) return Array.from(memoryFallback.files.values());
+if (storeName === STORES.REFUELS) return Array.from(memoryFallback.refuels.values());
 return Array.from(memoryFallback.settings.values());
 }
 return new Promise((resolve) => {
@@ -3356,6 +3362,7 @@ async function idbPut(storeName, record) {
 const db = await openDB();
 if (!db) {
 if (storeName === STORES.FILES) memoryFallback.files.set(record.id, record);
+else if (storeName === STORES.REFUELS) memoryFallback.refuels.set(record.id, record);
 else memoryFallback.settings.set(record.key, record);
 return true;
 }
@@ -3374,6 +3381,7 @@ async function idbDelete(storeName, key) {
 const db = await openDB();
 if (!db) {
 if (storeName === STORES.FILES) memoryFallback.files.delete(key);
+else if (storeName === STORES.REFUELS) memoryFallback.refuels.delete(key);
 else memoryFallback.settings.delete(key);
 return true;
 }
@@ -3392,6 +3400,7 @@ async function idbClear(storeName) {
 const db = await openDB();
 if (!db) {
 if (storeName === STORES.FILES) memoryFallback.files.clear();
+else if (storeName === STORES.REFUELS) memoryFallback.refuels.clear();
 else memoryFallback.settings.clear();
 return true;
 }
@@ -3417,7 +3426,11 @@ const out = {};
 for (const item of list) out[item.key] = item.value;
 return out;
 },
-saveSetting: (key, value) => idbPut(STORES.SETTINGS, { key, value })
+saveSetting: (key, value) => idbPut(STORES.SETTINGS, { key, value }),
+getAllRefuels: () => idbGetAll(STORES.REFUELS),
+saveRefuel: (rec) => idbPut(STORES.REFUELS, rec),
+deleteRefuel: (id) => idbDelete(STORES.REFUELS, id),
+clearRefuels: () => idbClear(STORES.REFUELS)
 };
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (root) {

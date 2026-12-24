@@ -670,6 +670,42 @@
     assertClose(parsedUs.trips[0].fuel, 4.7043, 0.02, 'US MPG converts accurately to l/100km');
     assertClose(parsedUs.trips[0].fuelLiters, (96.56064 * (235.2145833 / 50)) / 100, 0.05, 'US MPG computes accurate fuelLiters');
 
+    // F2.2: Refuel log (computer vs pump), global fuel correction, CO2 emissions, IndexedDB memory fallback
+    loadScript('src/js/storage/db.js');
+    loadScript('src/js/views/fuel-log.js');
+    assert(typeof R.stats.applyFuelCorrection === 'function' && typeof R.views.fuelLog.computeFuelLogSummary === 'function', 'F2.2 helpers exposed');
+
+    var baseTripsForCorr = [
+      { id: 'c1', brand: 'toyota', fromIso: '2026-06-05T10:00:00Z', fromTime: new Date(2026, 5, 5, 10, 0), fromMs: new Date(2026, 5, 5, 10, 0).getTime(), toTime: new Date(2026, 5, 5, 10, 30), toMs: new Date(2026, 5, 5, 10, 30).getTime(), dist: 300, distDec: 1, fuel: 5.0, fuelDec: 1, hasFuel: true, fuelLiters: 15.0, dms: 1800000, avgSpd: 60, fromAddr: 'A', toAddr: 'B', fromParsed: { city: 'A' }, toParsed: { city: 'B' }, cat: 'Prywatne' },
+      { id: 'c2', brand: 'toyota', fromIso: '2026-06-15T10:00:00Z', fromTime: new Date(2026, 5, 15, 10, 0), fromMs: new Date(2026, 5, 15, 10, 0).getTime(), toTime: new Date(2026, 5, 15, 10, 30), toMs: new Date(2026, 5, 15, 10, 30).getTime(), dist: 400, distDec: 1, fuel: 5.0, fuelDec: 1, hasFuel: true, fuelLiters: 20.0, dms: 1800000, avgSpd: 60, fromAddr: 'B', toAddr: 'A', fromParsed: { city: 'B' }, toParsed: { city: 'A' }, cat: 'Prywatne' }
+    ];
+    var rawStats = R.stats.computeStats(baseTripsForCorr, { fuelType: 'petrol' });
+    var corrStats = R.stats.computeStats(baseTripsForCorr, { fuelCorrectionFactor: 1.058, fuelType: 'petrol' });
+    assertClose(rawStats.weightedFuel, 5.0, 0.001, 'Raw weighted fuel stays 5.00');
+    assertClose(baseTripsForCorr[0].fuel, 5.0, 0.001, 'applyFuelCorrection never mutates raw trip');
+    assertClose(corrStats.weightedFuel, 5.29, 0.005, 'Corrected weighted fuel reflects +5.8% factor');
+    assertClose(corrStats.totalLiters, 35.0 * 1.058, 0.01, 'Corrected totalLiters scaled by 1.058');
+    assertClose(corrStats.co2Kg, 35.0 * 1.058 * 2.31, 0.05, 'CO2 kg computed for petrol (2.31 kg/L)');
+    var dieselStats = R.stats.computeStats(baseTripsForCorr, { fuelType: 'diesel' });
+    assertClose(dieselStats.co2Kg, 35.0 * 2.68, 0.05, 'CO2 kg computed for diesel (2.68 kg/L)');
+    var lpgStats = R.stats.computeStats(baseTripsForCorr, { fuelType: 'lpg' });
+    assertClose(lpgStats.co2Kg, 35.0 * 1.61, 0.05, 'CO2 kg computed for lpg (1.61 kg/L)');
+
+    var refuelsSample = [
+      { id: 'r1', date: '2026-06-01', liters: 30, cost: 180, odo: 10000, fullTank: true },
+      { id: 'r2', date: '2026-06-20', liters: 37.03, cost: 229.59, odo: 10700, fullTank: true }
+    ];
+    var flSum = R.views.fuelLog.computeFuelLogSummary(refuelsSample, baseTripsForCorr, { fuelType: 'petrol' });
+    assert(flSum.fullSegmentsCount === 1 && flSum.totalDistKm === 700, 'FuelLog detects 1 full-tank segment of 700 km');
+    assertClose(flSum.realWeightedL100, 5.29, 0.01, 'FuelLog realWeightedL100 excludes baseline initial fill-up');
+    assertClose(flSum.realMatchedL100, 5.29, 0.01, 'FuelLog real pump consumption = 5.29 l/100km');
+    assertClose(flSum.compMatchedL100, 5.0, 0.01, 'FuelLog matched computer consumption = 5.00 l/100km');
+    assertClose(flSum.errorPct, 5.8, 0.05, 'FuelLog error % = +5.8%');
+    assertClose(flSum.correctionFactor, 1.058, 0.002, 'FuelLog correctionFactor = 1.058');
+    assertClose(flSum.totalCost, 409.59, 0.01, 'FuelLog sums total cost accurately');
+    assertClose(flSum.pumpCo2Kg, 67.03 * 2.31, 0.05, 'FuelLog computes pump CO2 accurately');
+    assertClose(flSum.realCo2GPerKm, 5.29 * 2.31 * 10, 0.5, 'FuelLog realCo2GPerKm excludes baseline initial fill-up');
+
     // Verify [re:auto] renders MPG (UK) and miles cleanly when units={ fuelUnit: 'mpg_uk', distUnit: 'mi' }
     var ycMpgTexts = [];
     var ycMpgCanvas = { width: 0, height: 0, getContext: function () { return Object.assign({}, mockCtx, { fillText: function (s) { ycMpgTexts.push(String(s)); } }); } };
