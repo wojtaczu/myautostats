@@ -108,6 +108,7 @@
       lastDarkTheme: initialTheme !== 'light' ? initialTheme : initialDarkTheme,
       layout: 'telemetry',
       stripMetric: 'liters',
+      aspect: 'feed',
       cardData: null
     };
 
@@ -120,6 +121,7 @@
     const btnDownload = document.getElementById('wrapped-btn-download');
     const btnCopy = document.getElementById('wrapped-btn-copy');
     const btnShare = document.getElementById('wrapped-btn-share');
+    const btnCaption = document.getElementById('wrapped-btn-caption');
     const toastEl = document.getElementById('wrapped-toast');
 
     let toastTimer = null;
@@ -347,11 +349,83 @@
         return false;
       }
 
-      await NS.yearCard.yearCardDrawCanvas(canvas, data, state.theme, state.layout, {
-        isDemo: state.isDemo,
-        stripMetric: state.stripMetric,
-        units: NS.utils && NS.utils.getUnits ? NS.utils.getUnits() : undefined
-      });
+      if (state.aspect === 'story') {
+        const off = document.createElement('canvas');
+        off.width = 1080;
+        off.height = 1350;
+        await NS.yearCard.yearCardDrawCanvas(off, data, state.theme, state.layout, {
+          isDemo: state.isDemo,
+          stripMetric: state.stripMetric,
+          units: NS.utils && NS.utils.getUnits ? NS.utils.getUnits() : undefined
+        });
+        canvas.width = 1080;
+        canvas.height = 1920;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          const isLightCard = state.theme === 'light';
+          const isWrappedCard = state.theme === 'wrapped';
+          if (isWrappedCard) {
+            const g = ctx.createLinearGradient(0, 0, 1080, 1920);
+            g.addColorStop(0, '#0b071d');
+            g.addColorStop(0.55, '#180d36');
+            g.addColorStop(1, '#0d1a2e');
+            ctx.fillStyle = g;
+          } else {
+            ctx.fillStyle = isLightCard ? '#EAE8E1' : '#0B0F14';
+          }
+          ctx.fillRect(0, 0, 1080, 1920);
+
+          const fgMain = isLightCard ? '#1C1917' : '#F5F5F4';
+          const fgSub = isLightCard ? '#57534E' : '#A8A29E';
+          const accentCol = isWrappedCard ? '#FF4D7D' : '#C84B28';
+          const mono = '"JetBrains Mono", ui-monospace, monospace';
+          const sans = '"IBM Plex Sans", system-ui, sans-serif';
+
+          // Top safe-zone header (below IG/TikTok top UI)
+          ctx.textAlign = 'center';
+          ctx.font = `700 24px ${mono}`;
+          ctx.fillStyle = accentCol;
+          ctx.fillText(isEn ? '[RE:AUTO] · MY YEAR IN DRIVING' : '[RE:AUTO] · MÓJ ROK ZA KIEROWNICĄ', 540, 212);
+
+          // Centered 4:5 card scaled neatly into Story frame
+          const cardW = 940;
+          const cardH = Math.round(cardW * (1350 / 1080)); // 1175
+          const cardX = Math.round((1080 - cardW) / 2); // 70
+          const cardY = 252;
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(cardX, cardY, cardW, cardH, 28);
+          ctx.clip();
+          ctx.drawImage(off, cardX, cardY, cardW, cardH);
+          ctx.restore();
+          ctx.strokeStyle = isLightCard ? 'rgba(28,25,23,0.16)' : 'rgba(255,255,255,0.16)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(cardX, cardY, cardW, cardH, 28);
+          ctx.stroke();
+
+          // Bottom safe-zone CTA (above IG/TikTok reply bar)
+          ctx.font = `700 32px ${mono}`;
+          ctx.fillStyle = fgMain;
+          ctx.fillText(isEn ? 'myautostats.com/en/re-auto' : 'myautostats.com/pl/re-auto', 540, 1510);
+          ctx.font = `500 22px ${sans}`;
+          ctx.fillStyle = fgSub;
+          ctx.fillText(
+            isEn ? 'Generate yours from CSV · 100% local in browser' : 'Wygeneruj swoją kartę z CSV · 100% lokalnie',
+            540,
+            1554
+          );
+          ctx.textAlign = 'left';
+        }
+      } else {
+        canvas.width = 1080;
+        canvas.height = 1350;
+        await NS.yearCard.yearCardDrawCanvas(canvas, data, state.theme, state.layout, {
+          isDemo: state.isDemo,
+          stripMetric: state.stripMetric,
+          units: NS.utils && NS.utils.getUnits ? NS.utils.getUnits() : undefined
+        });
+      }
       if (opts.scrollOnDone) scrollToGeneratedCard();
       return true;
     }
@@ -559,6 +633,69 @@
       });
     });
 
+    document.querySelectorAll('[data-wrapped-aspect]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        state.aspect = btn.dataset.wrappedAspect === 'story' ? 'story' : 'feed';
+        document.querySelectorAll('[data-wrapped-aspect]').forEach(b => b.classList.toggle('on', b === btn));
+        if (btnDownload) {
+          btnDownload.textContent = state.aspect === 'story'
+            ? (isEn ? 'Download PNG (1080×1920)' : 'Pobierz PNG (1080×1920)')
+            : (isEn ? 'Download PNG (1080×1350)' : 'Pobierz PNG (1080×1350)');
+        }
+        await render();
+      });
+    });
+
+    function buildShareCaption(d) {
+      const u = NS.utils && NS.utils.getUnits ? NS.utils.getUnits() : { fuelUnit: 'l100', distUnit: 'km' };
+      const distVal = NS.utils && NS.utils.convertDistance ? NS.utils.convertDistance(d.totalDist || 0, u.distUnit) : (d.totalDist || 0);
+      const distTxt = Math.round(distVal).toLocaleString(isEn ? 'en-US' : 'pl-PL');
+      const dUnit = u.distUnit === 'mi' ? 'mi' : 'km';
+      const fTxt = d.weightedFuel > 0
+        ? (NS.utils && NS.utils.formatFuel ? NS.utils.formatFuel(d.weightedFuel, u.fuelUnit) : `${d.weightedFuel.toFixed(2).replace(isEn ? '.' : ',', isEn ? '.' : ',')} l/100km`)
+        : '';
+      const arch = d.archetype && d.archetype.label ? d.archetype.label : '';
+      const shareUrl = `https://myautostats.com/${isEn ? 'en' : 'pl'}/re-auto/?utm_source=reauto_share&utm_medium=social`;
+      if (isEn) {
+        return [
+          `My [re:auto] driving year in numbers${state.isDemo ? ' (demo)' : ''}:`,
+          `• ${distTxt} ${dUnit} across ${d.tripCount} trips`,
+          fTxt ? `• Distance-weighted fuel: ${fTxt}` : '',
+          arch ? `• Archetype: ${arch}` : '',
+          d.streakDays > 1 ? `• Best streak: ${d.streakDays} days` : '',
+          `Zero streets, VINs, or dates — generated 100% locally in browser: ${shareUrl}`
+        ].filter(Boolean).join('\n');
+      }
+      return [
+        `Moje [re:auto] — podsumowanie jazdy z CSV${state.isDemo ? ' (demo)' : ''}:`,
+        `• ${distTxt} ${dUnit} w ${d.tripCount} przejazdach`,
+        fTxt ? `• Średnie spalanie (ważone dystansem): ${fTxt}` : '',
+        arch ? `• Archetyp kierowcy: ${arch}` : '',
+        d.streakDays > 1 ? `• Najdłuższa seria dni: ${d.streakDays}` : '',
+        `Bez ulic, VIN i dat — wygenerowane 100% lokalnie w przeglądarce: ${shareUrl}`
+      ].filter(Boolean).join('\n');
+    }
+
+    function copyCaptionText(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return Promise.resolve(Boolean(ok));
+      } catch (_) {
+        return Promise.resolve(false);
+      }
+    }
+
     if (btnDownload) {
       btnDownload.addEventListener('click', async () => {
         if (!state.cardData || !state.cardData.eligible) return;
@@ -566,7 +703,8 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `myautostats-re-auto-${state.cardData.slug}.png`;
+        const aspectSuffix = state.aspect === 'story' ? '-story-9x16' : '';
+        a.download = `myautostats-re-auto-${state.cardData.slug}${aspectSuffix}.png`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -575,6 +713,7 @@
           preset: state.preset,
           theme: state.theme,
           layout: state.layout,
+          aspect: state.aspect,
           demo: state.isDemo
         });
         if (!state.isDemo) {
@@ -607,17 +746,34 @@
         if (!state.cardData || !state.cardData.eligible) return;
         try {
           const blob = await NS.yearCard.yearCardCanvasToBlob(canvas);
-          const file = new File([blob], `myautostats-re-auto-${state.cardData.slug}.png`, { type: 'image/png' });
+          const aspectSuffix = state.aspect === 'story' ? '-story-9x16' : '';
+          const file = new File([blob], `myautostats-re-auto-${state.cardData.slug}${aspectSuffix}.png`, { type: 'image/png' });
+          const caption = buildShareCaption(state.cardData);
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             await navigator.share({
               files: [file],
               title: String(state.cardData.title || '').replace(/^MyAutoStats/, '[re:auto]'),
-              text: isEn ? 'My [re:auto] annual driving summary — generated locally on myautostats.com' : 'Moje podsumowanie roku [re:auto] — wygenerowane lokalnie na myautostats.com'
+              text: caption
             });
+            trackEvent('reauto_share', { aspect: state.aspect, layout: state.layout, demo: state.isDemo });
             return;
           }
           if (btnDownload) btnDownload.click();
         } catch (_) {}
+      });
+    }
+
+    if (btnCaption) {
+      btnCaption.addEventListener('click', async () => {
+        if (!state.cardData || !state.cardData.eligible) return;
+        const caption = buildShareCaption(state.cardData);
+        const ok = await copyCaptionText(caption);
+        trackEvent('reauto_copy_caption', { aspect: state.aspect, demo: state.isDemo });
+        showToast(
+          ok
+            ? (isEn ? 'Post caption copied — paste on FB / Reddit / X!' : 'Opis posta skopiowany — wklej na FB / Reddit / Wykop!')
+            : (isEn ? 'Could not copy caption automatically' : 'Nie udało się skopiować opisu automatycznie')
+        );
       });
     }
 

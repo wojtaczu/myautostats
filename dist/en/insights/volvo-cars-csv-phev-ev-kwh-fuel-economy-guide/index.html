@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://cdn.jsdelivr.net &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://partner.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fundingchoicesmessages.google.com https://*.googlesyndication.com https://*.gstatic.com; font-src &#x27;self&#x27; data: https://*.gstatic.com; img-src &#x27;self&#x27; data: blob: https:; connect-src &#x27;self&#x27; https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; frame-src &#x27;self&#x27; https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://www.google.com https://*.google.com https://www.googletagmanager.com; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27; https:">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MB9KRK4Z');</script>
+<title>Volvo Cars CSV: Dual-Fuel L &amp; kWh Guide — MyAutoStats</title>
+<meta name="description" content="Analyze Volvo Cars Driving Journal CSV exports (L/100 km + kWh/100 km for PHEV/EV) locally: supported headers, mixed energy cost, and WLTP traps.">
+<meta name="google-adsense-account" content="ca-pub-6500847782092181">
+<link rel="canonical" href="https://myautostats.com/en/insights/volvo-cars-csv-phev-ev-kwh-fuel-economy-guide/">
+<link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/volvo-cars-csv-spalanie-kwh-phev-ev-poradnik/">
+<link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/volvo-cars-csv-phev-ev-kwh-fuel-economy-guide/">
+<link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/volvo-cars-csv-spalanie-kwh-phev-ev-poradnik/">
+<meta property="og:site_name" content="MyAutoStats">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:modified_time" content="2026-12-24">
+<meta property="article:section" content="Volvo Cars CSV">
+<meta property="article:author" content="Wojciech Latacz">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Volvo Cars CSV: Dual-Fuel L &amp; kWh Guide — MyAutoStats">
+<meta property="og:description" content="Analyze Volvo Cars Driving Journal CSV exports (L/100 km + kWh/100 km for PHEV/EV) locally: supported headers, mixed energy cost, and WLTP traps.">
+<meta property="og:url" content="https://myautostats.com/en/insights/volvo-cars-csv-phev-ev-kwh-fuel-economy-guide/">
+<meta property="og:image" content="https://myautostats.com/assets/og/en-volvo-cars-csv-phev-ev-kwh-fuel-economy-guide.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Volvo Cars CSV: Dual-Fuel L &amp; kWh Guide — MyAutoStats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Volvo Cars CSV: Dual-Fuel L &amp; kWh Guide — MyAutoStats">
+<meta name="twitter:description" content="Analyze Volvo Cars Driving Journal CSV exports (L/100 km + kWh/100 km for PHEV/EV) locally: supported headers, mixed energy cost, and WLTP traps.">
+<meta name="twitter:image" content="https://myautostats.com/assets/og/en-volvo-cars-csv-phev-ev-kwh-fuel-economy-guide.png">
+<meta name="twitter:image:alt" content="Volvo Cars CSV: Dual-Fuel L &amp; kWh Guide — MyAutoStats">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Volvo Cars CSV (PHEV, EV & ICE): How to Analyze Fuel & kWh/100 km Locally in Your Browser", "description": "Analyze Volvo Cars Driving Journal CSV exports (L/100 km + kWh/100 km for PHEV/EV) locally: supported headers, mixed energy cost, and WLTP traps.", "image": "https://myautostats.com/assets/og/en-volvo-cars-csv-phev-ev-kwh-fuel-economy-guide.png", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "inLanguage": "en", "wordCount": 620, "articleSection": "Volvo Cars CSV", "keywords": "CSV Guide, Fuel Costs, EU Data Act", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".art-h1", ".art-lead", ".key-findings"]}, "author": {"@type": "Person", "name": "Wojciech Latacz", "url": "https://latacz.online", "sameAs": ["https://www.linkedin.com/in/wlatacz"]}, "publisher": {"@type": "Organization", "name": "MyAutoStats", "url": "https://myautostats.com", "email": "info@myautostats.com"}, "mainEntityOfPage": "https://myautostats.com/en/insights/volvo-cars-csv-phev-ev-kwh-fuel-economy-guide/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CSV Cockpit", "item": "https://myautostats.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://myautostats.com/en/insights/"}, {"@type": "ListItem", "position": 3, "name": "Volvo Cars CSV (PHEV, EV & ICE): How to Analyze Fuel & kWh/100 km Locally in Your Browser", "item": "https://myautostats.com/en/insights/volvo-cars-csv-phev-ev-kwh-fuel-economy-guide/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does MyAutoStats display both l/100 km and kWh/100 km for Volvo PHEVs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Whenever a battery/energy column is detected, the native Volvo parser switches on dual-fuel metrics and tracks weighted fuel and kWh consumption separately."}}, {"@type": "Question", "name": "Can I upload multiple monthly Volvo CSV exports without double-counting?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Smart deduplication merges overlapping date ranges automatically while keeping higher-precision records intact."}}, {"@type": "Question", "name": "Are my home and work addresses ever uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Parsing and storage run 100% locally in your browser (FileReader + IndexedDB), and the “Hide addresses” toggle masks streets, postcodes, and VINs."}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6500847782092181" crossorigin="anonymous"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231C1917'/%3E%3Cpath d='M16 42 A18 18 0 1 1 48 42' fill='none' stroke='%23C84B28' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M22 44 V26 L32 36 L42 26 V44' fill='none' stroke='%23EAE8E1' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='21' r='3.5' fill='%23C84B28'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest-en.webmanifest">
+<meta name="theme-color" content="#1C1917">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../assets/style.css?v=e8c37b2f">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="../../../en/" class="tbl" style="text-decoration:none">
+      <div class="tlogo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="22" height="22" fill="none">
+          <path d="M8 27 A13 13 0 1 1 32 27" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+          <path d="M12.5 29 V15.5 L20 23 L27.5 15.5 V29" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="12" r="2.8" fill="#bd4a28"/>
+        </svg>
+      </div>
+      <div class="tbl-text">
+        <div class="ttitle">MyAutoStats</div>
+        <div class="tsub">myautostats.com · info@myautostats.com</div>
+      </div>
+    </a>
+
+    <nav class="topbar-actions" aria-label="Primary navigation">
+      <a href="../../../en/re-auto/" class="tbtn tbtn-wrapped" style="text-decoration:none">[re:auto]</a>
+      <a href="../../../en/calculators/" class="tbtn" style="text-decoration:none">Calculators</a>
+      <a href="../../../en/insights/" class="tbtn tbtn-blog" style="text-decoration:none">Blog &amp; Reports</a>
+      <a href="../../../en/faq/" class="tbtn" style="text-decoration:none">FAQ</a>
+      <a href="../../../en/" class="tbtn primary" style="text-decoration:none">Open CSV Cockpit →</a>
+      <button type="button" class="tbtn icon-only theme-toggle-btn" data-theme-toggle="1" aria-label="Toggle theme" title="Light / dark theme">
+        <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <div class="lang-switch">
+        <a href="../../../pl/analizy/volvo-cars-csv-spalanie-kwh-phev-ev-poradnik/" class="lang-btn" style="text-decoration:none">PL</a>
+        <a href="../../../en/insights/volvo-cars-csv-phev-ev-kwh-fuel-economy-guide/" class="lang-btn on" style="text-decoration:none">EN</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="content-wrap">
+
+  <article class="article-layout article-layout--toc">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../en/">CSV Cockpit</a>
+      <span>/</span>
+      <a href="../../../en/insights/">Insights</a>
+    </nav>
+    <header class="art-header">
+      <div class="art-meta">
+        <span class="art-tag">Volvo Cars CSV</span>
+        <span class="report-badge-ig">TECHNICAL ANALYSIS</span>
+        <span>· 8 min read</span>
+      </div>
+      <h1 class="art-h1">Volvo Cars CSV (PHEV, EV &amp; ICE): How to Analyze Fuel &amp; kWh/100 km Locally in Your Browser</h1>
+      <p class="art-lead">Volvo plug-in hybrids and EVs export something basic fuel logs often miss: both litres of petrol burned and battery kWh consumed per trip. Here is how the native MyAutoStats Volvo parser reads your CSV headers, how to calculate honest mixed energy cost per 100 km, and why official PHEV WLTP numbers mislead drivers.</p>
+      <div class="report-byline">
+        <span>Author: <strong>Wojciech Latacz</strong></span>
+        <span>·</span><span>Native support: <strong>Volvo Cars CSV (dual-fuel L + kWh)</strong> · Delimiters: <strong><code>;</code> <code>,</code> tab</strong> · Privacy: <strong>100% local</strong></span>
+        <span>·</span>
+        <span>Updated: 2026-12-24</span>
+      </div>
+    </header>
+    <figure class="art-hero-visual">
+      <img src="../../../assets/charts/en-volvo-cars-csv-phev-ev-kwh-fuel-economy-guide.svg" width="1200" height="630" alt="Volvo Cars CSV (PHEV, EV &amp; ICE): How to Analyze Fuel &amp; kWh/100 km Locally in Your Browser" decoding="async">
+      <figcaption class="art-figcap-row"><span>Key metrics overview: Volvo Cars CSV (PHEV, EV &amp; ICE): How to Analyze Fuel &amp; kWh/100 km Locally in Your Browser (MyAutoStats)</span></figcaption>
+    </figure>
+    <details class="toc-mobile">
+      <summary class="toc-mobile-sum">On this page · 5 sections</summary>
+      <nav aria-label="On this page">
+        <ol class="toc-list">
+          <li><a href="#what-is-inside-a-volvo-cars">1. What Is Inside a Volvo Cars Driving Journal CSV?</a></li>
+          <li><a href="#why-phevs-need-distance-weighted-fuel">2. Why PHEVs Need Distance-Weighted Fuel + Energy Math</a></li>
+          <li><a href="#how-to-import-archive-volvo-csvs">3. How to Import &amp; Archive Volvo CSVs Safely (4 Steps)</a></li>
+          <li><a href="#regional-header-variations">4. Regional Header Variations</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+    </details>
+    <div class="article-body-grid">
+      <div class="prose">
+        
+<h2 id="what-is-inside-a-volvo-cars">1. What Is Inside a Volvo Cars Driving Journal CSV?<a class="h2-anchor" href="#what-is-inside-a-volvo-cars" aria-label="Link to section">#</a></h2>
+<p>Exports from the <strong>Volvo Cars</strong> app Driving Journal carry rich trip-level telemetry. The native <strong>MyAutoStats</strong> parser auto-detects both English and localized headers — and activates <strong>dual-fuel mode (petrol + battery kWh)</strong> automatically whenever energy or odometer columns are present.</p>
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr><th>Column header (EN / PL)</th><th>How the parser uses it</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td data-label="Column header (EN / PL)"><code>Started</code> / <code>Początek</code></td><td data-label="How the parser uses it">Trip start timestamp</td><td data-label="Notes">Drives seasonality, weekday split, and deduplication</td></tr>
+      <tr><td data-label="Column header (EN / PL)"><code>Stopped</code> / <code>Koniec</code></td><td data-label="How the parser uses it">Trip end timestamp</td><td data-label="Notes">Supports stop stitching without skewing speed</td></tr>
+      <tr><td data-label="Column header (EN / PL)"><code>Duration</code> / <code>Czas trwania</code></td><td data-label="How the parser uses it">Driving time (<code>HH:MM:SS</code> or <code>MM:SS</code>)</td><td data-label="Notes">Fallback when start/stop timestamps omit precision</td></tr>
+      <tr><td data-label="Column header (EN / PL)"><code>Distance</code> / <code>Dystans</code></td><td data-label="How the parser uses it">Trip length (km or mi)</td><td data-label="Notes">Denominator for distance-weighted <code>ΣL / Σkm</code></td></tr>
+      <tr><td data-label="Column header (EN / PL)"><code>Fuel consumption (litres)</code></td><td data-label="How the parser uses it">Fuel burned in litres or l/100 km</td><td data-label="Notes">Auto-distinguishes total litres vs. rate</td></tr>
+      <tr><td data-label="Column header (EN / PL)"><code>Battery consumption (kWh)</code></td><td data-label="How the parser uses it">Electrical energy used (kWh)</td><td data-label="Notes">Enables <strong>kWh/100 km</strong> cockpit metrics</td></tr>
+      <tr><td data-label="Column header (EN / PL)"><code>Start / End odometer</code></td><td data-label="How the parser uses it">Odometer reading at start &amp; finish</td><td data-label="Notes">Helps audit consistency against pump receipts</td></tr>
+      <tr><td data-label="Column header (EN / PL)"><code>Start / End address</code> / <code>Category</code></td><td data-label="How the parser uses it">Top corridors &amp; trip tag</td><td data-label="Notes">Redacted in one click with “Hide addresses”</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Semicolon, comma, and tab delimiters as well as UTF-8 BOM prefixes are detected automatically — no manual Excel cleanup required before dropping your file.</p>
+
+<h2 id="why-phevs-need-distance-weighted-fuel">2. Why PHEVs Need Distance-Weighted Fuel + Energy Math<a class="h2-anchor" href="#why-phevs-need-distance-weighted-fuel" aria-label="Link to section">#</a></h2>
+<p>A plug-in hybrid behaves like two different vehicles: a 28 km weekday electric commute (<code>0.0 L</code> + <code>5.9 kWh</code>) followed by a 320 km motorway run on a depleted battery (<code>22.4 L</code> + <code>1.2 kWh</code>). Simple unweighted row averages distort both directions depending on trip lengths.</p>
+<p>The honest formula tracks each energy carrier across total distance separately:</p>
+<ul>
+  <li><strong>Weighted fuel burn:</strong> <code>Σ litres / Σ km × 100</code> (in the example above: <code>22.4 / 348 × 100 = 6.44 l/100 km</code>).</li>
+  <li><strong>Weighted electricity use:</strong> <code>Σ kWh / Σ km × 100</code> (<code>7.1 / 348 × 100 = 2.04 kWh/100 km</code>).</li>
+  <li><strong>True blended cost per 100 km:</strong> <code>(l/100 km × petrol price) + (kWh/100 km × electricity price)</code>.</li>
+</ul>
+<div class="key-findings">
+  <div class="key-findings-title">Worked example: 100 km cost in a PHEV (home vs. public DC)</div>
+  <ul>
+    <li>Assumptions: <strong>6.44 l/100 km</strong> (€1.65/L petrol) + <strong>2.04 kWh/100 km</strong> (€0.22/kWh home off-peak).</li>
+    <li>Fuel cost: <code>€10.63</code>. Electricity cost: <code>€0.45</code>. Blended total: <strong>€11.08 / 100 km</strong>.</li>
+    <li>Pure winter city EV driving (~<strong>21 kWh/100 km</strong>): at €0.22/kWh home charging it costs <strong>€4.62 / 100 km</strong> — but at €0.60/kWh public charging it reaches <strong>€12.60 / 100 km</strong>, pricier than an efficient self-charging hybrid!</li>
+  </ul>
+</div>
+<p>Plug in your own electricity tariff and petrol prices in the <a href="/en/calculators/5-year-car-tco-comparison/">5-Year Car TCO Calculator</a>.</p>
+
+<h2 id="how-to-import-archive-volvo-csvs">3. How to Import &amp; Archive Volvo CSVs Safely (4 Steps)<a class="h2-anchor" href="#how-to-import-archive-volvo-csvs" aria-label="Link to section">#</a></h2>
+<ol>
+  <li>Export your Driving Journal to <code>.csv</code> from the <strong>Volvo Cars</strong> app (or compare against the official Data Portal in our <a href="/en/insights/eu-data-act-toyota-lexus-volvo-data-portal-vs-csv/">Toyota, Lexus &amp; Volvo EU Data Act guide</a>).</li>
+  <li>Open the <a href="/en/">MyAutoStats CSV Cockpit</a> and drop one or multiple overlapping exports — duplicates merge automatically.</li>
+  <li>Turn on <strong>“Hide addresses”</strong> before sharing screenshots online to redact streets, postal codes, and 17-character VINs.</li>
+  <li>Save a local <strong><code>.json</code> backup</strong> quarterly so you keep multi-year history even if app retention windows shrink.</li>
+</ol>
+
+<h2 id="regional-header-variations">4. Regional Header Variations<a class="h2-anchor" href="#regional-header-variations" aria-label="Link to section">#</a></h2>
+<p>Some regional Volvo exports rename units (e.g., <code>(l)</code> vs. <code>(litres)</code> or localized language headers). If auto-detection misses a file, open the <strong>Universal CSV Mapper</strong>, map date, distance, fuel, and kWh once, and save the profile locally. See all supported brands on <a href="/en/brands/">Supported Brands &amp; CSV Formats</a>.</p>
+
+        <div class="cta-banner">
+          <div>
+            <div class="cta-banner-title">Have a MyToyota, Lexus Link+, or Volvo CSV? Benchmark Your Car!</div>
+            <div class="cta-banner-sub">Drop your CSV file to inspect weighted fuel economy, seasonal deltas, and corridors—100% locally.</div>
+          </div>
+          <a class="dbtn" href="../../../en/" style="text-decoration:none">Open MyAutoStats Cockpit →</a>
+        </div>
+        <h2 id="faq">Frequently Asked Questions<a class="h2-anchor" href="#faq" aria-label="Link to FAQ section">#</a></h2><div class="faq-list"><div class="faq-item"><div class="faq-q">Does MyAutoStats display both l/100 km and kWh/100 km for Volvo PHEVs?</div><div class="faq-a">Yes. Whenever a battery/energy column is detected, the native Volvo parser switches on dual-fuel metrics and tracks weighted fuel and kWh consumption separately.</div></div>
+<div class="faq-item"><div class="faq-q">Can I upload multiple monthly Volvo CSV exports without double-counting?</div><div class="faq-a">Yes. Smart deduplication merges overlapping date ranges automatically while keeping higher-precision records intact.</div></div>
+<div class="faq-item"><div class="faq-q">Are my home and work addresses ever uploaded?</div><div class="faq-a">No. Parsing and storage run 100% locally in your browser (FileReader + IndexedDB), and the “Hide addresses” toggle masks streets, postcodes, and VINs.</div></div></div>
+        <div class="art-tags"><span class="tag-bar-lbl">Tags:</span><a class="tag-pill" href="../../../en/insights/tag/csv-guide/">#CSV Guide</a><a class="tag-pill" href="../../../en/insights/tag/fuel-costs/">#Fuel Costs</a><a class="tag-pill" href="../../../en/insights/tag/eu-data-act/">#EU Data Act</a></div>
+        <div class="author-box"><div class="author-box-title">About the Author &amp; Editorial Verification</div><p>Researched and authored by <strong>Wojciech Latacz</strong> — dedicated daily to delivering high-quality software, creator of MyAutoStats and personal hub <a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a>. This guide is grounded in verified technical documentation, official owner manuals, and public standards. To benchmark your own fuel economy on real trip logs, you can load your CSV export in MyAutoStats 100% locally in your browser.</p></div>
+      </div>
+      <aside class="toc-side" aria-label="On this page">
+        <div class="toc-side-title">On this page</div>
+        <ol class="toc-list">
+          <li><a href="#what-is-inside-a-volvo-cars">1. What Is Inside a Volvo Cars Driving Journal CSV?</a></li>
+          <li><a href="#why-phevs-need-distance-weighted-fuel">2. Why PHEVs Need Distance-Weighted Fuel + Energy Math</a></li>
+          <li><a href="#how-to-import-archive-volvo-csvs">3. How to Import &amp; Archive Volvo CSVs Safely (4 Steps)</a></li>
+          <li><a href="#regional-header-variations">4. Regional Header Variations</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </aside>
+    </div>
+    <section class="related-posts" aria-label="Read next">
+      <div class="related-head">
+        <h2 class="related-title">Read Next: More Telemetry Studies</h2>
+        <a class="related-all" href="../../../en/insights/">All insights →</a>
+      </div>
+      <div class="related-grid">
+        
+      <a class="art-card" href="../../../en/insights/eu-data-act-how-to-download-your-car-data-free/">
+        <div class="art-meta">
+          <span class="art-tag">EU Data Act</span>
+          <span>2026-12-24</span>
+          <span>· 8 min read</span>
+        </div>
+        <div class="art-card-title">EU Data Act (2023/2854): How to Download Your Connected Car Data Free &amp; Analyze It Locally</div>
+        <div class="art-card-desc">Driver&#x27;s guide to the EU Data Act (2023/2854): which car data you can export free, automaker portals, and local CSV analysis in browser.</div>
+        <div class="art-card-more">Read analysis →</div>
+      </a>
+
+      <a class="art-card" href="../../../en/insights/eu-data-act-vw-group-skoda-audi-cupra-data-guide/">
+        <div class="art-meta">
+          <span class="art-tag">EU Data Act · VW Group</span>
+          <span>2026-12-24</span>
+          <span>· 7 min read</span>
+        </div>
+        <div class="art-card-title">EU Data Act for VW Group (Volkswagen, Škoda, Audi, SEAT, Cupra): Accessing &amp; Analyzing Vehicle Data</div>
+        <div class="art-card-desc">How to request car data via the VW Group EU Data Act Portal (VW, Škoda, Audi, SEAT, Cupra) and analyze CSV exports locally in browser.</div>
+        <div class="art-card-more">Read analysis →</div>
+      </a>
+
+      <a class="art-card" href="../../../en/insights/eu-data-act-bmw-cardata-telematics-data-guide/">
+        <div class="art-meta">
+          <span class="art-tag">EU Data Act · BMW CarData</span>
+          <span>2026-12-24</span>
+          <span>· 7 min read</span>
+        </div>
+        <div class="art-card-title">BMW CarData &amp; the EU Data Act: How to Export Telematics, Battery &amp; Trip Data</div>
+        <div class="art-card-desc">How BMW CarData aligns with EU Data Act (2023/2854): available telematics data, privacy hygiene, and local CSV analysis in MyAutoStats.</div>
+        <div class="art-card-more">Read analysis →</div>
+      </a>
+      </div>
+    </section>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top-row">
+    <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
+    <div class="footer-support-actions">
+      <a class="footer-support-btn" data-cta-loc="footer" href="https://buycoffee.to/autostats" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg><span>Support project · buy a coffee</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="../../../en/"><span>MyAutoStats CSV</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/re-auto/"><span>[re:auto]</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/calculators/"><span>Calculators</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/brands/"><span>Brands</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/insights/"><span>Blog &amp; Reports</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/faq/"><span>FAQ</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/about/"><span>About</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/contact/"><span>Contact</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/privacy/"><span>Privacy &amp; guide</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/terms/"><span>Terms</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    
+    <a href="mailto:info@myautostats.com"><span>info@myautostats.com</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://www.linkedin.com/in/wlatacz" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a><span class="footer-sep" aria-hidden="true">•</span>
+    <button type="button" class="footer-link-btn" data-consent-settings="1">Privacy / Cookie settings</button>
+  </div>
+</footer>
+<script defer src="../../../assets/theme-toggle.js?v=a45ff55b"></script>
+</body>
+</html>

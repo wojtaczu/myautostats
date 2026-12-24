@@ -208,9 +208,9 @@ EXPANSION_ARTICLES = [
             "tag": "Metodologia i pomiary",
             "read_time": "8 min czytania",
             "sample_label": "Analiza techniczna: <strong>błąd ECU (+3% do +8%) · fizyka wtrysku · protokół kalibracji 4 tankowań</strong>",
-            "seo_title": "Komputer pokładowy vs dystrybutor: skąd błąd 3–8% spalania? — MyAutoStats",
+            "seo_title": "Komputer vs dystrybutor: błąd 3–8% — MyAutoStats",
             "title": "Spalanie z komputera pokładowego vs dystrybutor (tankowanie pod korek): skąd bierze się błąd 3–8% i jak go skalibrować?",
-            "meta_desc": "Dlaczego spalanie z komputera i aplikacji (np. MyToyota) jest zwykle o 3–8% niższe niż przy dystrybutorze? 5 przyczyn technicznych, wpływ na budżet i protokół kalibracji.",
+            "meta_desc": "Dlaczego spalanie z komputera bywa o 3–8% niższe niż z dystrybutora? 5 przyczyn technicznych, koszt roczny i prosty protokół kalibracji.",
             "lead": "Każdy kierowca, który choć raz podzielił litry z paragonu ze stacji przez kilometry z licznika, zauważył to samo: komputer pokładowy (i eksport CSV z aplikacji auta) niemal zawsze wygląda o 0,15–0,40 l/100 km lepiej niż rzeczywistość przy dystrybutorze. Nie jest to spisek jednej marki, tylko efekt sposobu szacowania paliwa przez sterownik silnika, temperatury benzyny i tolerancji opon. Wyjaśniamy dokładnie, skąd bierze się ta różnica, kiedy oznacza usterkę i jak w 4 tankowania wyznaczyć własny współczynnik korekty.",
             "body_html": f"""
 <div class="report-kpis">
@@ -353,9 +353,9 @@ EXPANSION_ARTICLES = [
             "tag": "Methodology & Accuracy",
             "read_time": "8 min read",
             "sample_label": "Technical guide: <strong>ECU optimism (+3% to +8%) · injector physics · 4-tank calibration protocol</strong>",
-            "seo_title": "On-Board Computer vs. Fuel Pump MPG Accuracy (3–8% Gap Explained) — MyAutoStats",
+            "seo_title": "Computer vs. Pump MPG: 3–8% Gap — MyAutoStats",
             "title": "On-Board Computer vs. Fuel Pump Accuracy: Why Dash & App MPG Reads 3–8% Optimistic (and How to Calibrate It)",
-            "meta_desc": "Why do car dashboards and connected-car CSV logs almost always report 3–8% lower fuel consumption than pump receipts? Five technical causes, nozzle noise math, and calibration guide.",
+            "meta_desc": "Why dashboards and CSV logs report 3–8% lower fuel use than pump receipts: 5 causes, nozzle click error math, and calibration steps.",
             "lead": "Almost every driver who has divided gas-station receipts by odometer distance has noticed the same pattern: the dashboard cluster—and the CSV exported from connected-car apps—almost always looks 0.15 to 0.40 l/100 km better than reality at the pump. It is not unique to one automaker; it stems from how ECUs model injector flow, fuel temperature expansion, and tire rolling circumference. Here is why the gap exists, when a sudden jump points to a fault, and how to calibrate your own car in four fill-ups.",
             "body_html": f"""
 <div class="report-kpis">
@@ -503,9 +503,9 @@ EXPANSION_ARTICLES = [
             "tag": "Matematyka CSV",
             "read_time": "8 min czytania",
             "sample_label": "Audyt realnego pliku CSV: <strong>501 tras (9 966 km · 513,75 L)</strong> · porównanie <code>=ŚREDNIA()</code> vs <code>ΣL / Σkm × 100</code>",
-            "seo_title": "Średnia arytmetyczna vs ważona spalania w Excelu (+47,9% błędu!) — MyAutoStats",
+            "seo_title": "Średnia ważona vs =ŚREDNIA() (+47,9%) — MyAutoStats",
             "title": "Średnia arytmetyczna vs ważona dystansem (ΣL / Σkm × 100): jak funkcja =ŚREDNIA() w Excelu zawyżyła spalanie o +2,47 l na realnym pliku CSV",
-            "meta_desc": "Sprawdziliśmy 501 realnych przejazdów z pliku MyToyota CSV (9 966 km): =ŚREDNIA() daje 7,62 l/100 km, a prawdziwa średnia ważona tylko 5,16 l/100 km (+47,9% błędu!). Gotowe formuły do Excela.",
+            "meta_desc": "501 tras MyToyota CSV (9 966 km): =ŚREDNIA() daje 7,62 l/100 km, a ważona tylko 5,16 l (+47,9% błędu!). Gotowe formuły do Excela.",
             "lead": "Otwierasz wyeksportowany plik CSV z przejazdów, zaznaczasz kolumnę „Zużycie paliwa (l/100 km)”, wpisujesz w Excelu =ŚREDNIA() i nagle widzisz przerażające 7,62 l/100 km — choć na stacji Twoje auto pali niewiele ponad 5 litrów. Sprawdziliśmy ten błąd na prawdziwym rocznym pliku MyToyota CSV (501 tras, 9 966 km): zwykła średnia arytmetyczna zawyżyła wynik aż o +2,47 l/100 km (+47,9%!), dopisując ponad 1 500 zł nieistniejących wydatków na paliwo. Niżej pełny dowód na liczbach i gotowe formuły.",
             "body_html": f"""
 <div class="report-kpis">
@@ -670,9 +670,9 @@ EXPANSION_ARTICLES = [
             "tag": "CSV Math",
             "read_time": "8 min read",
             "sample_label": "Real CSV audit: <strong>501 trips (9,966 km · 513.75 L)</strong> · <code>=AVERAGE()</code> vs. <code>ΣL / Σkm × 100</code>",
-            "seo_title": "Arithmetic vs. Distance-Weighted Fuel Economy (+47.9% Excel Error!) — MyAutoStats",
+            "seo_title": "Weighted vs. Arithmetic MPG (+47.9%) — MyAutoStats",
             "title": "Arithmetic vs. Distance-Weighted Fuel Economy (ΣL / Σkm × 100): How =AVERAGE() Inflated a Real CSV Log by +2.47 l/100 km",
-            "meta_desc": "Audited on 501 real MyToyota CSV trips (9,966 km): =AVERAGE() returns 7.62 l/100 km while true distance-weighted consumption is 5.16 l/100 km (+47.9% error!). Exact Excel formulas inside.",
+            "meta_desc": "501 MyToyota CSV trips (9,966 km): =AVERAGE() gives 7.62 l/100 km vs. 5.16 l true weighted burn (+47.9% error). Exact Excel formulas.",
             "lead": "You export your car's trip history CSV, highlight the fuel-consumption column in Excel, type =AVERAGE(), and get a shocking 7.62 l/100 km—even though your car actually burns just over 5 liters. We audited this exact mistake on a real year-long MyToyota CSV file (501 trips, 9,966 km): plain arithmetic averaging inflated the result by +2.47 l/100 km (+47.9%!), inventing 245 liters of phantom fuel. Here is the full numerical proof and copy-paste spreadsheet formulas.",
             "body_html": f"""
 <div class="report-kpis">
@@ -847,9 +847,9 @@ EXPANSION_ARTICLES = [
             "tag": "Normy WLTP vs EPA",
             "read_time": "8 min czytania",
             "sample_label": "Analiza norm: <strong>4 fazy WLTP (UE) · 5 cykli EPA (USA) · dane flotowe EEA OBFCM · mnożniki</strong>",
-            "seo_title": "WLTP vs EPA vs realne spalanie: jak czytać katalogi aut? — MyAutoStats",
+            "seo_title": "WLTP vs EPA vs realne spalanie — MyAutoStats",
             "title": "WLTP vs EPA vs realne spalanie na drodze: jak czytać katalogi producentów, żeby się nie rozczarować?",
-            "meta_desc": "Dlaczego norma WLTP zaniża realne spalanie o 15–22%, a amerykańska EPA jest bliżej prawdy? 4 fazy WLTP, dane EEA OBFCM, pułapka PHEV i praktyczna tabela mnożników.",
+            "meta_desc": "Dlaczego WLTP zaniża realne spalanie o 15–22%, a EPA jest bliżej prawdy? 4 fazy WLTP, dane EEA OBFCM, pułapka PHEV i tabela mnożników.",
             "lead": "Kiedy przeglądasz cennik nowego albo kilkuletniego samochodu, w tabeli zawsze świeci katalogowe spalanie WLTP — często o 1–2 litry niższe niż to, co potem widzisz na co dzień. Tymczasem ten sam model w USA z etykietą EPA ma liczby wyraźnie bliższe rzeczywistości. Wyjaśniamy dokładnie, jak zbudowane są 4 fazy WLTP, co pokazują masowe pomiary Europejskiej Agencji Środowiska (OBFCM) i jak w 10 sekund przeliczyć katalog WLTP na realny roczny rachunek ze stacji.",
             "body_html": f"""
 <div class="report-kpis">
@@ -1024,9 +1024,9 @@ EXPANSION_ARTICLES = [
             "tag": "WLTP vs. EPA",
             "read_time": "8 min read",
             "sample_label": "Standards breakdown: <strong>4 WLTP phases (EU) · 5-cycle EPA (US) · EEA OBFCM fleet data · multipliers</strong>",
-            "seo_title": "WLTP vs. EPA vs. Real-World Fuel Economy: How to Read Car Brochures — MyAutoStats",
+            "seo_title": "WLTP vs. EPA vs. Real Fuel Economy — MyAutoStats",
             "title": "WLTP vs. EPA vs. Real-World Fuel Consumption: How to Translate Brochure Numbers Before Buying a Car",
-            "meta_desc": "Why EU WLTP ratings understate real fuel consumption by 15–22% while US EPA sits closer to reality—WLTP phases, EEA OBFCM fleet data, PHEV traps, and real multipliers.",
+            "meta_desc": "Why WLTP understates real fuel use by 15–22% while EPA tracks closer: WLTP phases, EEA OBFCM data, PHEV traps, and real multipliers.",
             "lead": "Browse any European car spec sheet and the WLTP combined figure almost always looks 1 to 2 l/100 km better than what owners experience on real roads. Yet the exact same vehicle sold in North America carries an EPA label far closer to pump receipts. Here is how the four WLTP sub-phases actually work, what millions of EU fleet logs (OBFCM) reveal, and how to turn any WLTP brochure claim into an honest annual fuel budget.",
             "body_html": f"""
 <div class="report-kpis">
@@ -1212,9 +1212,9 @@ EXPANSION_ARTICLES = [
             "tag": "Czynniki spalania",
             "read_time": "8 min czytania",
             "sample_label": "Przegląd pomiarów inżynierskich: <strong>ADAC · US DOE · fizyka oporów v² · etykiety opon A–E</strong>",
-            "seo_title": "Klimatyzacja, opony zimowe i box dachowy a spalanie — realne pomiary — MyAutoStats",
+            "seo_title": "Klima, opony i box a spalanie — MyAutoStats",
             "title": "Ile naprawdę dokładają klimatyzacja, opony zimowe, niskie ciśnienie i box dachowy do spalania? Przegląd pomiarów i koszt na 1 000 km",
-            "meta_desc": "Konkretne liczby z pomiarów ADAC i US DOE: ile paliwa zużywa klimatyzacja, otwarte okna, niedopompowane opony, klasy opon A–E, opony zimowe oraz box dachowy przy 130 km/h.",
+            "meta_desc": "Pomiary ADAC i US DOE: ile spalania dokładają klimatyzacja, otwarte okna, niskie ciśnienie, klasy opon A–E, zimówki i box przy 130 km/h.",
             "lead": "Kierowcy często obwiniają o wyższe spalanie sam silnik albo jakość paliwa na stacji, podczas gdy ogromną część różnicy generuje dodatkowy opór aerodynamiczny, opory toczenia i odbiorniki pokładowe. Zestawiliśmy wyniki niezależnych pomiarów (ADAC, US Department of Energy) dla sześciu codziennych czynników — z wyjaśnieniem fizyki, etykiet oporów toczenia opon oraz przeliczeniem na realne litry i złotówki.",
             "body_html": f"""
 <div class="report-kpis">
@@ -1353,9 +1353,9 @@ EXPANSION_ARTICLES = [
             "tag": "Fuel Economy Factors",
             "read_time": "8 min read",
             "sample_label": "Engineering synthesis: <strong>ADAC · US DOE · v² drag physics · EU tire classes A–E</strong>",
-            "seo_title": "How Much Fuel Do A/C, Winter Tires & Roof Boxes Actually Add? — MyAutoStats",
+            "seo_title": "A/C, Winter Tires & Roof Box Fuel Use — MyAutoStats",
             "title": "How Much Fuel Do A/C, Winter Tires, Low Tire Pressure & a Roof Box Really Add? Test Data & Cost per 1,000 km",
-            "meta_desc": "Measured ADAC and US DOE fuel penalties for air conditioning, open windows, underinflated tires, EU tire classes A–E, winter tires, and roof boxes at 130 km/h.",
+            "meta_desc": "ADAC & US DOE fuel penalties for A/C, open windows, low tire pressure, EU A–E grades, winter tires, and roof boxes at 130 km/h.",
             "lead": "Drivers often blame fuel quality or engine wear for a jump in consumption when a huge share of real-world variance comes from aerodynamic drag, rolling resistance, and accessory loads. We compiled independent engineering measurements (ADAC, US Department of Energy) across six everyday factors—complete with speed-squared physics, tire label economics, and real cost per 1,000 km.",
             "body_html": f"""
 <div class="report-kpis">

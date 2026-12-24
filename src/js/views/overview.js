@@ -265,8 +265,8 @@
     const lt3Pct = Math.round(sp.lt3.pctTrips || 0);
     const shortThrLbl = u.distUnit === 'mi' ? '1.9 mi' : '3 km';
     const shortSplitHtml = `<div class="kpi-short-split">
-      <div class="kpi-short-row"><span>${lang === 'pl' ? `Trasy ≥ ${shortThrLbl}:` : `Trips ≥ ${shortThrLbl}:`}</span><strong class="short-good">${escapeHtml(ge3Str)}</strong></div>
-      <div class="kpi-short-row"><span>${lang === 'pl' ? `Trasy &lt; ${shortThrLbl}:` : `Trips &lt; ${shortThrLbl}:`}</span><strong class="short-warn">${escapeHtml(lt3Str)} (${lt3Pct}% ${lang === 'pl' ? 'jazd' : 'trips'})</strong></div>
+      <div class="kpi-short-row"><span>≥ ${shortThrLbl}:</span><strong class="short-good">${escapeHtml(ge3Str)}</strong></div>
+      <div class="kpi-short-row"><span>&lt; ${shortThrLbl}:</span><strong class="short-warn">${escapeHtml(lt3Str)} (${lt3Pct}%)</strong></div>
     </div>`;
 
     const weekendCount = (stats.dow && stats.dow[0] ? stats.dow[0].count : 0) + (stats.dow && stats.dow[6] ? stats.dow[6].count : 0);
@@ -795,7 +795,7 @@
           ? `Demo preview (${distStr}\u00A0${dLbl}, ${tripsStr}) — try your CSV or support the project`
           : `Podgląd demo (${distStr}\u00A0${dLbl}, ${tripsStr}) — wgraj swój CSV lub wesprzyj projekt`,
         sub: t('supportSub'),
-        paypalTxt: t('btnSupportFull')
+        supportTxt: t('btnSupportFull')
       };
     }
 
@@ -807,7 +807,7 @@
           ? `We crunched ${distStr}\u00A0${dLbl} and ${tripsStr} (${volStr}\u00A0${vLbl}) — buy a coffee`
           : `We crunched ${distStr}\u00A0${dLbl} and ${tripsStr} — support free development`,
         sub: 'Zero accounts, zero paywalls, and zero CSV uploads — everything stayed in your browser. If these numbers helped, a coffee on buycoffee.to helps keep MyAutoStats free.',
-        paypalTxt: 'Buy a coffee on buycoffee.to'
+        supportTxt: 'Buy a coffee on buycoffee.to'
       };
     }
 
@@ -818,13 +818,13 @@
         ? `Policzyliśmy Ci ${distStr}\u00A0${dLbl} i ${tripsStr} (${volStr}\u00A0${vLbl}) — postaw kawę`
         : `Policzyliśmy Ci ${distStr}\u00A0${dLbl} i ${tripsStr} — wesprzyj darmowy rozwój`,
       sub: 'Zero kont, zero paywalla i zero wysyłania CSV na serwer — wszystko zostało w Twojej przeglądarce. Jeśli podsumowanie pomogło, postaw kawę na buycoffee.to lub porównaj OC/AC w Mubi (link polecający).',
-      paypalTxt: 'Postaw kawę na buycoffee.to'
+      supportTxt: 'Postaw kawę na buycoffee.to'
     };
   }
 
   function updateSupportCta(stats, lang, options) {
-    const mubiEl = document.getElementById('ov-mubi-slot');
-    if (!mubiEl) return;
+    const supportEl = document.getElementById('ov-support-slot');
+    if (!supportEl) return;
     const copy = buildSupportCopy(stats, lang, options);
     const setTxt = (id, val) => {
       const el = document.getElementById(id);
@@ -833,9 +833,9 @@
     setTxt('i-support-badge', copy.badge);
     setTxt('i-support-title', copy.title);
     setTxt('i-support-sub', copy.sub);
-    setTxt('i-support-paypal-txt', copy.paypalTxt);
-    mubiEl.classList.toggle('is-personal', copy.isPersonal);
-    mubiEl.style.display = 'flex';
+    setTxt('i-support-btn-txt', copy.supportTxt);
+    supportEl.classList.toggle('is-personal', copy.isPersonal);
+    supportEl.style.display = 'flex';
   }
 
   function renderOverview(trips, stats, options) {
@@ -858,8 +858,8 @@
       document.getElementById('hbars').innerHTML = '';
       document.getElementById('dbars').innerHTML = '';
       document.getElementById('corridors-box').innerHTML = '';
-      const mubiEl = document.getElementById('ov-mubi-slot');
-      if (mubiEl) mubiEl.style.display = 'none';
+      const supportEl = document.getElementById('ov-support-slot');
+      if (supportEl) supportEl.style.display = 'none';
       return;
     }
 

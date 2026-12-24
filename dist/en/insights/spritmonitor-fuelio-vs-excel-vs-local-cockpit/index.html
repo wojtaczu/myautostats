@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://cdn.jsdelivr.net &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://partner.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fundingchoicesmessages.google.com https://*.googlesyndication.com https://*.gstatic.com; font-src &#x27;self&#x27; data: https://*.gstatic.com; img-src &#x27;self&#x27; data: blob: https:; connect-src &#x27;self&#x27; https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; frame-src &#x27;self&#x27; https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://www.google.com https://*.google.com https://www.googletagmanager.com; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27; https:">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MB9KRK4Z');</script>
+<title>Spritmonitor, Fuelio, Excel vs. Cockpit — MyAutoStats</title>
+<meta name="description" content="Honest comparison of Spritmonitor, Fuelio, Excel, and MyAutoStats: pump accuracy vs. trip telemetry, weighted formulas, privacy, and calibration.">
+<meta name="google-adsense-account" content="ca-pub-6500847782092181">
+<link rel="canonical" href="https://myautostats.com/en/insights/spritmonitor-fuelio-vs-excel-vs-local-cockpit/">
+<link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/spritmonitor-fuelio-vs-excel-vs-lokalny-kokpit/">
+<link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/spritmonitor-fuelio-vs-excel-vs-local-cockpit/">
+<link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/spritmonitor-fuelio-vs-excel-vs-lokalny-kokpit/">
+<meta property="og:site_name" content="MyAutoStats">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:modified_time" content="2026-12-24">
+<meta property="article:section" content="Tool Comparison">
+<meta property="article:author" content="Wojciech Latacz">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Spritmonitor, Fuelio, Excel vs. Cockpit — MyAutoStats">
+<meta property="og:description" content="Honest comparison of Spritmonitor, Fuelio, Excel, and MyAutoStats: pump accuracy vs. trip telemetry, weighted formulas, privacy, and calibration.">
+<meta property="og:url" content="https://myautostats.com/en/insights/spritmonitor-fuelio-vs-excel-vs-local-cockpit/">
+<meta property="og:image" content="https://myautostats.com/assets/og/en-spritmonitor-fuelio-vs-excel-vs-local-cockpit.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spritmonitor, Fuelio, Excel vs. Cockpit — MyAutoStats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spritmonitor, Fuelio, Excel vs. Cockpit — MyAutoStats">
+<meta name="twitter:description" content="Honest comparison of Spritmonitor, Fuelio, Excel, and MyAutoStats: pump accuracy vs. trip telemetry, weighted formulas, privacy, and calibration.">
+<meta name="twitter:image" content="https://myautostats.com/assets/og/en-spritmonitor-fuelio-vs-excel-vs-local-cockpit.png">
+<meta name="twitter:image:alt" content="Spritmonitor, Fuelio, Excel vs. Cockpit — MyAutoStats">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Spritmonitor & Fuelio vs. Excel vs. Local CSV Cockpit: Which Tracks Real MPG Best?", "description": "Honest comparison of Spritmonitor, Fuelio, Excel, and MyAutoStats: pump accuracy vs. trip telemetry, weighted formulas, privacy, and calibration.", "image": "https://myautostats.com/assets/og/en-spritmonitor-fuelio-vs-excel-vs-local-cockpit.png", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "inLanguage": "en", "wordCount": 442, "articleSection": "Tool Comparison", "keywords": "CSV Guide, Fuel Costs", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".art-h1", ".art-lead", ".key-findings"]}, "author": {"@type": "Person", "name": "Wojciech Latacz", "url": "https://latacz.online", "sameAs": ["https://www.linkedin.com/in/wlatacz"]}, "publisher": {"@type": "Organization", "name": "MyAutoStats", "url": "https://myautostats.com", "email": "info@myautostats.com"}, "mainEntityOfPage": "https://myautostats.com/en/insights/spritmonitor-fuelio-vs-excel-vs-local-cockpit/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CSV Cockpit", "item": "https://myautostats.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://myautostats.com/en/insights/"}, {"@type": "ListItem", "position": 3, "name": "Spritmonitor & Fuelio vs. Excel vs. Local CSV Cockpit: Which Tracks Real MPG Best?", "item": "https://myautostats.com/en/insights/spritmonitor-fuelio-vs-excel-vs-local-cockpit/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Spritmonitor more accurate than connected-car CSV logs?", "acceptedAnswer": {"@type": "Answer", "text": "For total annual fuel spending, yes — because pump receipts eliminate the typical 3–8% dashboard optimism. However, fill-up logs cannot tell you which short trips or highway speeds caused the increase."}}, {"@type": "Question", "name": "Can I back up both CSV trip files and refuel logs together?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Exporting a full .json backup in MyAutoStats packages your imported CSVs, Refuel Log entries, stop-stitching rules, and custom mapper profiles locally on your disk."}}, {"@type": "Question", "name": "Which option offers the strongest privacy?", "acceptedAnswer": {"@type": "Answer", "text": "MyAutoStats runs 100% locally in your browser without an account (and the offline bundle myautostats.html enforces connect-src 'none'). Always check cloud backup defaults on mobile fuel-tracking apps."}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6500847782092181" crossorigin="anonymous"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231C1917'/%3E%3Cpath d='M16 42 A18 18 0 1 1 48 42' fill='none' stroke='%23C84B28' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M22 44 V26 L32 36 L42 26 V44' fill='none' stroke='%23EAE8E1' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='21' r='3.5' fill='%23C84B28'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest-en.webmanifest">
+<meta name="theme-color" content="#1C1917">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../assets/style.css?v=e8c37b2f">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="../../../en/" class="tbl" style="text-decoration:none">
+      <div class="tlogo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="22" height="22" fill="none">
+          <path d="M8 27 A13 13 0 1 1 32 27" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+          <path d="M12.5 29 V15.5 L20 23 L27.5 15.5 V29" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="12" r="2.8" fill="#bd4a28"/>
+        </svg>
+      </div>
+      <div class="tbl-text">
+        <div class="ttitle">MyAutoStats</div>
+        <div class="tsub">myautostats.com · info@myautostats.com</div>
+      </div>
+    </a>
+
+    <nav class="topbar-actions" aria-label="Primary navigation">
+      <a href="../../../en/re-auto/" class="tbtn tbtn-wrapped" style="text-decoration:none">[re:auto]</a>
+      <a href="../../../en/calculators/" class="tbtn" style="text-decoration:none">Calculators</a>
+      <a href="../../../en/insights/" class="tbtn tbtn-blog" style="text-decoration:none">Blog &amp; Reports</a>
+      <a href="../../../en/faq/" class="tbtn" style="text-decoration:none">FAQ</a>
+      <a href="../../../en/" class="tbtn primary" style="text-decoration:none">Open CSV Cockpit →</a>
+      <button type="button" class="tbtn icon-only theme-toggle-btn" data-theme-toggle="1" aria-label="Toggle theme" title="Light / dark theme">
+        <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <div class="lang-switch">
+        <a href="../../../pl/analizy/spritmonitor-fuelio-vs-excel-vs-lokalny-kokpit/" class="lang-btn" style="text-decoration:none">PL</a>
+        <a href="../../../en/insights/spritmonitor-fuelio-vs-excel-vs-local-cockpit/" class="lang-btn on" style="text-decoration:none">EN</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="content-wrap">
+
+  <article class="article-layout article-layout--toc">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../en/">CSV Cockpit</a>
+      <span>/</span>
+      <a href="../../../en/insights/">Insights</a>
+    </nav>
+    <header class="art-header">
+      <div class="art-meta">
+        <span class="art-tag">Tool Comparison</span>
+        <span class="report-badge-ig">TECHNICAL ANALYSIS</span>
+        <span>· 9 min read</span>
+      </div>
+      <h1 class="art-h1">Spritmonitor &amp; Fuelio vs. Excel vs. Local CSV Cockpit: Which Tracks Real MPG Best?</h1>
+      <p class="art-lead">Many drivers already track fill-ups in Spritmonitor, Fuelio, or a spreadsheet. Should you switch to a trip-level CSV cockpit? Short answer: no — they measure different things. Here is an honest breakdown and how combining them gives you the most accurate real-world fuel economy picture.</p>
+      <div class="report-byline">
+        <span>Author: <strong>Wojciech Latacz</strong></span>
+        <span>·</span><span>Comparison: <strong>Spritmonitor / Fuelio</strong> vs. <strong>Excel</strong> vs. <strong>MyAutoStats</strong> · Privacy: <strong>cloud vs. 100% local</strong></span>
+        <span>·</span>
+        <span>Updated: 2026-12-24</span>
+      </div>
+    </header>
+    <figure class="art-hero-visual">
+      <img src="../../../assets/charts/en-spritmonitor-fuelio-vs-excel-vs-local-cockpit.svg" width="1200" height="630" alt="Spritmonitor &amp; Fuelio vs. Excel vs. Local CSV Cockpit: Which Tracks Real MPG Best?" decoding="async">
+      <figcaption class="art-figcap-row"><span>Key metrics overview: Spritmonitor &amp; Fuelio vs. Excel vs. Local CSV Cockpit: Which Tracks Real MPG Best? (MyAutoStats)</span></figcaption>
+    </figure>
+    <details class="toc-mobile">
+      <summary class="toc-mobile-sum">On this page · 5 sections</summary>
+      <nav aria-label="On this page">
+        <ol class="toc-list">
+          <li><a href="#tank-to-tank-logs-vs-trip">1. Tank-to-Tank Logs vs. Trip-Level Telemetry</a></li>
+          <li><a href="#the-classic-excel-mistake-and-why">2. The Classic Excel Mistake (and Why Receipts Still Matter)</a></li>
+          <li><a href="#the-best-real-world-setup-combine">3. The Best Real-World Setup: Combine Both</a></li>
+          <li><a href="#importing-existing-spritmonitor-or-fuelio-csvs">4. Importing Existing Spritmonitor or Fuelio CSVs</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+    </details>
+    <div class="article-body-grid">
+      <div class="prose">
+        
+<h2 id="tank-to-tank-logs-vs-trip">1. Tank-to-Tank Logs vs. Trip-Level Telemetry<a class="h2-anchor" href="#tank-to-tank-logs-vs-trip" aria-label="Link to section">#</a></h2>
+<p>Each tool excels at a distinct job — and leaves a different blind spot:</p>
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Capability</th>
+        <th>Spritmonitor / Fuelio</th>
+        <th>Excel / Google Sheets</th>
+        <th>MyAutoStats (local cockpit)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="Capability"><strong>Primary input</strong></td>
+        <td data-label="Spritmonitor / Fuelio">Manual pump receipts</td>
+        <td data-label="Excel / Google Sheets">Manual rows or pasted CSV</td>
+        <td data-label="MyAutoStats (local cockpit)">Trip CSV exports + local Refuel Log</td>
+      </tr>
+      <tr>
+        <td data-label="Capability"><strong>True pump accuracy</strong></td>
+        <td data-label="Spritmonitor / Fuelio"><strong>Yes (gold standard)</strong></td>
+        <td data-label="Excel / Google Sheets">Yes (with correct formulas)</td>
+        <td data-label="MyAutoStats (local cockpit)">Yes (full-tank calibration factor)</td>
+      </tr>
+      <tr>
+        <td data-label="Capability"><strong>Sub-3 km cold starts, winter &amp; speed bands</strong></td>
+        <td data-label="Spritmonitor / Fuelio">No (only between fill-ups)</td>
+        <td data-label="Excel / Google Sheets">Requires manual pivot tables</td>
+        <td data-label="MyAutoStats (local cockpit)"><strong>Yes (automatic in 1 second)</strong></td>
+      </tr>
+      <tr>
+        <td data-label="Capability"><strong>Crowdsourced model benchmarks</strong></td>
+        <td data-label="Spritmonitor / Fuelio"><strong>Yes (huge database)</strong></td>
+        <td data-label="Excel / Google Sheets">No</td>
+        <td data-label="MyAutoStats (local cockpit)">Static indicative reference ranges</td>
+      </tr>
+      <tr>
+        <td data-label="Capability"><strong>Location &amp; data privacy</strong></td>
+        <td data-label="Spritmonitor / Fuelio">Account/cloud (Spritmonitor) or local (Fuelio)</td>
+        <td data-label="Excel / Google Sheets">Depends on cloud drive settings</td>
+        <td data-label="MyAutoStats (local cockpit)"><strong>100% local (no account, no server)</strong></td>
+      </tr>
+      <tr>
+        <td data-label="Capability"><strong>Math-error risk</strong></td>
+        <td data-label="Spritmonitor / Fuelio">Low</td>
+        <td data-label="Excel / Google Sheets">High (<code>=AVERAGE()</code> trap!)</td>
+        <td data-label="MyAutoStats (local cockpit)">Low (<code>ΣL / Σkm × 100</code>)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="the-classic-excel-mistake-and-why">2. The Classic Excel Mistake (and Why Receipts Still Matter)<a class="h2-anchor" href="#the-classic-excel-mistake-and-why" aria-label="Link to section">#</a></h2>
+<p>Spreadsheets work well for annual fuel totals — as long as you <strong>never average percentages or rates</strong>. As shown in our <a href="/en/insights/arithmetic-vs-distance-weighted-fuel-economy-mistake/">501-trip CSV audit</a>, calling <code>=AVERAGE()</code> on an <code>l/100 km</code> column inflates consumption by <strong>+47.9%</strong> because short cold-start drives carry equal weight to 200 km motorway runs.</p>
+<ul>
+  <li>Fill-up log formula: <code>=SUM(litres)/SUM(kilometres)*100</code>.</li>
+  <li>Trip log formula with <code>distance</code> and <code>l/100 km</code> columns: <code>=SUMPRODUCT(distance, rate)/SUM(distance)</code>.</li>
+</ul>
+<p>Conversely, even properly weighted trip-computer CSV logs typically read <strong>3–8% optimistic</strong> compared with pump receipts (see <a href="/en/insights/on-board-computer-vs-fuel-pump-mpg-accuracy/">On-Board Computer vs. Fuel Pump MPG Accuracy</a>).</p>
+
+<h2 id="the-best-real-world-setup-combine">3. The Best Real-World Setup: Combine Both<a class="h2-anchor" href="#the-best-real-world-setup-combine" aria-label="Link to section">#</a></h2>
+<div class="key-findings">
+  <div class="key-findings-title">Practical gold standard</div>
+  <ul>
+    <li><strong>Financial truth (pump):</strong> log full-tank fill-ups in <strong>Spritmonitor, Fuelio</strong>, or directly in the <strong>MyAutoStats Refuel Log</strong> tab.</li>
+    <li><strong>Behavioral insight (trips):</strong> drop monthly/quarterly CSV exports (MyToyota, Lexus Link+, Volvo Cars, or via CSV Mapper) to uncover <em>why</em> consumption moved: cold errands &lt; 3 km, motorway speed, or winter heating.</li>
+    <li><strong>One-click calibration:</strong> use the <a href="/en/calculators/real-fuel-consumption-pump-vs-dashboard-error/">Pump vs. Computer Error Calculator</a> (or global cockpit calibration toggle) to align trip charts with real station spending.</li>
+  </ul>
+</div>
+
+<h2 id="importing-existing-spritmonitor-or-fuelio-csvs">4. Importing Existing Spritmonitor or Fuelio CSVs<a class="h2-anchor" href="#importing-existing-spritmonitor-or-fuelio-csvs" aria-label="Link to section">#</a></h2>
+<p>Already sitting on years of fill-up history? Load it via the <strong>Universal CSV Mapper</strong> by pointing to date, trip distance, and litres pumped (select unit <code>L</code> instead of <code>l/100</code>). While speed/corridor views work best on trip-level exports, fill-up CSVs immediately unlock clean monthly seasonality, total spend, and multi-year trends. Check all supported formats on <a href="/en/brands/">Supported Brands &amp; CSV Formats</a>.</p>
+
+        <div class="cta-banner">
+          <div>
+            <div class="cta-banner-title">Have a MyToyota, Lexus Link+, or Volvo CSV? Benchmark Your Car!</div>
+            <div class="cta-banner-sub">Drop your CSV file to inspect weighted fuel economy, seasonal deltas, and corridors—100% locally.</div>
+          </div>
+          <a class="dbtn" href="../../../en/" style="text-decoration:none">Open MyAutoStats Cockpit →</a>
+        </div>
+        <h2 id="faq">Frequently Asked Questions<a class="h2-anchor" href="#faq" aria-label="Link to FAQ section">#</a></h2><div class="faq-list"><div class="faq-item"><div class="faq-q">Is Spritmonitor more accurate than connected-car CSV logs?</div><div class="faq-a">For total annual fuel spending, yes — because pump receipts eliminate the typical 3–8% dashboard optimism. However, fill-up logs cannot tell you which short trips or highway speeds caused the increase.</div></div>
+<div class="faq-item"><div class="faq-q">Can I back up both CSV trip files and refuel logs together?</div><div class="faq-a">Yes. Exporting a full .json backup in MyAutoStats packages your imported CSVs, Refuel Log entries, stop-stitching rules, and custom mapper profiles locally on your disk.</div></div>
+<div class="faq-item"><div class="faq-q">Which option offers the strongest privacy?</div><div class="faq-a">MyAutoStats runs 100% locally in your browser without an account (and the offline bundle myautostats.html enforces connect-src &#x27;none&#x27;). Always check cloud backup defaults on mobile fuel-tracking apps.</div></div></div>
+        <div class="art-tags"><span class="tag-bar-lbl">Tags:</span><a class="tag-pill" href="../../../en/insights/tag/csv-guide/">#CSV Guide</a><a class="tag-pill" href="../../../en/insights/tag/fuel-costs/">#Fuel Costs</a></div>
+        <div class="author-box"><div class="author-box-title">About the Author &amp; Editorial Verification</div><p>Researched and authored by <strong>Wojciech Latacz</strong> — dedicated daily to delivering high-quality software, creator of MyAutoStats and personal hub <a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a>. This guide is grounded in verified technical documentation, official owner manuals, and public standards. To benchmark your own fuel economy on real trip logs, you can load your CSV export in MyAutoStats 100% locally in your browser.</p></div>
+      </div>
+      <aside class="toc-side" aria-label="On this page">
+        <div class="toc-side-title">On this page</div>
+        <ol class="toc-list">
+          <li><a href="#tank-to-tank-logs-vs-trip">1. Tank-to-Tank Logs vs. Trip-Level Telemetry</a></li>
+          <li><a href="#the-classic-excel-mistake-and-why">2. The Classic Excel Mistake (and Why Receipts Still Matter)</a></li>
+          <li><a href="#the-best-real-world-setup-combine">3. The Best Real-World Setup: Combine Both</a></li>
+          <li><a href="#importing-existing-spritmonitor-or-fuelio-csvs">4. Importing Existing Spritmonitor or Fuelio CSVs</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </aside>
+    </div>
+    <section class="related-posts" aria-label="Read next">
+      <div class="related-head">
+        <h2 class="related-title">Read Next: More Telemetry Studies</h2>
+        <a class="related-all" href="../../../en/insights/">All insights →</a>
+      </div>
+      <div class="related-grid">
+        
+      <a class="art-card" href="../../../en/insights/volvo-cars-csv-phev-ev-kwh-fuel-economy-guide/">
+        <div class="art-meta">
+          <span class="art-tag">Volvo Cars CSV</span>
+          <span>2026-12-24</span>
+          <span>· 8 min read</span>
+        </div>
+        <div class="art-card-title">Volvo Cars CSV (PHEV, EV &amp; ICE): How to Analyze Fuel &amp; kWh/100 km Locally in Your Browser</div>
+        <div class="art-card-desc">Analyze Volvo Cars Driving Journal CSV exports (L/100 km + kWh/100 km for PHEV/EV) locally: supported headers, mixed energy cost, and WLTP traps.</div>
+        <div class="art-card-more">Read analysis →</div>
+      </a>
+
+      <a class="art-card" href="../../../en/insights/eu-data-act-how-to-download-your-car-data-free/">
+        <div class="art-meta">
+          <span class="art-tag">EU Data Act</span>
+          <span>2026-12-24</span>
+          <span>· 8 min read</span>
+        </div>
+        <div class="art-card-title">EU Data Act (2023/2854): How to Download Your Connected Car Data Free &amp; Analyze It Locally</div>
+        <div class="art-card-desc">Driver&#x27;s guide to the EU Data Act (2023/2854): which car data you can export free, automaker portals, and local CSV analysis in browser.</div>
+        <div class="art-card-more">Read analysis →</div>
+      </a>
+
+      <a class="art-card" href="../../../en/insights/eu-data-act-vw-group-skoda-audi-cupra-data-guide/">
+        <div class="art-meta">
+          <span class="art-tag">EU Data Act · VW Group</span>
+          <span>2026-12-24</span>
+          <span>· 7 min read</span>
+        </div>
+        <div class="art-card-title">EU Data Act for VW Group (Volkswagen, Škoda, Audi, SEAT, Cupra): Accessing &amp; Analyzing Vehicle Data</div>
+        <div class="art-card-desc">How to request car data via the VW Group EU Data Act Portal (VW, Škoda, Audi, SEAT, Cupra) and analyze CSV exports locally in browser.</div>
+        <div class="art-card-more">Read analysis →</div>
+      </a>
+      </div>
+    </section>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top-row">
+    <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
+    <div class="footer-support-actions">
+      <a class="footer-support-btn" data-cta-loc="footer" href="https://buycoffee.to/autostats" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg><span>Support project · buy a coffee</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="../../../en/"><span>MyAutoStats CSV</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/re-auto/"><span>[re:auto]</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/calculators/"><span>Calculators</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/brands/"><span>Brands</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/insights/"><span>Blog &amp; Reports</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/faq/"><span>FAQ</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/about/"><span>About</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/contact/"><span>Contact</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/privacy/"><span>Privacy &amp; guide</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/terms/"><span>Terms</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    
+    <a href="mailto:info@myautostats.com"><span>info@myautostats.com</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://www.linkedin.com/in/wlatacz" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a><span class="footer-sep" aria-hidden="true">•</span>
+    <button type="button" class="footer-link-btn" data-consent-settings="1">Privacy / Cookie settings</button>
+  </div>
+</footer>
+<script defer src="../../../assets/theme-toggle.js?v=a45ff55b"></script>
+</body>
+</html>

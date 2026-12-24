@@ -6484,8 +6484,8 @@ const lt3Str = sp.lt3.weightedFuel !== null ? `${cFuelStr(sp.lt3.weightedFuel)} 
 const lt3Pct = Math.round(sp.lt3.pctTrips || 0);
 const shortThrLbl = u.distUnit === 'mi' ? '1.9 mi' : '3 km';
 const shortSplitHtml = `<div class="kpi-short-split">
-<div class="kpi-short-row"><span>${lang === 'pl' ? `Trasy ≥ ${shortThrLbl}:` : `Trips ≥ ${shortThrLbl}:`}</span><strong class="short-good">${escapeHtml(ge3Str)}</strong></div>
-<div class="kpi-short-row"><span>${lang === 'pl' ? `Trasy &lt; ${shortThrLbl}:` : `Trips &lt; ${shortThrLbl}:`}</span><strong class="short-warn">${escapeHtml(lt3Str)} (${lt3Pct}% ${lang === 'pl' ? 'jazd' : 'trips'})</strong></div>
+<div class="kpi-short-row"><span>≥ ${shortThrLbl}:</span><strong class="short-good">${escapeHtml(ge3Str)}</strong></div>
+<div class="kpi-short-row"><span>&lt; ${shortThrLbl}:</span><strong class="short-warn">${escapeHtml(lt3Str)} (${lt3Pct}%)</strong></div>
 </div>`;
 const weekendCount = (stats.dow && stats.dow[0] ? stats.dow[0].count : 0) + (stats.dow && stats.dow[6] ? stats.dow[6].count : 0);
 const weekdayCount = Math.max(0, stats.count - weekendCount);
@@ -6969,7 +6969,7 @@ title: isEn
 ? `Demo preview (${distStr}\u00A0${dLbl}, ${tripsStr}) — try your CSV or support the project`
 : `Podgląd demo (${distStr}\u00A0${dLbl}, ${tripsStr}) — wgraj swój CSV lub wesprzyj projekt`,
 sub: t('supportSub'),
-paypalTxt: t('btnSupportFull')
+supportTxt: t('btnSupportFull')
 };
 }
 if (isEn) {
@@ -6980,7 +6980,7 @@ title: hasFuel
 ? `We crunched ${distStr}\u00A0${dLbl} and ${tripsStr} (${volStr}\u00A0${vLbl}) — buy a coffee`
 : `We crunched ${distStr}\u00A0${dLbl} and ${tripsStr} — support free development`,
 sub: 'Zero accounts, zero paywalls, and zero CSV uploads — everything stayed in your browser. If these numbers helped, a coffee on buycoffee.to helps keep MyAutoStats free.',
-paypalTxt: 'Buy a coffee on buycoffee.to'
+supportTxt: 'Buy a coffee on buycoffee.to'
 };
 }
 return {
@@ -6990,12 +6990,12 @@ title: hasFuel
 ? `Policzyliśmy Ci ${distStr}\u00A0${dLbl} i ${tripsStr} (${volStr}\u00A0${vLbl}) — postaw kawę`
 : `Policzyliśmy Ci ${distStr}\u00A0${dLbl} i ${tripsStr} — wesprzyj darmowy rozwój`,
 sub: 'Zero kont, zero paywalla i zero wysyłania CSV na serwer — wszystko zostało w Twojej przeglądarce. Jeśli podsumowanie pomogło, postaw kawę na buycoffee.to lub porównaj OC/AC w Mubi (link polecający).',
-paypalTxt: 'Postaw kawę na buycoffee.to'
+supportTxt: 'Postaw kawę na buycoffee.to'
 };
 }
 function updateSupportCta(stats, lang, options) {
-const mubiEl = document.getElementById('ov-mubi-slot');
-if (!mubiEl) return;
+const supportEl = document.getElementById('ov-support-slot');
+if (!supportEl) return;
 const copy = buildSupportCopy(stats, lang, options);
 const setTxt = (id, val) => {
 const el = document.getElementById(id);
@@ -7004,9 +7004,9 @@ if (el && el.textContent !== val) el.textContent = val;
 setTxt('i-support-badge', copy.badge);
 setTxt('i-support-title', copy.title);
 setTxt('i-support-sub', copy.sub);
-setTxt('i-support-paypal-txt', copy.paypalTxt);
-mubiEl.classList.toggle('is-personal', copy.isPersonal);
-mubiEl.style.display = 'flex';
+setTxt('i-support-btn-txt', copy.supportTxt);
+supportEl.classList.toggle('is-personal', copy.isPersonal);
+supportEl.style.display = 'flex';
 }
 function renderOverview(trips, stats, options) {
 viewState.lastTrips = trips || [];
@@ -7026,8 +7026,8 @@ document.getElementById('fgrid').innerHTML = '';
 document.getElementById('hbars').innerHTML = '';
 document.getElementById('dbars').innerHTML = '';
 document.getElementById('corridors-box').innerHTML = '';
-const mubiEl = document.getElementById('ov-mubi-slot');
-if (mubiEl) mubiEl.style.display = 'none';
+const supportEl = document.getElementById('ov-support-slot');
+if (supportEl) supportEl.style.display = 'none';
 return;
 }
 renderKpiGrid(stats, lang, options);
@@ -9265,6 +9265,22 @@ NS.ui.showToast('⚡', NS.i18n.getLang() === 'pl'
 function getFiles() {
 return appState.files;
 }
+function parseStoredFileRecord(rec) {
+let parsed = null;
+if (rec && rec.mapperMapping && NS.csvMapper) {
+parsed = NS.csvMapper.parseMappedCSV(rec.rawText, rec.mapperMapping, rec.name);
+}
+if (!parsed || !parsed.trips || !parsed.trips.length) {
+parsed = NS.csvParser.parseCSV(rec.rawText, rec.name);
+}
+if ((!parsed.trips || !parsed.trips.length) && NS.csvMapper) {
+const insp = NS.csvMapper.inspectCSV(rec.rawText);
+if (insp.matchedProfile && insp.matchedProfile.mapping) {
+parsed = NS.csvMapper.parseMappedCSV(rec.rawText, insp.matchedProfile.mapping, rec.name);
+}
+}
+return { ...rec, brand: parsed.brand, trips: parsed.trips };
+}
 async function init() {
 NS.ui.bindTooltips(document.body);
 bindGlobalEvents();
@@ -9342,20 +9358,7 @@ savedFiles = await NS.db.getAllFiles();
 savedFiles = [];
 }
 if (savedFiles && savedFiles.length) {
-appState.files = savedFiles.map(rec => {
-let parsed = NS.csvParser.parseCSV(rec.rawText, rec.name);
-if ((!parsed.trips || !parsed.trips.length) && NS.csvMapper) {
-if (rec.mapperMapping) {
-parsed = NS.csvMapper.parseMappedCSV(rec.rawText, rec.mapperMapping, rec.name);
-} else {
-const insp = NS.csvMapper.inspectCSV(rec.rawText);
-if (insp.matchedProfile && insp.matchedProfile.mapping) {
-parsed = NS.csvMapper.parseMappedCSV(rec.rawText, insp.matchedProfile.mapping, rec.name);
-}
-}
-}
-return { ...rec, brand: parsed.brand, trips: parsed.trips };
-}).filter(f => f.trips.length > 0);
+appState.files = savedFiles.map(parseStoredFileRecord).filter(f => f.trips.length > 0);
 if (appState.files.length) {
 showAppView();
 goTab('ov');
@@ -9376,6 +9379,9 @@ document.documentElement.dataset.multipage === 'true' &&
 (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
 ) {
 navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+window.addEventListener('appinstalled', () => {
+trackEvent('pwa_install', { source: 'app' });
+});
 }
 } catch (_) {}
 }
@@ -10470,6 +10476,10 @@ closeMobileMenu();
 if (id === 'an' && NS.views && NS.views.analytics && typeof NS.views.analytics.resizeScatter === 'function') {
 requestAnimationFrame(() => NS.views.analytics.resizeScatter());
 }
+const appVisible = document.getElementById('app')?.style.display === 'block';
+if (appVisible) {
+trackEvent('cockpit_tab_view', { tab: id, isDemo: Boolean(appState.isDemo) });
+}
 }
 function isMultiPageSite() {
 const ds = document.documentElement ? document.documentElement.dataset : null;
@@ -10606,11 +10616,12 @@ set('yc-support-txt', t('btnSupportFull'));
 set('i-support-badge', t('supportBadge'));
 set('i-support-title', t('supportTitle'));
 set('i-support-sub', t('supportSub'));
-set('i-support-paypal-txt', t('btnSupportFull'));
-const ovPaypalBtn = document.getElementById('ov-paypal-btn');
-if (ovPaypalBtn) ovPaypalBtn.classList.toggle('paypal-btn-primary', getLang() === 'en');
-const ovMubiSlot = document.getElementById('ov-mubi-slot');
-if (ovMubiSlot) ovMubiSlot.setAttribute('aria-label', t('supportBadge'));
+set('i-support-btn-txt', t('btnSupportFull'));
+set('i-backup-ics-btn', getLang() === 'en' ? 'Remind in 90 days (.ics)' : 'Przypomnij za 90 dni (.ics)');
+const ovSupportBtn = document.getElementById('ov-support-btn');
+if (ovSupportBtn) ovSupportBtn.classList.toggle('support-btn-primary', getLang() === 'en');
+const ovSupportSlot = document.getElementById('ov-support-slot');
+if (ovSupportSlot) ovSupportSlot.setAttribute('aria-label', t('supportBadge'));
 const helpBtn = document.getElementById('i-btn-help');
 if (helpBtn) { helpBtn.title = t('btnHelp'); helpBtn.setAttribute('aria-label', t('btnHelp')); }
 const resetBtn = document.getElementById('i-btn-reset');
@@ -11230,6 +11241,15 @@ btn.classList.toggle('on', d === insp.delimiter);
 });
 const lblInp = document.getElementById('mapper-profile-label');
 if (lblInp) lblInp.value = (insp.matchedProfile && insp.matchedProfile.label) || '';
+const bhLbl = document.getElementById('ml-brandHint');
+if (bhLbl) bhLbl.textContent = isEn ? 'Brand / app (optional, anonymous stats only)' : 'Marka / aplikacja (opcjonalnie, tylko do statystyk)';
+const bhSel = document.getElementById('mapper-brand-hint');
+if (bhSel) {
+bhSel.value = '';
+if (bhSel.options[0]) bhSel.options[0].textContent = isEn ? 'Prefer not to say' : 'Nie chcę podawać';
+const lastOpt = bhSel.options[bhSel.options.length - 1];
+if (lastOpt && lastOpt.value === 'other') lastOpt.textContent = isEn ? 'Other brand / custom sheet' : 'Inna marka / własny arkusz';
+}
 populateMapperSelects(insp.headerCells, initialMapping);
 renderMapperPreview();
 document.getElementById('csv-mapper-modal')?.classList.add('open');
@@ -11296,6 +11316,9 @@ addedAt: record.addedAt,
 rawText: record.rawText,
 mapperMapping: record.mapperMapping
 });
+const rawBh = document.getElementById('mapper-brand-hint')?.value || '';
+const allowedBh = ['vw_skoda', 'bmw', 'hyundai_kia', 'renault', 'ford', 'stellantis', 'spritmonitor_fuelio', 'tesla', 'other'];
+const brandHint = allowedBh.indexOf(rawBh) >= 0 ? rawBh : 'unspecified';
 closeCsvMapper();
 appState.pendingMapperFile = null;
 hideUploadError();
@@ -11315,7 +11338,8 @@ source: 'app',
 distUnit: mapping.distUnit,
 fuelMode: mapping.fuelMode,
 hasFuel: mapping.fuel >= 0,
-hasKwh: mapping.kwh >= 0
+hasKwh: mapping.kwh >= 0,
+brandHint
 });
 if (typeof window !== 'undefined' && window.scrollTo) {
 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -11428,6 +11452,52 @@ NS.ui.showToast('💾', isEn
 NS.ui.showToast('⚠️', isEn ? `Backup failed: ${e.message}` : `Nie udało się zapisać backupu: ${e.message}`, 4000);
 }
 }
+function downloadReminderIcs() {
+const lang = NS.i18n.getLang();
+const isEn = lang === 'en';
+const pad2 = n => String(n).padStart(2, '0');
+const now = new Date();
+const dtStart = new Date(now.getTime() + 90 * 24 * 60 * 60 * 1000);
+const dtEnd = new Date(dtStart.getTime() + 24 * 60 * 60 * 1000);
+const fmtDate = d => `${d.getUTCFullYear()}${pad2(d.getUTCMonth() + 1)}${pad2(d.getUTCDate())}`;
+const fmtStamp = d => `${fmtDate(d)}T${pad2(d.getUTCHours())}${pad2(d.getUTCMinutes())}${pad2(d.getUTCSeconds())}Z`;
+const url = `https://myautostats.com/${isEn ? 'en' : 'pl'}/?utm_source=calendar&utm_medium=retention`;
+const summary = isEn
+? 'MyAutoStats: Export fresh car CSV & save JSON backup'
+: 'MyAutoStats: Zgraj nowy plik CSV i zrób backup JSON';
+const desc = isEn
+? `Quarterly check-in: export your latest trip CSV from your car app (MyToyota / Lexus Link+ / Volvo Cars), drop it into MyAutoStats to track seasonal fuel trends, and save a local .json backup.\\n\\n${url}`
+: `Kwartalne przypomnienie: wyeksportuj świeży plik CSV z aplikacji auta (MyToyota / Lexus Link+ / Volvo Cars), wrzuć go do MyAutoStats (porównanie sezonów) i zapisz lokalny backup .json.\\n\\n${url}`;
+const uid = `myautostats-90d-${fmtDate(dtStart)}@myautostats.com`;
+const ics = [
+'BEGIN:VCALENDAR',
+'VERSION:2.0',
+'PRODID:-//MyAutoStats//Retention Reminder//EN',
+'CALSCALE:GREGORIAN',
+'METHOD:PUBLISH',
+'BEGIN:VEVENT',
+`UID:${uid}`,
+`DTSTAMP:${fmtStamp(now)}`,
+`DTSTART;VALUE=DATE:${fmtDate(dtStart)}`,
+`DTEND;VALUE=DATE:${fmtDate(dtEnd)}`,
+`SUMMARY:${summary}`,
+`DESCRIPTION:${desc}`,
+`URL:${url}`,
+'BEGIN:VALARM',
+'ACTION:DISPLAY',
+`DESCRIPTION:${summary}`,
+'TRIGGER:PT9H',
+'END:VALARM',
+'END:VEVENT',
+'END:VCALENDAR',
+''
+].join('\r\n');
+downloadTextFile(ics, 'text/calendar;charset=utf-8', `myautostats-reminder-${fmtDate(dtStart)}.ics`);
+trackEvent('reminder_ics_download', { lang });
+NS.ui.showToast('📅', isEn
+? 'Calendar reminder (.ics) saved — import to Google / Apple Calendar'
+: 'Zapisano przypomnienie (.ics) — dodaj do Kalendarza Google / Apple', 4000);
+}
 async function importJsonBackupFile(file) {
 if (!file) return;
 const isEn = NS.i18n.getLang() === 'en';
@@ -11453,19 +11523,7 @@ appState.fuelType = settings.fuelType;
 if (settings.theme === 'dark' || settings.theme === 'light') applyTheme(settings.theme);
 appState.refuels = refuels;
 appState.isDemo = false;
-appState.files = savedFiles.map(rec => {
-let p = NS.csvParser.parseCSV(rec.rawText, rec.name);
-if ((!p.trips || !p.trips.length) && NS.csvMapper) {
-if (rec.mapperMapping) p = NS.csvMapper.parseMappedCSV(rec.rawText, rec.mapperMapping, rec.name);
-else {
-const insp = NS.csvMapper.inspectCSV(rec.rawText);
-if (insp.matchedProfile && insp.matchedProfile.mapping) {
-p = NS.csvMapper.parseMappedCSV(rec.rawText, insp.matchedProfile.mapping, rec.name);
-}
-}
-}
-return { ...rec, brand: p.brand, trips: p.trips };
-}).filter(f => f.trips.length > 0);
+appState.files = savedFiles.map(parseStoredFileRecord).filter(f => f.trips.length > 0);
 syncSettingsControls();
 syncUnitUI();
 syncPrivacyMaskUI();
@@ -11549,6 +11607,7 @@ onFuelCorrToggle,
 onManualFuelCorrInput,
 onFuelTypeChange,
 exportJsonBackup,
+downloadReminderIcs,
 importJsonBackupFile,
 toggleExpMenu,
 exportPNG,

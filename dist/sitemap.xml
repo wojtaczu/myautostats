@@ -41,6 +41,34 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/"/>
   </url>
   <url>
+    <loc>https://myautostats.com/pl/analizy/volvo-cars-csv-spalanie-kwh-phev-ev-poradnik/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/volvo-cars-csv-spalanie-kwh-phev-ev-poradnik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/volvo-cars-csv-phev-ev-kwh-fuel-economy-guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/volvo-cars-csv-spalanie-kwh-phev-ev-poradnik/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/en/insights/volvo-cars-csv-phev-ev-kwh-fuel-economy-guide/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/volvo-cars-csv-spalanie-kwh-phev-ev-poradnik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/volvo-cars-csv-phev-ev-kwh-fuel-economy-guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/volvo-cars-csv-spalanie-kwh-phev-ev-poradnik/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/pl/analizy/spritmonitor-fuelio-vs-excel-vs-lokalny-kokpit/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/spritmonitor-fuelio-vs-excel-vs-lokalny-kokpit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/spritmonitor-fuelio-vs-excel-vs-local-cockpit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/spritmonitor-fuelio-vs-excel-vs-lokalny-kokpit/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/en/insights/spritmonitor-fuelio-vs-excel-vs-local-cockpit/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/spritmonitor-fuelio-vs-excel-vs-lokalny-kokpit/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/spritmonitor-fuelio-vs-excel-vs-local-cockpit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/spritmonitor-fuelio-vs-excel-vs-lokalny-kokpit/"/>
+  </url>
+  <url>
     <loc>https://myautostats.com/pl/analizy/eu-data-act-jak-bezplatnie-pobrac-dane-z-auta-csv/</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/eu-data-act-jak-bezplatnie-pobrac-dane-z-auta-csv/"/>
@@ -407,6 +435,20 @@
     <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/faq/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/faq/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/pl/marki/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/marki/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/brands/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/marki/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/en/brands/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/marki/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/brands/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/marki/"/>
   </url>
   <url>
     <loc>https://myautostats.com/pl/kalkulatory/</loc>

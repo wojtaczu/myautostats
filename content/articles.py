@@ -2,6 +2,7 @@
 
 from content.articles_expansion import EXPANSION_ARTICLES
 from content.articles_data_act import DATA_ACT_ARTICLES
+from content.articles_multibrand import MULTIBRAND_ARTICLES, BRANDS_PAGES
 
 BLOG_TAGS = {
     "toyota-corolla-hybrid": {
@@ -46,7 +47,7 @@ BLOG_TAGS = {
     },
 }
 
-ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
+ARTICLES = MULTIBRAND_ARTICLES + DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
     {
         "id": "hybrid-vs-petrol-real-fuel-cost-break-even",
         "is_csv_study": True,
@@ -59,7 +60,7 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "tag": "Hybryda vs benzyna",
             "read_time": "7 min czytania",
             "sample_label": "Dane z jazdy: <strong>527 realnych tras z roku (10 129 km)</strong> · Porównanie: <strong>zwykła hybryda vs benzyna z automatem · 3 style jazdy</strong>",
-            "seo_title": "Hybryda czy benzyna? Koszty paliwa i kalkulator zwrotu — MyAutoStats",
+            "seo_title": "Hybryda czy benzyna? Zwrot kosztów — MyAutoStats",
             "title": "Hybryda czy benzyna? Realne koszty paliwa i punkt zwrotu po 10, 15 i 25 tys. km",
             "meta_desc": "Hybryda czy benzyna? Proste wyliczenia z roku jazdy + kalkulator zwrotu: ile realnie oszczędzasz w mieście, w trasie mieszanej i na autostradzie.",
             "lead": "W internecie często można przeczytać, że hybryda pali po prostu 3 litry mniej od benzyny. W życiu tak to nie działa — wszystko zależy od tego, gdzie jeździsz. W mieście różnica bywa duża (ok. 2,5 l/100 km), a na trasie szybkiego ruchu spada w okolice litra. Niżej rozpisuję na prostych liczbach z mojego roku jazdy hybrydą, ile realnie zostaje w kieszeni przy 10, 15 i 25 tys. km rocznie — plus możesz sprawdzić swój przypadek w kalkulatorze.",
@@ -444,7 +445,7 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "tag": "Hybrid vs. Gas",
             "read_time": "7 min read",
             "sample_label": "Real Driving Data: <strong>527 logged trips over a year (10,129 km)</strong> · Comparison: <strong>Self-charging hybrid vs. petrol automatic · 3 driving styles</strong>",
-            "seo_title": "Hybrid vs. Gas: Real Fuel Costs & Break-Even Calculator — MyAutoStats",
+            "seo_title": "Hybrid vs. Gas Break-Even Costs — MyAutoStats",
             "title": "Hybrid vs. Gas (Petrol): Real Fuel Costs & Break-Even at 10,000, 15,000 & 25,000 km/yr",
             "meta_desc": "Hybrid vs. petrol in plain numbers + break-even calculator: how much you really save in city traffic, mixed driving, and highway miles.",
             "lead": "Most hybrid-vs-petrol articles throw out one flat headline like “you save 3 liters everywhere.” Real life does not work like that — it all comes down to where you drive. In city traffic the gap is big (around 2.5 l/100 km), while on fast roads it shrinks closer to 1 liter. Below is a plain-English breakdown based on my own year of hybrid driving at 10k, 15k, and 25k km per year, plus a simple break-even calculator.",
@@ -839,7 +840,7 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "sample_label": "Dane z jazdy: <strong>Toyota Corolla Hybrid Kombi 2024 · 117 tras zimowych (1 658 km) kontra 161 letnich (4 086 km)</strong>",
             "seo_title": "Hybryda zimą: silnik na postoju i ogrzewanie — MyAutoStats",
             "title": "Hybryda zimą: silnik na postoju i ogrzewanie — analiza 117 tras CSV",
-            "meta_desc": "Dlaczego silnik hybrydy włącza się zimą na światłach i ile to naprawdę kosztuje? 117 zimowych tras z Toyoty Corolli Hybrid: cała zima dołożyła tylko 16,5 l paliwa.",
+            "meta_desc": "Dlaczego silnik hybrydy włącza się zimą na światłach? 117 zimowych tras Corollą Hybrid: cała zima dołożyła tylko 16,5 l paliwa.",
             "lead": "Pierwszej zimy z hybrydą niemal każdy kierowca przeżywa to samo zdziwienie: auto stoi na światłach, bateria jest naładowana, a silnik spalinowy i tak pracuje. Sprawdziłem 117 zimowych przejazdów z mojej Toyoty Corolli Hybrid i porównałem je z latem. Wyjaśniam, dlaczego tak się dzieje, ile kosztuje cała zima i jak mądrze ustawiać ogrzewanie, żeby nie marznąć bez sensu.",
             "body_html": """
 <div class="report-kpis">
@@ -1084,7 +1085,7 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "sample_label": "Driving Data: <strong>2024 Toyota Corolla Hybrid Wagon · 117 winter trips (1,658 km) vs. 161 summer trips (4,086 km)</strong>",
             "seo_title": "Hybrid in Winter: Engine Idling & Heating — MyAutoStats",
             "title": "Hybrid in Winter: Engine Idling & Cabin Heating (117-Trip CSV Analysis)",
-            "meta_desc": "Why does a hybrid engine run at red lights in winter and how much does winter really cost? 117 winter trips in a Corolla Hybrid added just 16.5 L of fuel all winter.",
+            "meta_desc": "Why does a hybrid engine idle at red lights in winter? Across 117 Corolla Hybrid winter trips, cold heating added just 16.5 L total.",
             "lead": "Almost every hybrid owner hits the same surprise during their first winter: you stop at a red light with a healthy battery bar, yet the petrol engine keeps running. I compared 117 winter drives from my Toyota Corolla Hybrid against summer trips to explain why it happens, how much extra fuel winter really costs, and how to heat the cabin sensibly without shivering.",
             "body_html": """
 <div class="report-kpis">
@@ -1335,7 +1336,7 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "sample_label": "Dane z jazdy: <strong>Toyota Corolla Hybrid Kombi 2024 · pełny rok jazdy (527 przejazdów, 10 129 km)</strong>",
             "seo_title": "Przy jakiej prędkości hybryda pali najmniej? — MyAutoStats",
             "title": "Przy jakiej prędkości hybryda pali najmniej? „Krzywa U” z 527 tras CSV",
-            "meta_desc": "Przy jakiej prędkości hybryda pali najmniej? Z roku jazdy Toyotą Corollą Hybrid wynika jedno: nie w korku, tylko przy płynnej jeździe 30–65 km/h (ok. 4,5 l/100 km).",
+            "meta_desc": "Przy jakiej prędkości hybryda pali najmniej? Rok jazdy Corollą Hybrid pokazuje jedno: płynne 30–65 km/h (~4,5 l/100 km), nie korek.",
             "lead": "O hybrydach często mówi się w skrócie: „najlepiej czują się w korku, bo jadą na prądzie, a na trasie palą dużo”. Sprawdziłem to na całym roku jazdy Toyotą Corollą Hybrid (527 przejazdów i ponad 10 100 km). Wyniki ułożyły się w wyraźny kształt litery U — i pokazały, że największym sprzymierzeńcem hybrydy wcale nie jest stanie w korku, tylko płynna jazda.",
             "body_html": """
 <div class="report-kpis">
@@ -1729,9 +1730,9 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "tag": "Speed & Fuel Economy",
             "read_time": "6 min read",
             "sample_label": "Driving Data: <strong>2024 Toyota Corolla Hybrid Wagon · full year of driving (527 trips, 10,129 km)</strong>",
-            "seo_title": "Best Speed for Hybrid Fuel Economy (527-Trip Study) — MyAutoStats",
+            "seo_title": "Best Hybrid Fuel Economy Speed (CSV) — MyAutoStats",
             "title": "What Speed Gives the Best Hybrid Fuel Economy? U-Curve From 527 CSV Trips",
-            "meta_desc": "What speed gives the best hybrid MPG? A full year in a Toyota Corolla Hybrid shows it is not traffic jams — it is smooth 30–65 km/h driving (around 4.5 l/100 km).",
+            "meta_desc": "What speed gives the best hybrid MPG? A full year in a Corolla Hybrid shows smooth 30–65 km/h (~4.5 l/100 km), not stop-and-go traffic.",
             "lead": "You often hear the same shorthand about hybrids: “they love traffic jams because they run on electric, and struggle on highways.” I put that to the test across a full year of driving a Toyota Corolla Hybrid (527 trips, over 10,100 km). The numbers formed a clear U-curve — showing that a hybrid's best friend is smooth flowing traffic, not gridlock.",
             "body_html": """
 <div class="report-kpis">
@@ -2132,7 +2133,7 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "tag": "Mity vs rzeczywistość",
             "read_time": "6 min czytania",
             "sample_label": "Dane z jazdy: <strong>Toyota Corolla Hybrid Kombi 2024 · pełny rok jazdy (527 przejazdów, 10 129 km)</strong>",
-            "seo_title": "Hybryda poniżej 4 l/100 km: mity z FB vs rok jazdy — MyAutoStats",
+            "seo_title": "Hybryda < 4 l/100 km: FB vs rok jazdy — MyAutoStats",
             "title": "„3,5 l/100km na Facebooku” vs rzeczywistość: jak często hybryda naprawdę pali poniżej 4 litrów? (527 przejazdów CSV)",
             "meta_desc": "Jak często hybryda naprawdę pali poniżej 4 litrów? Sprawdziłem 527 przejazdów z całego roku: 8 na 10 kilometrów mieści się między 4,0 a 5,9 l/100 km.",
             "lead": "Na grupach właścicieli hybryd w sieci królują dwa zdjęcia z zegarów: albo rekordowe „3,5 l/100 km”, albo przerażające „9 l/100 km” z krótkiego podjazdu. Sprawdziłem cały mój rok jazdy Toyotą Corollą Hybrid (527 przejazdów i ponad 10 100 km). Wynik? Trójka z przodu to rzadkość — a ponad 8 na 10 przejechanych kilometrów mieści się spokojnie między 4 a 6 litrami.",
@@ -2398,9 +2399,9 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "tag": "Myths vs. Reality",
             "read_time": "6 min read",
             "sample_label": "Driving Data: <strong>2024 Toyota Corolla Hybrid Wagon · full year of driving (527 trips, 10,129 km)</strong>",
-            "seo_title": "Hybrid Under 4 l/100 km: Reality vs. One Full Year — MyAutoStats",
+            "seo_title": "Hybrid Under 4 l/100 km: Real Data — MyAutoStats",
             "title": "“3.5 l/100km on Facebook” vs. Reality: How Often Does a Hybrid Truly Drop Below 4 Liters? (527 CSV Trips)",
-            "meta_desc": "How often does a hybrid truly drop below 4 liters per 100 km? Across 527 trips over a full year, over 8 out of 10 kilometers sat between 4.0 and 5.9 l/100 km.",
+            "meta_desc": "How often does a hybrid truly dip below 4 l/100 km? Across 527 trips over one year, over 80% of distance sat at 4.0–5.9 l/100 km.",
             "lead": "Scroll through any hybrid owners group and you mostly see two dashboard photos: a trophy “3.5 l/100 km” shot or a scary “9 l/100 km” short errand. I checked my entire year in a Toyota Corolla Hybrid (527 trips, over 10,100 km). The reality is much calmer: sub-4 readings are rare, and over 8 out of 10 kilometers sit comfortably between 4 and 6 liters.",
             "body_html": """
 <div class="report-kpis">
@@ -2672,9 +2673,9 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "tag": "Powtarzalne trasy",
             "read_time": "5 min czytania",
             "sample_label": "Dane z jazdy: <strong>Toyota Corolla Hybrid Kombi 2024 · powtarzalne trasy z 11 miesięcy jazdy (adresy ukryte)</strong>",
-            "seo_title": "Ta sama trasa, 2 l różnicy: powrót vs wyjazd hybrydą — MyAutoStats",
+            "seo_title": "Ta sama trasa: powrót vs wyjazd — MyAutoStats",
             "title": "Ta sama trasa, a spalanie inne o ponad 2 litry — dlaczego powrót pali mniej niż wyjazd? (Analiza CSV)",
-            "meta_desc": "Dlaczego na tej samej 5-km trasie hybryda pali 7,5 l w jedną stronę i tylko 5,4 l z powrotem? Sprawdziłem 15 par z jednego dnia oraz 20 dłuższych tras po 70 km.",
+            "meta_desc": "Dlaczego na tej samej 5-km trasie hybryda pali 7,5 l w jedną stronę i 5,4 l z powrotem? Analiza 15 par z jednego dnia i 20 tras 70 km.",
             "lead": "Każdy kierowca hybrydy kiedyś to zauważył: jedziesz dokładnie tą samą 5-kilometrową trasą po mieście, komputer pokazuje 8–9 l/100 km, a półtorej godziny później wracasz do domu za 4,5–5,0 litra. Sprawdziłem 15 identycznych par „tam i z powrotem” z tego samego dnia, poranne dojazdy i 20 dłuższych tras po 70 km — oto skąd bierze się ponad 2 litry różnicy.",
             "body_html": """
 <div class="report-kpis">
@@ -2908,7 +2909,7 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "tag": "Repeatable Routes",
             "read_time": "5 min read",
             "sample_label": "Driving Data: <strong>2024 Toyota Corolla Hybrid Wagon · repeatable routes from 11 months of driving (addresses hidden)</strong>",
-            "seo_title": "Same Route, 2 l/100 km Apart: Outbound vs. Return — MyAutoStats",
+            "seo_title": "Same Route: Outbound vs. Return MPG — MyAutoStats",
             "title": "Same Route, Over 2 l/100km Apart: Why the Return Trip Burns Less Fuel Than Going Out (CSV Study)",
             "meta_desc": "Why does the exact same 5 km city route burn 7.5 l going out and just 5.4 l coming home? 15 same-day round trips and 20 longer 70 km drives explained.",
             "lead": "Every hybrid driver notices it eventually: you drive the exact same 5 km city route and see 8–9 l/100 km on the screen, then drive home 90 minutes later at 4.5–5.0 liters. I pulled 15 identical same-day round trips, morning commutes, and 20 longer 70 km drives from my year in a Corolla Hybrid to see why the return trip consistently wins by over 2 liters.",
@@ -3152,7 +3153,7 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "badge": "PORADNIK APLIKACJI",
             "read_time": "6 min czytania",
             "sample_label": "Zakres: <strong>Aplikacja MyToyota (sekcja „Przewodnik jazdy hybrydowej”) · auta Toyoty i Lexusa z historią przejazdów</strong>",
-            "seo_title": "Aplikacja MyToyota i Przewodnik jazdy hybrydowej — MyAutoStats",
+            "seo_title": "MyToyota: przewodnik jazdy hybrydowej — MyAutoStats",
             "title": "Aplikacja MyToyota i Przewodnik jazdy hybrydowej — co pokazuje, czego w niej brakuje i jak przeanalizować cały rok?",
             "meta_desc": "Jak działa Przewodnik jazdy hybrydowej w MyToyota, czego w aplikacji brakuje i jak przeanalizować cały rok z pliku CSV w 100% lokalnie w przeglądarce.",
             "lead": "Większość kierowców Toyoty zagląda do aplikacji MyToyota, żeby sprawdzić stan zamków, lokalizację auta albo najbliższy przegląd. Tymczasem na ekranie głównym siedzi moduł Przewodnik jazdy hybrydowej — a w nim nie tylko miesięczny wynik punktowy, ale też pełna historia Twoich przejazdów, którą da się wyeksportować i przeanalizować znacznie dokładniej niż na ekranie telefonu.",
@@ -3264,7 +3265,7 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "badge": "APP GUIDE",
             "read_time": "6 min read",
             "sample_label": "Scope: <strong>MyToyota App (“Hybrid Coaching” module) · Toyota &amp; Lexus vehicles with trip history</strong>",
-            "seo_title": "MyToyota App & Hybrid Coaching: Full-Year Guide — MyAutoStats",
+            "seo_title": "MyToyota Hybrid Coaching Guide — MyAutoStats",
             "title": "MyToyota App & Hybrid Coaching Explained: What It Shows, What’s Missing, and How to Analyze Your Full Year",
             "meta_desc": "How MyToyota Hybrid Coaching works, what the app doesn’t calculate, why Excel AVERAGE() misleads, and how to analyze your annual CSV locally in browser.",
             "lead": "Most Toyota owners open the MyToyota app just to check door locks, parked location, or their next service date. Yet sitting right on the home screen is Hybrid Coaching—which hides not only your monthly driving score, but a full exportable trip log you can turn into much deeper annual insights.",
@@ -3381,7 +3382,7 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "badge": "NOWOŚĆ · PODSUMOWANIE ROKU",
             "read_time": "6 min czytania",
             "sample_label": "Narzędzie: <strong>[re:auto] (1080 × 1350 PNG · 100% lokalnie w przeglądarce)</strong>",
-            "seo_title": "[re:auto] — roczne podsumowanie jazdy z CSV (Wrapped) — MyAutoStats",
+            "seo_title": "[re:auto] — podsumowanie roku z CSV — MyAutoStats",
             "title": "[re:auto] — jak zamienić plik CSV z auta w roczne podsumowanie jazdy (w stylu Wrapped)?",
             "meta_desc": "Darmowy generator rocznej karty jazdy [re:auto] (1080×1350 PNG) w stylu Wrapped z pliku CSV: dystans, ważone spalanie, 6 archetypów i 100% prywatności.",
             "lead": "Pod koniec roku Spotify podsumowuje ulubionych wykonawców, a Strava liczbę przebiegniętych kilometrów — tylko aplikacje samochodowe zazwyczaj milczą albo pokazują suchą listę pojedynczych odcinków. Dlatego powstało [re:auto]: dedykowany generator rocznej karty jazdy (1080 × 1350 PNG), który w 1 sekundę zamienia eksport CSV w kolorowe, całkowicie prywatne podsumowanie Twojego roku za kółkiem.",
@@ -3559,7 +3560,7 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "sample_label": "Tool: <strong>[re:auto] (1080 × 1350 PNG · 100% local in browser)</strong>",
             "seo_title": "[re:auto] — Car Wrapped Summary From CSV Logs — MyAutoStats",
             "title": "[re:auto] — How to Turn Your Car's CSV Logs Into an Annual Driving Summary Card (Wrapped-Style)",
-            "meta_desc": "Free [re:auto] generator turns your car CSV logs into a 1080×1350 PNG Wrapped-style annual summary card with weighted MPG, 6 driver archetypes, and privacy.",
+            "meta_desc": "Free [re:auto] generator turns car CSV logs into a 1080×1350 PNG Wrapped card with weighted MPG, 6 driver archetypes, and full privacy.",
             "lead": "Every December, Spotify wraps up your favorite artists and Strava sums up your miles — while automaker apps usually stay silent or show a plain chronological trip list. That is why we built [re:auto]: a dedicated annual driving card generator (1080 × 1350 PNG) that turns raw CSV trip exports into a vibrant, privacy-safe year in review in 1 second.",
             "body_html": """
 <div class="key-findings">
@@ -3869,7 +3870,7 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "badge": "PRACTICAL GUIDE",
             "read_time": "7 min read",
             "sample_label": "Scope: <strong>Self-charging HEVs · gauge, EV button &amp; drive modes illustrated on Toyota hybrids (Corolla, Yaris, C-HR, RAV4)</strong>",
-            "seo_title": "How to Drive a Hybrid for Best MPG: 6 Real Rules — MyAutoStats",
+            "seo_title": "How to Drive a Hybrid: 6 Real Rules — MyAutoStats",
             "title": "How to Drive a Hybrid for Best Fuel Economy: Practical Guide to Efficient Hybrid Driving",
             "meta_desc": "How to drive a hybrid efficiently without holding up traffic: 6 practical habits on Toyota hybrids—acceleration, CHG/ECO/PWR, regen braking, EV, and ECO.",
             "lead": "Switching from a regular petrol or diesel car to a self-charging hybrid (HEV) often starts with the same mistake: feathering the accelerator to keep the petrol engine off for as long as possible, holding up traffic off the line, and still seeing mediocre MPG. Here are 6 practical driving habits (illustrated on Toyota hybrids) plus an honest look at when conditions matter more than your right foot.",
@@ -4004,9 +4005,9 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "tag": "Góry i bieg B",
             "read_time": "6 min czytania",
             "sample_label": "Dane z jazdy: <strong>Toyota Corolla Hybrid Kombi 2024 · 21 górskich tras (305 km: Beskidy, Karkonosze i Góry Kaczawskie)</strong>",
-            "seo_title": "Hybryda w górach i bieg B: realne spalanie z 305 km — MyAutoStats",
+            "seo_title": "Hybryda w górach i bieg B (305 km) — MyAutoStats",
             "title": "Hybryda w górach i bieg B (Toyota Corolla Hybrid): realne spalanie pod górę vs z góry z 305 km logów CSV",
-            "meta_desc": "Ile naprawdę pali hybryda w górach? 21 tras (305 km w Beskidach i Karkonoszach): podjazdy do 9,6 l, zjazdy 1,1 l, średnia 4,50 l/100 km + prosty poradnik biegu B.",
+            "meta_desc": "Ile pali hybryda w górach? 21 tras (305 km): podjazdy do 9,6 l, zjazdy 1,1 l, średnia 4,50 l/100 km i prosty poradnik biegu B.",
             "lead": "O hybrydach w górach krążą dwie skrajne opinie: jedni mówią, że pod górę „wyją i palą jak smok”, inni że na zjazdach jadą za darmo. Sprawdziłem 21 moich letnich tras po Beskidach, Karkonoszach i Górach Kaczawskich (305 km), policzyłem bilans w obie strony i zebrałem prosty poradnik, do czego naprawdę służy bieg B.",
             "body_html": """
 <div class="report-kpis">
@@ -4236,9 +4237,9 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "tag": "Mountains & Gear B",
             "read_time": "6 min read",
             "sample_label": "Driving Data: <strong>2024 Toyota Corolla Hybrid Wagon · 21 mountain trips (305 km: Beskids, Karkonosze &amp; Kaczawskie Mts)</strong>",
-            "seo_title": "Hybrid in the Mountains & Gear B: Real Fuel Economy — MyAutoStats",
+            "seo_title": "Hybrid in Mountains & Gear B MPG — MyAutoStats",
             "title": "Hybrid in the Mountains & Gear B (Toyota Corolla Hybrid): Real Uphill vs Downhill Fuel Burn from 305 km of CSV Logs",
-            "meta_desc": "How much fuel does a hybrid really use in the mountains? 21 trips (305 km): climbs up to 9.6 l, descents 1.1 l, 4.50 l/100 km overall, plus a simple guide to Gear B.",
+            "meta_desc": "Real hybrid mountain fuel economy across 21 trips (305 km): climbs up to 9.6 l, descents 1.1 l, 4.50 l/100 km overall, plus Gear B guide.",
             "lead": "Two opposite myths follow hybrids into the mountains: either they “scream uphill and drink fuel,” or they magically coast for free. I pulled all 21 mountain drives (305 km) from two summer trips in my Toyota Corolla Hybrid wagon to check the real round-trip balance — and put together a plain-English guide to what Gear B actually does.",
             "body_html": """
 <div class="report-kpis">
@@ -4475,7 +4476,7 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "tag": "Koszty i bilans roku",
             "read_time": "5 min czytania",
             "sample_label": "Próba: <strong>Toyota Corolla Hybrid Kombi 2024 · 10 129 km · 527 z 537 przejazdów (2025–2026)</strong>",
-            "seo_title": "Ile kosztuje paliwo w Corolli Hybrid przez rok? — MyAutoStats",
+            "seo_title": "Roczny koszt paliwa Corolli Hybrid — MyAutoStats",
             "title": "Ile naprawdę kosztuje paliwo w Toyocie Corolli Hybrid przez rok? Realny rachunek z 10 129 km",
             "meta_desc": "Pełny rok Toyotą Corollą Hybrid Kombi (10 129 km, 527 tras CSV): 523,8 L z komputera (ok. 3 250–3 630 zł/rok), podział na typy tras i porównanie z benzyną.",
             "lead": "Ile faktycznie kosztuje paliwo w hybrydzie przez cały rok? W moich rocznych logach MyToyota CSV (527 przejazdów, 10 129 km Toyotą Corollą Hybrid Kombi 2024) wyszło 523,8 L z komputera (ok. 550 L z +5% zapasem), czyli ok. 3 250–3 630 zł za cały rok (~270–303 zł miesięcznie). Niżej rozbicie na miasto, podmiejskie i trasy szybkie.",
@@ -4676,7 +4677,7 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "tag": "Annual Fuel Budget",
             "read_time": "5 min read",
             "sample_label": "Sample: <strong>2024 Toyota Corolla Hybrid Touring Sports · 10,129 km · 527 of 537 trips (2025–2026)</strong>",
-            "seo_title": "Corolla Hybrid Annual Fuel Cost (10,129 km CSV) — MyAutoStats",
+            "seo_title": "Corolla Hybrid Annual Fuel Cost — MyAutoStats",
             "title": "How Much Does a Toyota Corolla Hybrid Really Cost in Fuel Per Year? Real 10,129 km Breakdown",
             "meta_desc": "Full-year fuel bill for a 2024 Toyota Corolla Hybrid (10,129 km, 527 CSV trips): 523.8 L on-board (~€864–€907/yr), route split, and petrol/diesel ranges.",
             "lead": "How much will a hybrid actually cost at the pump over a full year? Across my 12-month MyToyota CSV log (527 trips, 10,129 km in a 2024 Toyota Corolla Hybrid Touring Sports), total fuel came to 523.8 L on-board (~550 L with a +5% pump buffer)—roughly €864–907 per year (~€72–76/month at €1.65/L). Below is the full route-by-route breakdown.",
@@ -4883,7 +4884,7 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "sample_label": "Dane z jazdy: <strong>Toyota Corolla Hybrid Kombi 2024 · 31 szybkich tras (4 884 km)</strong>",
             "seo_title": "Spalanie Toyota Corolla Hybrid na autostradzie — MyAutoStats",
             "title": "Spalanie Toyota Corolla Hybrid (2024 kombi) w trasie i na autostradzie: analiza 4 883 km logów MyToyota CSV",
-            "meta_desc": "Ile naprawdę pali Toyota Corolla Hybrid na ekspresówce i autostradzie? 31 szybkich tras (4 884 km): od 4,7 l przy spokojnym tempie po 5,5–6,3 l na szybkiej autostradzie.",
+            "meta_desc": "Realne spalanie Corolli Hybrid na trasach S i autostradach (31 tras, 4 884 km): od 4,7 l spokojnie po 5,5–6,3 l przy szybkiej jeździe.",
             "lead": "„Hybryda jest super w mieście, ale na autostradzie pali jak smok” — ten komentarz pojawia się pod każdym wpisem o Toyocie. Sprawdziłem 31 dłuższych, szybkich tras z mojego roku jazdy Corollą Hybrid kombi (prawie 4 900 km). Latem przy spokojnym tempie wychodziło 4,69 l/100 km, w typowej jeździe ekspresowej 5,27 l, a na najszybszych odcinkach 5,54 l — za to zimą, przy pełnym aucie i wietrze, potrafiło podskoczyć do 6,2–6,3 l/100 km.",
             "body_html": """
 <div class="report-kpis">
@@ -5093,7 +5094,7 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "sample_label": "Driving Data: <strong>2024 Toyota Corolla Hybrid Wagon · 31 fast trips (4,884 km)</strong>",
             "seo_title": "Toyota Corolla Hybrid Highway Fuel Economy — MyAutoStats",
             "title": "Toyota Corolla Hybrid (2024 Touring Sports) Highway Fuel Consumption: 70–114 km/h Door-to-Door Analysis (4,883 km CSV)",
-            "meta_desc": "How much fuel does a Toyota Corolla Hybrid really burn on expressways and motorways? 31 fast trips (4,884 km): from 4.7 l cruising calmly to 5.5–6.3 l on fast runs.",
+            "meta_desc": "Toyota Corolla Hybrid highway MPG over 31 fast trips (4,884 km): from 4.7 l cruising calmly to 5.5–6.3 l at motorway speeds.",
             "lead": "“Hybrids are great in town, but terrible on the highway” pops up under almost every Toyota thread. I checked all 31 fast highway trips from my full year in a Corolla Hybrid wagon (nearly 4,900 km). In summer, calm cruising averaged 4.69 l/100 km, normal expressway runs 5.27 l, and the fastest trips 5.54 l — while winter holiday runs with a loaded car climbed to 6.2–6.3 l/100 km.",
             "body_html": """
 <div class="report-kpis">
@@ -5308,9 +5309,9 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "tag": "Zima vs lato",
             "read_time": "6 min czytania",
             "sample_label": "Dane z jazdy: <strong>Toyota Corolla Hybrid Kombi 2024 · 18 miesięcy jazdy (714 tras, 16 171 km)</strong>",
-            "seo_title": "Spalanie hybrydy zimą vs latem: +16% (18 miesięcy) — MyAutoStats",
+            "seo_title": "Hybryda zimą vs latem: +16% spalania — MyAutoStats",
             "title": "Spalanie Toyota Corolla Hybrid (2024 kombi) zimą vs latem: +16,0% w sezonie chłodnym (18 miesięcy logów CSV)",
-            "meta_desc": "Ile naprawdę więcej pali hybryda zimą niż latem? 18 miesięcy jazdy Toyotą Corollą Hybrid (16 171 km): latem 4,8 l, w chłodnej połowie roku 5,7 l, w środku zimy 5,9 l.",
+            "meta_desc": "18 miesięcy Corollą Hybrid (16 171 km): latem 4,8 l, chłodna połowa roku 5,7 l, środek zimy 5,9 l. Realna różnica zima vs lato.",
             "lead": "Katalogi podają jedną, ładną liczbę na cały rok. W prawdziwym życiu między lipcem a styczniem potrafi być prawie dwa litry różnicy. Zebrałem 18 miesięcy mojej jazdy Toyotą Corollą Hybrid kombi (714 tras i ponad 16 100 km), żeby sprawdzić, ile dokładnie dokłada polska zima — miesiąc po miesiącu i na krótkich oraz długich trasach.",
             "body_html": """
 <div class="report-kpis">
@@ -5633,9 +5634,9 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "tag": "Winter vs. Summer",
             "read_time": "6 min read",
             "sample_label": "Driving Data: <strong>2024 Toyota Corolla Hybrid Wagon · 18 months of driving (714 trips, 16,171 km)</strong>",
-            "seo_title": "Hybrid Winter vs. Summer Fuel Economy: +16% (18 Months) — MyAutoStats",
+            "seo_title": "Hybrid Winter vs. Summer MPG (+16%) — MyAutoStats",
             "title": "Toyota Corolla Hybrid (2024 Touring Sports) Winter vs. Summer Fuel Consumption: +16.0% Cold-Season Increase (18 Months of CSV Logs)",
-            "meta_desc": "How much more fuel does a hybrid really burn in winter vs. summer? 18 months in a Toyota Corolla Hybrid (16,171 km): 4.8 l in summer, 5.7 l cool half, 5.9 l mid-winter.",
+            "meta_desc": "18 months in a Corolla Hybrid (16,171 km): 4.8 l in summer, 5.7 l cool half, 5.9 l mid-winter — real winter vs. summer MPG gap.",
             "lead": "Brochures publish one tidy year-round number. In real life, January and August can sit nearly two full liters apart. I tracked 18 consecutive months of driving my Toyota Corolla Hybrid wagon (714 journeys, over 16,100 km) to see how much winter actually adds — month by month, on both short errands and highway trips.",
             "body_html": """
 <div class="report-kpis">
@@ -5965,9 +5966,9 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "tag": "Krótkie trasy",
             "read_time": "6 min czytania",
             "sample_label": "Dane z jazdy: <strong>Toyota Corolla Hybrid Kombi 2024 · 18 miesięcy jazdy (714 tras, 16 171 km)</strong>",
-            "seo_title": "Krótkie trasy i zimny start w hybrydzie (714 tras) — MyAutoStats",
+            "seo_title": "Krótkie trasy w hybrydzie (714 tras) — MyAutoStats",
             "title": "Krótkie trasy i zimny start a spalanie Toyota Corolla Hybrid (2024 kombi): analiza 714 przejazdów",
-            "meta_desc": "Dlaczego hybryda pali 12 l/100 km na krótkim odcinku i ile to naprawdę kosztuje? 18 miesięcy jazdy Corollą Hybrid: trasy poniżej 5 km dołożyły tylko 16,7 l paliwa.",
+            "meta_desc": "Dlaczego hybryda pokazuje 12 l/100 km na krótkiej trasie? 18 mies. Corollą Hybrid: odcinki <5 km dołożyły tylko 16,7 l paliwa.",
             "lead": "Dlaczego na dwukilometrowym podjeździe do sklepu hybryda potrafi pokazać na ekranie 12 l/100 km, a wracając kilkanaście minut później tą samą drogą — już niecałe 7 litrów? Prześwietliłem 18 miesięcy mojej jazdy Toyotą Corollą Hybrid (714 tras i ponad 16 100 km). Wynik uspokaja: krótkie trasy straszą na ekranie, ale w portfelu kosztują zaskakująco mało.",
             "body_html": """
 <div class="report-kpis">
@@ -6252,9 +6253,9 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "tag": "Short Trips",
             "read_time": "6 min read",
             "sample_label": "Driving Data: <strong>2024 Toyota Corolla Hybrid Wagon · 18 months of driving (714 trips, 16,171 km)</strong>",
-            "seo_title": "Short Trips & Cold Starts in a Hybrid (714 Trips) — MyAutoStats",
+            "seo_title": "Hybrid Short Trips & Cold Starts — MyAutoStats",
             "title": "Short Trips & Cold Starts vs. Toyota Corolla Hybrid (2024 Touring Sports) Fuel Economy: 714-Journey Analysis",
-            "meta_desc": "Why does a hybrid flash 12 l/100 km on a short errand and how much does it really cost? 18 months in a Corolla Hybrid: sub-5 km trips added just 16.7 L of fuel.",
+            "meta_desc": "Why does a hybrid flash 12 l/100 km on short errands? 18 months in a Corolla Hybrid: sub-5 km trips added just 16.7 L total.",
             "lead": "Why can a Toyota Corolla Hybrid show 12 l/100 km on a quick 2 km errand and under 7 liters on the exact same drive twenty minutes later? I analyzed 18 months of my driving (714 trips, over 16,100 km). The good news: short cold-start hops look scary on the dash, yet cost surprisingly little at the pump.",
             "body_html": """
 <div class="report-kpis">
@@ -6751,7 +6752,7 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
             "slug": "how-to-export-mytoyota-trips-csv",
             "tag": "CSV Guide & Data Audit",
             "read_time": "6 min read",
-            "seo_title": "Export MyToyota Trip History to CSV & Excel — MyAutoStats",
+            "seo_title": "Export MyToyota Trips to CSV & Excel — MyAutoStats",
             "title": "How to Export MyToyota Trip History to CSV / Excel and Merge Multi-Year Logs (Visual Guide + Data Audit)",
             "meta_desc": "4-step visual guide to exporting MyToyota CSV logs, plus an audit of 1,655 rows explaining why 98.6% of overlapping trips differ in decimal rounding.",
             "lead": "The MyToyota app can export detailed trip-by-trip CSV logs, though the export button is tucked inside Hybrid Coaching—and merging overlapping files in Excel exposes subtle rounding shifts and geocoding updates. Follow the 4-step screenshot guide and explore my data audit of 1,655 exported rows.",
@@ -6960,42 +6961,45 @@ ARTICLES = DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
 PRIVACY_PAGES = {
     "pl": {
         "title": "Polityka prywatności, pliki cookie i instrukcja — MyAutoStats",
-        "meta_desc": "Polityka prywatności i plików cookie MyAutoStats (RODO, Google AdSense, Google Analytics 4), gwarancja 100% lokalnego przetwarzania plików CSV w przeglądarce oraz instrukcja obsługi kokpitu.",
+        "meta_desc": "Polityka prywatności i cookies MyAutoStats (RODO, GA4, AdSense): 100% lokalne przetwarzanie CSV, dziennik tankowań, backup JSON i instrukcja.",
         "h1": "Polityka prywatności, cookies i instrukcja",
-        "lead": "Jak MyAutoStats chroni Twoje dane z przejazdów CSV (100% przetwarzanie lokalne na urządzeniu), jak działają pliki cookie i reklamy Google AdSense oraz jak liczymy statystyki spalania.",
+        "lead": "Jak MyAutoStats chroni Twoje dane z przejazdów CSV (100% przetwarzanie lokalne na urządzeniu), jak działają pliki cookie, analityka i linki zewnętrzne oraz jak liczymy statystyki spalania.",
         "body_html": """
+<p class="art-updated"><strong>Ostatnia aktualizacja:</strong> 24 grudnia 2026 r.</p>
+
 <h2>1. Prywatność danych z plików CSV (100% przetwarzanie lokalne)</h2>
 <ul>
   <li><strong>Zero wysyłki plików CSV na serwer:</strong> Wszystkie pliki <code>.csv</code> wgrywane do aplikacji <strong>MyAutoStats</strong> są odczytywane i analizowane wyłącznie w pamięci Twojej przeglądarki (<code>FileReader</code>). Żadne pliki CSV, adresy wyjazdu/celu, numery VIN ani wyliczone statystyki nie są przesyłane na nasz serwer ani udostępniane podmiotom trzecim. (Wersja offline <code>myautostats.html</code> wymusza dodatkowo twardą blokadę <code>connect-src 'none'</code>).</li>
-  <li><strong>Pamięć lokalna (<code>IndexedDB</code> + <code>localStorage</code>) i Tryb Demo:</strong> Wgrane pliki CSV, ustawienia sklejania postojów, język i wybrany motyw zapisują się wyłącznie lokalnie na Twoim urządzeniu, żeby nie wgrywać ich ponownie po odświeżeniu. Przycisk <strong>„Usuń CSV”</strong> natychmiast i trwale kasuje całą lokalną bazę z <code>IndexedDB</code>. <strong>„Zobacz Demo”</strong> generuje fikcyjne trasy wyłącznie w pamięci RAM.</li>
+  <li><strong>Pamięć lokalna (<code>IndexedDB</code> + <code>localStorage</code>), dziennik tankowań i backup JSON:</strong> Wgrane pliki CSV (<code>files</code>), wpisy dziennika tankowań i kalibracji dystrybutora (<code>refuels</code>) oraz ustawienia sklejania postojów, profile i preferencje (<code>settings</code>: motyw, język, jednostki, waluta) zapisują się wyłącznie lokalnie na Twoim urządzeniu. Ręczny eksport i import pełnego backupu <code>.json</code> odbywa się w całości lokalnie między przeglądarką a Twoim dyskiem. Przycisk <strong>„Usuń CSV”</strong> (lub wyczyszczenie bazy) natychmiast i trwale kasuje lokalne dane z <code>IndexedDB</code>. <strong>„Zobacz Demo”</strong> generuje fikcyjne trasy wyłącznie w pamięci RAM.</li>
+  <li><strong>Service Worker (PWA):</strong> Na żywej witrynie Service Worker buforuje w pamięci przeglądarki <em>wyłącznie</em> powłokę aplikacji (pliki HTML głównych widoków, CSS, JS, lokalne czcionki i ikony). Nigdy nie zapisuje w cache plików <code>.csv</code>, backupów <code>.json</code>, bazy <code>IndexedDB</code> ani żądań zewnętrznych.</li>
   <li><strong>Tryb „Ukryj adresy” oraz automatyczna prywatność karty rocznej:</strong> Przełącznik „Ukryj adresy” maskuje nazwy ulic, numery domów, kody pocztowe i 17-znakowe numery VIN w kokpicie i eksportach (zostawiając tylko nazwy miejscowości). Roczna karta <strong>[re:auto]</strong> ma prywatność wymuszoną automatycznie — nigdy nie zawiera ulic, numerów domów, VIN ani dat rekordów i serii.</li>
 </ul>
 
-<h2>2. Pliki cookie, Google AdSense, analityka i linki partnerskie (RODO)</h2>
+<h2>2. Pliki cookie, Google AdSense, analityka i linki zewnętrzne (RODO)</h2>
 <ul>
   <li><strong>Reklamy Google AdSense i pliki cookie:</strong> Na wybranych stronach redakcyjnych serwisu mogą być wyświetlane reklamy dostarczane przez <strong>Google AdSense</strong> (Google Ireland Limited). Zewnętrzni dostawcy, w tym Google, wykorzystują pliki cookie (m.in. reklamowe pliki cookie Google) do wyświetlania reklam na podstawie wcześniejszych wizyt użytkownika w tym serwisie lub w innych witrynach internetowych.</li>
   <li><strong>Zarządzanie zgodą i rezygnacja z personalizacji reklam:</strong> Przy pierwszej wizycie z obszaru EOG/UK możesz wybrać preferencje zgody w banerze CMP. W dowolnym momencie możesz wyłączyć personalizację reklam Google w <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Ustawieniach reklam Google</a>, zapoznać się z tym, <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">jak Google wykorzystuje dane i pliki cookie w reklamach</a>, lub zrezygnować z reklam spersonalizowanych dostawców zewnętrznych na <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener noreferrer">youronlinechoices.eu</a> oraz <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a>.</li>
-  <li><strong>Analityka ruchu (Google Tag Manager i Google Analytics 4):</strong> Serwis korzysta z <strong>Google Tag Manager</strong> (<code>GTM-MB9KRK4Z</code>) oraz <strong>Google Analytics 4</strong> (<code>G-HM6F8YX41V</code>) do mierzenia zagregowanego ruchu i podstawowych interakcji z interfejsem (np. kliknięcie Demo, pobranie karty <code>[re:auto]</code>, użycie kalkulatora). Narzędzia te <strong>nie mają dostępu do zawartości plików CSV</strong>, adresów ani numerów VIN wgranych lokalnie w kokpicie.</li>
-  <li><strong>Linki polecające (afiliacyjne):</strong> Część linków wychodzących (np. porównywarka OC/AC Mubi) jest oznaczona atrybutem <code>rel="sponsored"</code> oraz etykietą „Link polecający”. Kliknięcie takiego linku przenosi do zewnętrznego serwisu działającego według własnej polityki prywatności.</li>
-  <li><strong>Czcionki i Mapy:</strong> Serwis pobiera kroje pisma z Google Fonts (<code>IBM Plex Sans</code>, <code>JetBrains Mono</code>). Linki do Google Maps otwierają się w nowej karcie dopiero po świadomym kliknięciu przez użytkownika.</li>
+  <li><strong>Analityka ruchu (Google Tag Manager i Google Analytics 4):</strong> Serwis korzysta z <strong>Google Tag Manager</strong> (<code>GTM-MB9KRK4Z</code>) oraz <strong>Google Analytics 4</strong> (<code>G-HM6F8YX41V</code>) do mierzenia zagregowanego ruchu i podstawowych interakcji z interfejsem (np. kliknięcie Demo, pobranie karty <code>[re:auto]</code>, użycie kalkulatora, dodanie wpisu tankowania lub eksport backupu bez treści danych). Narzędzia te <strong>nie mają dostępu do zawartości plików CSV</strong>, adresów ani numerów VIN wgranych lokalnie w kokpicie.</li>
+  <li><strong>Aktywne linki polecające i wsparcie projektu:</strong> W polskiej wersji serwisu umieszczamy wyraźnie oznaczony link polecający do porównywarki OC/AC <strong>Mubi</strong> (atrybut <code>rel="sponsored"</code>, etykieta „Link polecający”) oraz dobrowolny link wsparcia twórcy w serwisie <strong>buycoffee.to</strong> (<code>buycoffee.to/autostats</code>). Kliknięcie przenosi do zewnętrznego serwisu działającego według własnej polityki prywatności.</li>
+  <li><strong>Czcionki (self-hosted) i Mapy:</strong> Kroje pisma <code>IBM Plex Sans</code> i <code>JetBrains Mono</code> (pliki <code>.woff2</code>) są hostowane lokalnie bezpośrednio z domeny <code>myautostats.com</code> — przeglądarka nie pobiera ich z serwerów Google Fonts. Linki do Google Maps otwierają się w nowej karcie dopiero po świadomym kliknięciu przez użytkownika.</li>
 </ul>
 
 <h2>3. Administrator danych i prawa użytkownika (RODO)</h2>
 <p>Właścicielem serwisu <strong>MyAutoStats</strong> jest <strong>Wojciech Latacz</strong> (<a href="mailto:info@myautostats.com">info@myautostats.com</a>). Ponieważ serwis nie wymaga zakładania konta ani nie zbiera plików CSV na serwerze, jedynymi danymi osobowymi, jakie możesz przekazać bezpośrednio administratorowi, są dane zawarte w korespondencji e-mail (przetwarzane wyłącznie w celu udzielenia odpowiedzi lub dodania obsługi zgłoszonego formatu CSV). Masz prawo żądać dostępu do korespondencji, jej sprostowania lub usunięcia, pisząc na adres <a href="mailto:info@myautostats.com">info@myautostats.com</a>.</p>
 
-<h2>4. Jak wyeksportować plik CSV z aplikacji MyToyota?</h2>
+<h2>4. Jak wyeksportować plik CSV (MyToyota / Lexus Link+ / Volvo / inne)?</h2>
 <ol>
-  <li>Otwórz aplikację <strong>MyToyota</strong> na telefonie.</li>
+  <li>Otwórz aplikację <strong>MyToyota</strong> lub <strong>Lexus Link+</strong> na telefonie (w <strong>Volvo Cars</strong> wyeksportuj dziennik podróży do CSV).</li>
   <li>Przewiń w dół do sekcji <strong>„Przewodnik jazdy hybrydowej”</strong> i kliknij <strong>„Szczegóły”</strong>.</li>
   <li>Kliknij ikonę <strong>pobierania</strong> w prawym górnym rogu, wybierz <strong>zakres dat</strong> i kliknij <strong>„Eksportuj do Excela”</strong>.</li>
-  <li>Przeciągnij zapisany plik <code>.csv</code> na stronę startową MyAutoStats — możesz dodać kilka plików naraz, a duplikaty zostaną automatycznie zdeduplikowane z zachowaniem wyższej precyzji (2 miejsca po przecinku).</li>
+  <li>Przeciągnij zapisany plik <code>.csv</code> na stronę startową MyAutoStats — możesz dodać kilka plików naraz (duplikaty zostaną automatycznie scalone z zachowaniem wyższej precyzji). Dla innych marek możesz użyć ręcznego <strong>mappera kolumn CSV</strong> bezpośrednio w kokpicie.</li>
 </ol>
 
 <h2>5. Metodologia obliczeń, sklejanie postojów i eksporty</h2>
 <ul>
   <li><strong>Ważone spalanie dystansem:</strong> Średnie spalanie liczone jest zawsze jako suma spalonych litrów podzielona przez łączny dystans (<code>ΣL / Σkm × 100</code>), a nie błędna średnia arytmetyczna przejazdów.</li>
   <li><strong>Sklejanie krótkich postojów:</strong> W pasku filtrów możesz włączyć łączenie odcinków rozdzielonych krótką przerwą (≤ 5, 10, 15 lub 30 min, opcjonalnie z warunkiem tego samego rejonu). Kilometry i litry sumują się, a czas postoju nie zaniża średniej prędkości jazdy.</li>
-  <li><strong>Roczna karta podsumowania ([re:auto] PNG) i eksporty:</strong> Moduł <strong>[re:auto]</strong> generuje pionową kartę 1080 × 1350 px (4:5) bez ulic, VIN i dat. Z menu eksportu zapiszesz też widok do PDF, wygenerujesz kartę 1200×740 PNG, wyeksportujesz przefiltrowane przejazdy i raport miesięczny do Excela (<code>.csv</code> z ochroną przed CSV Formula Injection) albo skopiujesz podsumowanie tekstowe.</li>
+  <li><strong>Roczna karta podsumowania ([re:auto] PNG) i eksporty:</strong> Moduł <strong>[re:auto]</strong> generuje pionową kartę 1080 × 1350 px (4:5) bez ulic, VIN i dat. Z menu eksportu zapiszesz też widok do PDF, wygenerujesz kartę 1200×740 PNG, wyeksportujesz przefiltrowane przejazdy i raport miesięczny do Excela (<code>.csv</code> z ochroną przed CSV Formula Injection), zapiszesz pełny lokalny backup <code>.json</code> albo skopiujesz podsumowanie tekstowe.</li>
 </ul>
 
 <h2>6. Kontakt, regulamin i dodatkowe informacje</h2>
@@ -7004,42 +7008,45 @@ PRIVACY_PAGES = {
     },
     "en": {
         "title": "Privacy Policy, Cookies & User Guide — MyAutoStats",
-        "meta_desc": "MyAutoStats privacy and cookie policy (GDPR, Google AdSense, Google Analytics 4), 100% local browser CSV processing guarantee, and cockpit user guide.",
+        "meta_desc": "MyAutoStats privacy & cookie policy (GDPR, GA4, AdSense): 100% local CSV processing, refuel log, JSON backup, self-hosted fonts, and user guide.",
         "h1": "Privacy Policy, Cookies & Guide",
-        "lead": "How MyAutoStats protects your CSV trip logs (100% local browser processing), how cookies and Google AdSense work on editorial pages, and how fuel metrics are computed.",
+        "lead": "How MyAutoStats protects your CSV trip logs (100% local browser processing), how cookies, analytics, and external links work, and how fuel metrics are computed.",
         "body_html": """
+<p class="art-updated"><strong>Last updated:</strong> December 24, 2026</p>
+
 <h2>1. CSV Trip Data Privacy (100% Local Browser Processing)</h2>
 <ul>
   <li><strong>Zero server uploads of your CSV files:</strong> Every <code>.csv</code> file you load into <strong>MyAutoStats</strong> is parsed and analyzed strictly inside your browser memory (<code>FileReader</code>). Neither the author nor any backend server ever receives, stores, or transmits your CSV files, street addresses, VINs, or trip statistics. (The standalone offline bundle <code>myautostats.html</code> additionally enforces <code>connect-src 'none'</code>).</li>
-  <li><strong>Local storage (<code>IndexedDB</code> + <code>localStorage</code>) &amp; Demo Mode:</strong> Imported CSV files, stop-stitching rules, language, and theme preferences stay strictly on your device so you do not have to re-upload after refreshing. Clicking <strong>“Clear CSV”</strong> permanently deletes all local records from <code>IndexedDB</code> immediately. <strong>“Try Demo”</strong> generates synthetic trips in RAM only.</li>
+  <li><strong>Local storage (<code>IndexedDB</code> + <code>localStorage</code>), Refuel Log &amp; JSON backup:</strong> Imported CSV files (<code>files</code>), tank-to-tank refuel entries (<code>refuels</code>), and stop-stitching rules, profiles, units, currency, language, and theme preferences (<code>settings</code>) stay strictly on your device. Exporting or restoring a full <code>.json</code> backup runs solely between your browser and your local disk. Clicking <strong>“Clear CSV”</strong> permanently deletes local records from <code>IndexedDB</code> immediately. <strong>“Try Demo”</strong> generates synthetic trips in RAM only.</li>
+  <li><strong>Service Worker (PWA):</strong> On the live website, the Service Worker caches <em>only</em> the static app shell (core view HTML, CSS, JS, self-hosted fonts, and icons). It never caches user <code>.csv</code> files, <code>.json</code> backups, <code>IndexedDB</code> data, or third-party requests.</li>
   <li><strong>“Hide addresses” mode &amp; automatic annual card privacy:</strong> Enabling “Hide addresses” masks streets, house numbers, postal codes, and 17-character VINs down to city names. The annual <strong>[re:auto]</strong> PNG card enforces privacy automatically — it never displays street addresses, house numbers, VINs, or record/streak dates.</li>
 </ul>
 
-<h2>2. Cookies, Google AdSense, Analytics &amp; Affiliate Links (GDPR)</h2>
+<h2>2. Cookies, Google AdSense, Analytics &amp; External Links (GDPR)</h2>
 <ul>
   <li><strong>Google AdSense &amp; advertising cookies:</strong> Selected editorial pages on this website may display ads served by <strong>Google AdSense</strong> (Google Ireland Limited). Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites on the Internet.</li>
   <li><strong>Consent management &amp; opting out of personalized ads:</strong> Visitors from the EEA/UK can manage consent preferences via the CMP banner. You can opt out of personalized advertising at any time via <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>, read <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">how Google uses cookies and data in advertising</a>, or manage third-party vendor cookies at <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener noreferrer">youronlinechoices.eu</a> and <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a>.</li>
-  <li><strong>Traffic analytics (Google Tag Manager &amp; Google Analytics 4):</strong> This site uses <strong>Google Tag Manager</strong> (<code>GTM-MB9KRK4Z</code>) and <strong>Google Analytics 4</strong> (<code>G-HM6F8YX41V</code>) to measure aggregate traffic and basic UI interactions (e.g., Demo clicks, <code>[re:auto]</code> card downloads, calculator usage). Neither tool has <strong>any access to local CSV files</strong>, street addresses, or VINs loaded inside the browser cockpit.</li>
-  <li><strong>Affiliate links:</strong> Outbound referral links (where present on localized pages) are clearly labeled and marked with <code>rel="sponsored"</code>. External partner websites operate under their own privacy policies.</li>
-  <li><strong>Fonts &amp; Google Maps:</strong> Typography is served from Google Fonts (<code>IBM Plex Sans</code>, <code>JetBrains Mono</code>). Google Maps links open in a new tab only when you click a “Maps” button.</li>
+  <li><strong>Traffic analytics (Google Tag Manager &amp; Google Analytics 4):</strong> This site uses <strong>Google Tag Manager</strong> (<code>GTM-MB9KRK4Z</code>) and <strong>Google Analytics 4</strong> (<code>G-HM6F8YX41V</code>) to measure aggregate traffic and basic UI interactions (e.g., Demo clicks, <code>[re:auto]</code> card downloads, calculator usage, refuel log or backup actions without payload contents). Neither tool has <strong>any access to local CSV files</strong>, street addresses, or VINs loaded inside the browser cockpit.</li>
+  <li><strong>Active referral &amp; support links:</strong> Optional creator support links point to <strong>buycoffee.to</strong> (<code>buycoffee.to/autostats</code>). Outbound referral links marked with <code>rel="sponsored"</code> appear only on selected localized pages (currently the Polish OC/AC insurance comparison via Mubi on <code>/pl/</code>). External websites operate under their own privacy policies.</li>
+  <li><strong>Self-hosted fonts &amp; Google Maps:</strong> Typography (<code>IBM Plex Sans</code>, <code>JetBrains Mono</code> variable <code>.woff2</code> files) is self-hosted directly from <code>myautostats.com</code> — your browser makes no requests to Google Fonts. Google Maps links open in a new tab only when you click a “Maps” button.</li>
 </ul>
 
 <h2>3. Data Controller &amp; Your Rights (GDPR)</h2>
 <p><strong>MyAutoStats</strong> is operated by <strong>Wojciech Latacz</strong> (<a href="mailto:info@myautostats.com">info@myautostats.com</a>). Because the site requires no account and never uploads your CSV files to any server, the only personal data you may share directly is email correspondence (processed solely to reply to your inquiry or add support for a submitted car brand CSV format). You may request access to, correction of, or deletion of your correspondence at any time by emailing <a href="mailto:info@myautostats.com">info@myautostats.com</a>.</p>
 
-<h2>4. How to Export Your CSV from the MyToyota App</h2>
+<h2>4. How to Export Your CSV (MyToyota / Lexus Link+ / Volvo / Other)</h2>
 <ol>
-  <li>Open the <strong>MyToyota</strong> app on your phone.</li>
+  <li>Open the <strong>MyToyota</strong> or <strong>Lexus Link+</strong> app on your phone (for <strong>Volvo Cars</strong>, export your driving journal as CSV).</li>
   <li>Scroll down to <strong>“Hybrid Coaching”</strong> and tap <strong>“Details”</strong>.</li>
   <li>Tap the <strong>download icon</strong> in the top-right corner, select a <strong>date range</strong>, and tap <strong>“Export to Excel”</strong>.</li>
-  <li>Drag and drop the saved <code>.csv</code> file into MyAutoStats — you can drop multiple files at once and overlapping trips are automatically deduplicated while preserving higher decimal precision.</li>
+  <li>Drag and drop the saved <code>.csv</code> file into MyAutoStats — overlapping trips are automatically deduplicated while preserving higher decimal precision. For other car apps, use the built-in <strong>Universal CSV Mapper</strong> directly inside the cockpit.</li>
 </ol>
 
 <h2>5. Methodology, Stop Stitching &amp; Exports</h2>
 <ul>
   <li><strong>Distance-weighted fuel economy:</strong> Average fuel consumption is always computed as total liters divided by total distance (<code>ΣL / Σkm × 100</code>), avoiding misleading unweighted trip averages.</li>
   <li><strong>Stop stitching:</strong> Combine trip segments separated by short stops (≤ 5, 10, 15, or 30 min, optionally requiring the same stop area). Kilometers and liters sum accurately while idle stop time never drags down your average driving speed.</li>
-  <li><strong>Annual Summary Card ([re:auto] PNG) &amp; exports:</strong> The <strong>[re:auto]</strong> module generates a vertical 1080 × 1350 px (4:5) shareable card with zero street addresses, VINs, or dates. You can also print/save to PDF, export a 1200×740 PNG card, export filtered trips and monthly summaries to Excel (<code>.csv</code> with CSV Formula Injection protection), or copy a text summary.</li>
+  <li><strong>Annual Summary Card ([re:auto] PNG) &amp; exports:</strong> The <strong>[re:auto]</strong> module generates a vertical 1080 × 1350 px (4:5) shareable card with zero street addresses, VINs, or dates. You can also print/save to PDF, export a 1200×740 PNG card, export filtered trips and monthly summaries to Excel (<code>.csv</code> with CSV Formula Injection protection), save a full local <code>.json</code> backup, or copy a text summary.</li>
 </ul>
 
 <h2>6. About, Terms &amp; Contact</h2>
@@ -7051,7 +7058,7 @@ PRIVACY_PAGES = {
 ABOUT_PAGES = {
     "pl": {
         "title": "O projekcie i metodologii — MyAutoStats",
-        "meta_desc": "Poznaj cel powstania MyAutoStats, autora projektu (Wojciech Latacz), metodologię ważonego spalania z logów CSV oraz zasady niezależnych raportów telemetrycznych.",
+        "meta_desc": "Cel powstania MyAutoStats, autor (Wojciech Latacz), metodologia ważonego spalania z CSV i zasady niezależnych raportów telemetrycznych.",
         "h1": "O projekcie MyAutoStats",
         "lead": "Niezależny kokpit telemetrii samochodowej w przeglądarce i baza raportów opartych na prawdziwych, długoterminowych logach przejazdów — bez katalogowych obietnic WLTP.",
         "body_html": """
@@ -7079,7 +7086,7 @@ ABOUT_PAGES = {
 <div class="support-callout">
   <div class="support-callout-copy"><strong>Podoba Ci się MyAutoStats?</strong> Jeśli kokpit lub raporty spalania pomogły Ci lepiej zrozumieć koszty jazdy Twoim autem, możesz symbolicznie dorzucić się na utrzymanie projektu.</div>
   <div class="support-callout-actions">
-    <a class="paypal-btn paypal-btn-primary" href="https://buycoffee.to/autostats" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg><span>Wesprzyj projekt · postaw kawę</span><span aria-hidden="true">↗</span></a>
+    <a class="support-btn support-btn-primary" href="https://buycoffee.to/autostats" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg><span>Wesprzyj projekt · postaw kawę</span><span aria-hidden="true">↗</span></a>
   </div>
 </div>
 """
@@ -7114,7 +7121,7 @@ ABOUT_PAGES = {
 <div class="support-callout">
   <div class="support-callout-copy"><strong>Enjoying MyAutoStats?</strong> If the cockpit or telemetry studies helped you understand your real-world fuel economy, you can leave a voluntary tip to support hosting and new brand parsers.</div>
   <div class="support-callout-actions">
-    <a class="paypal-btn paypal-btn-primary" href="https://buycoffee.to/autostats" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg><span>Support project · buy a coffee</span><span aria-hidden="true">↗</span></a>
+    <a class="support-btn support-btn-primary" href="https://buycoffee.to/autostats" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg><span>Support project · buy a coffee</span><span aria-hidden="true">↗</span></a>
   </div>
 </div>
 """
@@ -7153,7 +7160,7 @@ CONTACT_PAGES = {
     },
     "en": {
         "title": "Contact & Submit New Car Brand CSV Formats — MyAutoStats",
-        "meta_desc": "Contact the creator of MyAutoStats (info@myautostats.com) to submit a sample CSV export from another car brand, report a bug, or ask about fuel telemetry studies.",
+        "meta_desc": "Contact MyAutoStats (info@myautostats.com): share a sample CSV from another car brand, report a bug, or ask about telemetry studies.",
         "h1": "Contact",
         "lead": "Have a question about the cockpit, our fuel telemetry studies, or want us to add CSV support for another car brand? Reach out directly.",
         "body_html": """
@@ -7319,8 +7326,8 @@ LANDING_EDITORIAL = {
 
 WRAPPED_PAGES = {
     "pl": {
-        "title": "[re:auto] — Roczne podsumowanie jazdy Twojego auta (karta PNG) — MyAutoStats",
-        "meta_desc": "Wygeneruj własne [re:auto] — roczne podsumowanie jazdy samochodem w stylu Wrapped (MyToyota, Lexus Link+, Volvo Cars CSV) w 1 sekundę: dystans w % obwodu Ziemi, ważone spalanie, archetyp kierowcy, rekordy i seria dni — 100% lokalnie.",
+        "title": "[re:auto] — roczne podsumowanie auta — MyAutoStats",
+        "meta_desc": "Wygeneruj [re:auto] z CSV (MyToyota, Lexus, Volvo) w 1 s: dystans w % Ziemi, ważone spalanie, archetyp kierowcy i rekordy — 100% lokalnie.",
         "eyebrow": "ROCZNE PODSUMOWANIE · 1080×1350 PNG · 100% LOKALNIE",
         "h1": "[re:auto] — Twój rok za kółkiem na jednej karcie",
         "lead": "Zamień surowy plik CSV z historii przejazdów w kokpitową kartę rocznego podsumowania z chronografem 360° (4:5). Zobacz swój archetyp kierowcy, spalone litry paliwa w każdym miesiącu, procent obwodu Ziemi, rekordy tras i najdłuższą serię dni — w 1 sekundę, 100% lokalnie w przeglądarce.",
@@ -7440,8 +7447,8 @@ WRAPPED_PAGES = {
         ]
     },
     "en": {
-        "title": "[re:auto] — Annual Car Driving Summary Card (PNG Generator) — MyAutoStats",
-        "meta_desc": "Generate your own [re:auto] — a Wrapped-style annual car driving summary card (MyToyota, Lexus Link+, Volvo Cars CSV) in 1 second: distance as % of Earth's circumference, weighted fuel economy, driver archetype, records & streaks — 100% locally.",
+        "title": "[re:auto] — Annual Driving Summary — MyAutoStats",
+        "meta_desc": "Generate your [re:auto] Wrapped card from car CSV logs (Toyota, Lexus, Volvo) in 1 s: distance, weighted MPG, archetype & streaks — local.",
         "eyebrow": "ANNUAL RECAP · 1080×1350 PNG · 100% LOCAL",
         "h1": "[re:auto] — Your Year Behind the Wheel on One Card",
         "lead": "Turn your raw car trip-history CSV export into a dark-cockpit 360° Chronograph annual summary card (4:5). Discover your driver archetype, exact fuel burned per month (L & l/100), Earth orbit ring, personal records, and longest streak — in 1 second, 100% locally in your browser.",
@@ -7565,7 +7572,7 @@ WRAPPED_PAGES = {
 TERMS_PAGES = {
     "pl": {
         "title": "Regulamin i zastrzeżenia prawne — MyAutoStats",
-        "meta_desc": "Zasady korzystania z serwisu MyAutoStats, zastrzeżenie niezależności wobec znaków towarowych Toyota/MyToyota/Lexus, prawa autorskie oraz charakter informacyjny analiz spalania.",
+        "meta_desc": "Zasady korzystania z MyAutoStats, niezależność wobec marek Toyota/Lexus, prawa autorskie i informacyjny charakter analiz spalania.",
         "h1": "Regulamin i zastrzeżenia prawne",
         "lead": "Zasady korzystania z darmowego kokpitu telemetrii CSV MyAutoStats, modułu [re:auto] oraz raportów publikowanych na myautostats.com.",
         "body_html": """
@@ -7597,7 +7604,7 @@ TERMS_PAGES = {
     },
     "en": {
         "title": "Terms of Use & Legal Disclaimer — MyAutoStats",
-        "meta_desc": "Terms of use for MyAutoStats, trademark independence disclaimer (Toyota/MyToyota/Lexus), copyright notice, and informational disclaimer for fuel telemetry studies.",
+        "meta_desc": "MyAutoStats terms of use, Toyota/Lexus trademark disclaimer, copyright notice, and informational nature of fuel telemetry studies.",
         "h1": "Terms of Use & Disclaimer",
         "lead": "Usage rules, trademark independence notice, and informational disclaimers for the MyAutoStats browser cockpit, [re:auto], and telemetry studies on myautostats.com.",
         "body_html": """

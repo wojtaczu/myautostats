@@ -1303,6 +1303,9 @@ body.wrapped-page #wrapped-canvas {
 .wrapped-export-bar .wbtn-secondary {
   width: 100%;
 }
+.wrapped-export-bar .wbtn-caption {
+  grid-column: 1 / -1;
+}
 
 /* Cockpit Quick-Jump Strip */
 .wrapped-jump-bar {
@@ -2061,6 +2064,10 @@ body.wrapped-page #wrapped-toast.show {
 }
 
 @media (min-width: 769px) {
+  .topbar .tsub {
+    max-width: none !important;
+  }
+
   #app .topbar-inner {
     max-width: 1000px !important;
   }
@@ -2554,7 +2561,8 @@ body.wrapped-page #wrapped-toast.show {
 }
 
 /* ── Discreet Project Support Strip (matches warm paper interface) ── */
-.mubi-card {
+.mubi-card,
+.support-card {
   background-color: var(--support-bg, #E3E0D7) !important;
   background-image: none !important;
   border: 1px dashed var(--support-brd, #A8A29E) !important;
@@ -2569,18 +2577,21 @@ body.wrapped-page #wrapped-toast.show {
   flex-wrap: wrap;
 }
 
-html[data-theme="dark"] .mubi-card {
+html[data-theme="dark"] .mubi-card,
+html[data-theme="dark"] .support-card {
   background-color: var(--card2) !important;
   border-color: var(--brd-strong) !important;
 }
 
-.mubi-card.is-personal {
+.mubi-card.is-personal,
+.support-card.is-personal {
   border-color: var(--accent) !important;
   border-style: solid !important;
   background-color: var(--accent-soft, #F2E8E2) !important;
 }
 
-html[data-theme="dark"] .mubi-card.is-personal {
+html[data-theme="dark"] .mubi-card.is-personal,
+html[data-theme="dark"] .support-card.is-personal {
   background-color: rgba(189, 74, 40, 0.14) !important;
   border-color: var(--accent) !important;
 }
@@ -4097,7 +4108,7 @@ html[data-theme="dark"] .global-drop-overlay {
   outline-offset: 4px;
 }
 
-/* ── PayPal Support Buttons & Project Support Strips (PL/EN, Light/Dark, [re:auto]) ── */
+/* ── Project Support Buttons & Strips (PL/EN, Light/Dark, [re:auto]) ── */
 .tbtn.tbtn-support {
   background: var(--accent-soft) !important;
   border: 1px solid var(--accent-brd) !important;
@@ -4139,7 +4150,7 @@ body.wrapped-page .topbar .tbtn.tbtn-support:hover {
   flex-shrink: 0;
 }
 
-.paypal-btn {
+.support-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -4157,27 +4168,118 @@ body.wrapped-page .topbar .tbtn.tbtn-support:hover {
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
 }
 
-.paypal-btn:hover {
+.support-btn:hover {
   background: var(--accent) !important;
   border-color: var(--accent) !important;
   color: var(--accent-ink) !important;
   transform: none !important;
 }
 
-.paypal-btn.paypal-btn-primary {
+.support-btn.support-btn-primary {
   background: var(--accent) !important;
   border-color: var(--accent) !important;
   color: var(--accent-ink) !important;
 }
 
-.paypal-btn.paypal-btn-primary:hover {
+.support-btn.support-btn-primary:hover {
   background: var(--accentdk) !important;
   border-color: var(--accentdk) !important;
   color: var(--accent-ink) !important;
 }
 
-.paypal-btn .ico {
+.support-btn .ico {
   color: currentColor;
+}
+
+/* Landing Live Cockpit Preview */
+.landing-preview-row {
+  margin-top: 22px;
+}
+
+.landing-preview-frame {
+  border: 1px dashed var(--brd-strong);
+  border-radius: 14px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+.landing-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--card2);
+  border-bottom: 1px solid var(--brd);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--mu);
+  letter-spacing: 0.3px;
+}
+
+.landing-preview-bar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.landing-preview-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.landing-preview-cta {
+  appearance: none;
+  border: 1px solid var(--accent-brd);
+  background: var(--card);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.landing-preview-cta:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.landing-preview-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.landing-preview-cap {
+  padding: 9px 14px;
+  border-top: 1px solid var(--brd);
+  background: var(--card2);
+  font-size: 12px;
+  color: var(--tx2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.landing-preview-cap a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.landing-preview-cap a:hover {
+  text-decoration: underline;
 }
 
 /* [re:auto] Moment-of-Delight Support Strip under Export Buttons */
@@ -4495,7 +4597,7 @@ html[data-theme="dark"] .support-callout {
   }
 
   .mubi-actions .mubi-btn,
-  .mubi-actions .paypal-btn {
+  .mubi-actions .support-btn {
     flex: 1 1 auto;
     justify-content: center;
     text-align: center;

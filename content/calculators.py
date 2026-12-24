@@ -1,6 +1,6 @@
-"""Interactive automotive calculator hub & 4 standalone bilingual calculators (F1.5).
+"""Interactive automotive calculator hub & 6 standalone bilingual calculators (F1.5 + F2.6).
 
-Each calculator page (PL & EN) targets >= 1,000 substantive words, concrete data tables,
+Each calculator page (PL & EN) targets substantive editorial guides, concrete data tables,
 FAQPage schema, clean reserved .ad-slot containers (no fake ad-slot IDs), and cross-links
 to MyAutoStats telemetry studies. All default values are clearly labeled as editable estimates.
 """
@@ -10,22 +10,194 @@ CALC_HUB = {
     "pl": {
         "path": "/pl/kalkulatory/",
         "title": "Kalkulatory spalania, kosztów paliwa i TCO — MyAutoStats",
-        "meta_desc": "4 darmowe kalkulatory dla kierowców: kiedy zwróci się hybryda, ile kosztuje jazda 140 zamiast 120 km/h, przelicznik l/100km ↔ MPG (UK/US) ↔ km/l oraz 5-letnie TCO (HEV vs Benzyna vs Diesel vs LPG vs EV).",
+        "meta_desc": "6 darmowych kalkulatorów: zwrot hybrydy, 120 vs 140 km/h, l/100km na MPG (UK/US), TCO 5 lat, błąd komputera z dystrybutora i koszt zimy.",
         "h1": "KALKULATORY KOSZTÓW I SPALANIA",
-        "lead": "Konkretna matematyka dla kierowców bez reklamowego bełkotu: policz punkt zwrotu hybrydy, realny koszt 20 km/h więcej na autostradzie, przelicz l/100 km na MPG (UK/US) i porównaj 5-letni całkowity koszt posiadania pięciu napędów.",
+        "lead": "Konkretna matematyka dla kierowców bez reklamowego bełkotu: policz punkt zwrotu hybrydy, koszt jazdy 20 km/h szybciej na autostradzie, przelicz spalanie między normami, sprawdź błąd komputera z dystrybutora, koszt zimy i 5-letnie TCO pięciu napędów.",
         "cta_t": "Chcesz wkleić własne realne spalanie zamiast szacunków?",
         "cta_s": "Wgraj plik CSV z MyToyota, Lexus Link+ albo Volvo Cars — MyAutoStats policzy ważone spalanie (ΣL / Σkm × 100) w 100% lokalnie w przeglądarce.",
         "cta_b": "Otwórz kokpit CSV →",
+        "guide_html": """
+    <h2>Który kalkulator wybrać? Szybka mapa decyzji</h2>
+    <p>Każde narzędzie poniżej odpowiada na inne konkretne pytanie budżetowe kierowcy. Wszystkie obliczenia działają w 100% lokalnie w przeglądarce, bez rejestracji i bez wysyłania danych na serwer — możesz zmieniać ceny paliw, przebiegi i różnice spalania w czasie rzeczywistym.</p>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Sytuacja / pytanie</th>
+            <th>Polecany kalkulator</th>
+            <th>Główny wynik</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Rozważasz dopłatę do hybrydy zamiast zwykłej benzyny z automatem</td>
+            <td><a href="hybryda-czy-benzyna-punkt-zwrotu/">Hybryda vs benzyna — punkt zwrotu</a></td>
+            <td>Oszczędność roczna, dystans i lata do zwrotu dopłaty</td>
+          </tr>
+          <tr>
+            <td>Zastanawiasz się, czy warto jechać 140 zamiast 120 km/h</td>
+            <td><a href="120-vs-140-kmh-czas-vs-pieniadze/">120 vs 140 km/h — czas vs pieniądze</a></td>
+            <td>Zyskane minuty, dodatkowe litry i koszt jednej godziny</td>
+          </tr>
+          <tr>
+            <td>Czytasz zagraniczny test auta albo planujesz koszt dłuższego wyjazdu</td>
+            <td><a href="przelicznik-l100km-mpg-uk-us-koszt-trasy/">Przelicznik l/100 km ↔ MPG + koszt trasy</a></td>
+            <td>Przeliczenie 4 norm (EU/UK/US/JP) i koszt przejazdu</td>
+          </tr>
+          <tr>
+            <td>Porównujesz zakup auta z różnym napędem w horyzoncie 5 lat</td>
+            <td><a href="tco-5-lat-porownanie-napedow/">TCO 5 lat: 5 napędów</a></td>
+            <td>Łączny koszt: utrata wartości, paliwo/prąd, serwis, OC/AC</td>
+          </tr>
+          <tr>
+            <td>Chcesz sprawdzić, o ile komputer pokładowy zaniża realne spalanie</td>
+            <td><a href="realne-spalanie-z-dystrybutora-blad-komputera/">Realne spalanie z dystrybutora</a></td>
+            <td>Błąd komputera (%), ukryte litry rocznie i realne CO₂</td>
+          </tr>
+          <tr>
+            <td>Widzisz skok spalania od listopada do marca i na krótkich dojazdach</td>
+            <td><a href="ile-kosztuje-zima-i-krotkie-trasy-kalkulator/">Koszt zimy i krótkich tras</a></td>
+            <td>Dodatkowe litry i złote rocznie za zimny rozruch</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Trzy przykładowe scenariusze obliczeń (punkt odniesienia)</h2>
+    <p>Zanim wpiszesz własne parametry, zobacz jak zachowują się typowe założenia dla kompaktu segmentu C przy cenie benzyny <strong>6,20 zł/l</strong>:</p>
+    <div class="key-findings">
+      <div class="key-findings-title">Co wychodzi z bazowej matematyki?</div>
+      <ul>
+        <li><strong>Dopłata 10 000 zł do hybrydy (15 000 km/rok, −1,6 l/100 km):</strong> oszczędzasz <strong>240 l paliwa</strong> i <strong>1 488 zł rocznie</strong> (~124 zł/mies.). Sama różnica na stacji zwraca dopłatę po ok. <strong>100,8 tys. km (6,7 roku)</strong> — w mieście (−2,5 l) ten czas spada znacznie szybciej.</li>
+        <li><strong>Trasa 300 km: 140 zamiast 120 km/h (5,5 → 6,8 l/100 km):</strong> w idealnych warunkach bez hamowań oszczędzasz <strong>ok. 21 minut</strong> (2h 30m → 2h 09m), ale dopalasz <strong>+3,9 l (+24,18 zł)</strong>. Efektywny koszt jednej „odzyskanej” godziny wynosi ok. <strong>68 zł/h</strong>.</li>
+        <li><strong>Niedoszacowanie komputera (+7%, czyli 5,35 zamiast 5,00 l/100 km):</strong> przy przebiegu <strong>12 000 km/rok</strong> daje to <strong>42 l ukrytego paliwa</strong>, czyli ok. <strong>260 zł/rok</strong> i dodatkowe <strong>97 kg CO₂</strong>, których nie widać w podsumowaniu z ekranu auta.</li>
+      </ul>
+    </div>
+
+    <h2>Metodologia i założenia domyślne</h2>
+    <p>Wartości startowe w kalkulatorach to <strong>edytowalne szacunki orientacyjne</strong>, a nie obietnice producentów ani dane z katalogu WLTP. Wszystkie wzory trzymają się prostych, przejrzystych zasad:</p>
+    <ul>
+      <li><strong>Średnia ważona dystansem zamiast arytmetycznej:</strong> realne spalanie zawsze liczy się jako iloraz sumy zużytego paliwa i sumy przejechanych kilometrów (ΣL / Σkm × 100). Więcej o tym, dlaczego prosta średnia z aplikacji potrafi zawyżyć wynik nawet o kilkadziesiąt procent, opisuję w raporcie <a href="../analizy/srednia-arytmetyczna-vs-wazona-spalanie-blad-excela/">Średnia arytmetyczna vs ważona w Excelu</a>.</li>
+      <li><strong>Współczynniki emisji CO₂ z paliwa:</strong> w kalkulatorze błędu komputera stosujemy standardowe wartości spalania całkowitego: <strong>2,31 kg CO₂/l</strong> (benzyna), <strong>2,68 kg CO₂/l</strong> (diesel) oraz <strong>1,61 kg CO₂/l</strong> (LPG).</li>
+      <li><strong>Różnica jednostek MPG:</strong> brytyjski galon imperialny (4,546 l) jest większy od amerykańskiego (3,785 l), dlatego ten sam wynik 5,0 l/100 km oznacza 56,5 MPG (UK), ale 47,0 MPG (US).</li>
+      <li><strong>Skąd brać własne dane wejściowe?</strong> Jeśli eksportujesz historię przejazdów z MyToyota, Lexus Link+ lub Volvo Cars (albo dowolny CSV przez ręczny mapper kolumn), wgraj plik do <a href="../">kokpitu MyAutoStats</a> i przepisz do kalkulatora swoje faktyczne spalanie z lata, zimy i autostrady.</li>
+    </ul>
+    <p>W sekcji <a href="../analizy/">Blog i raporty</a> znajdziesz też pełne studia przypadków oparte na wielomiesięcznych logach CSV — m.in. <a href="../analizy/spalanie-hybrydy-zima-vs-lato/">porównanie spalania zimą i latem</a>, <a href="../analizy/komputer-pokladowy-vs-dystrybutor-blad-spalania/">test rozbieżności komputera z dystrybutorem</a> oraz <a href="../analizy/eu-data-act-jak-bezplatnie-pobrac-dane-z-auta-csv/">przewodnik po pobieraniu danych z auta w ramach EU Data Act</a>.</p>
+""",
+        "faq": [
+            {
+                "q": "Czy wyniki z kalkulatorów MyAutoStats zapisują się gdzieś na serwerze?",
+                "a": "Nie. Wszystkie obliczenia wykonywane są lokalnie w Twojej przeglądarce w języku JavaScript. Żadne wpisane ceny paliw, przebiegi ani koszty zakupu nie są wysyłane do bazy danych ani wiązane z kontem użytkownika.",
+            },
+            {
+                "q": "Który kalkulator najlepiej uruchomić jako pierwszy przed zakupem samochodu?",
+                "a": "Jeśli wahasz się wyłącznie między benzyną a hybrydą tego samego modelu, zacznij od kalkulatora punktu zwrotu. Gdy porównujesz różne napędy (HEV, benzyna, diesel, LPG, EV) przez kilka lat, bardziej miarodajne będzie 5-letnie TCO, ponieważ uwzględnia utratę wartości, serwis i ubezpieczenie OC/AC.",
+            },
+            {
+                "q": "Skąd biorą się domyślne różnice spalania między zimą a latem oraz na autostradzie?",
+                "a": "Punkty wyjścia opieramy na pomiarach z wielomiesięcznych logów przejazdów CSV publikowanych na MyAutoStats (w szczególności różnice między trasami krótkimi na zimnym silniku, prędkościami 120 vs 140 km/h oraz sezonem XI–III vs IV–X). Każdy suwak możesz jednak dowolnie zmienić pod własne auto.",
+            },
+            {
+                "q": "Jak używać kalkulatora błędu komputera razem z dziennikiem tankowań?",
+                "a": "Zatankuj do pierwszego odbicia pistoletu, wyzeruj licznik dzienny (albo zanotuj przebieg), a przy kolejnym tankowaniu w ten sam sposób wpisz przejechany dystans, zatankowane litry i średnią z komputera. Zobaczysz dokładny procent zaniżenia oraz roczny koszt paliwa, który umyka w statystykach ekranu auta.",
+            },
+        ],
     },
     "en": {
         "path": "/en/calculators/",
-        "title": "Fuel Economy, Road Trip & 5-Year TCO Calculators — MyAutoStats",
-        "meta_desc": "4 free interactive calculators for drivers: hybrid vs. petrol break-even, 120 vs. 140 km/h time-vs-money trade-off, l/100km ↔ MPG (UK/US) ↔ km/l converter + trip cost, and 5-year TCO across HEV, Petrol, Diesel, LPG, and EV.",
+        "title": "Fuel Economy & 5-Year TCO Calculators — MyAutoStats",
+        "meta_desc": "6 free car calculators: hybrid break-even, 120 vs 140 km/h cost, l/100km to UK/US MPG, 5-year TCO, pump vs dashboard error, and winter trip cost.",
         "h1": "FUEL & TCO CALCULATORS",
-        "lead": "Practical automotive math backed by real trip-log telemetry instead of brochure claims: check hybrid break-even mileage, quantify the cost of driving 20 km/h faster, convert l/100 km to UK/US MPG, and model 5-year total cost of ownership.",
+        "lead": "Practical automotive math backed by real trip-log telemetry instead of brochure claims: check hybrid break-even mileage, price driving 20 km/h faster, convert fuel units, audit trip-computer optimism, estimate winter losses, and model 5-year ownership cost.",
         "cta_t": "Want to plug in your real weighted consumption instead of guesses?",
         "cta_s": "Drop a CSV export from MyToyota, Lexus Link+, or Volvo Cars — MyAutoStats calculates distance-weighted economy (ΣL / Σkm × 100) 100% locally in your browser.",
         "cta_b": "Open CSV Cockpit →",
+        "guide_html": """
+    <h2>Which Calculator Should You Use?</h2>
+    <p>Each tool below answers one concrete cost or fuel-economy question. Every calculation runs locally inside your browser with no account, no paywall, and no server upload — adjust fuel prices, annual mileage, and consumption gaps directly to match your own driving.</p>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Question / scenario</th>
+            <th>Recommended calculator</th>
+            <th>Key output</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Weighing a hybrid price premium against a standard petrol automatic</td>
+            <td><a href="hybrid-vs-petrol-break-even-calculator/">Hybrid vs. Petrol Break-Even</a></td>
+            <td>Annual fuel savings, break-even km, and payback years</td>
+          </tr>
+          <tr>
+            <td>Checking whether cruising at 140 km/h instead of 120 km/h is worth it</td>
+            <td><a href="120-vs-140-kmh-time-vs-money-calculator/">120 vs. 140 km/h — Time vs. Money</a></td>
+            <td>Minutes saved, extra litres burned, and cost per hour saved</td>
+          </tr>
+          <tr>
+            <td>Reading UK/US/Japanese reviews or estimating a long road trip cost</td>
+            <td><a href="fuel-economy-converter-trip-cost/">l/100km ↔ MPG Converter &amp; Trip Cost</a></td>
+            <td>4-way conversion (EU/UK/US/JP) plus trip budget in 4 currencies</td>
+          </tr>
+          <tr>
+            <td>Comparing total ownership cost across five powertrains over 5 years</td>
+            <td><a href="5-year-car-tco-comparison/">5-Year Car TCO Comparison</a></td>
+            <td>Depreciation, fuel/electricity, servicing, and insurance combined</td>
+          </tr>
+          <tr>
+            <td>Checking how optimistic your car's on-board fuel readout really is</td>
+            <td><a href="real-fuel-consumption-pump-vs-dashboard-error/">Pump vs. Dashboard Error</a></td>
+            <td>True tank-to-tank l/100 km, error (%), hidden cost, and real CO₂</td>
+          </tr>
+          <tr>
+            <td>Quantifying cold-weather and short-commute fuel penalties each year</td>
+            <td><a href="winter-and-short-trips-fuel-cost-calculator/">Winter &amp; Short Trips Cost</a></td>
+            <td>Extra annual litres and cash burned by Nov–Mar and &lt;3 km hops</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Three Verified Example Scenarios</h2>
+    <p>To put the sliders in perspective, here is what typical C-segment family-car assumptions produce at <strong>€1.65/L</strong>:</p>
+    <div class="key-findings">
+      <div class="key-findings-title">Baseline math at a glance</div>
+      <ul>
+        <li><strong>€2,500 hybrid premium (15,000 km/yr, −1.6 l/100 km):</strong> saves <strong>240 L</strong> and <strong>€396 per year</strong> (~€33/mo). On fuel savings alone, break-even lands at roughly <strong>94,700 km (6.3 years)</strong> — heavy city traffic (−2.5 l/100 km) pulls payback down dramatically.</li>
+        <li><strong>300 km motorway run at 140 vs. 120 km/h (5.5 → 6.8 l/100 km):</strong> ideal steady-state driving saves <strong>~21 minutes</strong> (2h 30m → 2h 09m) while burning <strong>+3.9 L (+€6.44)</strong> — roughly <strong>€18 per hour saved</strong>.</li>
+        <li><strong>7% optimistic trip computer (5.35 pump vs. 5.00 dash):</strong> over <strong>12,000 km/yr</strong>, that silent gap equals <strong>42 L/year</strong>, about <strong>€69/year</strong>, and roughly <strong>97 kg of extra CO₂</strong> invisible on the dashboard screen.</li>
+      </ul>
+    </div>
+
+    <h2>Methodology &amp; Editable Defaults</h2>
+    <p>All default numbers are clearly labeled <strong>editable estimates</strong> rather than official brochure promises or WLTP targets. Every calculator follows transparent engineering rules:</p>
+    <ul>
+      <li><strong>Distance-weighted averages only:</strong> true fuel consumption is always total fuel divided by total distance (ΣL / Σkm × 100). Read why arithmetic trip averages distort real-world economy in <a href="../insights/arithmetic-vs-distance-weighted-fuel-economy-mistake/">Arithmetic vs. Distance-Weighted Fuel Economy</a>.</li>
+      <li><strong>Standard tailpipe CO₂ factors:</strong> the pump-error calculator uses <strong>2.31 kg CO₂/L</strong> for petrol, <strong>2.68 kg CO₂/L</strong> for diesel, and <strong>1.61 kg CO₂/L</strong> for LPG.</li>
+      <li><strong>UK vs. US gallon distinction:</strong> an Imperial gallon (4.546 L) is ~20% larger than a US gallon (3.785 L), so 5.0 l/100 km translates to 56.5 MPG (UK) versus 47.0 MPG (US).</li>
+      <li><strong>Replacing estimates with your real data:</strong> if your car app exports CSV trip history (MyToyota, Lexus Link+, Volvo Cars, or any custom format via the column mapper), drop it into the <a href="../">MyAutoStats CSV Cockpit</a> to measure your exact summer, winter, and motorway averages first.</li>
+    </ul>
+    <p>For deeper context, explore our primary CSV telemetry reports in <a href="../insights/">Blog &amp; Reports</a> — including <a href="../insights/hybrid-winter-vs-summer-fuel-consumption/">winter vs. summer fuel economy</a>, <a href="../insights/on-board-computer-vs-fuel-pump-mpg-accuracy/">dashboard vs. fuel-pump accuracy</a>, and our <a href="../insights/eu-data-act-how-to-download-your-car-data-free/">EU Data Act car-data export guide</a>.</p>
+""",
+        "faq": [
+            {
+                "q": "Do MyAutoStats calculators upload or store my inputs on a server?",
+                "a": "No. Every calculation executes locally in JavaScript inside your browser. Fuel prices, mileages, purchase premiums, and tank-to-tank entries never leave your device and require no user account.",
+            },
+            {
+                "q": "Which calculator should I start with before buying a car?",
+                "a": "If you are only comparing a petrol vs. hybrid trim of the same model, start with the Break-Even calculator. When weighing multiple powertrains (HEV, petrol, diesel, LPG, EV) over several years, use the 5-Year TCO calculator because depreciation, servicing, and insurance often outweigh fuel differences.",
+            },
+            {
+                "q": "Where do the default winter and motorway penalties come from?",
+                "a": "Default presets reflect patterns observed in real multi-month CSV trip logs published on MyAutoStats (cold-engine short hops, Nov–Mar vs. Apr–Oct shifts, and 120 vs. 140 km/h runs). You can drag any slider to match your own vehicle and local fuel prices.",
+            },
+            {
+                "q": "How do I get an accurate dashboard error percentage?",
+                "a": "Fill up to the first pump click, reset your trip odometer (or record exact mileage), and repeat at the next fill-up. Enter distance driven, litres pumped, and the dashboard average to reveal your true consumption gap and annual hidden fuel spend.",
+            },
+        ],
     },
 }
 
@@ -253,9 +425,9 @@ CALCULATORS: list[dict] = [
             "card_tag": "Punkt zwrotu",
             "card_title": "Hybryda vs benzyna — kiedy zwróci się dopłata?",
             "card_desc": "Policz roczne oszczędności, dystans zwrotu i lata potrzebne do odrobienia wyższej ceny zakupu HEV wobec auta benzynowego.",
-            "seo_title": "Kalkulator: kiedy zwróci się hybryda vs benzyna? — MyAutoStats",
+            "seo_title": "Kalkulator zwrotu hybrydy vs benzyna — MyAutoStats",
             "title": "Kalkulator opłacalności: hybryda (HEV) czy benzyna — kiedy zwróci się dopłata?",
-            "meta_desc": "Interaktywny kalkulator zwrotu dopłaty do hybrydy wobec silnika benzynowego. Policz oszczędności roczne, próg kilometrów i lata na bazie realnych danych telemetrycznych.",
+            "meta_desc": "Policz zwrot dopłaty do hybrydy wobec benzyny: roczna oszczędność, próg kilometrów i lata na bazie realnych różnic spalania.",
             "lead": "Dopłata 8–15 tys. zł do wersji hybrydowej brzmi groźnie w salonie, ale na przestrzeni lat potrafi zniknąć albo… nigdy się nie zwrócić. Wpisz własny przebieg roczny, różnicę spalania i cenę paliwa, aby policzyć dokładny próg opłacalności bez marketingowych założeń.",
             "body_html": f"""{_hev_calc_widget("pl")}
 <p class="calc-note"><strong>Jak czytać wyniki:</strong> domyślne profile (miasto −2,5 l, mieszany −1,6 l, trasy szybkie −1,1 l/100 km) pochodzą z naszego <a href="../../analizy/hybryda-czy-benzyna-realne-koszty-paliwa-punkt-zwrotu/">raportu hybryda vs benzyna na realnych logach CSV</a> z dodanym buforem +5% na różnicę między komputerem pokładowym a dystrybutorem. Każdy parametr możesz dowolnie zmienić.</p>
@@ -326,7 +498,7 @@ CALCULATORS: list[dict] = [
             "card_desc": "Calculate annual fuel savings, break-even distance, and payback years for a self-charging hybrid vs. a petrol automatic.",
             "seo_title": "Hybrid vs. Petrol Break-Even Calculator — MyAutoStats",
             "title": "Hybrid (HEV) vs. Petrol Break-Even Calculator: When Does the Premium Pay Off?",
-            "meta_desc": "Interactive hybrid vs. petrol break-even calculator. Estimate annual savings, payback mileage, and years to recoup the hybrid price premium using real trip-log deltas.",
+            "meta_desc": "Calculate hybrid vs. petrol savings, break-even distance, and payback years using real trip-log deltas and editable fuel prices.",
             "lead": "Paying €2,000–€4,000 extra for a self-charging hybrid feels steep at the dealership, yet over five to eight years it can easily pay for itself—or never break even at all. Dial in your actual annual mileage, fuel gap, and pump price to find your real payback threshold.",
             "body_html": f"""{_hev_calc_widget("en")}
 <p class="calc-note"><strong>Where the presets come from:</strong> the default deltas (city −2.5, mixed −1.6, highway −1.1 l/100 km) reflect our <a href="../../insights/hybrid-vs-gas-real-fuel-cost-break-even/">real-world CSV break-even study</a> with a conservative +5% margin added to bridge dashboard vs. fuel-pump readings. Every slider is fully editable.</p>
@@ -405,7 +577,7 @@ CALCULATORS: list[dict] = [
             "card_desc": "Sprawdź, ile minut oszczędzasz jadąc 20 km/h szybciej na trasie ekspresowej lub autostradzie oraz ile kosztuje każda zyskana godzina.",
             "seo_title": "Kalkulator 120 vs 140 km/h: czas vs pieniądze — MyAutoStats",
             "title": "120 vs 140 km/h — ile naprawdę zyskujesz minut i ile dopłacasz na stacji?",
-            "meta_desc": "Wiralowy kalkulator dla kierowców: porównaj czas przejazdu, zużycie paliwa i koszt 1 zyskanej godziny przy jeździe 120 vs 140 km/h (lub dowolnych dwóch prędkości).",
+            "meta_desc": "Porównaj czas przejazdu, spalanie i koszt 1 zyskanej godziny przy 120 vs 140 km/h (albo dowolnych dwóch prędkościach).",
             "lead": "Na długiej autostradzie kusi, żeby ustawić tempomat na 140 zamiast 120 km/h i „być dużo szybciej na miejscu”. Fizyka oporu powietrza jest jednak bezlitosna: na odcinku 300 km nawet idealnie stała różnica 20 km/h daje zaledwie 21 minut zysku — i często podnosi spalanie o 20–30%. Policz, ile realnie płacisz za godzinę swojego czasu.",
             "body_html": f"""{_highway_calc_widget("pl")}
 <p class="calc-note"><strong>Ważna uwaga:</strong> presety spalania są orientacyjnymi wartościami startowymi (edytowalnymi) — np. profil hybrydy nawiązuje do naszych <a href="../../analizy/spalanie-toyota-corolla-hybrid-autostrada-120-vs-140/">realnych pomiarów autostradowych CSV</a>, gdzie średnia prędkość z całej trasy 90–105 km/h dawała 5,27 l/100 km, a 105–114 km/h 5,54 l/100 km (lato) oraz do 6,3 l/100 km zimą. Wpisz własne wartości ze swojego auta.</p>
@@ -475,7 +647,7 @@ CALCULATORS: list[dict] = [
             "card_desc": "See how many minutes driving 20 km/h faster actually saves, how much extra fuel aerodynamic drag burns, and your cost per hour saved.",
             "seo_title": "120 vs. 140 km/h Calculator: Time vs. Money — MyAutoStats",
             "title": "120 vs. 140 km/h Calculator: How Much Time Do You Really Save — and What Does It Cost?",
-            "meta_desc": "Interactive highway speed calculator comparing 120 vs. 140 km/h (or any two speeds). Compute minutes saved, extra liters burned, total fuel surcharge, and effective cost per hour saved.",
+            "meta_desc": "Compare 120 vs. 140 km/h (or any two speeds): minutes saved, extra litres burned, fuel surcharge, and effective cost per hour saved.",
             "lead": "Setting cruise control to 140 km/h instead of 120 km/h feels dramatically faster—yet on a 300 km motorway run, physics grants only 21 theoretical minutes in exchange for 20–30% higher aerodynamic fuel burn. Plug in your car's numbers to see the real hourly price tag on speed.",
             "body_html": f"""{_highway_calc_widget("en")}
 <p class="calc-note"><strong>Note on presets:</strong> default consumption values are editable starting estimates. The hybrid preset aligns with our <a href="../../insights/toyota-corolla-hybrid-highway-fuel-consumption-120-vs-140/">real CSV highway study</a> (5.27 l/100 at 90–105 km/h trip avg, 5.54 l/100 at 105–114 km/h in summer, and up to 6.3 l/100 in winter). Adjust any slider to match your own vehicle.</p>
@@ -791,9 +963,9 @@ CALCULATORS.extend([
             "card_tag": "Przelicznik",
             "card_title": "l/100 km ↔ MPG (UK / US) ↔ km/l + koszt trasy",
             "card_desc": "Natychmiastowe przeliczanie między normami spalania w Europie, Wielkiej Brytanii, USA i Japonii oraz dokładny koszt wyjazdu.",
-            "seo_title": "Przelicznik l/100 km na MPG (UK/US), km/l i koszt trasy — MyAutoStats",
+            "seo_title": "Przelicznik l/100 km ↔ MPG i koszt trasy — MyAutoStats",
             "title": "Przelicznik spalania: l/100 km ↔ MPG (UK / US) ↔ km/l + kalkulator kosztu trasy",
-            "meta_desc": "Dwukierunkowy przelicznik spalania między l/100 km, MPG UK (galon brytyjski), MPG US (galon amerykański) oraz km/l — z kalkulatorem kosztu przejazdu w PLN, EUR, GBP i USD.",
+            "meta_desc": "Przelicznik l/100 km, MPG (UK), MPG (US) i km/l z kalkulatorem kosztu trasy w PLN, EUR, GBP i USD.",
             "lead": "Czytasz angielskie lub amerykańskie testy aut i nie wiesz, czy „50 MPG” to oszczędny diesel, zwykła benzyna, czy świetna hybryda? Wpisz wartość w dowolne z 4 pól, a przelicznik natychmiast pokaże odpowiednik w pozostałych standardach — plus wyliczy realny koszt paliwa na Twoją trasę.",
             "body_html": f"""{_unit_conv_widget("pl")}
 <p class="calc-note"><strong>Dlaczego UK MPG i US MPG się różnią?</strong> Brytyjski galon imperialny ma dokładnie <strong>4,54609 L</strong>, a amerykański galon US tylko <strong>3,78541 L</strong>. Dlatego dokładnie ten sam samochód zawsze pokazuje w USA wynik MPG niższy o ok. 16,7% niż w Wielkiej Brytanii.</p>
@@ -862,9 +1034,9 @@ CALCULATORS.extend([
             "card_tag": "Converter",
             "card_title": "l/100km ↔ MPG (UK / US) ↔ km/l + Trip Cost",
             "card_desc": "Instant 4-way fuel economy conversion between European, UK, US, and Japanese units plus road-trip cost in PLN, EUR, GBP, or USD.",
-            "seo_title": "l/100km to MPG (UK & US), km/l Converter & Trip Cost — MyAutoStats",
+            "seo_title": "l/100km to MPG (UK/US) & Trip Cost — MyAutoStats",
             "title": "Fuel Economy Converter: l/100km ↔ MPG (UK / US) ↔ km/l + Trip Cost Calculator",
-            "meta_desc": "Convert l/100km, UK imperial MPG, US MPG, and km/l instantly and calculate road-trip fuel cost in GBP, USD, EUR, or PLN with exact formulas and reference tables.",
+            "meta_desc": "Convert l/100km, UK MPG, US MPG, and km/l instantly and estimate trip fuel cost in GBP, USD, EUR, or PLN with exact formulas.",
             "lead": "Comparing car reviews from the UK, US, Europe, and Japan gets confusing fast because “50 MPG” means two completely different things on each side of the Atlantic. Type into any box below for instant 4-way conversion plus an accurate fuel cost estimate for your next trip.",
             "body_html": f"""{_unit_conv_widget("en")}
 <p class="calc-note"><strong>Why UK MPG and US MPG differ:</strong> the British imperial gallon holds <strong>4.54609 L</strong>, whereas the US gallon holds <strong>3.78541 L</strong>. The exact same vehicle therefore posts roughly 20% higher MPG numbers in UK tests than in US tests (or ~16.7% lower in the US than in the UK).</p>
@@ -938,9 +1110,9 @@ CALCULATORS.extend([
             "card_tag": "TCO 5 lat",
             "card_title": "TCO 5 lat: Hybryda vs Benzyna vs Diesel vs LPG vs EV",
             "card_desc": "Porównaj całkowity koszt posiadania 5 napędów z uwzględnieniem utraty wartości, paliwa/prądu, serwisu, OC/AC i przebiegu.",
-            "seo_title": "Kalkulator TCO 5 lat: Hybryda vs Benzyna vs Diesel vs LPG vs EV — MyAutoStats",
+            "seo_title": "TCO 5 lat: HEV, PB, Diesel, LPG, EV — MyAutoStats",
             "title": "Kalkulator TCO 5 lat: Hybryda (HEV) vs Benzyna vs Diesel vs LPG vs EV",
-            "meta_desc": "Policz realny 5-letni koszt posiadania samochodu (TCO) dla pięciu napędów: hybryda HEV, benzyna, diesel, LPG i elektryk EV. Edytowalne ceny zakupu, utrata wartości, paliwo, prąd i serwis.",
+            "meta_desc": "Porównaj 5-letnie TCO pięciu napędów (HEV, benzyna, diesel, LPG, EV): utrata wartości, paliwo, prąd, serwis i ubezpieczenie OC/AC.",
             "lead": "Samo spalanie to zwykle mniej niż 25–35% prawdziwego kosztu posiadania auta. Ten kalkulator zestawia pięć napędów — hybrydę (HEV), benzynę, diesla, LPG i elektryka (EV) — w jednym rankingu TCO: cena zakupu minus odsprzedaż + paliwo/prąd + serwis + ubezpieczenie.",
             "body_html": f"""{_tco_widget("pl")}
 <p class="calc-note"><strong>Ważna uwaga:</strong> wartości początkowe w presetach („Kompakt” i „Używane”) to <em>przykładowe, edytowalne szacunki rynkowe</em> — nie wyceny dealerów ani aktualne taryfy energetyczne. Rozwiń sekcję „Edytuj założenia per napęd” poniżej wykresu, aby podstawić dokładnie oferty, które rozważasz.</p>
@@ -1010,9 +1182,9 @@ CALCULATORS.extend([
             "card_tag": "5-Year TCO",
             "card_title": "5-Year TCO: HEV vs. Petrol vs. Diesel vs. LPG vs. EV",
             "card_desc": "Compare total cost of ownership across five powertrains including depreciation, fuel/electricity, maintenance, insurance, and annual mileage.",
-            "seo_title": "5-Year Car TCO Calculator: Hybrid vs. Petrol vs. Diesel vs. LPG vs. EV — MyAutoStats",
+            "seo_title": "5-Year TCO: HEV, Petrol, Diesel, LPG, EV — MyAutoStats",
             "title": "5-Year Car TCO Calculator: Hybrid (HEV) vs. Petrol vs. Diesel vs. LPG vs. EV",
-            "meta_desc": "Model realistic 5-year total cost of ownership across five powertrains (hybrid, petrol, diesel, LPG, and EV). Edit purchase price, resale %, fuel/kWh cost, service, and insurance.",
+            "meta_desc": "Compare 5-year car TCO across HEV, petrol, diesel, LPG & EV: purchase price, resale %, fuel/kWh cost, servicing, and insurance.",
             "lead": "Fuel usually accounts for only 25–35% of what a car truly costs you. This calculator puts five powertrains—Hybrid (HEV), Petrol, Diesel, LPG, and Battery Electric (EV)—head-to-head on full total cost of ownership: depreciation + energy + maintenance + insurance.",
             "body_html": f"""{_tco_widget("en")}
 <p class="calc-note"><strong>Important note:</strong> starting values inside the “New Compact” and “Used Car” presets are <em>editable reference assumptions</em>, not live dealer quotes or utility tariffs. Open the “Edit assumptions per powertrain” drawer below the chart to enter the exact quotes you are comparing.</p>
@@ -1110,7 +1282,7 @@ CALCULATORS.extend([
             "card_desc": "Policz rzeczywiste l/100 km z tankowania pod korek, błąd komputera (%) oraz roczny ukryty koszt paliwa i CO₂.",
             "seo_title": "Kalkulator realnego spalania i błędu komputera — MyAutoStats",
             "title": "Kalkulator realnego spalania z dystrybutora i błędu komputera pokładowego (%)",
-            "meta_desc": "Oblicz realne spalanie l/100 km z tankowania pod korek, różnicę względem komputera pokładowego (%), roczny ukryty koszt oraz emisję CO₂ (Pb95, Diesel, LPG).",
+            "meta_desc": "Oblicz realne spalanie z dystrybutora, błąd komputera (%), roczny ukryty koszt i emisję CO₂ (benzyna, diesel, LPG).",
             "lead": "Komputer pokładowy w większości samochodów pokazuje o 3–8% mniej niż paragon ze stacji benzynowej. Wpisz przejechany dystans, wlane litry i średnią z deski rozdzielczej, aby sprawdzić prawdziwe spalanie, współczynnik korekty do MyAutoStats oraz roczny koszt paliwa, którego nie widać w aplikacji auta.",
             "body_html": f"""<div class="calc-box" data-calc="pump-error" data-lang="pl">
   <div class="calc-presets">
@@ -1215,9 +1387,9 @@ CALCULATORS.extend([
             "card_tag": "Calibration",
             "card_title": "Real Fuel Use & On-Board Computer Error (%)",
             "card_desc": "Calculate true tank-to-tank l/100 km, dashboard optimism (%), hidden annual fuel spend, and real CO₂ per km.",
-            "seo_title": "Real Fuel Consumption & Computer Error Calculator — MyAutoStats",
+            "seo_title": "Pump vs. Computer Error Calculator — MyAutoStats",
             "title": "Real Fuel Consumption Calculator: Pump vs. On-Board Computer Error (%)",
-            "meta_desc": "Compare tank-to-tank pump receipts against your dashboard average. Calculate exact computer drift (%), hidden annual fuel cost, calibration factor, and CO₂ g/km.",
+            "meta_desc": "Compare pump receipts vs. dashboard MPG: exact error (%), hidden annual fuel cost, calibration factor, and real CO₂ g/km.",
             "lead": "Most trip computers read 3–8% more optimistic than the actual fuel pump. Enter your distance driven, litres filled to full, and dashboard reading to compute true consumption, your MyAutoStats calibration factor, and the real CO₂ and annual fuel cost hiding behind that gap.",
             "body_html": f"""<div class="calc-box" data-calc="pump-error" data-lang="en">
   <div class="calc-presets">

@@ -15,7 +15,7 @@ SRC_DIR = ROOT / "src"
 DIST_DIR = ROOT / "dist"
 sys.path.insert(0, str(ROOT))
 
-from content.articles import ABOUT_PAGES, ARTICLES, BLOG_TAGS, CONTACT_PAGES, LANDING_EDITORIAL, LANDING_OVERVIEW, PRIVACY_PAGES, TERMS_PAGES, WRAPPED_PAGES  # noqa: E402
+from content.articles import ABOUT_PAGES, ARTICLES, BLOG_TAGS, BRANDS_PAGES, CONTACT_PAGES, LANDING_EDITORIAL, LANDING_OVERVIEW, PRIVACY_PAGES, TERMS_PAGES, WRAPPED_PAGES  # noqa: E402
 from content.calculators import CALCULATORS, CALC_HUB  # noqa: E402
 
 FAVICON_DATA_URI = (
@@ -353,9 +353,9 @@ def build_htaccess(cfg: dict) -> str:
         '  <Files "sw.js">\n'
         '    Header set Cache-Control "no-cache, no-store, must-revalidate"\n'
         "  </Files>\n"
-        '  <Files "manifest.webmanifest">\n'
+        '  <FilesMatch "^manifest(-en)?\\.webmanifest$">\n'
         '    Header set Cache-Control "public, max-age=3600, must-revalidate"\n'
-        "  </Files>\n"
+        "  </FilesMatch>\n"
         '  <FilesMatch "\\.(html|xml)$">\n'
         '    Header set Cache-Control "public, max-age=0, must-revalidate"\n'
         "  </FilesMatch>\n"
@@ -738,6 +738,10 @@ def faq_url(lang: str) -> str:
     return "/pl/faq/" if lang == "pl" else "/en/faq/"
 
 
+def brands_url(lang: str) -> str:
+    return "/pl/marki/" if lang == "pl" else "/en/brands/"
+
+
 def calc_hub_url(lang: str) -> str:
     return "/pl/kalkulatory/" if lang == "pl" else "/en/calculators/"
 
@@ -902,6 +906,8 @@ def render_landing_articles_section(lang: str, depth: int = 1) -> str:
     faq_lbl = "FAQ — Najczęstsze pytania →" if lang == "pl" else "FAQ — Common questions →"
     hub_href = rel_href(hub_url(lang), depth)
     faq_href = rel_href(faq_url(lang), depth)
+    brands_href = rel_href(brands_url(lang), depth)
+    brands_lbl = "Marki CSV" if lang == "pl" else "Brands"
     overview_html = render_landing_overview_section(lang)
     return f"""{overview_html}
   <section class="landing-articles">
@@ -960,6 +966,8 @@ def render_editorial_shell(
     hub_href = rel_href(hub_url(lang), depth)
     calc_href = rel_href(calc_hub_url(lang), depth)
     faq_href = rel_href(faq_url(lang), depth)
+    brands_href = rel_href(brands_url(lang), depth)
+    brands_lbl = "Marki CSV" if lang == "pl" else "Brands"
     wrapped_href = rel_href(wrapped_url(lang), depth)
     about_href = rel_href(about_url(lang), depth)
     contact_href = rel_href(contact_url(lang), depth)
@@ -1030,7 +1038,7 @@ def render_editorial_shell(
 <title>{esc(title)}</title>
 {seo}
 <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="/{'manifest-en.webmanifest' if lang == 'en' else 'manifest.webmanifest'}">
 <meta name="theme-color" content="#1C1917">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="{esc(rel_css)}">
@@ -1087,6 +1095,8 @@ def render_editorial_shell(
     <a href="{esc(wrapped_href)}"><span>[re:auto]</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
     <a href="{esc(calc_href)}"><span>{esc(calc_lbl)}</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="{esc(brands_href)}"><span>{esc(brands_lbl)}</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
     <a href="{esc(hub_href)}"><span>{esc(hub_lbl)}</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
@@ -1390,8 +1400,8 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
     footer_links_pattern = re.compile(r"<!-- BUILD:FOOTER_SITE_LINKS -->(.*?)<!-- /BUILD:FOOTER_SITE_LINKS -->", re.DOTALL)
 
     if lang == "pl":
-        title = "MyAutoStats — Ile naprawdę pali Twoje auto? Analiza CSV (MyToyota, Lexus, Volvo)"
-        desc = "Zamień plik CSV z historii przejazdów (MyToyota, Lexus Link+, Volvo Cars; kolejne marki na życzenie) w interaktywny kokpit ważonego spalania, energii (kWh), tras, sezonów i nawyków jazdy. 100% lokalnie."
+        title = "MyAutoStats — Realne spalanie z CSV (Toyota, Lexus, Volvo)"
+        desc = "Zamień plik CSV (MyToyota, Lexus Link+, Volvo Cars) w lokalny kokpit ważonego spalania, energii (kWh), tras i sezonów. 100% w przeglądarce."
         canon = "/" if is_root else "/pl/"
         blog_lbl = "Blog i raporty"
         about_lbl = "O projekcie"
@@ -1399,8 +1409,8 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
         priv_lbl = "Prywatność i instrukcja"
         terms_lbl = "Regulamin"
     else:
-        title = "MyAutoStats — How Much Fuel Does Your Car Really Burn? CSV Telemetry Analyzer"
-        desc = "Turn connected-car CSV trip exports (MyToyota, Lexus Link+, Volvo Cars; more brands on request) into an interactive cockpit for weighted fuel consumption, energy (kWh), routes, and seasons — 100% locally."
+        title = "MyAutoStats — Real Fuel Economy From Car CSV Logs"
+        desc = "Turn MyToyota, Lexus Link+ & Volvo Cars CSV exports into a local cockpit for weighted fuel burn, energy (kWh), routes, and seasons."
         canon = "/en/"
         blog_lbl = "Blog & Reports"
         about_lbl = "About"
@@ -1482,8 +1492,9 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
         count=1
     )
     page = seo_pattern.sub(lambda _: seo_html, page)
+    manifest_href = "/manifest-en.webmanifest" if lang == "en" else "/manifest.webmanifest"
     pwa_head = (
-        '<link rel="manifest" href="/manifest.webmanifest">\n'
+        f'<link rel="manifest" href="{manifest_href}">\n'
         '<meta name="theme-color" content="#1C1917">\n'
         '<meta name="mobile-web-app-capable" content="yes">\n'
         '<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">'
@@ -1502,15 +1513,44 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
 
     rel_calc_hub = rel_href(calc_hub_url(lang), 0 if is_root else depth)
     calc_nav_lbl = "Kalkulatory" if lang == "pl" else "Calculators"
+    rel_brands = rel_href(brands_url(lang), 0 if is_root else depth)
+    brands_nav_lbl = "Marki CSV" if lang == "pl" else "Brands"
     top_blog_btn = (
         f'<a data-calc-link href="{esc(rel_calc_hub)}" class="tbtn" style="text-decoration:none"><span>{esc(calc_nav_lbl)}</span></a>'
         f'<a data-blog-link data-hint-key="tabBlog" href="{esc(rel_blog)}" class="tbtn tbtn-blog" style="text-decoration:none">'
         f'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>'
         f'<span data-blog-txt>{esc(blog_lbl)}</span>'
         f'<span class="tab-ext-arrow" aria-hidden="true">↗</span></a>'
-        f'<a data-faq-link href="{esc(rel_faq)}" class="tbtn" style="text-decoration:none"><span>FAQ</span></a>'
     )
     page = top_blog_pattern.sub(lambda _: top_blog_btn, page)
+
+    preview_src_rel = rel_href(f"/assets/preview/cockpit-demo-{lang}.webp", 0 if is_root else depth)
+    preview_ver = cfg.get(f"_preview_{lang}_ver", "1")
+    if lang == "pl":
+        pv_bar = "PODGLĄD KOKPITU · TRYB DEMO (FIKCYJNE TRASY)"
+        pv_cta = "Uruchom interaktywne demo →"
+        pv_alt = "Podgląd kokpitu MyAutoStats w Trybie Demo: licznik dystansu, wskaźnik ważonego spalania, 5 kart KPI i wykresy miesięczne"
+        pv_cap = "Tak wygląda gotowa analiza 1 sekundę po wrzuceniu CSV — bez konta i bez reklam w kokpicie."
+        pv_links = f'<a href="{esc(rel_faq)}">FAQ</a> · <a href="{esc(rel_priv)}">Instrukcja i prywatność →</a>'
+    else:
+        pv_bar = "LIVE COCKPIT PREVIEW · DEMO MODE (SYNTHETIC TRIPS)"
+        pv_cta = "Launch interactive demo →"
+        pv_alt = "MyAutoStats cockpit preview in Demo Mode showing odometer, distance-weighted fuel gauge, 5 KPI sparkline cards, and monthly charts"
+        pv_cap = "What your analysis looks like 1 second after dropping a CSV — zero account, zero cockpit ads."
+        pv_links = f'<a href="{esc(rel_faq)}">FAQ</a> · <a href="{esc(rel_priv)}">Guide &amp; privacy →</a>'
+    preview_block = (
+        '<section class="landing-preview-row" aria-label="Cockpit preview">'
+        '<div class="landing-preview-frame">'
+        '<div class="landing-preview-bar">'
+        f'<span class="landing-preview-bar-left"><span class="landing-preview-dot" aria-hidden="true"></span><span>{esc(pv_bar)}</span></span>'
+        f'<button type="button" class="landing-preview-cta" data-onclick="MyAutoStats.app.loadDemoData()">{esc(pv_cta)}</button>'
+        '</div>'
+        f'<img class="landing-preview-img" src="{esc(preview_src_rel)}?v={esc(preview_ver)}" width="1200" height="807" loading="lazy" decoding="async" alt="{esc(pv_alt)}">'
+        f'<div class="landing-preview-cap"><span>{esc(pv_cap)}</span><span>{pv_links}</span></div>'
+        '</div>'
+        '</section>'
+    )
+    page = page.replace("<!-- BUILD:APP_PREVIEW --><!-- /BUILD:APP_PREVIEW -->", preview_block, 1)
 
     articles_block = render_landing_articles_section(lang, 0 if is_root else depth)
     page = art_prev_pattern.sub(lambda _: articles_block, page)
@@ -1531,6 +1571,8 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
         f'<a data-wrapped-link href="{esc(rel_wrapped)}"><span>[re:auto]</span></a>'
         f'<span class="footer-sep" aria-hidden="true">•</span>'
         f'<a data-calc-link href="{esc(rel_calc_hub)}"><span>{esc(calc_nav_lbl)}</span></a>'
+        f'<span class="footer-sep" aria-hidden="true">•</span>'
+        f'<a href="{esc(rel_brands)}"><span>{esc(brands_nav_lbl)}</span></a>'
         f'<span class="footer-sep" aria-hidden="true">•</span>'
         f'<a data-blog-link href="{esc(rel_blog)}"><span data-blog-txt>{esc(blog_lbl)}</span></a>'
         f'<span class="footer-sep" aria-hidden="true">•</span>'
@@ -1562,11 +1604,10 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
         en_swaps = [
             ('class="lang-btn on" data-lang="pl"', 'class="lang-btn" data-lang="pl"'),
             ('class="lang-btn" data-lang="en"', 'class="lang-btn on" data-lang="en"'),
-            ('id="i-btn-help-upload-txt">Instrukcja i prywatność<', 'id="i-btn-help-upload-txt">Guide &amp; privacy<'),
             ('id="i-mob-support">Wesprzyj projekt<', 'id="i-mob-support">Support project<'),
             ('id="i-footer-support-txt">Wesprzyj projekt · postaw kawę<', 'id="i-footer-support-txt">Support project · buy a coffee<'),
             ('id="yc-support-txt">Wesprzyj projekt · postaw kawę<', 'id="yc-support-txt">Support project · buy a coffee<'),
-            ('id="ov-mubi-slot" aria-label="Wsparcie projektu"', 'id="ov-mubi-slot" aria-label="Support the project"'),
+            ('id="ov-support-slot" aria-label="Wsparcie projektu"', 'id="ov-support-slot" aria-label="Support the project"'),
             ('id="i-support-badge">Wsparcie projektu<', 'id="i-support-badge">Support the project<'),
             (
                 'id="i-support-title">Paliwo policzone — wesprzyj darmowy rozwój MyAutoStats<',
@@ -1577,8 +1618,8 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
                 'id="i-support-sub">Zero ads in the cockpit, zero accounts, zero tracking of your CSV files. If this tool saved you time, you can leave a voluntary tip to support hosting.<'
             ),
             ('<a class="mubi-btn" id="ov-mubi-btn" data-pl-only="true" data-cta-loc="cockpit" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">Porównaj OC/AC (Mubi · polecający) →</a>', ''),
-            ('class="paypal-btn" id="ov-paypal-btn"', 'class="paypal-btn paypal-btn-primary" id="ov-paypal-btn"'),
-            ('id="i-support-paypal-txt">Wesprzyj projekt · postaw kawę<', 'id="i-support-paypal-txt">Support project · buy a coffee<'),
+            ('class="support-btn" id="ov-support-btn"', 'class="support-btn support-btn-primary" id="ov-support-btn"'),
+            ('id="i-support-btn-txt">Wesprzyj projekt · postaw kawę<', 'id="i-support-btn-txt">Support project · buy a coffee<'),
             ('id="i-btn-reset-txt">Usuń CSV<', 'id="i-btn-reset-txt">Clear CSV<'),
             ('id="i-btn-back-cockpit" data-onclick="MyAutoStats.app.showAppView()">Wróć do kokpitu →<', 'id="i-btn-back-cockpit" data-onclick="MyAutoStats.app.showAppView()">Return to cockpit →<'),
             ('id="i-btn-clear-upload" data-onclick="MyAutoStats.app.clearAllDatabase()">Wyczyść bazę<', 'id="i-btn-clear-upload" data-onclick="MyAutoStats.app.clearAllDatabase()">Clear database<'),
@@ -1758,7 +1799,7 @@ def build_hub_pages(cfg: dict) -> list[tuple[str, str]]:
             cta_s = "Wgraj plik CSV (MyToyota, Lexus Link+, Volvo Cars), przetestuj Demo albo podeślij eksport z innej marki na info@myautostats.com — analiza działa w 100% lokalnie."
             cta_b = "Wgraj CSV lub zobacz Demo →"
         else:
-            title = "Car Fuel Efficiency Insights & CSV Telemetry Guides — MyAutoStats"
+            title = "Fuel Economy Reports & CSV Telemetry — MyAutoStats"
             desc = "Data-driven studies on real-world fuel consumption: winter vs. summer penalties, short-trip cold starts, and connected-car CSV analysis guides."
             h1 = "CAR TELEMETRY INSIGHTS"
             sub = "Real-world fuel economy reports backed by trip-by-trip telemetry logs rather than brochure estimates. Have CSV logs from another brand? Send a sample to help expand support."
@@ -2394,6 +2435,102 @@ def build_contact_pages(cfg: dict) -> list[tuple[str, str, str]]:
     return _build_static_info_pages(cfg, CONTACT_PAGES, contact_url("pl"), contact_url("en"))
 
 
+def build_brands_pages(cfg: dict) -> list[tuple[str, str, str]]:
+    """Build bilingual supported-brands hub (/pl/marki/, /en/brands/) with CollectionPage + FAQPage schema."""
+    base = cfg["baseUrl"].rstrip("/")
+    urls: list[tuple[str, str, str]] = []
+    pl_path = brands_url("pl")
+    en_path = brands_url("en")
+    for lang in ("pl", "en"):
+        pg = BRANDS_PAGES[lang]
+        cur_path = pl_path if lang == "pl" else en_path
+        app_href = rel_href("/pl/" if lang == "pl" else "/en/", 2)
+        home_lbl = "Kokpit CSV" if lang == "pl" else "CSV Cockpit"
+        crumb = "Marki CSV" if lang == "pl" else "Brands"
+        faq_title = "Najczęstsze pytania (FAQ)" if lang == "pl" else "Frequently Asked Questions"
+        faq_items_html = "\n".join(
+            f"""      <div class="faq-item">
+        <div class="faq-q">{esc(f["q"])}</div>
+        <div class="faq-a">{esc(f["a"])}</div>
+      </div>"""
+            for f in pg["faq"]
+        )
+        body = f"""
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="{esc(app_href)}">{esc(home_lbl)}</a>
+    <span>/</span>
+    <span>{esc(crumb)}</span>
+  </nav>
+  <article class="art-article">
+    <header class="art-header">
+      <div class="art-meta-row">
+        <span class="art-tag">{esc("Kompatybilność" if lang == "pl" else "Compatibility")}</span>
+        <span>{"Aktualizacja" if lang == "pl" else "Updated"}: 2026-12-24</span>
+      </div>
+      <h1 class="art-h1">{esc(pg["h1"])}</h1>
+      <p class="art-lead">{esc(pg["lead"])}</p>
+    </header>
+    <div class="prose">
+{pg["body_html"]}
+      <h2>{esc(faq_title)}</h2>
+      <div class="landing-faq-grid">
+{faq_items_html}
+      </div>
+    </div>
+  </article>
+"""
+        ld_list = [
+            {
+                "@context": "https://schema.org",
+                "@type": "CollectionPage",
+                "name": pg["title"],
+                "description": pg["meta_desc"],
+                "url": f"{base}{cur_path}",
+                "inLanguage": lang,
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
+                    for f in pg["faq"]
+                ],
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": home_lbl, "item": f"{base}{'/pl/' if lang == 'pl' else '/en/'}"},
+                    {"@type": "ListItem", "position": 2, "name": crumb, "item": f"{base}{cur_path}"},
+                ],
+            },
+        ]
+        og_src = SRC_DIR / "assets" / "og" / f"brands-{lang}.png"
+        og_path = None
+        if og_src.exists():
+            og_dst = DIST_DIR / "assets" / "og" / og_src.name
+            og_dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(og_src, og_dst)
+            og_path = f"/assets/og/{og_src.name}"
+        html_out = render_editorial_shell(
+            cfg,
+            lang=lang,
+            depth=2,
+            title=pg["title"],
+            desc=pg["meta_desc"],
+            canonical_path=cur_path,
+            alt_pl_path=pl_path,
+            alt_en_path=en_path,
+            body_inner_html=body,
+            json_ld=ld_list,
+            include_adsense=True,
+            og_image_path=og_path,
+        )
+        write_text(DIST_DIR / cur_path.strip("/") / "index.html", html_out)
+        urls.append((cur_path, pl_path, en_path))
+    return urls
+
+
 def build_faq_pages(cfg: dict) -> list[tuple[str, str, str]]:
     base = cfg["baseUrl"].rstrip("/")
     urls = []
@@ -2406,14 +2543,14 @@ def build_faq_pages(cfg: dict) -> list[tuple[str, str, str]]:
         priv_href = rel_href(privacy_url(lang), 2)
         home_lbl = "Kokpit CSV" if lang == "pl" else "CSV Cockpit"
         title = (
-            "FAQ — Najczęstsze pytania o MyAutoStats i eksport CSV (MyToyota, Lexus, Volvo)"
+            "FAQ — Pytania o MyAutoStats i eksport CSV"
             if lang == "pl"
-            else "FAQ — Frequently Asked Questions about MyAutoStats & Car CSV Analysis"
+            else "FAQ — MyAutoStats & Car CSV Analysis"
         )
         desc = (
-            "Odpowiedzi na najczęstsze pytania o analizę plików CSV (MyToyota, Lexus Link+, Volvo Cars), prywatność (100% lokalnie w przeglądarce), sklejanie postojów, spalanie ważone dystansem i dodawanie innych marek."
+            "Odpowiedzi o analizę CSV (MyToyota, Lexus Link+, Volvo), prywatność w przeglądarce, sklejanie postojów, spalanie ważone i nowe marki."
             if lang == "pl"
-            else "Answers to common questions about analyzing MyToyota, Lexus Link+, and Volvo Cars CSV exports, 100% local browser privacy, stop stitching, distance-weighted fuel consumption, and adding other car brands."
+            else "Answers on analyzing MyToyota, Lexus Link+ & Volvo CSV exports, local privacy, stop stitching, distance-weighted fuel burn, and new brands."
         )
         h1 = ed["faq_title"]
         lead = (
@@ -2512,7 +2649,7 @@ def build_faq_pages(cfg: dict) -> list[tuple[str, str, str]]:
 
 
 def build_calculator_pages(cfg: dict) -> list[tuple[str, str, str]]:
-    """Build bilingual calculator hub (/pl/kalkulatory/, /en/calculators/) and 4 standalone calculators."""
+    """Build bilingual calculator hub (/pl/kalkulatory/, /en/calculators/) and 6 standalone calculators."""
     base = cfg["baseUrl"].rstrip("/")
     urls: list[tuple[str, str, str]] = []
     pl_hub = calc_hub_url("pl")
@@ -2525,6 +2662,7 @@ def build_calculator_pages(cfg: dict) -> list[tuple[str, str, str]]:
         app_href = rel_href("/pl/" if lang == "pl" else "/en/", 2)
         home_lbl = "Kokpit CSV" if lang == "pl" else "CSV Cockpit"
         hub_name = "Kalkulatory" if lang == "pl" else "Calculators"
+        faq_title = "Najczęstsze pytania (FAQ)" if lang == "pl" else "Frequently Asked Questions"
         cards_html = "\n".join(
             f"""      <a class="calc-hub-card" href="{esc(c[lang]["slug"])}/">
         <div class="calc-hub-tag">{esc(c[lang]["card_tag"])}</div>
@@ -2534,6 +2672,22 @@ def build_calculator_pages(cfg: dict) -> list[tuple[str, str, str]]:
       </a>"""
             for c in CALCULATORS
         )
+        hub_guide_html = annotate_tables_for_mobile(hub.get("guide_html", ""))
+        hub_faq = hub.get("faq", [])
+        hub_faq_html = ""
+        if hub_faq:
+            items_html = "\n".join(
+                f"""      <div class="faq-item">
+        <div class="faq-q">{esc(f["q"])}</div>
+        <div class="faq-a">{esc(f["a"])}</div>
+      </div>"""
+                for f in hub_faq
+            )
+            hub_faq_html = f"""
+    <h2>{esc(faq_title)}</h2>
+    <div class="landing-faq-grid">
+{items_html}
+    </div>"""
         hub_body = f"""
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="{esc(app_href)}">{esc(home_lbl)}</a>
@@ -2547,6 +2701,9 @@ def build_calculator_pages(cfg: dict) -> list[tuple[str, str, str]]:
   <div class="calc-hub-grid">
 {cards_html}
   </div>
+  <section class="prose" style="margin-top:34px">
+{hub_guide_html}{hub_faq_html}
+  </section>
   {render_ad_slot(cfg, "hubBottom", lang, variant="horizontal")}
   <div class="cta-banner" style="margin-top:26px">
     <div>
@@ -2574,6 +2731,17 @@ def build_calculator_pages(cfg: dict) -> list[tuple[str, str, str]]:
                 ],
             },
         ]
+        if hub_faq:
+            hub_ld.append(
+                {
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
+                        for f in hub_faq
+                    ],
+                }
+            )
         hub_html = render_editorial_shell(
             cfg,
             lang=lang,
@@ -2692,6 +2860,13 @@ def build_calculator_pages(cfg: dict) -> list[tuple[str, str, str]]:
                     ],
                 },
             ]
+            calc_og_src = SRC_DIR / "assets" / "og" / f"calc-{lang}-{calc['id']}.png"
+            calc_og_path = None
+            if calc_og_src.exists():
+                calc_og_dst = DIST_DIR / "assets" / "og" / calc_og_src.name
+                calc_og_dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(calc_og_src, calc_og_dst)
+                calc_og_path = f"/assets/og/{calc_og_src.name}"
             calc_script = f'\n<script defer src="{esc(rel_href("/assets/calc.js", 3))}?v={calc_ver}"></script>'
             html_out = render_editorial_shell(
                 cfg,
@@ -2706,6 +2881,7 @@ def build_calculator_pages(cfg: dict) -> list[tuple[str, str, str]]:
                 json_ld=ld_list,
                 include_adsense=True,
                 extra_body_scripts=calc_script,
+                og_image_path=calc_og_path,
             )
             write_text(DIST_DIR / cur_path.strip("/") / "index.html", html_out)
             urls.append((cur_path, pl_path, en_path))
@@ -2826,6 +3002,11 @@ def build_wrapped_pages(cfg: dict) -> list[tuple[str, str, str]]:
             <button type="button" class="wrapped-pill" data-wrapped-preset="12m">{esc(w["range_12m"])}</button>
           </div>
           <div class="wrapped-ctrl-group">
+            <span class="wrapped-ctrl-lbl">{esc("Format" if lang == "pl" else "Aspect")}:</span>
+            <button type="button" class="wrapped-pill on" data-wrapped-aspect="feed">{esc("4:5 Feed")}</button>
+            <button type="button" class="wrapped-pill" data-wrapped-aspect="story">{esc("9:16 Story")}</button>
+          </div>
+          <div class="wrapped-ctrl-group">
             <span class="wrapped-ctrl-lbl">{esc(w["lbl_style"])}:</span>
             <button type="button" class="wrapped-pill on" data-wrapped-theme="wrapped">{esc(w["style_wrapped"])}</button>
             <button type="button" class="wrapped-pill" data-wrapped-theme="dark">{esc(w["style_dark"])}</button>
@@ -2855,6 +3036,7 @@ def build_wrapped_pages(cfg: dict) -> list[tuple[str, str, str]]:
         <button type="button" class="wbtn-primary" id="wrapped-btn-download">{esc(w["btn_download"])}</button>
         <button type="button" class="wbtn-secondary" id="wrapped-btn-copy">{esc(w["btn_copy"])}</button>
         <button type="button" class="wbtn-secondary" id="wrapped-btn-share">{esc(w["btn_share"])}</button>
+        <button type="button" class="wbtn-secondary wbtn-caption" id="wrapped-btn-caption">{esc("Kopiuj opis posta (FB / Reddit / Wykop)" if lang == "pl" else "Copy post caption (FB / Reddit / X)")}</button>
       </div>
       <div class="wrapped-support-strip" id="wrapped-support-strip">
         <span class="wrapped-support-text" id="wrapped-support-text">{esc("Podoba Ci się karta? Wgraj swój CSV — projekt jest w 100% darmowy." if lang == "pl" else "Like your card? Upload your CSV — MyAutoStats is 100% free.")}</span>
@@ -2929,6 +3111,13 @@ def build_wrapped_pages(cfg: dict) -> list[tuple[str, str, str]]:
   </section>
   <div id="wrapped-toast" role="status" aria-live="polite"></div>
 """
+        wrapped_og_src = SRC_DIR / "assets" / "og" / f"re-auto-{lang}.png"
+        wrapped_og_path = None
+        if wrapped_og_src.exists():
+            wrapped_og_dst = DIST_DIR / "assets" / "og" / wrapped_og_src.name
+            wrapped_og_dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(wrapped_og_src, wrapped_og_dst)
+            wrapped_og_path = f"/assets/og/{wrapped_og_src.name}"
         wrapped_script_tag = f'\n<script defer src="{esc(rel_href("/assets/wrapped.js", 2))}?v={esc(wrapped_js_ver)}"></script>'
         html_out = render_editorial_shell(
             cfg,
@@ -2943,7 +3132,8 @@ def build_wrapped_pages(cfg: dict) -> list[tuple[str, str, str]]:
             json_ld=ld_list,
             include_adsense=False,
             body_class="wrapped-page",
-            extra_body_scripts=wrapped_script_tag
+            extra_body_scripts=wrapped_script_tag,
+            og_image_path=wrapped_og_path,
         )
         write_text(DIST_DIR / cur_path.strip("/") / "index.html", html_out)
         urls.append((cur_path, pl_path, en_path))
@@ -3127,6 +3317,7 @@ def build() -> Path:
         "try{localStorage.setItem('myautostats_theme',r);}catch(_){}}"
         "try{var s=localStorage.getItem('myautostats_theme');if(s==='dark'||s==='light')apply(s);}catch(_){}"
         "function track(n,d){try{if(Array.isArray(window.dataLayer)){var p={event:n};if(d){for(var k in d){if(Object.prototype.hasOwnProperty.call(d,k))p[k]=d[k];}}window.dataLayer.push(p);}}catch(_){}}"
+        "var pg=location.pathname||'/';"
         "document.addEventListener('click',function(e){"
         "var t=e.target;"
         "var b=t&&t.closest?t.closest('[data-theme-toggle]'):null;"
@@ -3139,8 +3330,30 @@ def build() -> Path:
         "var pl=loc?{lang:lg,loc:loc}:{lang:lg};"
         "if(pr){var ap={lang:lg,partner:pr};if(loc)ap.loc=loc;track('outbound_affiliate',ap);}"
         "else if(h.indexOf('mubi.pl')!==-1){track('outbound_mubi',pl);}"
-        "else if(h.indexOf('buycoffee.to')!==-1){track('outbound_coffee',pl);}}"
+        "else if(h.indexOf('buycoffee.to')!==-1){track('outbound_coffee',pl);}"
+        "else if(h.charAt(0)!=='#'&&h.indexOf('mailto:')!==0){"
+        "try{var u=new URL(h,location.href);if(u.origin===location.origin){"
+        "var up=u.pathname||'';"
+        "if(up==='/pl/'||up==='/en/'){track('article_to_cockpit',{lang:lg,from:pg});}"
+        "else if(up.indexOf('/re-auto/')!==-1&&pg!==up){track('article_to_reauto',{lang:lg,from:pg});}"
+        "else if((up.indexOf('/kalkulatory/')!==-1||up.indexOf('/calculators/')!==-1)&&pg!==up){track('article_to_calc',{lang:lg,from:pg});}"
+        "}}catch(_){}"
+        "}}"
         "});"
+        "if(document.querySelector('article,.prose')){"
+        "var fired={};var tick=false;"
+        "window.addEventListener('scroll',function(){"
+        "if(tick)return;tick=true;"
+        "requestAnimationFrame(function(){tick=false;"
+        "var doc=document.documentElement;"
+        "var max=(doc.scrollHeight||0)-(window.innerHeight||0);"
+        "if(max<200)return;"
+        "var pct=Math.round(((window.scrollY||doc.scrollTop||0)/max)*100);"
+        "var marks=[25,50,75,90];"
+        "for(var i=0;i<marks.length;i++){var m=marks[i];if(pct>=m&&!fired[m]){fired[m]=1;track('scroll_depth',{percent:m,lang:document.documentElement.lang||'pl',path:pg});}}"
+        "});"
+        "},{passive:true});"
+        "}"
         "var links=document.querySelectorAll('.toc-side a[href^=\"#\"]');"
         "if(links.length&&'IntersectionObserver' in window){"
         "var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});"
@@ -3162,6 +3375,7 @@ def build() -> Path:
         "js/calc/tco-5yr.js",
         "js/calc/pump-error.js",
         "js/calc/winter-short-cost.js",
+        "js/calc/share.js",
     ]
     calc_js_raw = "\n".join(
         f"/* === {src} === */\n" + read_text(SRC_DIR / src)
@@ -3228,6 +3442,21 @@ def build() -> Path:
     src_manifest = SRC_DIR / "manifest.webmanifest"
     if src_manifest.exists():
         shutil.copy2(src_manifest, DIST_DIR / "manifest.webmanifest")
+    src_manifest_en = SRC_DIR / "manifest-en.webmanifest"
+    if src_manifest_en.exists():
+        shutil.copy2(src_manifest_en, DIST_DIR / "manifest-en.webmanifest")
+
+    src_preview_dir = SRC_DIR / "assets" / "preview"
+    if src_preview_dir.exists():
+        dst_preview_dir = DIST_DIR / "assets" / "preview"
+        dst_preview_dir.mkdir(parents=True, exist_ok=True)
+        for pv in sorted(src_preview_dir.glob("*.webp")):
+            shutil.copy2(pv, dst_preview_dir / pv.name)
+            pv_hash = hashlib.sha256(pv.read_bytes()).hexdigest()[:8]
+            if pv.stem.endswith("-pl"):
+                cfg["_preview_pl_ver"] = pv_hash
+            elif pv.stem.endswith("-en"):
+                cfg["_preview_en_ver"] = pv_hash
 
     src_sw = SRC_DIR / "sw.js"
     if src_sw.exists():
@@ -3237,6 +3466,7 @@ def build() -> Path:
             "/pl/re-auto/",
             "/en/re-auto/",
             "/manifest.webmanifest",
+            "/manifest-en.webmanifest",
             f"/assets/style.css?v={cfg['_css_ver']}",
             f"/assets/app.js?v={cfg['_js_ver']}",
             f"/assets/wrapped.js?v={cfg['_wrapped_js_ver']}",
@@ -3261,7 +3491,7 @@ def build() -> Path:
 
     # 2. Standalone single-file offline bundle (dist/myautostats.html)
     standalone = html
-    standalone = re.sub(r"<!-- BUILD:(?:SEO_HEAD|TOP_WRAPPED_LINK|TOP_BLOG_LINK|ARTICLES_PREVIEW|FOOTER_SITE_LINKS|APP_RECENT_REPORTS|PWA_HEAD) -->.*?<!-- /BUILD:(?:SEO_HEAD|TOP_WRAPPED_LINK|TOP_BLOG_LINK|ARTICLES_PREVIEW|FOOTER_SITE_LINKS|APP_RECENT_REPORTS|PWA_HEAD) -->", "", standalone, flags=re.DOTALL)
+    standalone = re.sub(r"<!-- BUILD:(?:SEO_HEAD|TOP_WRAPPED_LINK|TOP_BLOG_LINK|ARTICLES_PREVIEW|FOOTER_SITE_LINKS|APP_RECENT_REPORTS|PWA_HEAD|APP_PREVIEW) -->.*?<!-- /BUILD:(?:SEO_HEAD|TOP_WRAPPED_LINK|TOP_BLOG_LINK|ARTICLES_PREVIEW|FOOTER_SITE_LINKS|APP_RECENT_REPORTS|PWA_HEAD|APP_PREVIEW) -->", "", standalone, flags=re.DOTALL)
     standalone = standalone.replace("<!-- BUILD:APP_MUBI_SLOT -->", "").replace("<!-- /BUILD:APP_MUBI_SLOT -->", "")
     standalone = css_pattern.sub(lambda _: f"<style>\n{combined_css}\n</style>", standalone)
     standalone = js_pattern.sub(lambda _: f"<script>\n{combined_js}\n</script>", standalone)
@@ -3306,6 +3536,7 @@ def build() -> Path:
     sitemap_triples.extend(build_privacy_pages(cfg))
     sitemap_triples.extend(build_terms_pages(cfg))
     sitemap_triples.extend(build_faq_pages(cfg))
+    sitemap_triples.extend(build_brands_pages(cfg))
     sitemap_triples.extend(build_calculator_pages(cfg))
     build_404_page(cfg)
     latest_art_date = max((a.get("updated") or a.get("published") or "" for a in ARTICLES), default="")
@@ -3327,6 +3558,8 @@ def build() -> Path:
             sitemap_lastmod[calc_url("en", c["en"]["slug"])] = c_lm
     sitemap_lastmod[calc_hub_url("pl")] = "2026-12-24"
     sitemap_lastmod[calc_hub_url("en")] = "2026-12-24"
+    sitemap_lastmod[brands_url("pl")] = "2026-12-24"
+    sitemap_lastmod[brands_url("en")] = "2026-12-24"
     build_sitemap_and_robots(cfg, sitemap_triples, lastmod_map=sitemap_lastmod)
     # Generate a minimal valid 32x32 PNG-in-ICO favicon.ico so /favicon.ico returns 200 instead of 404
     import struct, zlib

@@ -45,6 +45,7 @@ self.addEventListener('fetch', (event) => {
     p.startsWith('/assets/fonts/') ||
     p.startsWith('/assets/icons/') ||
     p === '/manifest.webmanifest' ||
+    p === '/manifest-en.webmanifest' ||
     p === '/assets/style.css' ||
     p === '/assets/app.js' ||
     p === '/assets/wrapped.js' ||

@@ -39,9 +39,9 @@ ErrorDocument 404 /404.html
   <Files "sw.js">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
   </Files>
-  <Files "manifest.webmanifest">
+  <FilesMatch "^manifest(-en)?\.webmanifest$">
     Header set Cache-Control "public, max-age=3600, must-revalidate"
-  </Files>
+  </FilesMatch>
   <FilesMatch "\.(html|xml)$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
