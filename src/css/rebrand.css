@@ -2053,8 +2053,45 @@ body.wrapped-page #wrapped-toast.show {
 }
 
 #app .topbar .tsub {
-  max-width: 210px !important;
+  max-width: none !important;
   font-size: 10.5px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+@media (min-width: 769px) {
+  #app .topbar-inner {
+    max-width: 1000px !important;
+  }
+
+  #app .topbar-inner .tbl {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+  }
+
+  #app .topbar .tbl-text {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  #app .topbar-actions {
+    flex: 0 0 auto !important;
+    gap: 4px !important;
+    flex-wrap: nowrap !important;
+  }
+
+  #app .topbar-actions .tbtn:not(.mobile-only),
+  #app .topbar-actions .tbtn.tbtn-wrapped,
+  #app .topbar-actions .tbtn.primary {
+    padding: 0 7px !important;
+  }
+
+  #app .topbar-actions .unit-btn {
+    min-width: 108px !important;
+    justify-content: space-between !important;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 #app .topbar .tabs {
@@ -4602,5 +4639,161 @@ html[data-theme="dark"] .support-callout {
   flex: 1 1 0;
   text-align: center;
   padding: 6px 6px;
+}
+
+/* ── Universal CSV Mapper Modal (F2.1) ── */
+.mapper-dialog {
+  max-width: 840px;
+  width: min(96vw, 840px);
+}
+.mapper-body {
+  padding: 12px 18px;
+  max-height: 78vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mapper-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 12px;
+  color: var(--mu);
+}
+.mapper-file-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tx);
+  background: var(--card2, var(--input-bg));
+  border: 1px solid var(--brd);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.mapper-delim-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.mapper-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 10px;
+}
+.mapper-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mapper-field label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tx2, var(--tx));
+}
+.mapper-req {
+  color: var(--accent);
+}
+.mapper-row-inline {
+  display: flex;
+  gap: 6px;
+}
+.mapper-select,
+.mapper-inp {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  border: 1px solid var(--brd-strong, var(--brd));
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--tx);
+}
+.mapper-unit-sel {
+  flex: 0 0 98px;
+  width: 98px;
+}
+.mapper-save-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--brd-strong, var(--brd));
+  border-radius: 8px;
+  background: var(--card2, transparent);
+  font-size: 12px;
+}
+.mapper-save-row .mapper-inp {
+  max-width: 220px;
+}
+.mapper-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.mapper-preview-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--brd);
+}
+.mapper-preview-badge.ok {
+  color: var(--grn);
+  border-color: var(--grn);
+}
+.mapper-preview-badge.warn {
+  color: var(--red);
+  border-color: var(--red);
+}
+.mapper-preview-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--brd);
+  border-radius: 8px;
+}
+.mapper-preview-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.mapper-preview-tbl th,
+.mapper-preview-tbl td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--brd);
+  text-align: left;
+  white-space: nowrap;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mapper-preview-tbl th {
+  background: var(--card2, var(--input-bg));
+  color: var(--mu);
+  font-weight: 600;
+}
+.mapper-preview-tbl tr.is-bad td {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+.mapper-note {
+  font-size: 11px;
+  color: var(--mu);
+  line-height: 1.45;
+}
+.uerr-mapper-btn {
+  margin-top: 8px;
+}
+@media (max-width: 640px) {
+  .mapper-grid {
+    grid-template-columns: 1fr;
+  }
 }
 

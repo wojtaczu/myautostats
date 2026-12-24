@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="gfonts-css" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
 <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="../assets/style.css?v=04a8d081">
+<link rel="stylesheet" href="../assets/style.css?v=3bc157aa">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -184,6 +184,7 @@
         </div>
         <div class="uerr-desc" id="uerr-desc-txt"></div>
         <div class="uerr-hint" id="uerr-hint-txt"></div>
+        <button type="button" class="tbtn primary uerr-mapper-btn" id="uerr-mapper-btn" style="display:none" data-onclick="Roadlytics.app.openMapperForLastFile()">Mapuj kolumny ręcznie →</button>
       </div>
     </div>
   </div>
@@ -697,7 +698,7 @@
       <div class="odo-hero">
         <div class="odo-lbl" id="odo-caption"></div>
         <div class="odo-tiles" id="odo-tiles"></div>
-        <div class="odo-unit">km</div>
+        <div class="odo-unit" id="odo-unit">km</div>
       </div>
 
       <div class="kgrid" id="kgrid"></div>
@@ -1070,6 +1071,113 @@
   </div>
 </div>
 
-<script defer src="../assets/app.js?v=f9093e19"></script>
+<!-- UNIVERSAL CSV MAPPER MODAL (F2.1) -->
+<div id="csv-mapper-modal" class="yc-backdrop no-print" data-onclick="if (event.target === this) Roadlytics.app.closeCsvMapper()">
+  <div class="yc-dialog mapper-dialog" role="dialog" aria-modal="true" aria-labelledby="mapper-title">
+    <div class="yc-head">
+      <div>
+        <div class="yc-title" id="mapper-title">Mapowanie kolumn CSV (dowolna marka / aplikacja)</div>
+        <div class="yc-sub" id="mapper-sub">Fuelio, Drivvo, Spritmonitor, Hyundai/Kia/VW oraz eksporty EU Data Act — 100% lokalnie w przeglądarce</div>
+      </div>
+      <button type="button" class="tbtn ghost" data-onclick="Roadlytics.app.closeCsvMapper()" aria-label="Close">✕</button>
+    </div>
+    <div class="mapper-body">
+      <div class="mapper-meta-row">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="mapper-file-pill" id="mapper-file-name">file.csv</span>
+          <span id="mapper-rows-info"></span>
+        </div>
+        <div class="mapper-delim-group">
+          <span id="mapper-delim-lbl">Separator:</span>
+          <button type="button" class="unit-pill" data-mapper-delim=";" data-onclick="Roadlytics.app.setMapperDelimiter(';')">;</button>
+          <button type="button" class="unit-pill" data-mapper-delim="," data-onclick="Roadlytics.app.setMapperDelimiter(',')">,</button>
+          <button type="button" class="unit-pill" data-mapper-delim="tab" data-onclick="Roadlytics.app.setMapperDelimiter('tab')">Tab</button>
+        </div>
+      </div>
+
+      <div class="mapper-grid">
+        <div class="mapper-field">
+          <label for="map-fromTime"><span id="ml-fromTime">Data startu / przejazdu</span> <span class="mapper-req">*</span></label>
+          <select id="map-fromTime" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
+        </div>
+        <div class="mapper-field">
+          <label for="map-dist"><span id="ml-dist">Dystans</span> <span class="mapper-req">*</span></label>
+          <div class="mapper-row-inline">
+            <select id="map-dist" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
+            <select id="map-distUnit" class="mapper-select mapper-unit-sel" data-onchange="Roadlytics.app.onMapperFieldChange()">
+              <option value="km">km</option>
+              <option value="mi">mi</option>
+            </select>
+          </div>
+        </div>
+        <div class="mapper-field">
+          <label for="map-fuel" id="ml-fuel">Paliwo (opcjonalnie)</label>
+          <div class="mapper-row-inline">
+            <select id="map-fuel" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
+            <select id="map-fuelMode" class="mapper-select mapper-unit-sel" data-onchange="Roadlytics.app.onMapperFieldChange()">
+              <option value="l100">l/100</option>
+              <option value="liters">L</option>
+              <option value="mpg_uk">MPG UK</option>
+              <option value="mpg_us">MPG US</option>
+              <option value="gal_uk">gal UK</option>
+              <option value="gal_us">gal US</option>
+            </select>
+          </div>
+        </div>
+        <div class="mapper-field">
+          <label for="map-kwh" id="ml-kwh">Energia kWh (PHEV/EV)</label>
+          <select id="map-kwh" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
+        </div>
+        <div class="mapper-field">
+          <label for="map-toTime" id="ml-toTime">Data zakończenia</label>
+          <select id="map-toTime" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
+        </div>
+        <div class="mapper-field">
+          <label for="map-duration" id="ml-duration">Czas trwania (HH:MM:SS)</label>
+          <select id="map-duration" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
+        </div>
+        <div class="mapper-field">
+          <label for="map-fromAddr" id="ml-fromAddr">Adres wyjazdu / miasto</label>
+          <select id="map-fromAddr" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
+        </div>
+        <div class="mapper-field">
+          <label for="map-toAddr" id="ml-toAddr">Adres celu</label>
+          <select id="map-toAddr" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
+        </div>
+        <div class="mapper-field">
+          <label for="map-cat" id="ml-cat">Kategoria / notatki</label>
+          <select id="map-cat" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
+        </div>
+        <div class="mapper-field">
+          <label for="map-odometer" id="ml-odometer">Licznik (odometer)</label>
+          <select id="map-odometer" class="mapper-select" data-onchange="Roadlytics.app.onMapperFieldChange()"></select>
+        </div>
+      </div>
+
+      <div class="mapper-save-row">
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+          <input type="checkbox" id="mapper-save-cb" checked>
+          <span id="mapper-save-lbl">Zapamiętaj ten układ kolumn w przeglądarce</span>
+        </label>
+        <input type="text" id="mapper-profile-label" class="mapper-inp" placeholder="np. Fuelio / Skoda EU Data Act" maxlength="60">
+      </div>
+
+      <div class="mapper-preview-head">
+        <span id="mapper-preview-lbl">Podgląd pierwszych 5 wierszy</span>
+        <span class="mapper-preview-badge warn" id="mapper-preview-status">0 / 5 OK</span>
+      </div>
+      <div class="mapper-preview-wrap">
+        <table class="mapper-preview-tbl" id="mapper-preview-tbl"></table>
+      </div>
+      <div class="mapper-note" id="mapper-privacy-note">Plik oraz zapisany układ kolumn pozostają wyłącznie na Twoim urządzeniu (localStorage + IndexedDB). Zero wysyłki na serwer.</div>
+    </div>
+    <div class="yc-foot">
+      <button type="button" class="tbtn ghost" id="mapper-cancel-btn" data-onclick="Roadlytics.app.closeCsvMapper()">Anuluj</button>
+      <button type="button" class="tbtn primary" id="mapper-apply-btn" data-onclick="Roadlytics.app.applyCsvMapper()">Importuj zmapowany CSV →</button>
+    </div>
+  </div>
+</div>
+
+<script defer src="../assets/app.js?v=3d5e4e38"></script>
 </body>
 </html>

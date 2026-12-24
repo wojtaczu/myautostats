@@ -607,6 +607,69 @@
     var demoCopyEn = buildSupportCopy({ totalDist: 4500, count: 180, totalLiters: 210 }, 'en', { isDemo: true, units: { fuelUnit: 'l100', distUnit: 'km', currency: 'EUR' } });
     assert(demoCopyEn.isPersonal === false && demoCopyEn.title.indexOf('Demo preview') === 0, 'EN demo mode CTA clearly states demo preview');
 
+    // F2.1: Universal CSV Mapper (Fuelio, Spritmonitor, EU Data Act PHEV, US MPG/mi, profiles)
+    loadScript('src/js/core/csv-mapper.js');
+    var mapper = R.csvMapper;
+    assert(Boolean(mapper), 'csvMapper module exposed');
+
+    var fuelioCsv = [
+      'Date,Odometer (km),Distance (km),Fuel (litres),City,Notes',
+      '2026-05-01,10500,450.5,22.5,Warszawa,Private',
+      '2026-05-15,10980,480.0,25.2,Kraków,Work',
+      '2026-06-01,11500,520.0,26.0,Gdańsk,Trip',
+      '2026-06-10,11900,400.0,20.0,Poznań,Trip',
+      '2026-06-20,12400,500.0,24.5,Wrocław,Trip',
+      '2026-06-30,12800,400.0,20.8,Łódź,Private'
+    ].join('\n');
+    var inspFuelio = mapper.inspectCSV(fuelioCsv);
+    assert(inspFuelio.delimiter === ',' && inspFuelio.totalRows === 6 && inspFuelio.previewRows.length === 5, 'inspectCSV handles comma delimiter and 5-row preview');
+    assert(inspFuelio.guessed.fuelMode === 'liters' && inspFuelio.guessed.distUnit === 'km', 'guessMapping detects litres & km for Fuelio');
+    var parsedFuelio = mapper.parseMappedCSV(fuelioCsv, inspFuelio.guessed, 'fuelio.csv');
+    assert(parsedFuelio.trips.length === 6 && parsedFuelio.brand === 'custom', 'parseMappedCSV parses 6 Fuelio rows');
+    assertClose(parsedFuelio.trips[0].fuelLiters, 22.5, 0.01, 'Fuelio preserves exact fuelLiters');
+    assertClose(parsedFuelio.trips[0].fuel, (22.5 / 450.5) * 100, 0.01, 'Fuelio computes l/100km from litres/distance');
+    assertClose(parsedFuelio.trips[0].endOdo, 10500, 0.1, 'Fuelio preserves odometer');
+
+    var savedProf = mapper.saveProfile(inspFuelio.headerCells, inspFuelio.guessed, 'Fuelio');
+    assert(savedProf && savedProf.label === 'Fuelio', 'saveProfile stores profile');
+    var foundProf = mapper.findProfile(inspFuelio.headerCells);
+    assert(foundProf && foundProf.label === 'Fuelio', 'findProfile matches normalized header signature');
+    assert(mapper.deleteProfile(savedProf.sig) === true && mapper.findProfile(inspFuelio.headerCells) === null, 'deleteProfile removes saved profile');
+
+    var spritCsv = [
+      'Data;Dystans (km);Paliwo (l);Miasto',
+      '01.04.2026 08:30;120,0;6,0;Katowice',
+      '05.04.2026;200,0;10,4;Kraków'
+    ].join('\n');
+    var inspSprit = mapper.inspectCSV(spritCsv);
+    assert(inspSprit.delimiter === ';' && inspSprit.guessed.fuelMode === 'liters', 'inspectCSV handles semicolon EU Spritmonitor');
+    var parsedSprit = mapper.parseMappedCSV(spritCsv, inspSprit.guessed, 'sprit.csv');
+    assert(parsedSprit.trips.length === 2, 'parseMappedCSV parses DD.MM.YYYY HH:mm and date-only rows');
+    assertClose(parsedSprit.trips[0].fuel, 5.0, 0.01, 'Spritmonitor decimal comma computes exact l/100km');
+
+    var phevCsv = [
+      'Started\tDuration\tDistance (km)\tFuel (l/100km)\tBattery (kWh)\tStart location\tEnd location\tPurpose',
+      '2026-09-01T07:45:00Z\t00:35:00\t32.0\t1.5\t4.8\tBerlin\tPotsdam\tBusiness',
+      '2026-09-02T18:00:00Z\t00:25:00\t20.0\t0.0\t3.6\tPotsdam\tBerlin\tPrivate'
+    ].join('\n');
+    var inspPhev = mapper.inspectCSV(phevCsv);
+    assert(inspPhev.delimiter === '\t' && inspPhev.guessed.kwh >= 0, 'inspectCSV handles tab-delimited EU Data Act PHEV CSV');
+    var parsedPhev = mapper.parseMappedCSV(phevCsv, inspPhev.guessed, 'eu_phev.csv');
+    assert(parsedPhev.trips.length === 2 && parsedPhev.trips[0].hasKwh && parsedPhev.trips[0].kwh === 4.8, 'EU Data Act PHEV preserves kWh');
+    assert(parsedPhev.trips[1].isEvZero === true && parsedPhev.trips[0].dms === 2100000, 'EU Data Act PHEV parses duration and pure EV flag');
+
+    var usCsv = [
+      'Date,Distance (mi),Fuel (MPG US)',
+      '2026-07-04,60,50'
+    ].join('\n');
+    var inspUs = mapper.inspectCSV(usCsv);
+    assert(inspUs.guessed.distUnit === 'mi' && inspUs.guessed.fuelMode === 'mpg_us', 'guessMapping detects mi and MPG US');
+    var parsedUs = mapper.parseMappedCSV(usCsv, inspUs.guessed, 'us.csv');
+    assert(parsedUs.trips.length === 1, 'US CSV parses 1 row');
+    assertClose(parsedUs.trips[0].dist, 96.5606, 0.05, 'US miles convert accurately to km');
+    assertClose(parsedUs.trips[0].fuel, 4.7043, 0.02, 'US MPG converts accurately to l/100km');
+    assertClose(parsedUs.trips[0].fuelLiters, (96.56064 * (235.2145833 / 50)) / 100, 0.05, 'US MPG computes accurate fuelLiters');
+
     // Verify [re:auto] renders MPG (UK) and miles cleanly when units={ fuelUnit: 'mpg_uk', distUnit: 'mi' }
     var ycMpgTexts = [];
     var ycMpgCanvas = { width: 0, height: 0, getContext: function () { return Object.assign({}, mockCtx, { fillText: function (s) { ycMpgTexts.push(String(s)); } }); } };

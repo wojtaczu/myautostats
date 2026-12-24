@@ -934,6 +934,410 @@ parseCSV
 (function (root) {
 'use strict';
 const NS = (root.Roadlytics = root.Roadlytics || {});
+const PROFILES_KEY = 'myautostats_csv_profiles';
+const MAX_PROFILES = 25;
+const MI_TO_KM = 1.609344;
+const UK_MPG_FACTOR = 282.4809363;
+const US_MPG_FACTOR = 235.2145833;
+const US_GAL_L = 3.785411784;
+const UK_GAL_L = 4.54609;
+let memProfiles = {};
+function storageGet() {
+try {
+if (typeof localStorage === 'undefined' || !localStorage) return memProfiles;
+const raw = localStorage.getItem(PROFILES_KEY);
+if (!raw) return {};
+const parsed = JSON.parse(raw);
+return parsed && typeof parsed === 'object' ? parsed : {};
+} catch (_) {
+return memProfiles;
+}
+}
+function storageSet(obj) {
+memProfiles = Object.assign({}, obj);
+try {
+if (typeof localStorage !== 'undefined' && localStorage) {
+localStorage.setItem(PROFILES_KEY, JSON.stringify(memProfiles));
+}
+} catch (_) {}
+}
+function normalizeHeader(s) {
+return String(s || '')
+.replace(/^\uFEFF/, '')
+.trim()
+.toLowerCase()
+.replace(/\s+/g, ' ');
+}
+function buildHeaderSignature(headerCells) {
+const norm = (headerCells || []).map(normalizeHeader).filter(Boolean).slice().sort();
+const joined = norm.join('|');
+let h = 5381;
+for (let i = 0; i < joined.length; i++) {
+h = ((h << 5) + h) ^ joined.charCodeAt(i);
+}
+return `sig_${(h >>> 0).toString(36)}_${norm.length}`;
+}
+function getProfiles() {
+return storageGet();
+}
+function saveProfile(headerCells, mapping, label) {
+if (!headerCells || !headerCells.length || !mapping) return null;
+const sig = buildHeaderSignature(headerCells);
+const all = Object.assign({}, storageGet());
+all[sig] = {
+sig,
+label: String(label || '').trim().slice(0, 60) || 'Custom CSV',
+headerCount: headerCells.length,
+savedAt: Date.now(),
+mapping: sanitizeMapping(mapping)
+};
+const keys = Object.keys(all);
+if (keys.length > MAX_PROFILES) {
+keys.sort((a, b) => (all[a].savedAt || 0) - (all[b].savedAt || 0));
+for (let i = 0; i < keys.length - MAX_PROFILES; i++) delete all[keys[i]];
+}
+storageSet(all);
+return all[sig];
+}
+function findProfile(headerCells) {
+if (!headerCells || !headerCells.length) return null;
+const sig = buildHeaderSignature(headerCells);
+const all = storageGet();
+return all[sig] || null;
+}
+function deleteProfile(sig) {
+const all = Object.assign({}, storageGet());
+if (all[sig]) {
+delete all[sig];
+storageSet(all);
+return true;
+}
+return false;
+}
+function sanitizeMapping(m) {
+const idx = v => {
+const n = Number(v);
+return Number.isInteger(n) && n >= 0 ? n : -1;
+};
+const distUnit = m.distUnit === 'mi' ? 'mi' : 'km';
+const validFuelModes = ['l100', 'liters', 'mpg_uk', 'mpg_us', 'gal_uk', 'gal_us'];
+const fuelMode = validFuelModes.includes(m.fuelMode) ? m.fuelMode : 'l100';
+return {
+delimiter: m.delimiter === ',' || m.delimiter === '\t' || m.delimiter === ';' ? m.delimiter : ';',
+fromTime: idx(m.fromTime),
+toTime: idx(m.toTime),
+duration: idx(m.duration),
+dist: idx(m.dist),
+distUnit,
+fuel: idx(m.fuel),
+fuelMode,
+kwh: idx(m.kwh),
+fromAddr: idx(m.fromAddr),
+toAddr: idx(m.toAddr),
+cat: idx(m.cat),
+odometer: idx(m.odometer)
+};
+}
+function detectBestDelimiter(sampleLine) {
+const line = String(sampleLine || '').replace(/^\uFEFF/, '');
+const counts = [
+{ d: ';', n: (line.match(/;/g) || []).length },
+{ d: ',', n: (line.match(/,/g) || []).length },
+{ d: '\t', n: (line.match(/\t/g) || []).length }
+];
+counts.sort((a, b) => b.n - a.n);
+return counts[0].n > 0 ? counts[0].d : ';';
+}
+function detectFuelMode(hdr) {
+const s = normalizeHeader(hdr);
+if (s.includes('mpg') && s.includes('us')) return 'mpg_us';
+if (s.includes('mpg') && s.includes('uk')) return 'mpg_uk';
+if (s.includes('mpg')) return 'mpg_us';
+if (s.includes('gal') && s.includes('uk')) return 'gal_uk';
+if (s.includes('gal')) return 'gal_us';
+if (s.includes('l/100') || s.includes('l100') || s.includes('consumption') || s.includes('zużycie') || s.includes('zuzycie') || s.includes('avg') || s.includes('średn')) {
+if (!s.includes('litre') && !s.includes('liter') && !s.includes('litr') && !/\(l\)/.test(s) && !s.includes('quantity') && !s.includes('volume')) {
+return 'l100';
+}
+}
+if (s.includes('litre') || s.includes('liter') || s.includes('litr') || s.includes('quantity') || s.includes('volume') || s.includes('ilość') || s.includes('ilosc') || /\(l\)/.test(s) || /\bl\b/.test(s)) {
+return 'liters';
+}
+return 'l100';
+}
+function detectDistUnit(hdr) {
+const s = normalizeHeader(hdr);
+if (/\(mi\)|\[mi\]|\bmiles\b|\bmile\b|\smi$/.test(s)) return 'mi';
+return 'km';
+}
+function guessMapping(headerCells, delimiter) {
+const h = (headerCells || []).map(normalizeHeader);
+const pick = (pred, exclude) => h.findIndex((s, i) => !(exclude && exclude.includes(i)) && pred(s));
+const kwh = pick(s => s.includes('kwh') || s.includes('battery') || s.includes('bateri') || s.includes('akumulator') || s.includes('energi') || s.includes('electric'));
+const fromTime = pick(s => (
+s === 'started' || s.startsWith('started') || s.includes('start time') || s.includes('start date') ||
+s.includes('data wyjazdu') || s.includes('data rozpoczęcia') || s.includes('data rozpoczecia') ||
+s.includes('departure') || s.includes('timestamp') || s.includes('datetime') ||
+s === 'date' || s === 'data' || s.includes('data ') || s.startsWith('date')
+));
+const toTime = pick(s => (
+s === 'stopped' || s.startsWith('stopped') || s === 'end' || s.includes('end time') || s.includes('end date') ||
+s.includes('data przyjazdu') || s.includes('data zakończenia') || s.includes('data zakonczenia') ||
+s.includes('arrival') || s.includes('koniec') || s.includes('stop time')
+), [fromTime]);
+const duration = pick(s => s.includes('duration') || s.includes('czas trwania') || s.includes('elapsed') || s.includes('drive time'), [fromTime, toTime]);
+const odometer = pick(s => s.includes('odometer') || s.includes('licznik') || s.includes('przebieg') || s === 'odo' || s.startsWith('odo ') || s.startsWith('odo('));
+const fuel = pick(s => (
+s.includes('fuel') || s.includes('paliw') || s.includes('l/100') || s.includes('mpg') ||
+s.includes('consumption') || s.includes('zużycie') || s.includes('zuzycie') ||
+s.includes('litres') || s.includes('liters') || s.includes('litr') ||
+s.includes('volume') || s.includes('quantity') || s.includes('gallon')
+), [kwh]);
+const dist = pick(s => (
+s.includes('distance') || s.includes('dystans') || s.includes('trip length') ||
+s.includes('trip dist') || s.includes('driven') || s === 'km' || s === 'mi' || s === 'miles' ||
+s.includes('distance (') || s.includes('(km)') || s.includes('(mi)') || s.includes('odległość') || s.includes('odleglosc')
+), [fuel, kwh, odometer]);
+const fromAddr = pick(s => (
+s.includes('start address') || s.includes('start location') || s.includes('origin') ||
+s.includes('adres pocz') || s === 'from' || s === 'wyjazd' || s.includes('miejsce wyjazdu') || s === 'city' || s === 'miasto'
+), [fromTime, toTime]);
+const toAddr = pick(s => (
+s.includes('end address') || s.includes('end location') || s.includes('destination') ||
+s.includes('adres końc') || s.includes('adres konc') || s === 'to' || s === 'cel' || s.includes('miejsce docelowe')
+), [fromTime, toTime, fromAddr]);
+const cat = pick(s => s.includes('category') || s.includes('kategoria') || s === 'type' || s === 'typ' || s.includes('purpose') || s.includes('tag') || s.includes('notes') || s.includes('uwagi'));
+return sanitizeMapping({
+delimiter: delimiter || ';',
+fromTime,
+toTime,
+duration,
+dist,
+distUnit: dist >= 0 ? detectDistUnit(headerCells[dist]) : 'km',
+fuel,
+fuelMode: fuel >= 0 ? detectFuelMode(headerCells[fuel]) : 'l100',
+kwh,
+fromAddr,
+toAddr,
+cat,
+odometer
+});
+}
+function parseFlexDate(raw) {
+if (!raw) return null;
+const s = String(raw).trim().replace(/^["']|["']$/g, '');
+if (!s) return null;
+if (NS.utils && typeof NS.utils.parseDate === 'function') {
+const iso = NS.utils.parseDate(s);
+if (iso) return iso;
+}
+const mEu = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?:[T\s]+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+if (mEu) {
+const dd = Number(mEu[1]);
+const mm = Number(mEu[2]);
+const yyyy = Number(mEu[3]);
+const hh = mEu[4] !== undefined ? Number(mEu[4]) : 12;
+const mi = mEu[5] !== undefined ? Number(mEu[5]) : 0;
+const ss = mEu[6] !== undefined ? Number(mEu[6]) : 0;
+if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
+const dt = new Date(yyyy, mm - 1, dd, hh, mi, ss);
+if (!Number.isNaN(dt.getTime()) && dt.getMonth() === mm - 1 && dt.getDate() === dd) return dt;
+}
+}
+const mIso = s.match(/^(\d{4})[./-](\d{1,2})[./-](\d{1,2})(?:[T\s]+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+if (mIso) {
+const yyyy = Number(mIso[1]);
+const mm = Number(mIso[2]);
+const dd = Number(mIso[3]);
+const hh = mIso[4] !== undefined ? Number(mIso[4]) : 12;
+const mi = mIso[5] !== undefined ? Number(mIso[5]) : 0;
+const ss = mIso[6] !== undefined ? Number(mIso[6]) : 0;
+if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
+const dt = new Date(yyyy, mm - 1, dd, hh, mi, ss);
+if (!Number.isNaN(dt.getTime()) && dt.getMonth() === mm - 1 && dt.getDate() === dd) return dt;
+}
+}
+return null;
+}
+function inspectCSV(rawText, overrideDelimiter) {
+const cleanText = String(rawText || '').replace(/^\uFEFF/, '').trim();
+if (!cleanText) {
+return { delimiter: ';', headerCells: [], rows: [], previewRows: [], totalRows: 0, signature: '', guessed: sanitizeMapping({}), matchedProfile: null };
+}
+const nl = cleanText.search(/\r?\n/);
+const firstLine = nl >= 0 ? cleanText.slice(0, nl) : cleanText;
+const delimiter = overrideDelimiter || detectBestDelimiter(firstLine);
+const records = NS.csvParser.parseCSVRecords(cleanText, delimiter);
+const headerCells = (records[0] || []).map(c => String(c || '').trim());
+const rows = records.slice(1);
+const signature = buildHeaderSignature(headerCells);
+const matchedProfile = findProfile(headerCells);
+const guessed = guessMapping(headerCells, delimiter);
+return {
+delimiter,
+headerCells,
+rows,
+previewRows: rows.slice(0, 5),
+totalRows: rows.length,
+signature,
+guessed,
+matchedProfile
+};
+}
+function parseMappedCSV(rawText, rawMapping, fileName) {
+const cleanText = String(rawText || '').replace(/^\uFEFF/, '').trim();
+const mapping = sanitizeMapping(rawMapping || {});
+if (!cleanText || mapping.fromTime < 0 || mapping.dist < 0) {
+return { brand: 'custom', trips: [], totalRows: 0, badDateRows: 0, colsDetected: false };
+}
+const records = NS.csvParser.parseCSVRecords(cleanText, mapping.delimiter);
+if (records.length < 2) {
+return { brand: 'custom', trips: [], totalRows: 0, badDateRows: 0, colsDetected: false };
+}
+const dataRows = records.slice(1);
+const parseUnitNum = NS.csvParser.parseUnitNum;
+const parseDurationMs = NS.csvParser.parseDurationMs;
+const parseAddress = NS.utils.parseAddress;
+let badDateRows = 0;
+const trips = [];
+for (let i = 0; i < dataRows.length; i++) {
+const cells = dataRows[i];
+if (!cells || cells.length < 2) continue;
+const fromIso = String(cells[mapping.fromTime] ?? '').trim();
+const fromTime = parseFlexDate(fromIso);
+if (!fromTime) {
+badDateRows++;
+continue;
+}
+const rawDistObj = parseUnitNum(cells[mapping.dist]);
+if (Number.isNaN(rawDistObj.value) || rawDistObj.value < 0) continue;
+const distKm = mapping.distUnit === 'mi' ? rawDistObj.value * MI_TO_KM : rawDistObj.value;
+const distDec = rawDistObj.decimals;
+const fromMs = fromTime.getTime();
+const toRaw = mapping.toTime >= 0 ? String(cells[mapping.toTime] ?? '').trim() : '';
+const toTime = toRaw ? parseFlexDate(toRaw) : null;
+let dms = 0;
+let finalToTime = fromTime;
+if (toTime && toTime.getTime() >= fromMs) {
+finalToTime = toTime;
+dms = toTime.getTime() - fromMs;
+} else if (mapping.duration >= 0) {
+dms = parseDurationMs(cells[mapping.duration]);
+finalToTime = new Date(fromMs + dms);
+}
+const toMs = finalToTime.getTime();
+const mins = dms / 60000;
+const avgSpd = mins > 0 && distKm > 0 ? (distKm / mins) * 60 : 0;
+let fuel = NaN;
+let fuelLiters = NaN;
+let fuelDec = -1;
+if (mapping.fuel >= 0) {
+const fObj = parseUnitNum(cells[mapping.fuel]);
+if (!Number.isNaN(fObj.value) && fObj.value >= 0) {
+fuelDec = fObj.decimals;
+const v = fObj.value;
+if (mapping.fuelMode === 'l100') {
+fuel = v;
+fuelLiters = distKm > 0 ? (distKm * v) / 100 : 0;
+} else if (mapping.fuelMode === 'liters') {
+fuelLiters = v;
+fuel = distKm > 0 ? (v / distKm) * 100 : NaN;
+} else if (mapping.fuelMode === 'mpg_uk') {
+fuel = v > 0 ? UK_MPG_FACTOR / v : NaN;
+fuelLiters = !Number.isNaN(fuel) && distKm > 0 ? (distKm * fuel) / 100 : 0;
+} else if (mapping.fuelMode === 'mpg_us') {
+fuel = v > 0 ? US_MPG_FACTOR / v : NaN;
+fuelLiters = !Number.isNaN(fuel) && distKm > 0 ? (distKm * fuel) / 100 : 0;
+} else if (mapping.fuelMode === 'gal_us') {
+fuelLiters = v * US_GAL_L;
+fuel = distKm > 0 ? (fuelLiters / distKm) * 100 : NaN;
+} else if (mapping.fuelMode === 'gal_uk') {
+fuelLiters = v * UK_GAL_L;
+fuel = distKm > 0 ? (fuelLiters / distKm) * 100 : NaN;
+}
+}
+}
+const hasFuel = !Number.isNaN(fuel) && fuel >= 0;
+let kwh = NaN;
+let kwhDec = -1;
+let hasKwh = false;
+let kwhPer100 = NaN;
+if (mapping.kwh >= 0) {
+const kObj = parseUnitNum(cells[mapping.kwh]);
+if (!Number.isNaN(kObj.value) && kObj.value >= 0) {
+kwh = kObj.value;
+kwhDec = kObj.decimals;
+hasKwh = true;
+kwhPer100 = distKm > 0 ? (kwh / distKm) * 100 : NaN;
+}
+}
+let endOdo = null;
+if (mapping.odometer >= 0) {
+const oObj = parseUnitNum(cells[mapping.odometer]);
+if (!Number.isNaN(oObj.value) && oObj.value >= 0) {
+endOdo = mapping.distUnit === 'mi' ? oObj.value * MI_TO_KM : oObj.value;
+}
+}
+const fromAddr = mapping.fromAddr >= 0 ? String(cells[mapping.fromAddr] ?? '').trim() : '';
+const toAddr = mapping.toAddr >= 0 ? String(cells[mapping.toAddr] ?? '').trim() : '';
+const cat = mapping.cat >= 0 ? (String(cells[mapping.cat] ?? '').trim() || 'Prywatne') : 'Prywatne';
+const isEvZero = (hasFuel && fuel === 0) || (!hasFuel && hasKwh && kwh > 0);
+trips.push({
+id: `${fromMs}_${toMs}_${i}`,
+brand: 'custom',
+fromIso: fromTime.toISOString(),
+fromAddr,
+toAddr,
+fromParsed: parseAddress(fromAddr),
+toParsed: parseAddress(toAddr),
+fromTime,
+fromMs,
+toTime: finalToTime,
+toMs,
+dist: distKm,
+distDec,
+fuel,
+fuelDec,
+hasFuel,
+fuelLiters,
+isEvZero,
+kwh,
+kwhDec,
+hasKwh,
+kwhPer100,
+endOdo,
+dms,
+avgSpd,
+cat,
+sourceFile: fileName || 'CSV'
+});
+}
+return {
+brand: 'custom',
+trips,
+totalRows: dataRows.length,
+badDateRows,
+colsDetected: trips.length > 0
+};
+}
+NS.csvMapper = {
+PROFILES_KEY,
+buildHeaderSignature,
+getProfiles,
+saveProfile,
+findProfile,
+deleteProfile,
+detectBestDelimiter,
+guessMapping,
+parseFlexDate,
+inspectCSV,
+parseMappedCSV,
+sanitizeMapping
+};
+})(typeof window !== 'undefined' ? window : globalThis);
+(function (root) {
+'use strict';
+const NS = (root.Roadlytics = root.Roadlytics || {});
 function tripPrecisionScore(t) {
 let score = 0;
 if (t.distDec >= 0) score += t.distDec * 10;
@@ -5603,7 +6007,7 @@ if (e.touches && e.touches[0]) updateFromClientX(e.touches[0].clientX);
 wrap.addEventListener('touchend', () => setIndex(meta.items.length - 1, false));
 });
 }
-function buildFuelArcSvg(valStr, pct, col) {
+function buildFuelArcSvg(valStr, pct, col, scaleLbl) {
 const r = 34;
 const cx = 46, cy = 44;
 const clamped = Math.max(0, Math.min(100, pct)) / 100;
@@ -5628,7 +6032,7 @@ return `<svg class="kpi-arc-svg" viewBox="0 0 92 66" aria-hidden="true">
 ${fill ? `<path d="${fill}" fill="none" stroke="${col}" stroke-width="5.5" stroke-linecap="butt"/>` : ''}
 ${fill ? `<circle cx="${nPt.x.toFixed(1)}" cy="${nPt.y.toFixed(1)}" r="3.6" fill="${col}" stroke="var(--card)" stroke-width="1.4"/>` : ''}
 <text x="${cx}" y="${cy + 1}" text-anchor="middle" font-family="var(--font-mono)" font-size="16" font-weight="600" fill="var(--tx)">${valStr}</text>
-<text x="${cx}" y="${cy + 14}" text-anchor="middle" font-family="var(--font-mono)" font-size="8" fill="var(--mu)">3–9 L</text>
+<text x="${cx}" y="${cy + 14}" text-anchor="middle" font-family="var(--font-mono)" font-size="8" fill="var(--mu)">${scaleLbl || '3–9 L'}</text>
 </svg>`;
 }
 function renderKpiGrid(stats, lang, options) {
@@ -5653,6 +6057,8 @@ document.getElementById('odo-tiles').innerHTML = distDigits
 .join('');
 document.getElementById('odo-caption').textContent =
 `${t('kpiTotalDist')} (${dLbl}) · ${formatDate(stats.minTime, lang)} – ${formatDate(stats.maxTime, lang)}`;
+const odoUnitEl = document.getElementById('odo-unit');
+if (odoUnitEl) odoUnitEl.textContent = dLbl;
 const fuelGaugePct = stats.weightedFuel > 0
 ? Math.max(4, Math.min(100, Math.round(((stats.weightedFuel - 3) / 6) * 100)))
 : 0;
@@ -5821,9 +6227,10 @@ spark: spanMeterHtml
 const kgridEl = document.getElementById('kgrid');
 kgridEl.innerHTML = kpis.map(k => {
 if (k.gauge !== undefined) {
+const arcScaleLbl = u.fuelUnit === 'mpg_uk' ? '31–94 MPG' : (u.fuelUnit === 'mpg_us' ? '26–78 MPG' : '3–9 L');
 return `<div class="kcard kcard-fuel">
 <div class="kpi-arc-wrap">
-${buildFuelArcSvg(escapeHtml(k.value), k.gauge, k.gaugeColor)}
+${buildFuelArcSvg(escapeHtml(k.value), k.gauge, k.gaugeColor, arcScaleLbl)}
 <div style="min-width:0;flex:1">
 <div class="klbl">${escapeHtml(k.label)}</div>
 <div class="kunit">${escapeHtml(k.unit)}</div>
@@ -7932,7 +8339,10 @@ searchActiveIdx: -1,
 theme: 'light',
 isDemo: false,
 yearCardPreset: 'year',
-yearCardData: null
+yearCardData: null,
+lastImportCounts: null,
+pendingMapperFile: null,
+mapperState: null
 };
 function applyTheme(theme) {
 const resolved = theme === 'dark' ? 'dark' : 'light';
@@ -8186,7 +8596,17 @@ bindGlobalEvents();
 const savedFiles = await NS.db.getAllFiles();
 if (savedFiles && savedFiles.length) {
 appState.files = savedFiles.map(rec => {
-const parsed = NS.csvParser.parseCSV(rec.rawText, rec.name);
+let parsed = NS.csvParser.parseCSV(rec.rawText, rec.name);
+if ((!parsed.trips || !parsed.trips.length) && NS.csvMapper) {
+if (rec.mapperMapping) {
+parsed = NS.csvMapper.parseMappedCSV(rec.rawText, rec.mapperMapping, rec.name);
+} else {
+const insp = NS.csvMapper.inspectCSV(rec.rawText);
+if (insp.matchedProfile && insp.matchedProfile.mapping) {
+parsed = NS.csvMapper.parseMappedCSV(rec.rawText, insp.matchedProfile.mapping, rec.name);
+}
+}
+}
 return { ...rec, brand: parsed.brand, trips: parsed.trips };
 }).filter(f => f.trips.length > 0);
 if (appState.files.length) {
@@ -8405,6 +8825,7 @@ document.addEventListener('keydown', e => {
 if (e.key === 'Escape') {
 closeHelpModal();
 closeYearCardModal();
+closeCsvMapper();
 closeMobileMenu();
 document.getElementById('expMenu')?.classList.remove('open');
 document.getElementById('unitMenu')?.classList.remove('open');
@@ -8460,7 +8881,25 @@ const app = document.getElementById('app');
 if (up) { up.style.display = 'none'; up.setAttribute('aria-hidden', 'true'); }
 if (app) { app.style.display = 'block'; app.removeAttribute('aria-hidden'); }
 }
-function showUploadError(title, desc, hint) {
+function formatImportStatusMsg(newAdded, skippedDups, lang) {
+if (lang === 'pl') {
+const plNew = (n) => {
+if (n === 1) return 'nowy przejazd';
+const m10 = n % 10, m100 = n % 100;
+if (m10 >= 2 && m10 <= 4 && !(m100 >= 12 && m100 <= 14)) return 'nowe przejazdy';
+return 'nowych przejazdów';
+};
+const plDup = (n) => {
+if (n === 1) return 'duplikat';
+const m10 = n % 10, m100 = n % 100;
+if (m10 >= 2 && m10 <= 4 && !(m100 >= 12 && m100 <= 14)) return 'duplikaty';
+return 'duplikatów';
+};
+return `Dodano ${newAdded} ${plNew(newAdded)}, pominięto ${skippedDups} ${plDup(skippedDups)}`;
+}
+return `Added ${newAdded} new ${newAdded === 1 ? 'trip' : 'trips'}, skipped ${skippedDups} ${skippedDups === 1 ? 'duplicate' : 'duplicates'}`;
+}
+function showUploadError(title, desc, hint, showMapperBtn) {
 const box = document.getElementById('upload-err');
 if (!box) return;
 document.getElementById('uerr-title-txt').textContent = title;
@@ -8468,6 +8907,11 @@ document.getElementById('uerr-desc-txt').textContent = desc;
 const h = document.getElementById('uerr-hint-txt');
 h.textContent = hint || '';
 h.style.display = hint ? 'block' : 'none';
+const mb = document.getElementById('uerr-mapper-btn');
+if (mb) {
+mb.style.display = showMapperBtn ? 'inline-flex' : 'none';
+mb.textContent = NS.i18n.getLang() === 'pl' ? 'Mapuj kolumny ręcznie →' : 'Map CSV columns manually →';
+}
 box.style.display = 'flex';
 }
 function hideUploadError() {
@@ -8511,7 +8955,26 @@ reader.onerror = () => rej(new Error(NS.i18n.getLang() === 'pl'
 : `Failed to read file "${file.name}".`));
 reader.readAsText(file, 'UTF-8');
 });
-const parsed = NS.csvParser.parseCSV(rawText, file.name);
+let parsed = NS.csvParser.parseCSV(rawText, file.name);
+let mapperMapping = null;
+if ((!parsed.trips || !parsed.trips.length) && NS.csvMapper) {
+const insp = NS.csvMapper.inspectCSV(rawText);
+if (insp.matchedProfile && insp.matchedProfile.mapping) {
+const mp = NS.csvMapper.parseMappedCSV(rawText, insp.matchedProfile.mapping, file.name);
+if (mp.trips.length) {
+parsed = mp;
+mapperMapping = insp.matchedProfile.mapping;
+}
+}
+if (!parsed.trips.length && insp.headerCells.length >= 2 && insp.rows.length > 0) {
+appState.pendingMapperFile = { file, rawText };
+lastErrorCode = 'unrecognized_format';
+lastError = NS.i18n.getLang() === 'pl'
+? `Nie rozpoznano automatycznie układu kolumn w "${file.name}". Możesz ręcznie wskazać kolumny w mapowaniu CSV.`
+: `Could not auto-detect columns in "${file.name}". You can map the columns manually in the CSV Mapper.`;
+continue;
+}
+}
 if (!parsed.trips.length) {
 lastError = NS.i18n.getLang() === 'pl'
 ? `Nie znaleziono prawidłowych przejazdów (MyToyota / Lexus Link+ / Volvo Cars) w "${file.name}".`
@@ -8519,7 +8982,7 @@ lastError = NS.i18n.getLang() === 'pl'
 lastErrorCode = 'no_trips';
 continue;
 }
-parsedBatch.push({ file, rawText, brand: parsed.brand, trips: parsed.trips });
+parsedBatch.push({ file, rawText, brand: parsed.brand, trips: parsed.trips, mapperMapping });
 uploadedRawRows += parsed.trips.length;
 }
 if (parsedBatch.length > 0) {
@@ -8531,7 +8994,7 @@ const demoBadge = document.getElementById('demo-badge');
 if (demoBadge) demoBadge.style.display = 'none';
 }
 for (const item of parsedBatch) {
-const { file, rawText, trips } = item;
+const { file, rawText, trips, mapperMapping } = item;
 const existingIdx = appState.files.findIndex(f => f.name === file.name && f.size === file.size);
 const id = existingIdx >= 0 ? appState.files[existingIdx].id : `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 const record = {
@@ -8540,7 +9003,8 @@ name: file.name,
 size: file.size,
 addedAt: Date.now(),
 rawText,
-trips
+trips,
+mapperMapping: mapperMapping || undefined
 };
 if (existingIdx >= 0) appState.files[existingIdx] = record;
 else appState.files.push(record);
@@ -8549,7 +9013,8 @@ id: record.id,
 name: record.name,
 size: record.size,
 addedAt: record.addedAt,
-rawText: record.rawText
+rawText: record.rawText,
+mapperMapping: record.mapperMapping
 });
 }
 }
@@ -8565,6 +9030,18 @@ if (fia) fia.value = '';
 }
 const addedCount = parsedBatch.length;
 if (!addedCount) {
+if (lastErrorCode === 'unrecognized_format' && appState.pendingMapperFile && NS.csvMapper) {
+if (!appState.files.length) {
+showUploadError(
+NS.i18n.getLang() === 'pl' ? 'Niestandardowy format CSV' : 'Custom CSV format',
+lastError,
+'',
+true
+);
+}
+openCsvMapper(appState.pendingMapperFile.file, appState.pendingMapperFile.rawText);
+return;
+}
 trackEvent('csv_upload_err', { source: 'app', reason: lastErrorCode });
 const errMsg = lastError || (NS.i18n.getLang() === 'pl'
 ? 'Sprawdź czy plik pochodzi z MyToyota / Lexus Link+ (Przejazdy → Eksportuj do Excela) albo Volvo Cars (Dziennik podróży → CSV).'
@@ -8573,7 +9050,8 @@ if (!appState.files.length) {
 showUploadError(
 NS.i18n.getLang() === 'pl' ? 'Nie wczytano danych' : 'Failed to load CSV',
 errMsg,
-''
+'',
+Boolean(appState.pendingMapperFile)
 );
 }
 NS.ui.showToast('⚠️', errMsg, 4500);
@@ -8586,21 +9064,8 @@ recomputeAll(true);
 const nowUnique = appState.mergeSummary ? appState.mergeSummary.uniqueCount : 0;
 const newAdded = Math.max(0, nowUnique - prevUnique);
 const skippedDups = Math.max(0, uploadedRawRows - newAdded);
-const plNew = (n) => {
-if (n === 1) return 'nowy przejazd';
-const m10 = n % 10, m100 = n % 100;
-if (m10 >= 2 && m10 <= 4 && !(m100 >= 12 && m100 <= 14)) return 'nowe przejazdy';
-return 'nowych przejazdów';
-};
-const plDup = (n) => {
-if (n === 1) return 'duplikat';
-const m10 = n % 10, m100 = n % 100;
-if (m10 >= 2 && m10 <= 4 && !(m100 >= 12 && m100 <= 14)) return 'duplikaty';
-return 'duplikatów';
-};
-const msg = NS.i18n.getLang() === 'pl'
-? `Dodano ${newAdded} ${plNew(newAdded)}, pominięto ${skippedDups} ${plDup(skippedDups)}`
-: `Added ${newAdded} new ${newAdded === 1 ? 'trip' : 'trips'}, skipped ${skippedDups} ${skippedDups === 1 ? 'duplicate' : 'duplicates'}`;
+appState.lastImportCounts = { newAdded, skippedDups };
+const msg = formatImportStatusMsg(newAdded, skippedDups, NS.i18n.getLang());
 showImportStatus(msg);
 NS.ui.showToast('✅', msg, 4500);
 const batchBrands = new Set(parsedBatch.map(it => it.brand || 'unknown'));
@@ -8608,6 +9073,9 @@ const batchBrand = batchBrands.size === 1 ? Array.from(batchBrands)[0] : 'mixed'
 trackEvent('csv_upload_ok', { source: 'app', brand: batchBrand, files: addedCount });
 if (typeof window !== 'undefined' && window.scrollTo) {
 window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+if (lastErrorCode === 'unrecognized_format' && appState.pendingMapperFile && NS.csvMapper) {
+openCsvMapper(appState.pendingMapperFile.file, appState.pendingMapperFile.rawText);
 }
 }
 async function removeFile(fileId) {
@@ -9350,6 +9818,25 @@ set('i-btn-reset-txt', t('btnResetShort'));
 syncPrivacyMaskUI();
 syncHintsUI();
 syncUploadSavedBanner();
+const importBar = document.getElementById('csv-import-status');
+if (importBar && importBar.classList.contains('show') && appState.lastImportCounts) {
+const impTxt = document.getElementById('csv-import-status-txt');
+if (impTxt) {
+impTxt.textContent = formatImportStatusMsg(
+appState.lastImportCounts.newAdded,
+appState.lastImportCounts.skippedDups,
+getLang()
+);
+}
+}
+if (document.getElementById('csv-mapper-modal')?.classList.contains('open')) {
+syncMapperLabels();
+if (appState.mapperState) renderMapperPreview();
+}
+const mapperBtn = document.getElementById('uerr-mapper-btn');
+if (mapperBtn) {
+mapperBtn.textContent = getLang() === 'pl' ? 'Mapuj kolumny ręcznie →' : 'Map CSV columns manually →';
+}
 set('i-btn-filters', t('btnFilters'));
 set('i-mob-export-lbl', t('mobExportLbl'));
 set('i-mob-yearcard', t('mobYearCard'));
@@ -9507,7 +9994,10 @@ const priceInp = document.getElementById('unit-price-input');
 if (priceInp) {
 const savedPrice = u.fuelPrices && u.fuelPrices[u.currency];
 priceInp.value = savedPrice ? String(savedPrice) : '';
-priceInp.placeholder = u.currency === 'PLN' ? 'np. 6.00' : (u.currency === 'GBP' ? 'e.g. 1.45' : (u.currency === 'USD' ? 'e.g. 3.50' : 'e.g. 1.65'));
+const exPfx = isEn ? 'e.g.' : 'np.';
+priceInp.placeholder = u.currency === 'PLN'
+? `${exPfx} 6.00`
+: (u.currency === 'GBP' ? `${exPfx} 1.45` : (u.currency === 'USD' ? `${exPfx} 3.50` : `${exPfx} 1.65`));
 }
 }
 function toggleUnitMenu() {
@@ -9796,6 +10286,216 @@ NS.ui.showToast('check', NS.i18n.t('ycCopiedToast'));
 NS.ui.showToast('⚠️', err.message);
 }
 }
+const MAPPER_FIELD_IDS = ['fromTime', 'dist', 'fuel', 'kwh', 'toTime', 'duration', 'fromAddr', 'toAddr', 'cat', 'odometer'];
+function syncMapperLabels() {
+const isEn = NS.i18n.getLang() === 'en';
+const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+setTxt('mapper-title', isEn ? 'CSV Column Mapper (Any Car Brand / App)' : 'Mapowanie kolumn CSV (dowolna marka / aplikacja)');
+setTxt('mapper-sub', isEn
+? 'Fuelio, Drivvo, Spritmonitor, Hyundai/Kia/VW scripts & EU Data Act exports — 100% local in your browser'
+: 'Fuelio, Drivvo, Spritmonitor, skrypty Hyundai/Kia/VW oraz eksporty EU Data Act — 100% lokalnie w przeglądarce');
+setTxt('mapper-delim-lbl', isEn ? 'Delimiter:' : 'Separator:');
+setTxt('ml-fromTime', isEn ? 'Start / trip date' : 'Data startu / przejazdu');
+setTxt('ml-dist', isEn ? 'Distance' : 'Dystans');
+setTxt('ml-fuel', isEn ? 'Fuel (optional)' : 'Paliwo (opcjonalnie)');
+setTxt('ml-kwh', isEn ? 'Electric energy (kWh)' : 'Energia kWh (PHEV/EV)');
+setTxt('ml-toTime', isEn ? 'End date' : 'Data zakończenia');
+setTxt('ml-duration', isEn ? 'Duration (HH:MM:SS)' : 'Czas trwania (HH:MM:SS)');
+setTxt('ml-fromAddr', isEn ? 'Start address / city' : 'Adres wyjazdu / miasto');
+setTxt('ml-toAddr', isEn ? 'End address' : 'Adres celu');
+setTxt('ml-cat', isEn ? 'Category / notes' : 'Kategoria / notatki');
+setTxt('ml-odometer', isEn ? 'Odometer' : 'Licznik (odometer)');
+setTxt('mapper-save-lbl', isEn ? 'Remember this column layout in browser' : 'Zapamiętaj ten układ kolumn w przeglądarce');
+setTxt('mapper-preview-lbl', isEn ? 'Preview of first 5 rows' : 'Podgląd pierwszych 5 wierszy');
+setTxt('mapper-privacy-note', isEn
+? 'Your file and saved column layout stay strictly on this device (localStorage + IndexedDB). Zero server uploads.'
+: 'Plik oraz zapisany układ kolumn pozostają wyłącznie na Twoim urządzeniu (localStorage + IndexedDB). Zero wysyłki na serwer.');
+setTxt('mapper-cancel-btn', isEn ? 'Cancel' : 'Anuluj');
+setTxt('mapper-apply-btn', isEn ? 'Import mapped CSV →' : 'Importuj zmapowany CSV →');
+const lblInp = document.getElementById('mapper-profile-label');
+if (lblInp) lblInp.placeholder = isEn ? 'e.g. Fuelio / Skoda EU Data Act' : 'np. Fuelio / Skoda EU Data Act';
+}
+function populateMapperSelects(headerCells, mapping) {
+const noneLbl = NS.i18n.getLang() === 'en' ? '— none —' : '— brak —';
+const esc = NS.utils.escapeHtml;
+const optsHtml = `<option value="-1">${esc(noneLbl)}</option>` +
+headerCells.map((h, i) => `<option value="${i}">${i + 1}. ${esc(h || `(col ${i + 1})`)}</option>`).join('');
+MAPPER_FIELD_IDS.forEach(fid => {
+const sel = document.getElementById(`map-${fid}`);
+if (!sel) return;
+sel.innerHTML = optsHtml;
+const v = mapping[fid];
+sel.value = (Number.isInteger(v) && v >= 0 && v < headerCells.length) ? String(v) : '-1';
+});
+const distUnitSel = document.getElementById('map-distUnit');
+if (distUnitSel) distUnitSel.value = mapping.distUnit || 'km';
+const fuelModeSel = document.getElementById('map-fuelMode');
+if (fuelModeSel) fuelModeSel.value = mapping.fuelMode || 'l100';
+}
+function readMapperMappingFromDOM() {
+const delim = (appState.mapperState && appState.mapperState.delimiter) || ';';
+const m = { delimiter: delim };
+MAPPER_FIELD_IDS.forEach(fid => {
+const sel = document.getElementById(`map-${fid}`);
+m[fid] = sel ? Number(sel.value) : -1;
+});
+m.distUnit = document.getElementById('map-distUnit')?.value || 'km';
+m.fuelMode = document.getElementById('map-fuelMode')?.value || 'l100';
+return NS.csvMapper.sanitizeMapping(m);
+}
+function renderMapperPreview() {
+const st = appState.mapperState;
+if (!st || !NS.csvMapper) return;
+const mapping = readMapperMappingFromDOM();
+const isEn = NS.i18n.getLang() === 'en';
+const esc = NS.utils.escapeHtml;
+const sampleRows = st.insp.previewRows || [];
+const tbl = document.getElementById('mapper-preview-tbl');
+const badge = document.getElementById('mapper-preview-status');
+const applyBtn = document.getElementById('mapper-apply-btn');
+const activeCols = [
+{ key: 'fromTime', lbl: isEn ? 'Date' : 'Data' },
+{ key: 'dist', lbl: `${isEn ? 'Dist' : 'Dyst.'} (${mapping.distUnit})` },
+{ key: 'fuel', lbl: isEn ? 'Fuel' : 'Paliwo' },
+{ key: 'kwh', lbl: 'kWh' },
+{ key: 'fromAddr', lbl: isEn ? 'From' : 'Wyjazd' },
+{ key: 'toAddr', lbl: isEn ? 'To' : 'Cel' },
+{ key: 'cat', lbl: isEn ? 'Cat' : 'Kat.' }
+].filter(c => mapping[c.key] >= 0);
+const sampleCsv = [st.insp.headerCells.join(mapping.delimiter)]
+.concat(sampleRows.map(r => r.map(c => `"${String(c || '').replace(/"/g, '""')}"`).join(mapping.delimiter)))
+.join('\n');
+const previewParsed = NS.csvMapper.parseMappedCSV(sampleCsv, mapping, st.file.name);
+const validCount = previewParsed.trips.length;
+if (badge) {
+badge.textContent = `${validCount} / ${sampleRows.length} OK`;
+badge.className = `mapper-preview-badge ${validCount > 0 ? 'ok' : 'warn'}`;
+}
+if (applyBtn) applyBtn.disabled = validCount === 0;
+if (!tbl) return;
+if (!activeCols.length) {
+tbl.innerHTML = `<tbody><tr><td>${esc(isEn ? 'Select at least Start Date and Distance.' : 'Wybierz co najmniej Datę startu i Dystans.')}</td></tr></tbody>`;
+return;
+}
+const thead = `<thead><tr>${activeCols.map(c => `<th>${esc(c.lbl)}</th>`).join('')}</tr></thead>`;
+const tbody = `<tbody>${sampleRows.map(row => {
+const hasDate = mapping.fromTime >= 0 && Boolean(NS.csvMapper.parseFlexDate(row[mapping.fromTime]));
+const distVal = mapping.dist >= 0 ? NS.csvParser.parseUnitNum(row[mapping.dist]).value : NaN;
+const ok = hasDate && !Number.isNaN(distVal) && distVal >= 0;
+return `<tr class="${ok ? '' : 'is-bad'}">${activeCols.map(c => `<td>${esc(String(row[mapping[c.key]] ?? '—'))}</td>`).join('')}</tr>`;
+}).join('')}</tbody>`;
+tbl.innerHTML = thead + tbody;
+}
+function openCsvMapper(file, rawText, overrideDelimiter) {
+if (!NS.csvMapper || !file || !rawText) return;
+const insp = NS.csvMapper.inspectCSV(rawText, overrideDelimiter);
+const initialMapping = (insp.matchedProfile && insp.matchedProfile.mapping) || insp.guessed;
+appState.mapperState = { file, rawText, delimiter: insp.delimiter, insp };
+syncMapperLabels();
+const isEn = NS.i18n.getLang() === 'en';
+const fnEl = document.getElementById('mapper-file-name');
+if (fnEl) fnEl.textContent = file.name;
+const riEl = document.getElementById('mapper-rows-info');
+if (riEl) riEl.textContent = isEn
+? `${insp.totalRows} data rows · ${insp.headerCells.length} columns`
+: `${insp.totalRows} wierszy danych · ${insp.headerCells.length} kolumn`;
+document.querySelectorAll('[data-mapper-delim]').forEach(btn => {
+const d = btn.dataset.mapperDelim === 'tab' ? '\t' : btn.dataset.mapperDelim;
+btn.classList.toggle('on', d === insp.delimiter);
+});
+const lblInp = document.getElementById('mapper-profile-label');
+if (lblInp) lblInp.value = (insp.matchedProfile && insp.matchedProfile.label) || '';
+populateMapperSelects(insp.headerCells, initialMapping);
+renderMapperPreview();
+document.getElementById('csv-mapper-modal')?.classList.add('open');
+trackEvent('csv_mapper_open', { source: 'app', cols: insp.headerCells.length });
+}
+function openMapperForLastFile() {
+if (appState.pendingMapperFile) {
+openCsvMapper(appState.pendingMapperFile.file, appState.pendingMapperFile.rawText);
+}
+}
+function setMapperDelimiter(token) {
+if (!appState.mapperState) return;
+const d = token === 'tab' ? '\t' : token;
+openCsvMapper(appState.mapperState.file, appState.mapperState.rawText, d);
+}
+function onMapperFieldChange() {
+renderMapperPreview();
+}
+function closeCsvMapper() {
+document.getElementById('csv-mapper-modal')?.classList.remove('open');
+appState.mapperState = null;
+}
+async function applyCsvMapper() {
+const st = appState.mapperState;
+if (!st || !NS.csvMapper) return;
+const mapping = readMapperMappingFromDOM();
+const parsed = NS.csvMapper.parseMappedCSV(st.rawText, mapping, st.file.name);
+const isEn = NS.i18n.getLang() === 'en';
+if (!parsed.trips.length) {
+NS.ui.showToast('⚠️', isEn ? 'No valid rows parsed with this mapping.' : 'Nie udało się sparsować żadnego wiersza przy tym mapowaniu.', 4000);
+return;
+}
+if (document.getElementById('mapper-save-cb')?.checked) {
+const label = document.getElementById('mapper-profile-label')?.value || st.file.name.replace(/\.csv$/i, '');
+NS.csvMapper.saveProfile(st.insp.headerCells, mapping, label);
+}
+const wasDemo = appState.isDemo;
+const prevUnique = wasDemo ? 0 : (appState.mergeSummary ? appState.mergeSummary.uniqueCount : 0);
+if (wasDemo) {
+appState.isDemo = false;
+appState.files = [];
+appState.mergeSummary = null;
+const demoBadge = document.getElementById('demo-badge');
+if (demoBadge) demoBadge.style.display = 'none';
+}
+const existingIdx = appState.files.findIndex(f => f.name === st.file.name && f.size === st.file.size);
+const id = existingIdx >= 0 ? appState.files[existingIdx].id : `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+const record = {
+id,
+name: st.file.name,
+size: st.file.size,
+addedAt: Date.now(),
+rawText: st.rawText,
+trips: parsed.trips,
+mapperMapping: mapping
+};
+if (existingIdx >= 0) appState.files[existingIdx] = record;
+else appState.files.push(record);
+await NS.db.saveFile({
+id: record.id,
+name: record.name,
+size: record.size,
+addedAt: record.addedAt,
+rawText: record.rawText,
+mapperMapping: record.mapperMapping
+});
+closeCsvMapper();
+appState.pendingMapperFile = null;
+hideUploadError();
+resetFilterControlsQuiet();
+showAppView();
+goTab('ov');
+recomputeAll(true);
+const nowUnique = appState.mergeSummary ? appState.mergeSummary.uniqueCount : 0;
+const newAdded = Math.max(0, nowUnique - prevUnique);
+const skippedDups = Math.max(0, parsed.trips.length - newAdded);
+appState.lastImportCounts = { newAdded, skippedDups };
+const msg = formatImportStatusMsg(newAdded, skippedDups, NS.i18n.getLang());
+showImportStatus(msg);
+NS.ui.showToast('✅', msg, 4500);
+trackEvent('csv_mapper_ok', {
+source: 'app',
+distUnit: mapping.distUnit,
+fuelMode: mapping.fuelMode,
+hasFuel: mapping.fuel >= 0,
+hasKwh: mapping.kwh >= 0
+});
+if (typeof window !== 'undefined' && window.scrollTo) {
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+}
 NS.app = {
 init,
 showUploadView,
@@ -9840,6 +10540,12 @@ copyYearCardPNG,
 toggleUnitMenu,
 setUnitOption,
 onFuelPriceInput,
+openCsvMapper,
+openMapperForLastFile,
+setMapperDelimiter,
+onMapperFieldChange,
+closeCsvMapper,
+applyCsvMapper,
 toggleExpMenu,
 exportPNG,
 exportPrintPDF,

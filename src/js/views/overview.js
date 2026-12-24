@@ -133,7 +133,7 @@
     });
   }
 
-  function buildFuelArcSvg(valStr, pct, col) {
+  function buildFuelArcSvg(valStr, pct, col, scaleLbl) {
     const r = 34;
     const cx = 46, cy = 44;
     const clamped = Math.max(0, Math.min(100, pct)) / 100;
@@ -158,7 +158,7 @@
       ${fill ? `<path d="${fill}" fill="none" stroke="${col}" stroke-width="5.5" stroke-linecap="butt"/>` : ''}
       ${fill ? `<circle cx="${nPt.x.toFixed(1)}" cy="${nPt.y.toFixed(1)}" r="3.6" fill="${col}" stroke="var(--card)" stroke-width="1.4"/>` : ''}
       <text x="${cx}" y="${cy + 1}" text-anchor="middle" font-family="var(--font-mono)" font-size="16" font-weight="600" fill="var(--tx)">${valStr}</text>
-      <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-family="var(--font-mono)" font-size="8" fill="var(--mu)">3–9 L</text>
+      <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-family="var(--font-mono)" font-size="8" fill="var(--mu)">${scaleLbl || '3–9 L'}</text>
     </svg>`;
   }
 
@@ -186,6 +186,8 @@
       .join('');
     document.getElementById('odo-caption').textContent =
       `${t('kpiTotalDist')} (${dLbl}) · ${formatDate(stats.minTime, lang)} – ${formatDate(stats.maxTime, lang)}`;
+    const odoUnitEl = document.getElementById('odo-unit');
+    if (odoUnitEl) odoUnitEl.textContent = dLbl;
 
     // Hybrid-focused gauge scale: 3.0 to 9.0 l/100km (always scaled in physical l/100km)
     const fuelGaugePct = stats.weightedFuel > 0
@@ -369,9 +371,10 @@
     const kgridEl = document.getElementById('kgrid');
     kgridEl.innerHTML = kpis.map(k => {
       if (k.gauge !== undefined) {
+        const arcScaleLbl = u.fuelUnit === 'mpg_uk' ? '31–94 MPG' : (u.fuelUnit === 'mpg_us' ? '26–78 MPG' : '3–9 L');
         return `<div class="kcard kcard-fuel">
           <div class="kpi-arc-wrap">
-            ${buildFuelArcSvg(escapeHtml(k.value), k.gauge, k.gaugeColor)}
+            ${buildFuelArcSvg(escapeHtml(k.value), k.gauge, k.gaugeColor, arcScaleLbl)}
             <div style="min-width:0;flex:1">
               <div class="klbl">${escapeHtml(k.label)}</div>
               <div class="kunit">${escapeHtml(k.unit)}</div>
