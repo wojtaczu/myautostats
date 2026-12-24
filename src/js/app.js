@@ -273,17 +273,35 @@
   }
 
   async function init() {
+    // Always bind UI listeners synchronously BEFORE any async IndexedDB access
+    // so blocked/upgrading DB tabs can never freeze top-menu buttons or CSV upload.
     NS.ui.bindTooltips(document.body);
+    bindGlobalEvents();
 
-    const settings = await NS.db.getSettings();
     let savedTheme = null;
     try { savedTheme = localStorage.getItem('myautostats_theme'); } catch (_) {}
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      applyTheme(savedTheme);
+    }
+    const htmlDataset = document.documentElement ? document.documentElement.dataset : null;
+    const initLang = (htmlDataset && htmlDataset.initialLang) || root.__INITIAL_LANG__;
+    if (initLang) {
+      NS.i18n.setLang(initLang);
+    }
+    syncPrivacyMaskUI();
+    syncHintsUI();
+    syncUnitUI();
+
+    let settings = {};
+    try {
+      settings = (await NS.db.getSettings()) || {};
+    } catch (_) {
+      settings = {};
+    }
     const resolvedTheme = savedTheme === 'light' || savedTheme === 'dark'
       ? savedTheme
       : (settings.theme === 'dark' ? 'dark' : 'light');
     applyTheme(resolvedTheme);
-    const htmlDataset = document.documentElement ? document.documentElement.dataset : null;
-    const initLang = (htmlDataset && htmlDataset.initialLang) || root.__INITIAL_LANG__;
     if (initLang) {
       NS.i18n.setLang(initLang);
     } else if (settings.lang) {
@@ -311,7 +329,11 @@
     }
     NS.ui.setHintsEnabled(settings.hintsEnabled !== false);
     if (NS.db && typeof NS.db.getAllRefuels === 'function') {
-      appState.refuels = await NS.db.getAllRefuels();
+      try {
+        appState.refuels = await NS.db.getAllRefuels();
+      } catch (_) {
+        appState.refuels = [];
+      }
     }
 
     syncSettingsControls();
@@ -319,10 +341,20 @@
     syncPrivacyMaskUI();
     syncHintsUI();
     syncUnitUI();
-    bindGlobalEvents();
+
+    if (NS.db && typeof NS.db.isBlocked === 'function' && NS.db.isBlocked()) {
+      NS.ui.showToast('⚠️', activeLang === 'pl'
+        ? 'Zamknij starszą kartę MyAutoStats, aby odblokować zapis w przeglądarce (teraz działa tryb RAM).'
+        : 'Close an older MyAutoStats tab to finish upgrading local storage (using temporary RAM mode).', 6000);
+    }
 
     // Restore files from IndexedDB
-    const savedFiles = await NS.db.getAllFiles();
+    let savedFiles = [];
+    try {
+      savedFiles = await NS.db.getAllFiles();
+    } catch (_) {
+      savedFiles = [];
+    }
     if (savedFiles && savedFiles.length) {
       appState.files = savedFiles.map(rec => {
         let parsed = NS.csvParser.parseCSV(rec.rawText, rec.name);

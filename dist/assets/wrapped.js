@@ -3306,18 +3306,32 @@ SETTINGS: 'settings',
 REFUELS: 'refuels'
 };
 let dbPromise = null;
+let dbBlocked = false;
 const memoryFallback = {
 files: new Map(),
 settings: new Map(),
 refuels: new Map()
 };
 function openDB() {
+if (dbBlocked) return Promise.resolve(null);
 if (dbPromise) return dbPromise;
 dbPromise = new Promise((resolve) => {
 if (typeof indexedDB === 'undefined') {
 resolve(null);
 return;
 }
+let settled = false;
+const finish = (val) => {
+if (!settled) {
+settled = true;
+clearTimeout(timer);
+resolve(val);
+}
+};
+const timer = setTimeout(() => {
+dbBlocked = true;
+finish(null);
+}, 1500);
 try {
 const req = indexedDB.open(DB_NAME, DB_VERSION);
 req.onupgradeneeded = (e) => {
@@ -3332,10 +3346,23 @@ if (!db.objectStoreNames.contains(STORES.REFUELS)) {
 db.createObjectStore(STORES.REFUELS, { keyPath: 'id' });
 }
 };
-req.onsuccess = () => resolve(req.result);
-req.onerror = () => resolve(null);
+req.onblocked = () => {
+dbBlocked = true;
+finish(null);
+};
+req.onsuccess = () => {
+const db = req.result;
+if (db && typeof db.onversionchange !== 'undefined') {
+db.onversionchange = () => {
+try { db.close(); } catch (_) {}
+dbPromise = null;
+};
+}
+finish(db);
+};
+req.onerror = () => finish(null);
 } catch (_) {
-resolve(null);
+finish(null);
 }
 });
 return dbPromise;
@@ -3416,6 +3443,7 @@ resolve(false);
 });
 }
 NS.db = {
+isBlocked: () => dbBlocked,
 getAllFiles: () => idbGetAll(STORES.FILES),
 saveFile: (rec) => idbPut(STORES.FILES, rec),
 deleteFile: (id) => idbDelete(STORES.FILES, id),

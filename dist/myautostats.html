@@ -6152,18 +6152,32 @@ SETTINGS: 'settings',
 REFUELS: 'refuels'
 };
 let dbPromise = null;
+let dbBlocked = false;
 const memoryFallback = {
 files: new Map(),
 settings: new Map(),
 refuels: new Map()
 };
 function openDB() {
+if (dbBlocked) return Promise.resolve(null);
 if (dbPromise) return dbPromise;
 dbPromise = new Promise((resolve) => {
 if (typeof indexedDB === 'undefined') {
 resolve(null);
 return;
 }
+let settled = false;
+const finish = (val) => {
+if (!settled) {
+settled = true;
+clearTimeout(timer);
+resolve(val);
+}
+};
+const timer = setTimeout(() => {
+dbBlocked = true;
+finish(null);
+}, 1500);
 try {
 const req = indexedDB.open(DB_NAME, DB_VERSION);
 req.onupgradeneeded = (e) => {
@@ -6178,10 +6192,23 @@ if (!db.objectStoreNames.contains(STORES.REFUELS)) {
 db.createObjectStore(STORES.REFUELS, { keyPath: 'id' });
 }
 };
-req.onsuccess = () => resolve(req.result);
-req.onerror = () => resolve(null);
+req.onblocked = () => {
+dbBlocked = true;
+finish(null);
+};
+req.onsuccess = () => {
+const db = req.result;
+if (db && typeof db.onversionchange !== 'undefined') {
+db.onversionchange = () => {
+try { db.close(); } catch (_) {}
+dbPromise = null;
+};
+}
+finish(db);
+};
+req.onerror = () => finish(null);
 } catch (_) {
-resolve(null);
+finish(null);
 }
 });
 return dbPromise;
@@ -6262,6 +6289,7 @@ resolve(false);
 });
 }
 NS.db = {
+isBlocked: () => dbBlocked,
 getAllFiles: () => idbGetAll(STORES.FILES),
 saveFile: (rec) => idbPut(STORES.FILES, rec),
 deleteFile: (id) => idbDelete(STORES.FILES, id),
@@ -10016,15 +10044,30 @@ return appState.files;
 }
 async function init() {
 NS.ui.bindTooltips(document.body);
-const settings = await NS.db.getSettings();
+bindGlobalEvents();
 let savedTheme = null;
 try { savedTheme = localStorage.getItem('myautostats_theme'); } catch (_) {}
+if (savedTheme === 'light' || savedTheme === 'dark') {
+applyTheme(savedTheme);
+}
+const htmlDataset = document.documentElement ? document.documentElement.dataset : null;
+const initLang = (htmlDataset && htmlDataset.initialLang) || root.__INITIAL_LANG__;
+if (initLang) {
+NS.i18n.setLang(initLang);
+}
+syncPrivacyMaskUI();
+syncHintsUI();
+syncUnitUI();
+let settings = {};
+try {
+settings = (await NS.db.getSettings()) || {};
+} catch (_) {
+settings = {};
+}
 const resolvedTheme = savedTheme === 'light' || savedTheme === 'dark'
 ? savedTheme
 : (settings.theme === 'dark' ? 'dark' : 'light');
 applyTheme(resolvedTheme);
-const htmlDataset = document.documentElement ? document.documentElement.dataset : null;
-const initLang = (htmlDataset && htmlDataset.initialLang) || root.__INITIAL_LANG__;
 if (initLang) {
 NS.i18n.setLang(initLang);
 } else if (settings.lang) {
@@ -10052,15 +10095,28 @@ appState.fuelType = settings.fuelType;
 }
 NS.ui.setHintsEnabled(settings.hintsEnabled !== false);
 if (NS.db && typeof NS.db.getAllRefuels === 'function') {
+try {
 appState.refuels = await NS.db.getAllRefuels();
+} catch (_) {
+appState.refuels = [];
+}
 }
 syncSettingsControls();
 applyI18nToDOM();
 syncPrivacyMaskUI();
 syncHintsUI();
 syncUnitUI();
-bindGlobalEvents();
-const savedFiles = await NS.db.getAllFiles();
+if (NS.db && typeof NS.db.isBlocked === 'function' && NS.db.isBlocked()) {
+NS.ui.showToast('⚠️', activeLang === 'pl'
+? 'Zamknij starszą kartę MyAutoStats, aby odblokować zapis w przeglądarce (teraz działa tryb RAM).'
+: 'Close an older MyAutoStats tab to finish upgrading local storage (using temporary RAM mode).', 6000);
+}
+let savedFiles = [];
+try {
+savedFiles = await NS.db.getAllFiles();
+} catch (_) {
+savedFiles = [];
+}
 if (savedFiles && savedFiles.length) {
 appState.files = savedFiles.map(rec => {
 let parsed = NS.csvParser.parseCSV(rec.rawText, rec.name);
