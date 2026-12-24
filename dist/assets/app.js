@@ -9110,6 +9110,7 @@ return appState.files;
 async function init() {
 NS.ui.bindTooltips(document.body);
 bindGlobalEvents();
+registerServiceWorker();
 let savedTheme = null;
 try { savedTheme = localStorage.getItem('myautostats_theme'); } catch (_) {}
 if (savedTheme === 'light' || savedTheme === 'dark') {
@@ -9205,6 +9206,20 @@ return;
 }
 }
 showUploadView();
+}
+function registerServiceWorker() {
+try {
+if (
+typeof navigator !== 'undefined' &&
+'serviceWorker' in navigator &&
+document.documentElement &&
+document.documentElement.dataset &&
+document.documentElement.dataset.multipage === 'true' &&
+(location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+) {
+navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+}
+} catch (_) {}
 }
 let globalEventsBound = false;
 function parseDeclArg(raw, el, event) {

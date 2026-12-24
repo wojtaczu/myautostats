@@ -1,0 +1,83 @@
+/* MyAutoStats Service Worker — caches app shell ONLY (zero user CSV/DB caching, zero ad/analytics caching) */
+const CACHE_NAME = '__CACHE_NAME__';
+const PRECACHE_URLS = __PRECACHE_JSON__;
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting())
+      .catch(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((k) => k.startsWith('myautostats-shell-') && k !== CACHE_NAME)
+          .map((k) => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (!req || req.method !== 'GET') return;
+
+  let url;
+  try {
+    url = new URL(req.url);
+  } catch (_) {
+    return;
+  }
+
+  // Strictly same-origin only — never touch Google AdSense, GTM, GA4, or external CDNs
+  if (url.origin !== self.location.origin) return;
+
+  // Never cache backup/data endpoints or non-shell queries
+  const p = url.pathname;
+  if (p.endsWith('.csv') || p.endsWith('.json') || p === '/sw.js') return;
+
+  // Cache-first for static app-shell assets (CSS, JS, self-hosted fonts, icons, manifest)
+  if (
+    p.startsWith('/assets/fonts/') ||
+    p.startsWith('/assets/icons/') ||
+    p === '/manifest.webmanifest' ||
+    p === '/assets/style.css' ||
+    p === '/assets/app.js' ||
+    p === '/assets/wrapped.js' ||
+    p === '/assets/calc.js' ||
+    p === '/assets/theme-toggle.js'
+  ) {
+    event.respondWith(
+      caches.match(req).then((hit) => {
+        if (hit) return hit;
+        return fetch(req).then((res) => {
+          if (res && res.ok && res.type === 'basic') {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
+          }
+          return res;
+        });
+      })
+    );
+    return;
+  }
+
+  // Network-first for HTML navigations so hotfixes always apply immediately while online
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok && (p === '/pl/' || p === '/en/' || p === '/pl/re-auto/' || p === '/en/re-auto/')) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((hit) => hit || caches.match('/pl/')))
+    );
+  }
+});

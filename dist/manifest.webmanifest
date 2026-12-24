@@ -1,0 +1,35 @@
+{
+  "name": "MyAutoStats — Private Car Telemetry",
+  "short_name": "MyAutoStats",
+  "description": "100% local car CSV telemetry, fuel economy, refuel log & [re:auto] annual summary — no account, no cloud.",
+  "start_url": "/pl/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#EAE8E1",
+  "theme_color": "#1C1917",
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "[re:auto]",
+      "url": "/pl/re-auto/"
+    },
+    {
+      "name": "Kalkulatory",
+      "url": "/pl/kalkulatory/"
+    }
+  ]
+}

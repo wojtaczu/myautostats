@@ -109,8 +109,8 @@ def annotate_tables_for_mobile(html_str: str) -> str:
 
 def build_csp(cfg: dict, is_editorial: bool = False, allow_inline_script: bool = False) -> str:
     script_srcs = ["'self'", "https://cdn.jsdelivr.net"]
-    style_srcs = ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"]
-    font_srcs = ["'self'", "https://fonts.gstatic.com", "data:"]
+    style_srcs = ["'self'", "'unsafe-inline'"]
+    font_srcs = ["'self'", "data:"]
     adsense_id = (cfg.get("adsenseClientId") or "").strip()
     gtm_id = (cfg.get("gtmId") or "").strip()
     if allow_inline_script or adsense_id or gtm_id:
@@ -345,15 +345,22 @@ def build_htaccess(cfg: dict) -> str:
         '  <Files "myautostats.html">\n'
         '    Header always set X-Robots-Tag "noindex, nofollow"\n'
         '    Header unset Content-Security-Policy\n'
-        '    Header always set Content-Security-Policy "default-src \'none\'; script-src \'self\' \'unsafe-inline\' https://cdn.jsdelivr.net; style-src \'self\' \'unsafe-inline\' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src \'self\' data: blob:; connect-src \'none\'; object-src \'none\'; base-uri \'none\'; form-action \'none\'"\n'
+        '    Header always set Content-Security-Policy "default-src \'none\'; script-src \'self\' \'unsafe-inline\' https://cdn.jsdelivr.net; style-src \'self\' \'unsafe-inline\'; font-src \'self\' data:; img-src \'self\' data: blob:; connect-src \'none\'; object-src \'none\'; base-uri \'none\'; form-action \'none\'"\n'
         "  </Files>\n"
         '  <FilesMatch "\\.(js|css|svg|png|jpg|jpeg|webp|woff2)$">\n'
         '    Header set Cache-Control "public, max-age=31536000, immutable"\n'
         "  </FilesMatch>\n"
+        '  <Files "sw.js">\n'
+        '    Header set Cache-Control "no-cache, no-store, must-revalidate"\n'
+        "  </Files>\n"
+        '  <Files "manifest.webmanifest">\n'
+        '    Header set Cache-Control "public, max-age=3600, must-revalidate"\n'
+        "  </Files>\n"
         '  <FilesMatch "\\.(html|xml)$">\n'
         '    Header set Cache-Control "public, max-age=0, must-revalidate"\n'
         "  </FilesMatch>\n"
         "</IfModule>\n"
+        "AddType application/manifest+json .webmanifest\n"
         "<IfModule mod_deflate.c>\n"
         "  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml\n"
         "</IfModule>\n"
@@ -961,10 +968,9 @@ def render_editorial_shell(
 <title>{esc(title)}</title>
 {seo}
 <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="gfonts-css" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
-<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1C1917">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="{esc(rel_css)}">
 </head>
 <body{body_cls_attr}>{gtm_ns_line}
@@ -1205,6 +1211,13 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
         count=1
     )
     page = seo_pattern.sub(lambda _: seo_html, page)
+    pwa_head = (
+        '<link rel="manifest" href="/manifest.webmanifest">\n'
+        '<meta name="theme-color" content="#1C1917">\n'
+        '<meta name="mobile-web-app-capable" content="yes">\n'
+        '<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">'
+    )
+    page = page.replace("<!-- BUILD:PWA_HEAD --><!-- /BUILD:PWA_HEAD -->", pwa_head, 1)
     page = css_pattern.sub(lambda _: f'<link rel="stylesheet" href="{esc(rel_css)}">', page)
     gtm_ns = gtm_body_noscript(cfg)
     if gtm_ns:
@@ -2666,10 +2679,6 @@ def build_404_page(cfg: dict) -> None:
 <meta http-equiv="Content-Security-Policy" content="{esc(csp)}">
 <title>404 — Nie znaleziono strony / Page Not Found — MyAutoStats</title>
 <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="gfonts-css" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
-<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/assets/style.css?v={esc(css_ver)}">
 </head>
 <body>
@@ -2889,7 +2898,12 @@ def build() -> Path:
         shutil.rmtree(stale_blog_dir)
 
     # 1. Shared cached static assets for multi-page server deployment
-    write_text(DIST_DIR / "assets" / "style.css", combined_css)
+    fonts_css_path = SRC_DIR / "css" / "fonts.css"
+    server_css = (minify_css(read_text(fonts_css_path)) + "\n" if fonts_css_path.exists() else "") + combined_css
+    cfg["_inline_css"] = server_css
+    cfg["_css_ver"] = hashlib.sha256(server_css.encode("utf-8")).hexdigest()[:8]
+
+    write_text(DIST_DIR / "assets" / "style.css", server_css)
     write_text(DIST_DIR / "assets" / "app.js", combined_js)
     write_text(DIST_DIR / "assets" / "wrapped.js", wrapped_js)
     write_text(DIST_DIR / "assets" / "fonts.js", fonts_js)
@@ -2901,6 +2915,50 @@ def build() -> Path:
         shutil.copy2(src_og_png, DIST_DIR / "assets" / "og-cover.png")
     write_text(DIST_DIR / ".htaccess", build_htaccess(cfg))
 
+    src_fonts_dir = SRC_DIR / "assets" / "fonts"
+    font_precache = []
+    if src_fonts_dir.exists():
+        dst_fonts_dir = DIST_DIR / "assets" / "fonts"
+        dst_fonts_dir.mkdir(parents=True, exist_ok=True)
+        for fp in sorted(src_fonts_dir.glob("*.woff2")):
+            shutil.copy2(fp, dst_fonts_dir / fp.name)
+            font_precache.append(f"/assets/fonts/{fp.name}")
+
+    src_icons_dir = SRC_DIR / "assets" / "icons"
+    icon_precache = []
+    if src_icons_dir.exists():
+        dst_icons_dir = DIST_DIR / "assets" / "icons"
+        dst_icons_dir.mkdir(parents=True, exist_ok=True)
+        for ip in sorted(src_icons_dir.glob("*.png")):
+            shutil.copy2(ip, dst_icons_dir / ip.name)
+            icon_precache.append(f"/assets/icons/{ip.name}")
+
+    src_manifest = SRC_DIR / "manifest.webmanifest"
+    if src_manifest.exists():
+        shutil.copy2(src_manifest, DIST_DIR / "manifest.webmanifest")
+
+    src_sw = SRC_DIR / "sw.js"
+    if src_sw.exists():
+        precache = [
+            "/pl/",
+            "/en/",
+            "/pl/re-auto/",
+            "/en/re-auto/",
+            "/manifest.webmanifest",
+            f"/assets/style.css?v={cfg['_css_ver']}",
+            f"/assets/app.js?v={cfg['_js_ver']}",
+            f"/assets/wrapped.js?v={cfg['_wrapped_js_ver']}",
+        ] + font_precache + icon_precache
+        sw_hash = hashlib.sha256(
+            (read_text(src_sw) + json.dumps(precache)).encode("utf-8")
+        ).hexdigest()[:10]
+        sw_built = (
+            read_text(src_sw)
+            .replace("__CACHE_NAME__", f"myautostats-shell-{sw_hash}")
+            .replace("__PRECACHE_JSON__", json.dumps(precache, ensure_ascii=False))
+        )
+        write_text(DIST_DIR / "sw.js", sw_built)
+
     src_guide_dir = SRC_DIR / "assets" / "guide"
     if src_guide_dir.exists():
         dst_guide_dir = DIST_DIR / "assets" / "guide"
@@ -2911,7 +2969,7 @@ def build() -> Path:
 
     # 2. Standalone single-file offline bundle (dist/myautostats.html)
     standalone = html
-    standalone = re.sub(r"<!-- BUILD:(?:SEO_HEAD|TOP_WRAPPED_LINK|TOP_BLOG_LINK|ARTICLES_PREVIEW|FOOTER_SITE_LINKS|APP_RECENT_REPORTS) -->.*?<!-- /BUILD:(?:SEO_HEAD|TOP_WRAPPED_LINK|TOP_BLOG_LINK|ARTICLES_PREVIEW|FOOTER_SITE_LINKS|APP_RECENT_REPORTS) -->", "", standalone, flags=re.DOTALL)
+    standalone = re.sub(r"<!-- BUILD:(?:SEO_HEAD|TOP_WRAPPED_LINK|TOP_BLOG_LINK|ARTICLES_PREVIEW|FOOTER_SITE_LINKS|APP_RECENT_REPORTS|PWA_HEAD) -->.*?<!-- /BUILD:(?:SEO_HEAD|TOP_WRAPPED_LINK|TOP_BLOG_LINK|ARTICLES_PREVIEW|FOOTER_SITE_LINKS|APP_RECENT_REPORTS|PWA_HEAD) -->", "", standalone, flags=re.DOTALL)
     standalone = standalone.replace("<!-- BUILD:APP_MUBI_SLOT -->", "").replace("<!-- /BUILD:APP_MUBI_SLOT -->", "")
     standalone = css_pattern.sub(lambda _: f"<style>\n{combined_css}\n</style>", standalone)
     standalone = js_pattern.sub(lambda _: f"<script>\n{combined_js}\n</script>", standalone)
