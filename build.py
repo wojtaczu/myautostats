@@ -16,6 +16,7 @@ DIST_DIR = ROOT / "dist"
 sys.path.insert(0, str(ROOT))
 
 from content.articles import ABOUT_PAGES, ARTICLES, BLOG_TAGS, CONTACT_PAGES, LANDING_EDITORIAL, LANDING_OVERVIEW, PRIVACY_PAGES, TERMS_PAGES, WRAPPED_PAGES  # noqa: E402
+from content.calculators import CALCULATORS, CALC_HUB  # noqa: E402
 
 FAVICON_DATA_URI = (
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
@@ -673,6 +674,14 @@ def faq_url(lang: str) -> str:
     return "/pl/faq/" if lang == "pl" else "/en/faq/"
 
 
+def calc_hub_url(lang: str) -> str:
+    return "/pl/kalkulatory/" if lang == "pl" else "/en/calculators/"
+
+
+def calc_url(lang: str, slug: str) -> str:
+    return f"{calc_hub_url(lang)}{slug}/"
+
+
 def rel_href(target_root_path: str, depth: int) -> str:
     prefix = "./" if depth == 0 else ("../" * depth)
     return prefix + target_root_path.lstrip("/")
@@ -885,6 +894,7 @@ def render_editorial_shell(
     )
     app_href = rel_href("/pl/" if lang == "pl" else "/en/", depth)
     hub_href = rel_href(hub_url(lang), depth)
+    calc_href = rel_href(calc_hub_url(lang), depth)
     faq_href = rel_href(faq_url(lang), depth)
     wrapped_href = rel_href(wrapped_url(lang), depth)
     about_href = rel_href(about_url(lang), depth)
@@ -892,6 +902,7 @@ def render_editorial_shell(
     priv_href = rel_href(privacy_url(lang), depth)
     terms_href = rel_href(terms_url(lang), depth)
     faq_on = " on" if canonical_path == faq_url(lang) else ""
+    calc_on = " on" if canonical_path.startswith(calc_hub_url(lang)) else ""
     alt_pl_rel = rel_href(alt_pl_path, depth)
     alt_en_rel = rel_href(alt_en_path, depth)
     css_ver = cfg.get("_css_ver", "1")
@@ -899,6 +910,7 @@ def render_editorial_shell(
     fonts_js_href = f'{rel_href("/assets/fonts.js", depth)}?v={cfg.get("_fonts_ver", "1")}'
     open_app_lbl = "Otwórz kokpit CSV" if lang == "pl" else "Open CSV Cockpit"
     hub_lbl = "Blog i raporty" if lang == "pl" else "Blog & Reports"
+    calc_lbl = "Kalkulatory" if lang == "pl" else "Calculators"
     about_lbl = "O projekcie" if lang == "pl" else "About"
     contact_lbl = "Kontakt" if lang == "pl" else "Contact"
     priv_lbl = "Prywatność i instrukcja" if lang == "pl" else "Privacy & guide"
@@ -974,6 +986,7 @@ def render_editorial_shell(
 
     <nav class="topbar-actions" aria-label="{esc('Nawigacja główna' if lang == 'pl' else 'Primary navigation')}">
       <a href="{esc(wrapped_href)}" class="tbtn tbtn-wrapped" style="text-decoration:none">[re:auto]</a>
+      <a href="{esc(calc_href)}" class="tbtn{calc_on}" style="text-decoration:none">{esc(calc_lbl)}</a>
       <a href="{esc(hub_href)}" class="tbtn tbtn-blog" style="text-decoration:none">{esc(hub_lbl)}</a>
       <a href="{esc(faq_href)}" class="tbtn{faq_on}" style="text-decoration:none">FAQ</a>
       <a href="{esc(app_href)}" class="tbtn primary" style="text-decoration:none">{esc(open_app_lbl)} →</a>
@@ -1004,6 +1017,8 @@ def render_editorial_shell(
     <a href="{esc(app_href)}"><span>MyAutoStats CSV</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
     <a href="{esc(wrapped_href)}"><span>[re:auto]</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="{esc(calc_href)}"><span>{esc(calc_lbl)}</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
     <a href="{esc(hub_href)}"><span>{esc(hub_lbl)}</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
@@ -1146,7 +1161,10 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
     )
     page = top_wrapped_pattern.sub(lambda _: top_wrapped_btn, page)
 
+    rel_calc_hub = rel_href(calc_hub_url(lang), 0 if is_root else depth)
+    calc_nav_lbl = "Kalkulatory" if lang == "pl" else "Calculators"
     top_blog_btn = (
+        f'<a data-calc-link href="{esc(rel_calc_hub)}" class="tbtn" style="text-decoration:none"><span>{esc(calc_nav_lbl)}</span></a>'
         f'<a data-blog-link data-hint-key="tabBlog" href="{esc(rel_blog)}" class="tbtn tbtn-blog" style="text-decoration:none">'
         f'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>'
         f'<span data-blog-txt>{esc(blog_lbl)}</span>'
@@ -1172,6 +1190,8 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
     )
     footer_extra = (
         f'<a data-wrapped-link href="{esc(rel_wrapped)}"><span>[re:auto]</span></a>'
+        f'<span class="footer-sep" aria-hidden="true">•</span>'
+        f'<a data-calc-link href="{esc(rel_calc_hub)}"><span>{esc(calc_nav_lbl)}</span></a>'
         f'<span class="footer-sep" aria-hidden="true">•</span>'
         f'<a data-blog-link href="{esc(rel_blog)}"><span data-blog-txt>{esc(blog_lbl)}</span></a>'
         f'<span class="footer-sep" aria-hidden="true">•</span>'
@@ -2141,6 +2161,200 @@ def build_faq_pages(cfg: dict) -> list[tuple[str, str, str]]:
     return urls
 
 
+def build_calculator_pages(cfg: dict) -> list[tuple[str, str, str]]:
+    """Build bilingual calculator hub (/pl/kalkulatory/, /en/calculators/) and 4 standalone calculators."""
+    base = cfg["baseUrl"].rstrip("/")
+    urls: list[tuple[str, str, str]] = []
+    pl_hub = calc_hub_url("pl")
+    en_hub = calc_hub_url("en")
+    calc_ver = cfg.get("_calc_ver", "1")
+
+    for lang in ("pl", "en"):
+        hub = CALC_HUB[lang]
+        cur_hub = pl_hub if lang == "pl" else en_hub
+        app_href = rel_href("/pl/" if lang == "pl" else "/en/", 2)
+        home_lbl = "Kokpit CSV" if lang == "pl" else "CSV Cockpit"
+        hub_name = "Kalkulatory" if lang == "pl" else "Calculators"
+        cards_html = "\n".join(
+            f"""      <a class="calc-hub-card" href="{esc(c[lang]["slug"])}/">
+        <div class="calc-hub-tag">{esc(c[lang]["card_tag"])}</div>
+        <h2 class="calc-hub-title">{esc(c[lang]["card_title"])}</h2>
+        <p class="calc-hub-desc">{esc(c[lang]["card_desc"])}</p>
+        <span class="calc-hub-cta">{esc("Otwórz kalkulator →" if lang == "pl" else "Open calculator →")}</span>
+      </a>"""
+            for c in CALCULATORS
+        )
+        hub_body = f"""
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="{esc(app_href)}">{esc(home_lbl)}</a>
+    <span>/</span>
+    <span>{esc(hub_name)}</span>
+  </nav>
+  <div class="hub-hero">
+    <h1 class="hub-h1">{esc(hub["h1"])}</h1>
+    <p class="hub-sub">{esc(hub["lead"])}</p>
+  </div>
+  <div class="calc-hub-grid">
+{cards_html}
+  </div>
+  <div class="ad-slot" data-ad-label="{esc('Reklama' if lang == 'pl' else 'Advertisement')}"></div>
+  <div class="cta-banner" style="margin-top:26px">
+    <div>
+      <div class="cta-banner-title">{esc(hub["cta_t"])}</div>
+      <div class="cta-banner-sub">{esc(hub["cta_s"])}</div>
+    </div>
+    <a class="dbtn" href="{esc(app_href)}" style="text-decoration:none">{esc(hub["cta_b"])}</a>
+  </div>
+"""
+        hub_ld = [
+            {
+                "@context": "https://schema.org",
+                "@type": "CollectionPage",
+                "name": hub["title"],
+                "description": hub["meta_desc"],
+                "url": f"{base}{cur_hub}",
+                "inLanguage": lang,
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": home_lbl, "item": f"{base}{'/pl/' if lang == 'pl' else '/en/'}"},
+                    {"@type": "ListItem", "position": 2, "name": hub_name, "item": f"{base}{cur_hub}"},
+                ],
+            },
+        ]
+        hub_html = render_editorial_shell(
+            cfg,
+            lang=lang,
+            depth=2,
+            title=hub["title"],
+            desc=hub["meta_desc"],
+            canonical_path=cur_hub,
+            alt_pl_path=pl_hub,
+            alt_en_path=en_hub,
+            body_inner_html=hub_body,
+            json_ld=hub_ld,
+            include_adsense=True,
+        )
+        write_text(DIST_DIR / cur_hub.strip("/") / "index.html", hub_html)
+        urls.append((cur_hub, pl_hub, en_hub))
+
+    for calc in CALCULATORS:
+        pl_path = calc_url("pl", calc["pl"]["slug"])
+        en_path = calc_url("en", calc["en"]["slug"])
+        for lang in ("pl", "en"):
+            loc = calc[lang]
+            cur_path = pl_path if lang == "pl" else en_path
+            app_href = rel_href("/pl/" if lang == "pl" else "/en/", 3)
+            hub_href = rel_href(pl_hub if lang == "pl" else en_hub, 3)
+            home_lbl = "Kokpit CSV" if lang == "pl" else "CSV Cockpit"
+            hub_name = "Kalkulatory" if lang == "pl" else "Calculators"
+            faq_title = "Najczęstsze pytania (FAQ)" if lang == "pl" else "Frequently Asked Questions"
+            other_calcs = [c for c in CALCULATORS if c["id"] != calc["id"]]
+            related_html = "\n".join(
+                f'        <a class="calc-rel-card" href="../{esc(oc[lang]["slug"])}/">'
+                f'<span class="calc-hub-tag">{esc(oc[lang]["card_tag"])}</span>'
+                f'<strong>{esc(oc[lang]["card_title"])}</strong></a>'
+                for oc in other_calcs
+            )
+            faq_items_html = "\n".join(
+                f"""      <div class="faq-item">
+        <div class="faq-q">{esc(f["q"])}</div>
+        <div class="faq-a">{esc(f["a"])}</div>
+      </div>"""
+                for f in loc["faq"]
+            )
+            body = f"""
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="{esc(app_href)}">{esc(home_lbl)}</a>
+    <span>/</span>
+    <a href="{esc(hub_href)}">{esc(hub_name)}</a>
+    <span>/</span>
+    <span>{esc(loc["card_tag"])}</span>
+  </nav>
+  <article class="art-article">
+    <header class="art-header">
+      <div class="art-meta-row">
+        <span class="art-tag">{esc(loc["card_tag"])}</span>
+        <span>{"Aktualizacja" if lang == "pl" else "Updated"}: {esc(calc["updated"])}</span>
+        <span>{"Autor" if lang == "pl" else "Author"}: <strong>Wojciech Latacz</strong></span>
+      </div>
+      <h1 class="art-h1">{esc(loc["title"])}</h1>
+      <p class="art-lead">{esc(loc["lead"])}</p>
+    </header>
+    <div class="prose">
+{loc["body_html"]}
+      <h2>{esc(faq_title)}</h2>
+      <div class="landing-faq-grid">
+{faq_items_html}
+      </div>
+      <h2>{esc("Pozostałe kalkulatory" if lang == "pl" else "More Calculators")}</h2>
+      <div class="calc-rel-grid">
+{related_html}
+      </div>
+      <div class="cta-banner" style="margin-top:26px">
+        <div>
+          <div class="cta-banner-title">{esc(CALC_HUB[lang]["cta_t"])}</div>
+          <div class="cta-banner-sub">{esc(CALC_HUB[lang]["cta_s"])}</div>
+        </div>
+        <a class="dbtn" href="{esc(app_href)}" style="text-decoration:none">{esc(CALC_HUB[lang]["cta_b"])}</a>
+      </div>
+    </div>
+  </article>
+"""
+            ld_list = [
+                {
+                    "@context": "https://schema.org",
+                    "@type": "WebApplication",
+                    "name": loc["title"],
+                    "url": f"{base}{cur_path}",
+                    "applicationCategory": "UtilitiesApplication",
+                    "operatingSystem": "All",
+                    "inLanguage": lang,
+                    "description": loc["meta_desc"],
+                    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN" if lang == "pl" else "EUR"},
+                    "author": {"@type": "Person", "name": "Wojciech Latacz", "url": "https://latacz.online/"},
+                },
+                {
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
+                        for f in loc["faq"]
+                    ],
+                },
+                {
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": home_lbl, "item": f"{base}{'/pl/' if lang == 'pl' else '/en/'}"},
+                        {"@type": "ListItem", "position": 2, "name": hub_name, "item": f"{base}{pl_hub if lang == 'pl' else en_hub}"},
+                        {"@type": "ListItem", "position": 3, "name": loc["title"], "item": f"{base}{cur_path}"},
+                    ],
+                },
+            ]
+            calc_script = f'\n<script defer src="{esc(rel_href("/assets/calc.js", 3))}?v={calc_ver}"></script>'
+            html_out = render_editorial_shell(
+                cfg,
+                lang=lang,
+                depth=3,
+                title=loc["seo_title"],
+                desc=loc["meta_desc"],
+                canonical_path=cur_path,
+                alt_pl_path=pl_path,
+                alt_en_path=en_path,
+                body_inner_html=body,
+                json_ld=ld_list,
+                include_adsense=True,
+                extra_body_scripts=calc_script,
+            )
+            write_text(DIST_DIR / cur_path.strip("/") / "index.html", html_out)
+            urls.append((cur_path, pl_path, en_path))
+
+    return urls
+
+
 def build_wrapped_pages(cfg: dict) -> list[tuple[str, str, str]]:
     base = cfg["baseUrl"].rstrip("/")
     urls = []
@@ -2585,59 +2799,17 @@ def build() -> Path:
         "})();\n"
     )
 
-    calc_js = (
-        "(function(){"
-        "var box=document.querySelector('[data-calc=\"hev-breakeven\"]');"
-        "if(!box)return;"
-        "var lang=box.getAttribute('data-lang')||'pl';"
-        "var isPl=lang==='pl';"
-        "var elKm=box.querySelector('[data-in=\"km\"]');"
-        "var elPrem=box.querySelector('[data-in=\"prem\"]');"
-        "var elGap=box.querySelector('[data-in=\"gap\"]');"
-        "var elPrice=box.querySelector('[data-in=\"price\"]');"
-        "var outKm=box.querySelector('[data-out=\"km\"]');"
-        "var outPrem=box.querySelector('[data-out=\"prem\"]');"
-        "var outGap=box.querySelector('[data-out=\"gap\"]');"
-        "var outPrice=box.querySelector('[data-out=\"price\"]');"
-        "var resYr=box.querySelector('[data-res=\"yr\"]');"
-        "var resYrSub=box.querySelector('[data-res=\"yr-sub\"]');"
-        "var resBeKm=box.querySelector('[data-res=\"be-km\"]');"
-        "var resBeYr=box.querySelector('[data-res=\"be-yr\"]');"
-        "var resVerdict=box.querySelector('[data-res=\"verdict\"]');"
-        "var presets=box.querySelectorAll('[data-preset-gap]');"
-        "var trackTimer=null;"
-        "function trackCalc(kind){try{if(Array.isArray(window.dataLayer)){window.dataLayer.push({event:'calc_interact',calc:'hev-breakeven',type:kind,lang:lang});}}catch(_){}}"
-        "function fmtInt(n){var s=String(Math.round(n));return s.replace(/\\B(?=(\\d{3})+(?!\\d))/g,isPl?' ':',');}"
-        "function fmtDec(n,d){var s=Number(n).toFixed(d);return isPl?s.replace('.',','):s;}"
-        "function fmtMoney(n){return isPl?(fmtInt(n)+' zł'):('€'+fmtInt(n));}"
-        "function update(){"
-        "var km=+elKm.value,prem=+elPrem.value,gap=+elGap.value,price=+elPrice.value;"
-        "outKm.textContent=fmtInt(km)+' km';"
-        "outPrem.textContent=fmtMoney(prem);"
-        "outGap.textContent=fmtDec(gap,1)+' l/100km';"
-        "outPrice.textContent=isPl?(fmtDec(price,2)+' zł/L'):('€'+fmtDec(price,2)+'/L');"
-        "var litersYr=(km/100)*gap;"
-        "var saveYr=litersYr*price;"
-        "var saveMo=saveYr/12;"
-        "var beKm=(prem/(gap*price))*100;"
-        "var beYr=prem/saveYr;"
-        "resYr.textContent=fmtMoney(saveYr);"
-        "resYrSub.textContent=(isPl?('ok. '+fmtMoney(saveMo)+'/mies. · '+fmtInt(litersYr)+' L/rok'):('~'+fmtMoney(saveMo)+'/mo · '+fmtInt(litersYr)+' L/yr'));"
-        "resBeKm.textContent=(isPl?(fmtDec(beKm/1000,1)+' tys. km'):(fmtInt(Math.round(beKm/100)*100)+' km'));"
-        "resBeYr.textContent=fmtDec(beYr,1)+(isPl?' lat':' yrs');"
-        "var vCls='mid',vTxt='';"
-        "if(beYr<=5){vCls='good';vTxt=isPl?'Szybki zwrot na samym paliwie (do 5 lat)':'Fast payback on fuel alone (under 5 years)';}"
-        "else if(beYr<=8){vCls='mid';vTxt=isPl?'Średni czas zwrotu (5–8 lat) — sporo pomoże wyższa cena przy sprzedaży':'Moderate payback (5–8 years) — higher resale value helps a lot';}"
-        "else{vCls='bad';vTxt=isPl?'Długi zwrot (ponad 8 lat) — samo paliwo szybko tej dopłaty nie spłaci':'Long payback (over 8 years) — fuel savings alone won\\x27t cover this quickly';}"
-        "resVerdict.className='calc-verdict '+vCls;"
-        "resVerdict.textContent=vTxt;"
-        "presets.forEach(function(btn){btn.classList.toggle('is-active',Math.abs((+btn.getAttribute('data-preset-gap'))-gap)<0.05);});"
-        "}"
-        "[elKm,elPrem,elGap,elPrice].forEach(function(el){el.addEventListener('input',function(){update();if(trackTimer)clearTimeout(trackTimer);trackTimer=setTimeout(function(){trackCalc('slider');},800);});});"
-        "presets.forEach(function(btn){btn.addEventListener('click',function(){elGap.value=btn.getAttribute('data-preset-gap');update();trackCalc('preset');});});"
-        "update();"
-        "})();\n"
+    calc_js_srcs = [
+        "js/calc/hev-breakeven.js",
+        "js/calc/highway-time-cost.js",
+        "js/calc/unit-trip-cost.js",
+        "js/calc/tco-5yr.js",
+    ]
+    calc_js_raw = "\n".join(
+        f"/* === {src} === */\n" + read_text(SRC_DIR / src)
+        for src in calc_js_srcs
     )
+    calc_js = minify_js_safe(calc_js_raw)
 
     cfg["_inline_css"] = combined_css
     cfg["_css_ver"] = hashlib.sha256(combined_css.encode("utf-8")).hexdigest()[:8]
@@ -2722,6 +2894,7 @@ def build() -> Path:
     sitemap_triples.extend(build_privacy_pages(cfg))
     sitemap_triples.extend(build_terms_pages(cfg))
     sitemap_triples.extend(build_faq_pages(cfg))
+    sitemap_triples.extend(build_calculator_pages(cfg))
     build_404_page(cfg)
     latest_art_date = max((a.get("updated") or a.get("published") or "" for a in ARTICLES), default="")
     sitemap_lastmod: dict[str, str] = {}
@@ -2735,6 +2908,13 @@ def build() -> Path:
         if art_lm:
             sitemap_lastmod[f"/pl/analizy/{art['pl']['slug']}/"] = art_lm
             sitemap_lastmod[f"/en/insights/{art['en']['slug']}/"] = art_lm
+    for c in CALCULATORS:
+        c_lm = c.get("updated") or c.get("published") or ""
+        if c_lm:
+            sitemap_lastmod[calc_url("pl", c["pl"]["slug"])] = c_lm
+            sitemap_lastmod[calc_url("en", c["en"]["slug"])] = c_lm
+    sitemap_lastmod[calc_hub_url("pl")] = "2026-12-24"
+    sitemap_lastmod[calc_hub_url("en")] = "2026-12-24"
     build_sitemap_and_robots(cfg, sitemap_triples, lastmod_map=sitemap_lastmod)
     # Generate a minimal valid 32x32 PNG-in-ICO favicon.ico so /favicon.ico returns 200 instead of 404
     import struct, zlib

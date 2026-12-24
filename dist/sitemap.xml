@@ -352,4 +352,74 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/faq/"/>
   </url>
+  <url>
+    <loc>https://myautostats.com/pl/kalkulatory/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/kalkulatory/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/calculators/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/kalkulatory/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/en/calculators/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/kalkulatory/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/calculators/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/kalkulatory/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/pl/kalkulatory/hybryda-czy-benzyna-punkt-zwrotu/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/kalkulatory/hybryda-czy-benzyna-punkt-zwrotu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/calculators/hybrid-vs-petrol-break-even-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/kalkulatory/hybryda-czy-benzyna-punkt-zwrotu/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/en/calculators/hybrid-vs-petrol-break-even-calculator/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/kalkulatory/hybryda-czy-benzyna-punkt-zwrotu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/calculators/hybrid-vs-petrol-break-even-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/kalkulatory/hybryda-czy-benzyna-punkt-zwrotu/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/pl/kalkulatory/120-vs-140-kmh-czas-vs-pieniadze/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/kalkulatory/120-vs-140-kmh-czas-vs-pieniadze/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/calculators/120-vs-140-kmh-time-vs-money-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/kalkulatory/120-vs-140-kmh-czas-vs-pieniadze/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/en/calculators/120-vs-140-kmh-time-vs-money-calculator/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/kalkulatory/120-vs-140-kmh-czas-vs-pieniadze/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/calculators/120-vs-140-kmh-time-vs-money-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/kalkulatory/120-vs-140-kmh-czas-vs-pieniadze/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/pl/kalkulatory/przelicznik-l100km-mpg-uk-us-koszt-trasy/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/kalkulatory/przelicznik-l100km-mpg-uk-us-koszt-trasy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/calculators/fuel-economy-converter-trip-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/kalkulatory/przelicznik-l100km-mpg-uk-us-koszt-trasy/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/en/calculators/fuel-economy-converter-trip-cost/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/kalkulatory/przelicznik-l100km-mpg-uk-us-koszt-trasy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/calculators/fuel-economy-converter-trip-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/kalkulatory/przelicznik-l100km-mpg-uk-us-koszt-trasy/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/pl/kalkulatory/tco-5-lat-porownanie-napedow/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/kalkulatory/tco-5-lat-porownanie-napedow/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/calculators/5-year-car-tco-comparison/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/kalkulatory/tco-5-lat-porownanie-napedow/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/en/calculators/5-year-car-tco-comparison/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/kalkulatory/tco-5-lat-porownanie-napedow/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/calculators/5-year-car-tco-comparison/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/kalkulatory/tco-5-lat-porownanie-napedow/"/>
+  </url>
 </urlset>

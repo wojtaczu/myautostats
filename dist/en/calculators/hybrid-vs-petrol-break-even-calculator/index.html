@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://cdn.jsdelivr.net &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://partner.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com https://fundingchoicesmessages.google.com https://*.googlesyndication.com https://*.gstatic.com; font-src &#x27;self&#x27; https://fonts.gstatic.com data: https://*.gstatic.com; img-src &#x27;self&#x27; data: blob: https:; connect-src &#x27;self&#x27; https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; frame-src &#x27;self&#x27; https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://www.google.com https://*.google.com https://www.googletagmanager.com; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27; https:">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MB9KRK4Z');</script>
+<title>Hybrid vs. Petrol Break-Even Calculator — MyAutoStats</title>
+<meta name="description" content="Interactive hybrid vs. petrol break-even calculator. Estimate annual savings, payback mileage, and years to recoup the hybrid price premium using real trip-log deltas.">
+<meta name="google-adsense-account" content="ca-pub-6500847782092181">
+<link rel="canonical" href="https://myautostats.com/en/calculators/hybrid-vs-petrol-break-even-calculator/">
+<link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/kalkulatory/hybryda-czy-benzyna-punkt-zwrotu/">
+<link rel="alternate" hreflang="en" href="https://myautostats.com/en/calculators/hybrid-vs-petrol-break-even-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/kalkulatory/hybryda-czy-benzyna-punkt-zwrotu/">
+<meta property="og:site_name" content="MyAutoStats">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Hybrid vs. Petrol Break-Even Calculator — MyAutoStats">
+<meta property="og:description" content="Interactive hybrid vs. petrol break-even calculator. Estimate annual savings, payback mileage, and years to recoup the hybrid price premium using real trip-log deltas.">
+<meta property="og:url" content="https://myautostats.com/en/calculators/hybrid-vs-petrol-break-even-calculator/">
+<meta property="og:image" content="https://myautostats.com/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hybrid vs. Petrol Break-Even Calculator — MyAutoStats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hybrid vs. Petrol Break-Even Calculator — MyAutoStats">
+<meta name="twitter:description" content="Interactive hybrid vs. petrol break-even calculator. Estimate annual savings, payback mileage, and years to recoup the hybrid price premium using real trip-log deltas.">
+<meta name="twitter:image" content="https://myautostats.com/assets/og-cover.png">
+<meta name="twitter:image:alt" content="Hybrid vs. Petrol Break-Even Calculator — MyAutoStats">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hybrid (HEV) vs. Petrol Break-Even Calculator: When Does the Premium Pay Off?", "url": "https://myautostats.com/en/calculators/hybrid-vs-petrol-break-even-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "en", "description": "Interactive hybrid vs. petrol break-even calculator. Estimate annual savings, payback mileage, and years to recoup the hybrid price premium using real trip-log deltas.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Wojciech Latacz", "url": "https://latacz.online/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I compare a hybrid against a petrol automatic or manual?", "acceptedAnswer": {"@type": "Answer", "text": "Always compare like-for-like automatics. Every self-charging hybrid uses an automatic transmission, so comparing against a manual overstates the hybrid premium by bundling in the cost of an automatic gearbox."}}, {"@type": "Question", "name": "Does higher resale value meaningfully change the break-even point?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. If you recover half the price gap upon selling the car after 4–5 years, the effective net premium halves—cutting payback mileage and years by 50%."}}, {"@type": "Question", "name": "What if most of my trips are short winter drives under 3 km?", "acceptedAnswer": {"@type": "Answer", "text": "Absolute consumption rises sharply for both hybrids and petrol cars during cold warm-up, so percentage savings often hold up. However, very low annual mileage means fewer liters saved per year in absolute cash terms."}}, {"@type": "Question", "name": "Does hybrid battery replacement wipe out the fuel savings?", "acceptedAnswer": {"@type": "Answer", "text": "For mainstream power-split hybrids (such as Toyota and Lexus), battery packs commonly last 10–15 years or 250,000+ km with annual health checks extending warranty coverage. Replacement risk is mainly relevant on high-mileage, aging imports with unknown history."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CSV Cockpit", "item": "https://myautostats.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://myautostats.com/en/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Hybrid (HEV) vs. Petrol Break-Even Calculator: When Does the Premium Pay Off?", "item": "https://myautostats.com/en/calculators/hybrid-vs-petrol-break-even-calculator/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6500847782092181" crossorigin="anonymous"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231C1917'/%3E%3Cpath d='M16 42 A18 18 0 1 1 48 42' fill='none' stroke='%23C84B28' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M22 44 V26 L32 36 L42 26 V44' fill='none' stroke='%23EAE8E1' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='21' r='3.5' fill='%23C84B28'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gfonts-css" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../../../assets/style.css?v=5c93e097">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="../../../en/" class="tbl" style="text-decoration:none">
+      <div class="tlogo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="22" height="22" fill="none">
+          <path d="M8 27 A13 13 0 1 1 32 27" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+          <path d="M12.5 29 V15.5 L20 23 L27.5 15.5 V29" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="12" r="2.8" fill="#bd4a28"/>
+        </svg>
+      </div>
+      <div class="tbl-text">
+        <div class="ttitle">MyAutoStats</div>
+        <div class="tsub">myautostats.com · info@myautostats.com</div>
+      </div>
+    </a>
+
+    <nav class="topbar-actions" aria-label="Primary navigation">
+      <a href="../../../en/re-auto/" class="tbtn tbtn-wrapped" style="text-decoration:none">[re:auto]</a>
+      <a href="../../../en/calculators/" class="tbtn on" style="text-decoration:none">Calculators</a>
+      <a href="../../../en/insights/" class="tbtn tbtn-blog" style="text-decoration:none">Blog &amp; Reports</a>
+      <a href="../../../en/faq/" class="tbtn" style="text-decoration:none">FAQ</a>
+      <a href="../../../en/" class="tbtn primary" style="text-decoration:none">Open CSV Cockpit →</a>
+      <button type="button" class="tbtn icon-only theme-toggle-btn" data-theme-toggle="1" aria-label="Toggle theme" title="Light / dark theme">
+        <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <div class="lang-switch">
+        <a href="../../../pl/kalkulatory/hybryda-czy-benzyna-punkt-zwrotu/" class="lang-btn" style="text-decoration:none">PL</a>
+        <a href="../../../en/calculators/hybrid-vs-petrol-break-even-calculator/" class="lang-btn on" style="text-decoration:none">EN</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="content-wrap">
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../../en/">CSV Cockpit</a>
+    <span>/</span>
+    <a href="../../../en/calculators/">Calculators</a>
+    <span>/</span>
+    <span>Break-Even</span>
+  </nav>
+  <article class="art-article">
+    <header class="art-header">
+      <div class="art-meta-row">
+        <span class="art-tag">Break-Even</span>
+        <span>Updated: 2026-12-24</span>
+        <span>Author: <strong>Wojciech Latacz</strong></span>
+      </div>
+      <h1 class="art-h1">Hybrid (HEV) vs. Petrol Break-Even Calculator: When Does the Premium Pay Off?</h1>
+      <p class="art-lead">Paying €2,000–€4,000 extra for a self-charging hybrid feels steep at the dealership, yet over five to eight years it can easily pay for itself—or never break even at all. Dial in your actual annual mileage, fuel gap, and pump price to find your real payback threshold.</p>
+    </header>
+    <div class="prose">
+<div class="calc-box" data-calc="hev-breakeven" data-lang="en">
+  <div class="calc-head">
+    <div class="calc-title">Calculator: Hybrid vs. Petrol Break-Even Mileage</div>
+    <div class="calc-presets">
+      <button type="button" class="calc-preset" data-preset-gap="2.5">City (−2.5 L)</button>
+      <button type="button" class="calc-preset is-active" data-preset-gap="1.6">Mixed (−1.6 L)</button>
+      <button type="button" class="calc-preset" data-preset-gap="1.1">Highway (−1.1 L)</button>
+    </div>
+  </div>
+  <div class="calc-grid">
+    <label class="calc-field">
+      <span class="calc-field-top"><span>Annual mileage</span><span class="calc-field-val" data-out="km">15,000 km</span></span>
+      <input type="range" class="calc-range" data-in="km" min="5000" max="45000" step="1000" value="15000">
+    </label>
+    <label class="calc-field">
+      <span class="calc-field-top"><span>Hybrid price premium</span><span class="calc-field-val" data-out="prem">€2,500</span></span>
+      <input type="range" class="calc-range" data-in="prem" min="500" max="8000" step="100" value="2500">
+    </label>
+    <label class="calc-field">
+      <span class="calc-field-top"><span>Fuel gap (petrol − HEV)</span><span class="calc-field-val" data-out="gap">1.6 l/100km</span></span>
+      <input type="range" class="calc-range" data-in="gap" min="0.4" max="3.8" step="0.1" value="1.6">
+    </label>
+    <label class="calc-field">
+      <span class="calc-field-top"><span>Fuel price</span><span class="calc-field-val" data-out="price">€1.65/L</span></span>
+      <input type="range" class="calc-range" data-in="price" min="1.10" max="2.50" step="0.05" value="1.65">
+    </label>
+  </div>
+  <div class="calc-results">
+    <div class="calc-res-card">
+      <span class="calc-res-lbl">Annual fuel savings</span>
+      <span class="calc-res-val" data-res="yr" style="color:var(--grn)">€396</span>
+      <span class="calc-res-sub" data-res="yr-sub">~€33/mo · 240 L/yr</span>
+    </div>
+    <div class="calc-res-card">
+      <span class="calc-res-lbl">Break-even distance</span>
+      <span class="calc-res-val" data-res="be-km">94,700 km</span>
+      <span class="calc-res-sub">fuel savings only</span>
+    </div>
+    <div class="calc-res-card">
+      <span class="calc-res-lbl">Payback time</span>
+      <span class="calc-res-val" data-res="be-yr" style="color:var(--accent)">6.3 yrs</span>
+      <span class="calc-res-sub">excluding resale bonus</span>
+    </div>
+  </div>
+  <div class="calc-verdict mid" data-res="verdict">Moderate payback (5–8 years) — higher resale value helps a lot</div>
+</div>
+<p class="calc-note"><strong>Where the presets come from:</strong> the default deltas (city −2.5, mixed −1.6, highway −1.1 l/100 km) reflect our <a href="../../insights/hybrid-vs-gas-real-fuel-cost-break-even/">real-world CSV break-even study</a> with a conservative +5% margin added to bridge dashboard vs. fuel-pump readings. Every slider is fully editable.</p>
+
+<div class="ad-slot" data-ad-label="Advertisement" aria-label="Advertisement slot"></div>
+
+<h2>1. The Simple Math Behind Hybrid Payback</h2>
+<p>Before factoring in resale value or maintenance, every buyer should test the conservative baseline: how long does it take to recoup the hybrid price premium strictly from burning less fuel? Comparing like-for-like automatic models of similar output, real-world fuel gaps typically range from <strong>1.0–1.2 l/100 km on fast motorways</strong> up to <strong>2.2–3.0 l/100 km in heavy urban traffic</strong>.</p>
+<p>Four transparent formulas drive every calculation on this page:</p>
+<ul>
+  <li><strong>Annual liters saved:</strong> <code>(annual km / 100) × fuel gap (l/100km)</code>.</li>
+  <li><strong>Annual money saved:</strong> <code>liters saved × local fuel price per liter</code>.</li>
+  <li><strong>Break-even distance (km):</strong> <code>price premium / (fuel gap × fuel price) × 100</code>.</li>
+  <li><strong>Payback period (years):</strong> <code>price premium / annual savings</code>.</li>
+</ul>
+<p>Take a typical European scenario: a <strong>€2,500</strong> hybrid premium over a petrol automatic, <strong>1.6 l/100 km</strong> real-world advantage (5.4 vs. 7.0 l/100 km), fuel at <strong>€1.65/L</strong>, and 15,000 km driven annually. That saves 240 L (€396) every year, reaching break-even at roughly <strong>94,700 km (6.3 years)</strong>. If fuel climbs to €1.95/L, break-even drops to ~80,100 km (5.3 years).</p>
+
+<h2>2. Reference Break-Even Table (€1.65/L Baseline)</h2>
+<p>The table below compares three driving profiles across common price premiums using fuel savings alone. Remember that higher fuel taxes or city congestion push real-world payback down significantly.</p>
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Driving profile (HEV vs. petrol auto)</th>
+        <th>€2,000 gap</th>
+        <th>€2,500 gap</th>
+        <th>€3,500 gap</th>
+        <th>Years at 15,000 km/yr (€2,500)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td data-label="Driving profile (HEV vs. petrol auto)"><strong>City</strong> (6.0 vs. 8.5 · −2.5 l/100)</td><td data-label="€2,000 gap">48,500 km</td><td data-label="€2,500 gap">60,600 km</td><td data-label="€3,500 gap">84,800 km</td><td data-label="Years at 15,000 km/yr (€2,500)">4.0 yrs</td></tr>
+      <tr><td data-label="Driving profile (HEV vs. petrol auto)"><strong>Mixed</strong> (5.4 vs. 7.0 · −1.6 l/100)</td><td data-label="€2,000 gap">75,800 km</td><td data-label="€2,500 gap">94,700 km</td><td data-label="€3,500 gap">132,600 km</td><td data-label="Years at 15,000 km/yr (€2,500)">6.3 yrs</td></tr>
+      <tr><td data-label="Driving profile (HEV vs. petrol auto)"><strong>Highway</strong> (5.5 vs. 6.6 · −1.1 l/100)</td><td data-label="€2,000 gap">110,200 km</td><td data-label="€2,500 gap">137,700 km</td><td data-label="€3,500 gap">192,800 km</td><td data-label="Years at 15,000 km/yr (€2,500)">9.2 yrs</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>3. Three Real-World Factors Beyond the Fuel Pump</h2>
+<p>Pure fuel math is intentionally strict—it treats the hybrid premium as sunk money that vanishes on day one. In reality, three ownership variables frequently cut net payback in half:</p>
+<ol>
+  <li><strong>Stronger resale value:</strong> on used markets across Europe, the UK, and North America, hybrids rarely depreciate down to the same price as comparable petrol automatics. If you recover even 50–60% of the initial €2,500 premium when selling after 4–5 years, your <em>net</em> premium drops to ~€1,000–€1,250, pulling break-even under 3 years for many drivers.</li>
+  <li><strong>Lower urban wear parts:</strong> power-split hybrids (Toyota/Lexus e-CVT) eliminate conventional clutches, dual-mass flywheels, belt-driven alternators, and starter motors. Regenerative braking regularly stretches front brake pads past 80,000–120,000 km (50,000–75,000 mi).</li>
+  <li><strong>Cold-start reality check:</strong> a hybrid driven 1.5 km on a frosty morning can still log 10–12 l/100 km (see our <a href="../../insights/short-trips-cold-engine-hybrid-mpg/">714-trip cold-start analysis</a>). However, a conventional petrol engine facing the exact same cold 1.5 km hop climbs even higher (often 12–16 l/100 km). The relative saving persists, even if tiny annual mileage produces modest cash totals.</li>
+</ol>
+<p>Conversely, hybrids are hardest to justify strictly on fuel savings if <strong>more than 70% of your driving sits at 120–140 km/h on fast motorways</strong>, you drive under 10,000 km per year, and you trade cars every three years. Under those conditions, compare petrol, diesel, LPG, and full EV totals side by side in our <a href="../5-year-car-tco-comparison/">5-year TCO calculator</a>.</p>
+
+<h2>4. Plug In Weighted Real-World Numbers — Not WLTP/EPA Stickers</h2>
+<p>Laboratory WLTP and EPA test cycles miss winter tires, roof boxes, steep hills, heavy rain, and real motorway cruising speeds. Even worse, spreadsheet <code>=AVERAGE()</code> over a trip log drastically exaggerates fuel burn by weighting 1 km cold errands equally with 200 km road trips. Always use distance-weighted economy (<code>ΣL / Σkm × 100</code>). Drop your CSV export from MyToyota, Lexus Link+, or Volvo Cars into the <a href="../../">MyAutoStats cockpit</a> to read your true weighted figure directly—and toggle <code>MPG (UK)</code>, <code>MPG (US)</code>, or <code>l/100km</code> whenever you like.</p>
+<p>Finally, allow for dashboard optimism: most onboard computers under-report fuel consumption by <strong>3–8%</strong> compared with brim-to-brim pump refuels (detailed in our <a href="../../insights/on-board-computer-vs-fuel-pump-mpg-accuracy/">computer vs. pump accuracy study</a>). Testing your decision with a slightly conservative fuel gap ensures you won't regret the purchase if pump prices dip or winter drags on.</p>
+
+<h2>5. Decision Framework: Buy Hybrid vs. Stay Petrol?</h2>
+<ul>
+  <li><strong>Under 5 years payback (fuel only):</strong> clear financial win even before considering resale value and lower brake wear.</li>
+  <li><strong>5–8 years payback (fuel only):</strong> balanced case—strong resale value, stop-and-go refinement, and potential city-zone exemptions usually tip the scale toward the hybrid.</li>
+  <li><strong>Over 8 years payback (fuel only):</strong> buy the hybrid only if you value smoother urban driving, expect to keep the car 8–10+ years, or anticipate much higher fuel prices. Otherwise a well-priced petrol automatic, diesel (for heavy motorway mileage), or home-charged EV often wins on pure cash flow.</li>
+</ul>
+
+<div class="ad-slot" data-ad-label="Advertisement" aria-label="Advertisement slot"></div>
+      <h2>Frequently Asked Questions</h2>
+      <div class="landing-faq-grid">
+      <div class="faq-item">
+        <div class="faq-q">Should I compare a hybrid against a petrol automatic or manual?</div>
+        <div class="faq-a">Always compare like-for-like automatics. Every self-charging hybrid uses an automatic transmission, so comparing against a manual overstates the hybrid premium by bundling in the cost of an automatic gearbox.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Does higher resale value meaningfully change the break-even point?</div>
+        <div class="faq-a">Yes. If you recover half the price gap upon selling the car after 4–5 years, the effective net premium halves—cutting payback mileage and years by 50%.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What if most of my trips are short winter drives under 3 km?</div>
+        <div class="faq-a">Absolute consumption rises sharply for both hybrids and petrol cars during cold warm-up, so percentage savings often hold up. However, very low annual mileage means fewer liters saved per year in absolute cash terms.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Does hybrid battery replacement wipe out the fuel savings?</div>
+        <div class="faq-a">For mainstream power-split hybrids (such as Toyota and Lexus), battery packs commonly last 10–15 years or 250,000+ km with annual health checks extending warranty coverage. Replacement risk is mainly relevant on high-mileage, aging imports with unknown history.</div>
+      </div>
+      </div>
+      <h2>More Calculators</h2>
+      <div class="calc-rel-grid">
+        <a class="calc-rel-card" href="../120-vs-140-kmh-time-vs-money-calculator/"><span class="calc-hub-tag">Motorway</span><strong>120 vs. 140 km/h — Minutes Saved vs. Extra Fuel Cost</strong></a>
+        <a class="calc-rel-card" href="../fuel-economy-converter-trip-cost/"><span class="calc-hub-tag">Converter</span><strong>l/100km ↔ MPG (UK / US) ↔ km/l + Trip Cost</strong></a>
+        <a class="calc-rel-card" href="../5-year-car-tco-comparison/"><span class="calc-hub-tag">5-Year TCO</span><strong>5-Year TCO: HEV vs. Petrol vs. Diesel vs. LPG vs. EV</strong></a>
+      </div>
+      <div class="cta-banner" style="margin-top:26px">
+        <div>
+          <div class="cta-banner-title">Want to plug in your real weighted consumption instead of guesses?</div>
+          <div class="cta-banner-sub">Drop a CSV export from MyToyota, Lexus Link+, or Volvo Cars — MyAutoStats calculates distance-weighted economy (ΣL / Σkm × 100) 100% locally in your browser.</div>
+        </div>
+        <a class="dbtn" href="../../../en/" style="text-decoration:none">Open CSV Cockpit →</a>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top-row">
+    <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
+    <div class="footer-support-actions">
+      <a class="footer-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Support project · buy a liter of fuel</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="../../../en/"><span>MyAutoStats CSV</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/re-auto/"><span>[re:auto]</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/calculators/"><span>Calculators</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/insights/"><span>Blog &amp; Reports</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/faq/"><span>FAQ</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/about/"><span>About</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/contact/"><span>Contact</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/privacy/"><span>Privacy &amp; guide</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../../en/terms/"><span>Terms</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    
+    <a href="mailto:info@myautostats.com"><span>info@myautostats.com</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://www.linkedin.com/in/wlatacz" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a><span class="footer-sep" aria-hidden="true">•</span>
+    <button type="button" class="footer-link-btn" data-consent-settings="1">Privacy / Cookie settings</button>
+  </div>
+</footer>
+<script defer src="../../../assets/theme-toggle.js?v=9437159c"></script>
+<script defer src="../../../assets/calc.js?v=b37f6bd9"></script>
+</body>
+</html>
