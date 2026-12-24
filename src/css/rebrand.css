@@ -2537,6 +2537,28 @@ html[data-theme="dark"] .mubi-card {
   border-color: var(--brd-strong) !important;
 }
 
+.mubi-card.is-personal {
+  border-color: var(--accent) !important;
+  border-style: solid !important;
+  background-color: var(--accent-soft, #F2E8E2) !important;
+}
+
+html[data-theme="dark"] .mubi-card.is-personal {
+  background-color: rgba(189, 74, 40, 0.14) !important;
+  border-color: var(--accent) !important;
+}
+
+.prose .mubi-card {
+  margin: 22px 0 !important;
+  padding: 14px 18px !important;
+}
+
+.prose .mubi-card .mubi-btn {
+  color: var(--accent-ink) !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+
 .mubi-card-body {
   flex: 1;
   min-width: 240px;
@@ -4132,6 +4154,18 @@ body.wrapped-page .topbar .tbtn.tbtn-support:hover {
   border-radius: 12px !important;
   background: rgba(255, 255, 255, 0.04) !important;
   border: 1px dashed rgba(251, 191, 36, 0.34) !important;
+}
+
+.wrapped-support-strip.is-personal {
+  border-color: rgba(251, 191, 36, 0.62) !important;
+  background: rgba(251, 191, 36, 0.08) !important;
+}
+
+.wrapped-support-strip.is-highlight {
+  border-style: solid !important;
+  border-color: var(--wr-amber, #FBBF24) !important;
+  background: rgba(251, 191, 36, 0.13) !important;
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.28);
 }
 
 .wrapped-support-text {

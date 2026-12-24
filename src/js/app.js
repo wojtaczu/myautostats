@@ -439,8 +439,10 @@
       if (!a) return;
       const href = a.getAttribute('href') || '';
       const lang = NS.i18n.getLang();
-      if (href.indexOf('mubi.pl') !== -1) trackEvent('outbound_mubi', { source: 'app', lang });
-      else if (href.indexOf('paypal.me') !== -1) trackEvent('outbound_paypal', { source: 'app', lang });
+      const loc = a.getAttribute('data-cta-loc') || '';
+      const payload = loc ? { source: 'app', lang, loc } : { source: 'app', lang };
+      if (href.indexOf('mubi.pl') !== -1) trackEvent('outbound_mubi', payload);
+      else if (href.indexOf('paypal.me') !== -1) trackEvent('outbound_paypal', payload);
     });
 
     const finput = document.getElementById('finput');
@@ -826,7 +828,7 @@
     updateStitchUI();
     updateFilterUI();
 
-    const opts = { addressMode: appState.addressMode, units: NS.utils.getUnits() };
+    const opts = { addressMode: appState.addressMode, units: NS.utils.getUnits(), isDemo: appState.isDemo };
     NS.views.overview.renderOverview(appState.filteredTrips, appState.activeStats, opts);
     NS.views.trips.renderTripsTable(appState.filteredTrips, opts);
     NS.views.analytics.renderAnalytics(appState.filteredTrips, appState.activeStats, opts);
@@ -1791,7 +1793,7 @@
     nextPrices[u.currency] = Number.isFinite(num) && num > 0 ? num : null;
     NS.utils.setUnits({ fuelPrices: nextPrices });
     if (appState.files.length) {
-      const opts = { addressMode: appState.addressMode, units: NS.utils.getUnits() };
+      const opts = { addressMode: appState.addressMode, units: NS.utils.getUnits(), isDemo: appState.isDemo };
       NS.views.overview.renderOverview(appState.filteredTrips, appState.activeStats, opts);
     }
   }

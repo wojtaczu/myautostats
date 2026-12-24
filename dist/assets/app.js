@@ -5631,7 +5631,7 @@ ${fill ? `<circle cx="${nPt.x.toFixed(1)}" cy="${nPt.y.toFixed(1)}" r="3.6" fill
 <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-family="var(--font-mono)" font-size="8" fill="var(--mu)">3–9 L</text>
 </svg>`;
 }
-function renderKpiGrid(stats, lang) {
+function renderKpiGrid(stats, lang, options) {
 const { t } = NS.i18n;
 const { formatDate, formatDuration, escapeHtml } = NS.utils;
 const { fuelColor } = NS.ui;
@@ -6179,6 +6179,66 @@ return `<button type="button" class="corridor-item corridor-clickable" data-idx=
 </button>`;
 }).join('');
 }
+function buildSupportCopy(stats, lang, options) {
+const isEn = lang === 'en';
+const isDemo = Boolean(options && options.isDemo);
+const u = (options && options.units) || (NS.utils && NS.utils.getUnits ? NS.utils.getUnits() : { fuelUnit: 'l100', distUnit: 'km', currency: 'PLN' });
+const dLbl = NS.utils.distUnitLabel(u.distUnit);
+const vLbl = NS.utils.volUnitShort(u.fuelUnit);
+const fmtInt = n => Math.round(n).toLocaleString(isEn ? 'en-US' : 'pl-PL').replace(/\s/g, '\u00A0');
+const distStr = fmtInt(NS.utils.convertDist(stats.totalDist || 0, u.distUnit));
+const count = stats.count || 0;
+const tripsStr = `${fmtInt(count)}\u00A0${NS.utils.pluralTrips(count, lang)}`;
+const hasFuel = (stats.totalLiters || 0) > 0;
+const volStr = hasFuel ? fmtInt(NS.utils.convertVolume(stats.totalLiters, u.fuelUnit)) : '';
+const { t } = NS.i18n;
+if (isDemo) {
+return {
+isPersonal: false,
+badge: t('supportBadge'),
+title: isEn
+? `Demo preview (${distStr}\u00A0${dLbl}, ${tripsStr}) — try your CSV or support the project`
+: `Podgląd demo (${distStr}\u00A0${dLbl}, ${tripsStr}) — wgraj swój CSV lub wesprzyj projekt`,
+sub: t('supportSub'),
+paypalTxt: t('btnSupportFull')
+};
+}
+if (isEn) {
+return {
+isPersonal: true,
+badge: 'Your data is ready',
+title: hasFuel
+? `We crunched ${distStr}\u00A0${dLbl} and ${tripsStr} (${volStr}\u00A0${vLbl}) — buy a liter of fuel`
+: `We crunched ${distStr}\u00A0${dLbl} and ${tripsStr} — support free development`,
+sub: 'Zero accounts, zero paywalls, and zero CSV uploads — everything stayed in your browser. If these numbers helped, a voluntary tip helps keep MyAutoStats free.',
+paypalTxt: hasFuel ? 'Buy a liter of fuel on PayPal' : 'Support project on PayPal'
+};
+}
+return {
+isPersonal: true,
+badge: 'Twoje dane gotowe',
+title: hasFuel
+? `Policzyliśmy Ci ${distStr}\u00A0${dLbl} i ${tripsStr} (${volStr}\u00A0${vLbl}) — postaw litr paliwa`
+: `Policzyliśmy Ci ${distStr}\u00A0${dLbl} i ${tripsStr} — wesprzyj darmowy rozwój`,
+sub: 'Zero kont, zero paywalla i zero wysyłania CSV na serwer — wszystko zostało w Twojej przeglądarce. Jeśli podsumowanie pomogło, dorzuć się na rozwój lub porównaj OC/AC w Mubi (link polecający).',
+paypalTxt: hasFuel ? 'Postaw litr paliwa na PayPal' : 'Wesprzyj projekt na PayPal'
+};
+}
+function updateSupportCta(stats, lang, options) {
+const mubiEl = document.getElementById('ov-mubi-slot');
+if (!mubiEl) return;
+const copy = buildSupportCopy(stats, lang, options);
+const setTxt = (id, val) => {
+const el = document.getElementById(id);
+if (el && el.textContent !== val) el.textContent = val;
+};
+setTxt('i-support-badge', copy.badge);
+setTxt('i-support-title', copy.title);
+setTxt('i-support-sub', copy.sub);
+setTxt('i-support-paypal-txt', copy.paypalTxt);
+mubiEl.classList.toggle('is-personal', copy.isPersonal);
+mubiEl.style.display = 'flex';
+}
 function renderOverview(trips, stats, options) {
 viewState.lastTrips = trips || [];
 viewState.lastStats = stats || null;
@@ -6201,9 +6261,8 @@ const mubiEl = document.getElementById('ov-mubi-slot');
 if (mubiEl) mubiEl.style.display = 'none';
 return;
 }
-renderKpiGrid(stats, lang);
-const mubiEl = document.getElementById('ov-mubi-slot');
-if (mubiEl) mubiEl.style.display = 'flex';
+renderKpiGrid(stats, lang, options);
+updateSupportCta(stats, lang, options);
 renderMonthlySection(stats, lang);
 renderFuelAndSeasons(stats, lang);
 renderHoursAndDow(stats, lang);
@@ -6212,6 +6271,7 @@ renderCorridors(stats, lang);
 NS.views = NS.views || {};
 NS.views.overview = {
 renderOverview,
+buildSupportCopy,
 setMonthlyMetric,
 setActivityMetric,
 openCorridor
@@ -8248,8 +8308,10 @@ const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
 if (!a) return;
 const href = a.getAttribute('href') || '';
 const lang = NS.i18n.getLang();
-if (href.indexOf('mubi.pl') !== -1) trackEvent('outbound_mubi', { source: 'app', lang });
-else if (href.indexOf('paypal.me') !== -1) trackEvent('outbound_paypal', { source: 'app', lang });
+const loc = a.getAttribute('data-cta-loc') || '';
+const payload = loc ? { source: 'app', lang, loc } : { source: 'app', lang };
+if (href.indexOf('mubi.pl') !== -1) trackEvent('outbound_mubi', payload);
+else if (href.indexOf('paypal.me') !== -1) trackEvent('outbound_paypal', payload);
 });
 const finput = document.getElementById('finput');
 const finputAdd = document.getElementById('finput-add');
@@ -8592,7 +8654,7 @@ appState.activeStats = NS.stats.computeStats(appState.filteredTrips, { addressMo
 updateTopbarAndBadges();
 updateStitchUI();
 updateFilterUI();
-const opts = { addressMode: appState.addressMode, units: NS.utils.getUnits() };
+const opts = { addressMode: appState.addressMode, units: NS.utils.getUnits(), isDemo: appState.isDemo };
 NS.views.overview.renderOverview(appState.filteredTrips, appState.activeStats, opts);
 NS.views.trips.renderTripsTable(appState.filteredTrips, opts);
 NS.views.analytics.renderAnalytics(appState.filteredTrips, appState.activeStats, opts);
@@ -9481,7 +9543,7 @@ const nextPrices = {};
 nextPrices[u.currency] = Number.isFinite(num) && num > 0 ? num : null;
 NS.utils.setUnits({ fuelPrices: nextPrices });
 if (appState.files.length) {
-const opts = { addressMode: appState.addressMode, units: NS.utils.getUnits() };
+const opts = { addressMode: appState.addressMode, units: NS.utils.getUnits(), isDemo: appState.isDemo };
 NS.views.overview.renderOverview(appState.filteredTrips, appState.activeStats, opts);
 }
 }

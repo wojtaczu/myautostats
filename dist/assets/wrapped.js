@@ -3671,6 +3671,33 @@ litMetricBtn.textContent = isGal
 : (isEn ? 'Burned (L)' : 'Spalone (L)');
 }
 }
+function updateSupportStrip(data) {
+const stripEl = document.getElementById('wrapped-support-strip');
+const txtEl = document.getElementById('wrapped-support-text');
+const btnTxtEl = document.getElementById('wrapped-support-btn-txt');
+if (!txtEl) return;
+if (!state.isDemo && data && data.eligible) {
+const u = NS.utils && NS.utils.getUnits ? NS.utils.getUnits() : { fuelUnit: 'l100', distUnit: 'km' };
+const dLbl = NS.utils && NS.utils.distUnitLabel ? NS.utils.distUnitLabel(u.distUnit) : 'km';
+const fmtInt = n => Math.round(n).toLocaleString(isEn ? 'en-US' : 'pl-PL').replace(/\s/g, '\u00A0');
+const distVal = NS.utils && NS.utils.convertDist ? NS.utils.convertDist(data.totalDist || 0, u.distUnit) : (data.totalDist || 0);
+const distStr = fmtInt(distVal);
+const count = data.tripCount || 0;
+const tripsWord = NS.utils && NS.utils.pluralTrips ? NS.utils.pluralTrips(count, lang) : (isEn ? (count === 1 ? 'trip' : 'trips') : 'przejazdów');
+const tripsStr = `${fmtInt(count)}\u00A0${tripsWord}`;
+txtEl.textContent = isEn
+? `Your [re:auto] card crunched ${distStr}\u00A0${dLbl} and ${tripsStr} — buy a liter of fuel.`
+: `Policzyliśmy Ci ${distStr}\u00A0${dLbl} i ${tripsStr} na karcie [re:auto] — postaw litr paliwa.`;
+if (btnTxtEl) btnTxtEl.textContent = isEn ? 'Buy a liter of fuel' : 'Postaw litr paliwa';
+if (stripEl) stripEl.classList.add('is-personal');
+} else {
+txtEl.textContent = isEn
+? 'Like your card? Upload your CSV — MyAutoStats is 100% free.'
+: 'Podoba Ci się karta? Wgraj swój CSV — projekt jest w 100% darmowy.';
+if (btnTxtEl) btnTxtEl.textContent = isEn ? 'Support project · buy a liter of fuel' : 'Wesprzyj projekt · postaw litr paliwa';
+if (stripEl) stripEl.classList.remove('is-personal', 'is-highlight');
+}
+}
 async function render(options) {
 const opts = options || {};
 setError('');
@@ -3689,6 +3716,7 @@ data = altData;
 }
 state.cardData = data;
 updateStatus();
+updateSupportStrip(data);
 syncActiveArchetype(data && data.eligible ? data : null);
 if (!data || !data.eligible) {
 const count = data ? data.tripCount : 0;
@@ -3918,10 +3946,14 @@ a.remove();
 setTimeout(() => URL.revokeObjectURL(url), 1500);
 trackEvent('reauto_download_png', {
 preset: state.preset,
-theme: state.cardTheme,
+theme: state.theme,
 layout: state.layout,
 demo: state.isDemo
 });
+if (!state.isDemo) {
+const stripEl = document.getElementById('wrapped-support-strip');
+if (stripEl) stripEl.classList.add('is-highlight');
+}
 showToast(isEn ? '[re:auto] PNG downloaded!' : 'Zapisano kartę [re:auto] PNG!');
 });
 }

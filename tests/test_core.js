@@ -580,6 +580,33 @@
     assert(ycTexts.indexOf('EARTH CIRCUMFERENCE') !== -1 && ycTexts.indexOf('EARTH ORBIT') === -1, 'EN telemetry card renders EARTH CIRCUMFERENCE (not EARTH ORBIT)');
     assert(ycTexts.some(function (t) { return t.indexOf('43L tank') !== -1; }), 'EN telemetry card explicitly states assumed 43L tank size');
 
+    // F1.6: Dynamic emotional PayPal CTA copy (PL/EN, real CSV vs EV vs Demo)
+    loadScript('src/js/i18n.js');
+    loadScript('src/js/views/overview.js');
+    var buildSupportCopy = R.views && R.views.overview && R.views.overview.buildSupportCopy;
+    assert(typeof buildSupportCopy === 'function', 'overview.buildSupportCopy is exposed');
+    R.i18n.setLang('pl');
+    var plReal = buildSupportCopy({ totalDist: 10129.1, count: 527, totalLiters: 523.7 }, 'pl', { isDemo: false, units: { fuelUnit: 'l100', distUnit: 'km', currency: 'PLN' } });
+    assert(plReal.isPersonal === true, 'PL real CSV CTA marked personal');
+    assert(plReal.title.indexOf('Policzyliśmy Ci') === 0 && plReal.title.indexOf('10\u00A0129') !== -1 && plReal.title.indexOf('527') !== -1 && plReal.title.indexOf('524') !== -1, 'PL real CSV CTA includes km, trips, and liters');
+    assert(plReal.sub.indexOf('Mubi') !== -1 && plReal.sub.indexOf('polecający') !== -1, 'PL real CSV CTA discloses Mubi referral link');
+
+    R.i18n.setLang('en');
+    var enReal = buildSupportCopy({ totalDist: 10000, count: 400, totalLiters: 500 }, 'en', { isDemo: false, units: { fuelUnit: 'mpg_uk', distUnit: 'mi', currency: 'GBP' } });
+    assert(enReal.isPersonal === true && enReal.title.indexOf('6,214') !== -1 && enReal.title.indexOf('mi') !== -1 && enReal.title.indexOf('gal') !== -1, 'EN real CSV CTA converts to mi and gal');
+    assert(enReal.sub.toLowerCase().indexOf('mubi') === -1, 'EN real CSV CTA never mentions Mubi');
+
+    R.i18n.setLang('pl');
+    var evReal = buildSupportCopy({ totalDist: 3200, count: 120, totalLiters: 0 }, 'pl', { isDemo: false, units: { fuelUnit: 'l100', distUnit: 'km', currency: 'PLN' } });
+    assert(evReal.title.indexOf('postaw litr paliwa') === -1 && evReal.title.indexOf('wesprzyj darmowy rozwój') !== -1, 'Pure EV real CSV CTA omits liter-of-fuel phrasing');
+
+    var demoCopy = buildSupportCopy({ totalDist: 4500, count: 180, totalLiters: 210 }, 'pl', { isDemo: true, units: { fuelUnit: 'l100', distUnit: 'km', currency: 'PLN' } });
+    assert(demoCopy.isPersonal === false && demoCopy.title.indexOf('Podgląd demo') === 0, 'Demo mode CTA clearly states demo preview');
+
+    R.i18n.setLang('en');
+    var demoCopyEn = buildSupportCopy({ totalDist: 4500, count: 180, totalLiters: 210 }, 'en', { isDemo: true, units: { fuelUnit: 'l100', distUnit: 'km', currency: 'EUR' } });
+    assert(demoCopyEn.isPersonal === false && demoCopyEn.title.indexOf('Demo preview') === 0, 'EN demo mode CTA clearly states demo preview');
+
     // Verify [re:auto] renders MPG (UK) and miles cleanly when units={ fuelUnit: 'mpg_uk', distUnit: 'mi' }
     var ycMpgTexts = [];
     var ycMpgCanvas = { width: 0, height: 0, getContext: function () { return Object.assign({}, mockCtx, { fillText: function (s) { ycMpgTexts.push(String(s)); } }); } };

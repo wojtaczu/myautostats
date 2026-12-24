@@ -931,7 +931,7 @@ def render_editorial_shell(
     support_full_lbl = "Wesprzyj projekt · postaw litr paliwa" if lang == "pl" else "Support project · buy a liter of fuel"
 
     mubi_footer = (
-        '<a href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">'
+        '<a data-cta-loc="footer" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">'
         '<span>Porównaj OC/AC (Mubi · link polecający)</span><span class="footer-ext" aria-hidden="true">↗</span></a>'
         '<span class="footer-sep" aria-hidden="true">•</span>'
         if lang == "pl"
@@ -1010,7 +1010,7 @@ def render_editorial_shell(
   <div class="footer-top-row">
     <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
     <div class="footer-support-actions">
-      <a class="footer-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer">{fuel_ico_svg}<span>{esc(support_full_lbl)}</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+      <a class="footer-support-btn" data-cta-loc="footer" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer">{fuel_ico_svg}<span>{esc(support_full_lbl)}</span><span class="footer-ext" aria-hidden="true">↗</span></a>
     </div>
   </div>
   <div class="footer-links">
@@ -1044,6 +1044,61 @@ def render_editorial_shell(
 </body>
 </html>
 """
+
+
+MUBI_REFERRAL_URL = "https://polecam.mubi.pl/id-CZJV3E"
+
+MUBI_CONTEXT_BY_ARTICLE = {
+    "corolla-hybrid-annual-fuel-cost": (
+        "Paliwo to tylko część rachunku — porównaj też OC/AC",
+        "Przy przebiegu ok. 10 tys. km rocznie składka OC/AC potrafi zbliżyć się do połowy kosztu paliwa. W kilka minut zestawisz oferty ubezpieczycieli w Mubi (link polecający).",
+        "Porównaj OC/AC w Mubi →",
+        "article_annual_cost",
+    ),
+    "hybrid-vs-petrol-real-fuel-cost-break-even": (
+        "Wyższa wartość hybrydy podnosi AC — sprawdź różnicę w składce",
+        "Zanim policzysz punkt zwrotu wyłącznie na paliwie, porównaj realne oferty OC/AC dla obu wersji silnikowych w Mubi (link polecający).",
+        "Sprawdź składki OC/AC →",
+        "article_hev_breakeven",
+    ),
+    "ac-winter-tires-roof-box-fuel-consumption-impact": (
+        "Optymalizujesz roczne koszty auta? Sprawdź też polisę OC/AC",
+        "Poza oponami, klimatyzacją i boxem dachowym największą jednorazową oszczędnością w roku bywa zmiana polisy. Porównaj oferty w Mubi (link polecający).",
+        "Porównaj OC/AC w Mubi →",
+        "article_running_costs",
+    ),
+}
+
+MUBI_CONTEXT_BY_CALC = {
+    "tco-5yr": (
+        "Policz realne OC/AC do swojego TCO zamiast zgadywać",
+        "Wpisujesz powyżej szacunek składki? Sprawdź konkretne oferty ubezpieczycieli dla swojego modelu i miasta w Mubi (link polecający).",
+        "Porównaj OC/AC w Mubi →",
+        "calc_tco_5yr",
+    ),
+    "hev-breakeven": (
+        "Sprawdź, czy droższe AC nie wydłuża punktu zwrotu",
+        "Wyższa wartość fakturowa hybrydy oznacza wyższą sumę ubezpieczenia. Zestaw oferty OC/AC dla hybrydy i benzyny w Mubi (link polecający).",
+        "Sprawdź składki OC/AC →",
+        "calc_hev_breakeven",
+    ),
+}
+
+
+def render_mubi_callout(title: str, sub: str, btn_label: str, cta_loc: str) -> str:
+    return f"""
+        <aside class="mubi-card" aria-label="Porównywarka OC/AC Mubi (link polecający)">
+          <div class="mubi-card-body">
+            <div class="mubi-head-line">
+              <span class="mubi-badge">Link polecający · OC/AC</span>
+              <span class="mubi-title">{esc(title)}</span>
+            </div>
+            <div class="mubi-sub">{esc(sub)}</div>
+          </div>
+          <div class="mubi-actions">
+            <a class="mubi-btn" data-cta-loc="{esc(cta_loc)}" href="{MUBI_REFERRAL_URL}" target="_blank" rel="sponsored noopener noreferrer">{esc(btn_label)}</a>
+          </div>
+        </aside>"""
 
 
 def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_root: bool = False) -> str:
@@ -1182,7 +1237,7 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
     page = app_recent_pattern.sub(lambda _: app_recent_block, page)
 
     mubi_app_footer = (
-        '<a data-pl-only="true" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">'
+        '<a data-pl-only="true" data-cta-loc="footer" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">'
         '<span>Porównaj OC/AC (Mubi · link polecający)</span><span class="footer-ext" aria-hidden="true">↗</span></a>'
         '<span data-pl-only="true" class="footer-sep" aria-hidden="true">•</span>'
         if lang == "pl"
@@ -1237,7 +1292,7 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
                 'id="i-support-sub">Zero kont, zero paywalla i zero wysyłania plików CSV na serwer. Jeśli narzędzie okazało się pomocne, możesz symbolicznie wesprzeć rozwój projektu.<',
                 'id="i-support-sub">Zero ads in the cockpit, zero accounts, zero tracking of your CSV files. If this tool saved you time, you can leave a voluntary tip to support hosting.<'
             ),
-            ('<a class="mubi-btn" id="ov-mubi-btn" data-pl-only="true" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">Sprawdź Mubi →</a>', ''),
+            ('<a class="mubi-btn" id="ov-mubi-btn" data-pl-only="true" data-cta-loc="cockpit" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer">Porównaj OC/AC (Mubi · polecający) →</a>', ''),
             ('class="paypal-btn" id="ov-paypal-btn"', 'class="paypal-btn paypal-btn-primary" id="ov-paypal-btn"'),
             ('id="i-support-paypal-txt">Wesprzyj projekt · postaw litr paliwa<', 'id="i-support-paypal-txt">Support project · buy a liter of fuel<'),
             ('id="i-btn-reset-txt">Usuń CSV<', 'id="i-btn-reset-txt">Clear CSV<'),
@@ -1834,6 +1889,9 @@ def build_article_pages(cfg: dict) -> list[tuple[str, str, str]]:
                 else ""
             )
 
+            mubi_ctx = MUBI_CONTEXT_BY_ARTICLE.get(art["id"]) if lang == "pl" else None
+            mubi_art_html = render_mubi_callout(*mubi_ctx) if mubi_ctx else ""
+
             body = f"""
   <article class="article-layout{' article-layout--toc' if toc_items else ''}">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -1860,7 +1918,7 @@ def build_article_pages(cfg: dict) -> list[tuple[str, str, str]]:
 {toc_mobile_html}
     <div class="{'article-body-grid' if toc_items else ''}">
       <div class="prose">
-        {body_with_ids}
+        {body_with_ids}{mubi_art_html}
         <div class="cta-banner">
           <div>
             <div class="cta-banner-title">{esc(cta_t)}</div>
@@ -2265,6 +2323,9 @@ def build_calculator_pages(cfg: dict) -> list[tuple[str, str, str]]:
       </div>"""
                 for f in loc["faq"]
             )
+            mubi_calc_ctx = MUBI_CONTEXT_BY_CALC.get(calc["id"]) if lang == "pl" else None
+            mubi_calc_html = render_mubi_callout(*mubi_calc_ctx) if mubi_calc_ctx else ""
+
             body = f"""
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="{esc(app_href)}">{esc(home_lbl)}</a>
@@ -2284,7 +2345,7 @@ def build_calculator_pages(cfg: dict) -> list[tuple[str, str, str]]:
       <p class="art-lead">{esc(loc["lead"])}</p>
     </header>
     <div class="prose">
-{loc["body_html"]}
+{loc["body_html"]}{mubi_calc_html}
       <h2>{esc(faq_title)}</h2>
       <div class="landing-faq-grid">
 {faq_items_html}
@@ -2498,10 +2559,10 @@ def build_wrapped_pages(cfg: dict) -> list[tuple[str, str, str]]:
         <button type="button" class="wbtn-secondary" id="wrapped-btn-copy">{esc(w["btn_copy"])}</button>
         <button type="button" class="wbtn-secondary" id="wrapped-btn-share">{esc(w["btn_share"])}</button>
       </div>
-      <div class="wrapped-support-strip">
-        <span class="wrapped-support-text">{esc("Podoba Ci się karta? Projekt jest w 100% darmowy." if lang == "pl" else "Like your card? MyAutoStats is 100% free.")}</span>
+      <div class="wrapped-support-strip" id="wrapped-support-strip">
+        <span class="wrapped-support-text" id="wrapped-support-text">{esc("Podoba Ci się karta? Wgraj swój CSV — projekt jest w 100% darmowy." if lang == "pl" else "Like your card? Upload your CSV — MyAutoStats is 100% free.")}</span>
         <div class="wrapped-support-actions">
-          <a class="wrapped-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>{esc("Wesprzyj projekt · postaw litr paliwa" if lang == "pl" else "Support project · buy a liter of fuel")}</span><span aria-hidden="true">↗</span></a>
+          <a class="wrapped-support-btn" data-cta-loc="re-auto" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span id="wrapped-support-btn-txt">{esc("Wesprzyj projekt · postaw litr paliwa" if lang == "pl" else "Support project · buy a liter of fuel")}</span><span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
@@ -2659,7 +2720,7 @@ def build_404_page(cfg: dict) -> None:
   <div class="footer-top-row">
     <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
     <div class="footer-support-actions">
-      <a class="footer-support-btn" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Wesprzyj projekt · postaw litr paliwa</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+      <a class="footer-support-btn" data-cta-loc="footer" href="https://paypal.me/wojtaczu" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Wesprzyj projekt · postaw litr paliwa</span><span class="footer-ext" aria-hidden="true">↗</span></a>
     </div>
   </div>
   <div class="footer-links">
@@ -2781,9 +2842,10 @@ def build() -> Path:
         "var c=t&&t.closest?t.closest('[data-consent-settings]'):null;"
         "if(c){if(window.googlefc&&typeof window.googlefc.showRevocationMessage==='function'){window.googlefc.showRevocationMessage();}else{var isEn=(document.documentElement.lang||'pl')==='en';window.location.href=isEn?'/en/privacy/':'/pl/prywatnosc/';}return;}"
         "var a=t&&t.closest?t.closest('a[href]'):null;"
-        "if(a){var h=a.getAttribute('href')||'';var lg=document.documentElement.lang||'pl';"
-        "if(h.indexOf('mubi.pl')!==-1){track('outbound_mubi',{lang:lg});}"
-        "else if(h.indexOf('paypal.me')!==-1){track('outbound_paypal',{lang:lg});}}"
+        "if(a){var h=a.getAttribute('href')||'';var lg=document.documentElement.lang||'pl';var loc=a.getAttribute('data-cta-loc')||'';"
+        "var pl=loc?{lang:lg,loc:loc}:{lang:lg};"
+        "if(h.indexOf('mubi.pl')!==-1){track('outbound_mubi',pl);}"
+        "else if(h.indexOf('paypal.me')!==-1){track('outbound_paypal',pl);}}"
         "});"
         "var links=document.querySelectorAll('.toc-side a[href^=\"#\"]');"
         "if(links.length&&'IntersectionObserver' in window){"
