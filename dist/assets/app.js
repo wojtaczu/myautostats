@@ -7166,10 +7166,19 @@ mobBtn.setAttribute('aria-pressed', String(isMasked));
 if (span) span.textContent = lbl;
 if (mobSpan) mobSpan.textContent = lbl;
 }
+function trackEvent(name, data) {
+try {
+if (typeof window !== 'undefined' && window.umami && typeof window.umami.track === 'function') {
+if (data && typeof data === 'object') window.umami.track(name, data);
+else window.umami.track(name);
+}
+} catch (_) {}
+}
 function togglePrivacyMask() {
 const nextMasked = appState.addressMode !== 'masked';
 appState.addressMode = nextMasked ? 'masked' : 'exact';
 NS.db.saveSetting('privacyMask', nextMasked);
+trackEvent('privacy_mask_toggle', { enabled: nextMasked });
 syncPrivacyMaskUI();
 closeSearchSuggest();
 if (appState.files.length) {
@@ -7307,6 +7316,7 @@ function loadDemoData() {
 const rawText = buildDemoCSV();
 const parsed = NS.csvParser.parseToyotaCSV(rawText, 'demo_mytoyota_2026.csv');
 appState.isDemo = true;
+trackEvent('demo_start', { source: 'app' });
 appState.mergeSummary = null;
 appState.files = [{
 id: 'demo_dataset',
@@ -7487,6 +7497,14 @@ function bindGlobalEvents() {
 if (globalEventsBound) return;
 globalEventsBound = true;
 bindDeclarativeEvents();
+document.addEventListener('click', e => {
+const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+if (!a) return;
+const href = a.getAttribute('href') || '';
+const lang = NS.i18n.getLang();
+if (href.indexOf('mubi.pl') !== -1) trackEvent('outbound_mubi', { source: 'app', lang });
+else if (href.indexOf('paypal.me') !== -1) trackEvent('outbound_paypal', { source: 'app', lang });
+});
 const finput = document.getElementById('finput');
 const finputAdd = document.getElementById('finput-add');
 const finputCmp = document.getElementById('finput-cmp');
@@ -7650,6 +7668,7 @@ if (loading) loading.style.display = 'flex';
 const parsedBatch = [];
 let uploadedRawRows = 0;
 let lastError = null;
+let lastErrorCode = 'unknown';
 const wasDemo = appState.isDemo;
 const prevUnique = wasDemo ? 0 : (appState.mergeSummary ? appState.mergeSummary.uniqueCount : 0);
 try {
@@ -7659,12 +7678,14 @@ if (ext !== 'csv') {
 lastError = NS.i18n.getLang() === 'pl'
 ? `Plik "${file.name}" nie ma rozszerzenia .csv.`
 : `File "${file.name}" is not a .csv file.`;
+lastErrorCode = 'not_csv';
 continue;
 }
 if (file.size > 20 * 1024 * 1024) {
 lastError = NS.i18n.getLang() === 'pl'
 ? `Plik "${file.name}" jest większy niż 20 MB.`
 : `File "${file.name}" exceeds 20 MB.`;
+lastErrorCode = 'too_large';
 continue;
 }
 const rawText = await new Promise((res, rej) => {
@@ -7680,6 +7701,7 @@ if (!parsed.trips.length) {
 lastError = NS.i18n.getLang() === 'pl'
 ? `Nie znaleziono prawidłowych przejazdów MyToyota w "${file.name}".`
 : `No valid MyToyota trips found in "${file.name}".`;
+lastErrorCode = 'no_trips';
 continue;
 }
 parsedBatch.push({ file, rawText, trips: parsed.trips });
@@ -7718,6 +7740,7 @@ rawText: record.rawText
 }
 } catch (err) {
 lastError = err && err.message ? err.message : String(err);
+lastErrorCode = 'read_error';
 } finally {
 if (loading) loading.style.display = 'none';
 const fi = document.getElementById('finput');
@@ -7727,6 +7750,7 @@ if (fia) fia.value = '';
 }
 const addedCount = parsedBatch.length;
 if (!addedCount) {
+trackEvent('csv_upload_err', { source: 'app', reason: lastErrorCode });
 const errMsg = lastError || (NS.i18n.getLang() === 'pl'
 ? 'Sprawdź czy plik pochodzi z MyToyota → Przejazdy → Eksportuj do Excela.'
 : 'Make sure the file is exported from MyToyota → Trips → Export to Excel.');
@@ -7764,6 +7788,7 @@ const msg = NS.i18n.getLang() === 'pl'
 : `Added ${newAdded} new ${newAdded === 1 ? 'trip' : 'trips'}, skipped ${skippedDups} ${skippedDups === 1 ? 'duplicate' : 'duplicates'}`;
 showImportStatus(msg);
 NS.ui.showToast('✅', msg, 4500);
+trackEvent('csv_upload_ok', { source: 'app', brand: 'toyota', files: addedCount });
 if (typeof window !== 'undefined' && window.scrollTo) {
 window.scrollTo({ top: 0, behavior: 'smooth' });
 }

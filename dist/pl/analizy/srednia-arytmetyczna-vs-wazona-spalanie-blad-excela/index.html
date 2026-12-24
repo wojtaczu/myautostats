@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="gfonts-css" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print">
 <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="../../../assets/style.css?v=9b17a0df">
+<link rel="stylesheet" href="../../../assets/style.css?v=fe0f9f1a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -97,7 +97,7 @@
       <h1 class="art-h1">Średnia arytmetyczna vs ważona dystansem (ΣL / Σkm × 100): jak funkcja =ŚREDNIA() w Excelu zawyżyła spalanie o +2,47 l na realnym pliku CSV</h1>
       <p class="art-lead">Otwierasz wyeksportowany plik CSV z przejazdów, zaznaczasz kolumnę „Zużycie paliwa (l/100 km)”, wpisujesz w Excelu =ŚREDNIA() i nagle widzisz przerażające 7,62 l/100 km — choć na stacji Twoje auto pali niewiele ponad 5 litrów. Sprawdziliśmy ten błąd na prawdziwym rocznym pliku MyToyota CSV (501 tras, 9 966 km): zwykła średnia arytmetyczna zawyżyła wynik aż o +2,47 l/100 km (+47,9%!), dopisując ponad 1 500 zł nieistniejących wydatków na paliwo. Niżej pełny dowód na liczbach i gotowe formuły.</p>
       <div class="report-byline">
-        <span>Autor: <strong>Wojciech Łatacz</strong></span>
+        <span>Autor: <strong>Wojciech Latacz</strong></span>
         <span>·</span><span>Audyt realnego pliku CSV: <strong>501 tras (9 966 km · 513,75 L)</strong> · porównanie <code>=ŚREDNIA()</code> vs <code>ΣL / Σkm × 100</code></span>
         <span>·</span>
         <span>Aktualizacja: 2026-12-24</span>
@@ -297,7 +297,7 @@
 <div class="faq-item"><div class="faq-q">Czy mediana z kolumny spalania jest poprawną miarą kosztu paliwa?</div><div class="faq-a">Nie — na tym samym pliku mediana wyniosła 5,50 l/100 km (wobec prawdziwych 5,16 l/100 km). Mediana opisuje „typowy pojedynczy przejazd”, ale nie pokazuje, ile litrów faktycznie spaliło auto na 100 przejechanych kilometrów.</div></div>
 <div class="faq-item"><div class="faq-q">Dlaczego przy jednostkach MPG trzeba liczyć średnią harmoniczną?</div><div class="faq-a">Bo MPG to dystans dzielony przez paliwo (odwrotność l/100 km). Aby dostać prawdziwe średnie MPG z wielu tras, trzeba najpierw wyliczyć galony zużyte na każdą trasę (mile / MPG), a potem podzielić sumę mil przez sumę galonów.</div></div></div>
         <div class="art-tags"><span class="tag-bar-lbl">Tagi:</span><a class="tag-pill" href="../../../pl/analizy/tag/poradnik-csv/">#Poradnik CSV</a><a class="tag-pill" href="../../../pl/analizy/tag/koszty-paliwa/">#Koszty paliwa</a><a class="tag-pill" href="../../../pl/analizy/tag/mytoyota-csv/">#MyToyota CSV</a></div>
-        <div class="author-box"><div class="author-box-title">O autorze i weryfikacji danych</div><p>Opracowanie przygotował <strong>Wojciech Łatacz</strong> — na co dzień odpowiadający za dostarczanie wysokiej jakości oprogramowania, twórca MyAutoStats oraz strony domowej <a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a>. Wszystkie wskaźniki policzono bezpośrednio ze zanonimizowanych logów przejazdów CSV (bez estymacji katalogowych WLTP). Każdy kierowca może powtórzyć identyczne wyliczenia na własnym pliku CSV w 100% lokalnie w przeglądarce.</p></div>
+        <div class="author-box"><div class="author-box-title">O autorze i weryfikacji danych</div><p>Opracowanie przygotował <strong>Wojciech Latacz</strong> — na co dzień odpowiadający za dostarczanie wysokiej jakości oprogramowania, twórca MyAutoStats oraz strony domowej <a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a>. Wszystkie wskaźniki policzono bezpośrednio ze zanonimizowanych logów przejazdów CSV (bez estymacji katalogowych WLTP). Każdy kierowca może powtórzyć identyczne wyliczenia na własnym pliku CSV w 100% lokalnie w przeglądarce.</p></div>
       </div>
       <aside class="toc-side" aria-label="W tym artykule">
         <div class="toc-side-title">W tym artykule</div>
@@ -384,9 +384,10 @@
     <span class="footer-sep" aria-hidden="true">•</span>
     <a href="https://www.linkedin.com/in/wlatacz" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="footer-ext" aria-hidden="true">↗</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
-    <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a><span class="footer-sep" aria-hidden="true">•</span>
+    <button type="button" class="footer-link-btn" data-consent-settings="1">Ustawienia prywatności / Cookies</button>
   </div>
 </footer>
-<script defer src="../../../assets/theme-toggle.js?v=656ba773"></script>
+<script defer src="../../../assets/theme-toggle.js?v=dadaf2ab"></script>
 </body>
 </html>

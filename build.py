@@ -419,11 +419,14 @@ def analytics_snippet(cfg: dict, include_adsense: bool = True) -> str:
     return "\n".join(parts)
 
 
-def _wrap_svg_lines(text: str, max_chars: int = 34, max_lines: int = 3) -> list[str]:
+def _wrap_svg_lines(text: str, max_chars: int = 38, max_lines: int = 3) -> list[str]:
+    """Word-wrap text into at most max_lines lines, preferring slightly longer last line over ellipsis truncation."""
     words = text.split()
+    if not words:
+        return []
     lines: list[str] = []
     cur = ""
-    for w in words:
+    for i, w in enumerate(words):
         cand = f"{cur} {w}".strip()
         if len(cand) <= max_chars or not cur:
             cur = cand
@@ -431,21 +434,16 @@ def _wrap_svg_lines(text: str, max_chars: int = 34, max_lines: int = 3) -> list[
             lines.append(cur)
             cur = w
             if len(lines) == max_lines - 1:
+                tail = " ".join(words[i:])
+                cur = tail
                 break
     if cur:
-        rem_idx = len(" ".join(lines + [cur]).split())
-        if rem_idx < len(words) and len(lines) == max_lines - 1:
-            tail = " ".join(words[len(" ".join(lines).split()):])
-            if len(tail) > max_chars:
-                tail = tail[: max_chars - 1].rstrip(" ,;:-") + "…"
-            lines.append(tail)
-        else:
-            lines.append(cur)
+        lines.append(cur)
     return lines[:max_lines]
 
 
 def _extract_article_kpi_cards(loc: dict, lang: str) -> list[tuple[str, str, str]]:
-    """Extract up to 3 real KPI cards (label, value, sub) from article body_html .rkpi blocks."""
+    """Extract up to 3 real KPI cards (label, value, sub) from article body_html .rkpi blocks without mid-word truncation."""
     body = loc.get("body_html") or ""
     cards: list[tuple[str, str, str]] = []
     for m in re.finditer(r'<div class="rkpi">(.*?)</div>', body, re.DOTALL):
@@ -457,12 +455,6 @@ def _extract_article_kpi_cards(loc: dict, lang: str) -> list[tuple[str, str, str
             lbl = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", lbl_m.group(1)))).strip()
             val = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", val_m.group(1)))).strip()
             sub = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", sub_m.group(1)))).strip() if sub_m else ""
-            if len(lbl) > 30:
-                lbl = lbl[:29].rstrip() + "…"
-            if len(val) > 18:
-                val = val[:17].rstrip() + "…"
-            if len(sub) > 34:
-                sub = sub[:33].rstrip() + "…"
             cards.append((lbl, val, sub))
         if len(cards) == 3:
             break
@@ -483,10 +475,19 @@ def _extract_article_kpi_cards(loc: dict, lang: str) -> list[tuple[str, str, str
 
 
 def render_article_visual_svg(art: dict, lang: str) -> str:
-    """Generate a crisp 1200x630 editorial summary infographic SVG unique to each article."""
+    """Generate a crisp 1200x630 editorial summary infographic SVG unique to each article with zero ellipsis truncation."""
     loc = art[lang]
     tag = (loc.get("tag") or "MyAutoStats").upper()
-    title_lines = _wrap_svg_lines(loc["title"], max_chars=36, max_lines=3)
+    raw_title = loc["title"]
+    if len(raw_title) > 92:
+        title_size, title_max_chars, line_step = 34, 52, 44
+    elif len(raw_title) > 70:
+        title_size, title_max_chars, line_step = 38, 46, 48
+    else:
+        title_size, title_max_chars, line_step = 42, 40, 52
+    title_lines = _wrap_svg_lines(raw_title, max_chars=title_max_chars, max_lines=3)
+    if max((len(l) for l in title_lines), default=0) > title_max_chars + 4:
+        title_size = max(30, title_size - 4)
     cards = _extract_article_kpi_cards(loc, lang)
     updated = art.get("updated") or art.get("published") or ""
     subtitle_meta = (
@@ -496,12 +497,17 @@ def render_article_visual_svg(art: dict, lang: str) -> str:
     )
 
     title_svg = []
-    y0 = 178 if len(title_lines) <= 2 else 164
+    if len(title_lines) == 1:
+        y0 = 220
+    elif len(title_lines) == 2:
+        y0 = 194
+    else:
+        y0 = 170
     for idx, line in enumerate(title_lines):
-        y = y0 + idx * 54
+        y = y0 + idx * line_step
         title_svg.append(
             f'  <text x="80" y="{y}" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" '
-            f'font-size="44" font-weight="700" letter-spacing="-0.8">{esc(line)}</text>'
+            f'font-size="{title_size}" font-weight="700" letter-spacing="-0.6">{esc(line)}</text>'
         )
 
     card_colors = ["#5F6E2A", "#C84B28", "#9A6B16"]
@@ -509,16 +515,46 @@ def render_article_visual_svg(art: dict, lang: str) -> str:
     card_w = 330
     gap = 25
     start_x = 80
-    card_y = 356
+    card_y = 336
+    card_h = 178
     for i, (lbl, val, sub) in enumerate(cards[:3]):
         cx = start_x + i * (card_w + gap)
         col = card_colors[i % len(card_colors)]
+        lbl_upper = lbl.upper()
+        lbl_lines = _wrap_svg_lines(lbl_upper, max_chars=30, max_lines=2)
+        if len(lbl_lines) == 2 and max(len(x) for x in lbl_lines) > 30:
+            lbl_size = 10.5
+        else:
+            lbl_size = 12 if len(lbl_lines) == 2 else 12.5
+        lbl_svg_parts = [
+            f'  <text x="{cx + 22}" y="{card_y + 32 + li * 16}" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="{lbl_size}" font-weight="600" letter-spacing="0.5">{esc(ll)}</text>'
+            for li, ll in enumerate(lbl_lines)
+        ]
+
+        if len(val) > 19:
+            val_size = 20
+        elif len(val) > 15:
+            val_size = 24
+        elif len(val) > 12:
+            val_size = 28
+        else:
+            val_size = 32
+        val_y = card_y + (94 if len(lbl_lines) == 2 else 88)
+
+        sub_lines = _wrap_svg_lines(sub, max_chars=39, max_lines=2) if sub else []
+        sub_size = 12.5 if max((len(x) for x in sub_lines), default=0) > 40 else 13.5
+        sub_y0 = card_y + (132 if len(sub_lines) == 2 else 142)
+        sub_svg_parts = [
+            f'  <text x="{cx + 22}" y="{sub_y0 + si * 18}" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="{sub_size}">{esc(sl)}</text>'
+            for si, sl in enumerate(sub_lines)
+        ]
+
         cards_svg.append(
-            f'  <rect x="{cx}" y="{card_y}" width="{card_w}" height="156" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>\n'
+            f'  <rect x="{cx}" y="{card_y}" width="{card_w}" height="{card_h}" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>\n'
             f'  <rect x="{cx}" y="{card_y}" width="{card_w}" height="5" rx="2.5" fill="{col}"/>\n'
-            f'  <text x="{cx + 22}" y="{card_y + 40}" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="0.8">{esc(lbl.upper())}</text>\n'
-            f'  <text x="{cx + 22}" y="{card_y + 92}" fill="{col}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">{esc(val)}</text>\n'
-            f'  <text x="{cx + 22}" y="{card_y + 130}" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14">{esc(sub)}</text>'
+            + "\n".join(lbl_svg_parts) + "\n"
+            + f'  <text x="{cx + 22}" y="{val_y}" fill="{col}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="{val_size}" font-weight="700">{esc(val)}</text>'
+            + ("\n" + "\n".join(sub_svg_parts) if sub_svg_parts else "")
         )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="{esc(loc['title'])}">
@@ -530,7 +566,7 @@ def render_article_visual_svg(art: dict, lang: str) -> str:
 {chr(10).join(title_svg)}
 {chr(10).join(cards_svg)}
   <line x1="80" y1="542" x2="1120" y2="542" stroke="#1C1917" stroke-opacity="0.12" stroke-width="1"/>
-  <text x="80" y="572" fill="#44403C" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" font-weight="600">Wojciech Łatacz · MyAutoStats</text>
+  <text x="80" y="572" fill="#44403C" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" font-weight="600">Wojciech Latacz · MyAutoStats</text>
   <text x="1120" y="572" text-anchor="end" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700">myautostats.com</text>
 </svg>
 """
@@ -898,6 +934,13 @@ def render_editorial_shell(
         if lang == "pl"
         else ""
     )
+    cookies_lbl = "Ustawienia prywatności / Cookies" if lang == "pl" else "Privacy / Cookie settings"
+    cookies_footer = (
+        f'<span class="footer-sep" aria-hidden="true">•</span>\n'
+        f'    <button type="button" class="footer-link-btn" data-consent-settings="1">{esc(cookies_lbl)}</button>'
+        if include_adsense
+        else ""
+    )
 
     gtm_block = gtm_head_snippet(cfg)
     gtm_line = f"\n{gtm_block}" if gtm_block else ""
@@ -988,7 +1031,7 @@ def render_editorial_shell(
     <span class="footer-sep" aria-hidden="true">•</span>
     <a href="https://www.linkedin.com/in/wlatacz" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="footer-ext" aria-hidden="true">↗</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
-    <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a>{cookies_footer}
   </div>
 </footer>
 <script defer src="{esc(rel_href('/assets/theme-toggle.js', depth))}?v={cfg.get('_fonts_ver', '1')}"></script>{extra_body_scripts}
@@ -1028,7 +1071,8 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
         terms_lbl = "Terms"
 
     base = cfg["baseUrl"].rstrip("/")
-    author_name = "Wojciech Łatacz" if lang == "pl" else "Wojciech Latacz"
+    author_name = "Wojciech Latacz"
+    currency = "PLN" if lang == "pl" else "EUR"
     canonical_path = "/pl/" if is_root else canon
     web_app_ld = [
         {
@@ -1049,7 +1093,7 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
             "operatingSystem": "All",
             "inLanguage": lang,
             "description": desc,
-            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": currency},
             "author": {"@type": "Person", "name": author_name, "url": "https://latacz.online/"}
         }
     ]
@@ -1083,6 +1127,11 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
     page = page.replace(
         '<html lang="pl" data-theme="light">',
         f'<html lang="{lang}" data-theme="light"{init_lang_attr} data-multipage="true" data-depth="{depth}">',
+        1
+    )
+    page = page.replace(
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
         1
     )
     page = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", page, count=1)
@@ -1581,7 +1630,7 @@ def build_article_pages(cfg: dict) -> list[tuple[str, str, str]]:
                 else ("ANALIZA TECHNICZNA" if lang == "pl" else "TECHNICAL ANALYSIS")
             )
             ig_badge = loc.get("badge", default_ig_badge)
-            byline_author = "Autor: <strong>Wojciech Łatacz</strong>" if lang == "pl" else "Author: <strong>Wojciech Latacz</strong>"
+            byline_author = "Autor: <strong>Wojciech Latacz</strong>" if lang == "pl" else "Author: <strong>Wojciech Latacz</strong>"
             if "sample_label" in loc:
                 byline_sample = loc["sample_label"]
             elif is_csv_study:
@@ -1596,7 +1645,7 @@ def build_article_pages(cfg: dict) -> list[tuple[str, str, str]]:
             if is_csv_study:
                 author_bio = (
                     '<div class="author-box-title">O autorze i weryfikacji danych</div>'
-                    '<p>Opracowanie przygotował <strong>Wojciech Łatacz</strong> — na co dzień odpowiadający za dostarczanie '
+                    '<p>Opracowanie przygotował <strong>Wojciech Latacz</strong> — na co dzień odpowiadający za dostarczanie '
                     'wysokiej jakości oprogramowania, twórca MyAutoStats oraz strony domowej '
                     '<a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a>. '
                     'Wszystkie wskaźniki policzono bezpośrednio ze zanonimizowanych logów przejazdów CSV (bez estymacji katalogowych WLTP). '
@@ -1612,7 +1661,7 @@ def build_article_pages(cfg: dict) -> list[tuple[str, str, str]]:
             else:
                 author_bio = (
                     '<div class="author-box-title">O autorze i metodologii opracowania</div>'
-                    '<p>Opracowanie przygotował <strong>Wojciech Łatacz</strong> — na co dzień odpowiadający za dostarczanie '
+                    '<p>Opracowanie przygotował <strong>Wojciech Latacz</strong> — na co dzień odpowiadający za dostarczanie '
                     'wysokiej jakości oprogramowania, twórca MyAutoStats oraz strony domowej '
                     '<a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a>. '
                     'Artykuł oparto na zweryfikowanej dokumentacji technicznej, oficjalnych instrukcjach oraz publicznych normach — '
@@ -2091,7 +2140,8 @@ def build_wrapped_pages(cfg: dict) -> list[tuple[str, str, str]]:
         cur_path = pl_path if lang == "pl" else en_path
         app_href = rel_href("/pl/" if lang == "pl" else "/en/", 2)
         home_lbl = "Kokpit CSV" if lang == "pl" else "CSV Cockpit"
-        author_name = "Wojciech Łatacz" if lang == "pl" else "Wojciech Latacz"
+        author_name = "Wojciech Latacz"
+        currency = "PLN" if lang == "pl" else "EUR"
 
         blocks_html = "\n".join(
             f"""      <div class="wrapped-block-card" data-accent="{esc(b["accent"])}">
@@ -2133,7 +2183,7 @@ def build_wrapped_pages(cfg: dict) -> list[tuple[str, str, str]]:
                 "operatingSystem": "All",
                 "inLanguage": lang,
                 "description": w["meta_desc"],
-                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": currency},
                 "author": {"@type": "Person", "name": author_name, "url": "https://latacz.online/"}
             },
             {
@@ -2488,9 +2538,17 @@ def build() -> Path:
         "function apply(t){var r=t==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',r);"
         "try{localStorage.setItem('myautostats_theme',r);}catch(_){}}"
         "try{var s=localStorage.getItem('myautostats_theme');if(s==='dark'||s==='light')apply(s);}catch(_){}"
+        "function track(n,d){try{if(window.umami&&typeof window.umami.track==='function'){d?window.umami.track(n,d):window.umami.track(n);}}catch(_){}}"
         "document.addEventListener('click',function(e){"
-        "var b=e.target&&e.target.closest?e.target.closest('[data-theme-toggle]'):null;"
-        "if(!b)return;var cur=document.documentElement.getAttribute('data-theme');apply(cur==='dark'?'light':'dark');"
+        "var t=e.target;"
+        "var b=t&&t.closest?t.closest('[data-theme-toggle]'):null;"
+        "if(b){var cur=document.documentElement.getAttribute('data-theme');apply(cur==='dark'?'light':'dark');return;}"
+        "var c=t&&t.closest?t.closest('[data-consent-settings]'):null;"
+        "if(c){if(window.googlefc&&typeof window.googlefc.showRevocationMessage==='function'){window.googlefc.showRevocationMessage();}else{var isEn=(document.documentElement.lang||'pl')==='en';window.location.href=isEn?'/en/privacy/':'/pl/prywatnosc/';}return;}"
+        "var a=t&&t.closest?t.closest('a[href]'):null;"
+        "if(a){var h=a.getAttribute('href')||'';var lg=document.documentElement.lang||'pl';"
+        "if(h.indexOf('mubi.pl')!==-1){track('outbound_mubi',{lang:lg});}"
+        "else if(h.indexOf('paypal.me')!==-1){track('outbound_paypal',{lang:lg});}}"
         "});"
         "var links=document.querySelectorAll('.toc-side a[href^=\"#\"]');"
         "if(links.length&&'IntersectionObserver' in window){"
@@ -2526,6 +2584,8 @@ def build() -> Path:
         "var resBeYr=box.querySelector('[data-res=\"be-yr\"]');"
         "var resVerdict=box.querySelector('[data-res=\"verdict\"]');"
         "var presets=box.querySelectorAll('[data-preset-gap]');"
+        "var trackTimer=null;"
+        "function trackCalc(kind){try{if(window.umami&&typeof window.umami.track==='function'){window.umami.track('calc_interact',{calc:'hev-breakeven',type:kind,lang:lang});}}catch(_){}}"
         "function fmtInt(n){var s=String(Math.round(n));return s.replace(/\\B(?=(\\d{3})+(?!\\d))/g,isPl?' ':',');}"
         "function fmtDec(n,d){var s=Number(n).toFixed(d);return isPl?s.replace('.',','):s;}"
         "function fmtMoney(n){return isPl?(fmtInt(n)+' zł'):('€'+fmtInt(n));}"
@@ -2552,8 +2612,8 @@ def build() -> Path:
         "resVerdict.textContent=vTxt;"
         "presets.forEach(function(btn){btn.classList.toggle('is-active',Math.abs((+btn.getAttribute('data-preset-gap'))-gap)<0.05);});"
         "}"
-        "[elKm,elPrem,elGap,elPrice].forEach(function(el){el.addEventListener('input',update);});"
-        "presets.forEach(function(btn){btn.addEventListener('click',function(){elGap.value=btn.getAttribute('data-preset-gap');update();});});"
+        "[elKm,elPrem,elGap,elPrice].forEach(function(el){el.addEventListener('input',function(){update();if(trackTimer)clearTimeout(trackTimer);trackTimer=setTimeout(function(){trackCalc('slider');},800);});});"
+        "presets.forEach(function(btn){btn.addEventListener('click',function(){elGap.value=btn.getAttribute('data-preset-gap');update();trackCalc('preset');});});"
         "update();"
         "})();\n"
     )

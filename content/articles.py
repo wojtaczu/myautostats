@@ -6960,7 +6960,7 @@ PRIVACY_PAGES = {
 </ul>
 
 <h2>3. Administrator danych i prawa użytkownika (RODO)</h2>
-<p>Właścicielem serwisu <strong>MyAutoStats</strong> jest <strong>Wojciech Łatacz</strong> (<a href="mailto:info@myautostats.com">info@myautostats.com</a>). Ponieważ serwis nie wymaga zakładania konta ani nie zbiera plików CSV na serwerze, jedynymi danymi osobowymi, jakie możesz przekazać bezpośrednio administratorowi, są dane zawarte w korespondencji e-mail (przetwarzane wyłącznie w celu udzielenia odpowiedzi lub dodania obsługi zgłoszonego formatu CSV). Masz prawo żądać dostępu do korespondencji, jej sprostowania lub usunięcia, pisząc na adres <a href="mailto:info@myautostats.com">info@myautostats.com</a>.</p>
+<p>Właścicielem serwisu <strong>MyAutoStats</strong> jest <strong>Wojciech Latacz</strong> (<a href="mailto:info@myautostats.com">info@myautostats.com</a>). Ponieważ serwis nie wymaga zakładania konta ani nie zbiera plików CSV na serwerze, jedynymi danymi osobowymi, jakie możesz przekazać bezpośrednio administratorowi, są dane zawarte w korespondencji e-mail (przetwarzane wyłącznie w celu udzielenia odpowiedzi lub dodania obsługi zgłoszonego formatu CSV). Masz prawo żądać dostępu do korespondencji, jej sprostowania lub usunięcia, pisząc na adres <a href="mailto:info@myautostats.com">info@myautostats.com</a>.</p>
 
 <h2>4. Jak wyeksportować plik CSV z aplikacji MyToyota?</h2>
 <ol>
@@ -7030,7 +7030,7 @@ PRIVACY_PAGES = {
 ABOUT_PAGES = {
     "pl": {
         "title": "O projekcie i metodologii — MyAutoStats",
-        "meta_desc": "Poznaj cel powstania MyAutoStats, autora projektu (Wojciech Łatacz), metodologię ważonego spalania z logów CSV oraz zasady niezależnych raportów telemetrycznych.",
+        "meta_desc": "Poznaj cel powstania MyAutoStats, autora projektu (Wojciech Latacz), metodologię ważonego spalania z logów CSV oraz zasady niezależnych raportów telemetrycznych.",
         "h1": "O projekcie MyAutoStats",
         "lead": "Niezależny kokpit telemetrii samochodowej w przeglądarce i baza raportów opartych na prawdziwych, długoterminowych logach przejazdów — bez katalogowych obietnic WLTP.",
         "body_html": """
@@ -7048,7 +7048,7 @@ ABOUT_PAGES = {
 </ul>
 
 <h2>Kto tworzy MyAutoStats?</h2>
-<p>Autorem i opiekunem serwisu jest <strong>Wojciech Łatacz</strong> — na co dzień pracujący w branży IT przy dostarczaniu wysokiej jakości oprogramowania, twórca strony domowej <a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a> oraz otwartych narzędzi analitycznych. Projekt jest rozwijany niezależnie, bez powiązań z żadnym producentem samochodów ani koncernem paliwowym.</p>
+<p>Autorem i opiekunem serwisu jest <strong>Wojciech Latacz</strong> — na co dzień pracujący w branży IT przy dostarczaniu wysokiej jakości oprogramowania, twórca strony domowej <a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a> oraz otwartych narzędzi analitycznych. Projekt jest rozwijany niezależnie, bez powiązań z żadnym producentem samochodów ani koncernem paliwowym.</p>
 
 <h2>Obsługiwane marki i rozwój projektu</h2>
 <p>Obecnie kokpit obsługuje od ręki eksporty CSV z aplikacji <strong>MyToyota</strong> (wszystkie modele Toyoty i Lexusa korzystające z tego formatu, nie tylko hybrydy). Pracujemy nad rozszerzeniem parserów o kolejne marki (m.in. Volvo, Skoda, VW, Hyundai, Kia, BMW, Renault). Jeśli Twoja aplikacja samochodowa eksportuje historię jazd do CSV lub Excela — zajrzyj na stronę <a href="/pl/kontakt/">Kontakt</a> i podeślij przykładowy, zanonimizowany plik.</p>
@@ -7110,7 +7110,7 @@ CONTACT_PAGES = {
 <h2>Bezpośredni kontakt</h2>
 <ul>
   <li><strong>E-mail:</strong> <a href="mailto:info@myautostats.com">info@myautostats.com</a> (najszybsza droga — zwykle odpowiadam w ciągu 1–2 dni roboczych)</li>
-  <li><strong>Autor:</strong> Wojciech Łatacz — <a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a></li>
+  <li><strong>Autor:</strong> Wojciech Latacz — <a href="https://latacz.online" target="_blank" rel="noopener noreferrer">latacz.online</a></li>
   <li><strong>Profile:</strong> <a href="https://www.linkedin.com/in/wlatacz" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer">GitHub</a></li>
 </ul>
 
@@ -7547,7 +7547,7 @@ TERMS_PAGES = {
         "lead": "Zasady korzystania z darmowego kokpitu telemetrii CSV MyAutoStats, modułu [re:auto] oraz raportów publikowanych na myautostats.com.",
         "body_html": """
 <h2>1. Charakter serwisu i dostępność</h2>
-<p><strong>MyAutoStats</strong> (<a href="https://myautostats.com/pl/">myautostats.com</a>) to darmowy, niezależny serwis redakcyjny i narzędzie analityczne działające w przeglądarce internetowej, tworzone i utrzymywane przez <strong>Wojciecha Łatacza</strong> (<a href="mailto:info@myautostats.com">info@myautostats.com</a>). Korzystanie ze strony, kokpitu CSV, generatora kart <strong>[re:auto]</strong> oraz wszystkich analiz nie wymaga zakładania konta ani podawania danych osobowych.</p>
+<p><strong>MyAutoStats</strong> (<a href="https://myautostats.com/pl/">myautostats.com</a>) to darmowy, niezależny serwis redakcyjny i narzędzie analityczne działające w przeglądarce internetowej, tworzone i utrzymywane przez <strong>Wojciecha Latacza</strong> (<a href="mailto:info@myautostats.com">info@myautostats.com</a>). Korzystanie ze strony, kokpitu CSV, generatora kart <strong>[re:auto]</strong> oraz wszystkich analiz nie wymaga zakładania konta ani podawania danych osobowych.</p>
 
 <h2>2. Niezależność od producentów samochodów i znaki towarowe</h2>
 <p><strong>MyAutoStats jest projektem całkowicie niezależnym</strong> i nie jest w żaden sposób powiązany, wspierany, licencjonowany ani autoryzowany przez Toyota Motor Corporation, Toyota Motor Poland ani żadnego innego producenta pojazdów lub dostawcę aplikacji samochodowych. Nazwy takie jak <strong>Toyota</strong>, <strong>MyToyota</strong>, <strong>Toyota Corolla</strong>, <strong>Lexus</strong> oraz nazwy innych marek wymienianych na stronie stanowią zastrzeżone znaki towarowe ich prawnych właścicieli i używane są wyłącznie w celach opisowych i informacyjnych (wskazanie kompatybilnego formatu eksportu plików CSV).</p>

@@ -4,25 +4,26 @@
   <rect x="80" y="76" width="44" height="4" rx="2" fill="#C84B28"/>
   <text x="138" y="83" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" letter-spacing="2">WLTP VS. EPA</text>
   <text x="1120" y="83" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" letter-spacing="1.4">MYAUTOSTATS · EDITORIAL REPORT · 2026-12-24</text>
-  <text x="80" y="164" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8">WLTP vs. EPA vs. Real-World Fuel</text>
-  <text x="80" y="218" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8">Consumption: How to Translate</text>
-  <text x="80" y="272" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8">Brochure Numbers Before Buying a Car</text>
-  <rect x="80" y="356" width="330" height="156" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
-  <rect x="80" y="356" width="330" height="5" rx="2.5" fill="#5F6E2A"/>
-  <text x="102" y="396" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="0.8">AVG WLTP VS. ROAD GAP (ICE)</text>
-  <text x="102" y="448" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">+15% to +22%</text>
-  <text x="102" y="486" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14">per EU EEA OBFCM real-world fleet…</text>
-  <rect x="435" y="356" width="330" height="156" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
-  <rect x="435" y="356" width="330" height="5" rx="2.5" fill="#C84B28"/>
-  <text x="457" y="396" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="0.8">WLTP LAB CONDITIONS</text>
-  <text x="457" y="448" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">23°C · A/C off</text>
-  <text x="457" y="486" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14">30 min · 23.25 km · 46.5 km/h avg…</text>
-  <rect x="790" y="356" width="330" height="156" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
-  <rect x="790" y="356" width="330" height="5" rx="2.5" fill="#9A6B16"/>
-  <text x="812" y="396" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="0.8">US EPA TEST PROTOCOL</text>
-  <text x="812" y="448" fill="#9A6B16" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">5 cycles</text>
-  <text x="812" y="486" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14">includes −7°C cold, 35°C A/C &amp; 80…</text>
+  <text x="80" y="194" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.6">WLTP vs. EPA vs. Real-World Fuel Consumption: How to</text>
+  <text x="80" y="238" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.6">Translate Brochure Numbers Before Buying a Car</text>
+  <rect x="80" y="336" width="330" height="178" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="80" y="336" width="330" height="5" rx="2.5" fill="#5F6E2A"/>
+  <text x="102" y="368" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="0.5">AVG WLTP VS. ROAD GAP (ICE)</text>
+  <text x="102" y="424" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">+15% to +22%</text>
+  <text x="102" y="478" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">per EU EEA OBFCM real-world fleet data</text>
+  <rect x="435" y="336" width="330" height="178" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="435" y="336" width="330" height="5" rx="2.5" fill="#C84B28"/>
+  <text x="457" y="368" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="0.5">WLTP LAB CONDITIONS</text>
+  <text x="457" y="424" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="28" font-weight="700">23°C · A/C off</text>
+  <text x="457" y="468" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">30 min · 23.25 km · 46.5 km/h avg (no</text>
+  <text x="457" y="486" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">winter)</text>
+  <rect x="790" y="336" width="330" height="178" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="790" y="336" width="330" height="5" rx="2.5" fill="#9A6B16"/>
+  <text x="812" y="368" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="0.5">US EPA TEST PROTOCOL</text>
+  <text x="812" y="424" fill="#9A6B16" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">5 cycles</text>
+  <text x="812" y="468" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">includes −7°C cold, 35°C A/C &amp; 80 mph</text>
+  <text x="812" y="486" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">highway</text>
   <line x1="80" y1="542" x2="1120" y2="542" stroke="#1C1917" stroke-opacity="0.12" stroke-width="1"/>
-  <text x="80" y="572" fill="#44403C" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" font-weight="600">Wojciech Łatacz · MyAutoStats</text>
+  <text x="80" y="572" fill="#44403C" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" font-weight="600">Wojciech Latacz · MyAutoStats</text>
   <text x="1120" y="572" text-anchor="end" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700">myautostats.com</text>
 </svg>

@@ -3231,9 +3231,18 @@ stripMetric: state.stripMetric
 if (opts.scrollOnDone) scrollToGeneratedCard();
 return true;
 }
+function trackEvent(name, data) {
+try {
+if (typeof window !== 'undefined' && window.umami && typeof window.umami.track === 'function') {
+if (data && typeof data === 'object') window.umami.track(name, data);
+else window.umami.track(name);
+}
+} catch (_) {}
+}
 async function handleFiles(fileList) {
 const files = Array.from(fileList || []).filter(f => f && f.name.toLowerCase().endsWith('.csv'));
 if (!files.length) {
+trackEvent('csv_upload_err', { source: 're-auto', reason: 'not_csv' });
 setError(isEn ? 'Please select one or more .csv files.' : 'Wybierz jeden lub kilka plików .csv.');
 return;
 }
@@ -3264,6 +3273,7 @@ await NS.db.saveFile({ id: rec.id, name: rec.name, size: rec.size, addedAt: rec.
 }
 }
 if (!addedAny) {
+trackEvent('csv_upload_err', { source: 're-auto', reason: 'no_trips' });
 setError(
 isEn
 ? 'No valid trip rows found in the selected CSV. Make sure it is a MyToyota trip export (or email us a sample from another brand).'
@@ -3285,9 +3295,11 @@ state.fileCount = records.length;
 state.trips = stitched.trips;
 const ok = await render({ autoFallback: true, scrollOnDone: true });
 if (ok) {
+trackEvent('csv_upload_ok', { source: 're-auto', brand: 'toyota', files: records.length });
 showToast(isEn ? 'Your [re:auto] card is ready!' : 'Twoja karta [re:auto] jest gotowa!');
 }
 } catch (e) {
+trackEvent('csv_upload_err', { source: 're-auto', reason: 'read_error' });
 setError(isEn ? `Could not read CSV file: ${e.message}` : `Nie udało się odczytać pliku CSV: ${e.message}`);
 } finally {
 if (finput) finput.value = '';
@@ -3338,6 +3350,7 @@ btnDemo.addEventListener('click', async () => {
 state.isDemo = true;
 state.fileCount = 0;
 state.trips = buildFullYearDemoTrips();
+trackEvent('demo_start', { source: 're-auto' });
 await render();
 showToast(isEn ? 'Demo preview loaded' : 'Załadowano podgląd Demo');
 });
@@ -3398,6 +3411,12 @@ document.body.appendChild(a);
 a.click();
 a.remove();
 setTimeout(() => URL.revokeObjectURL(url), 1500);
+trackEvent('reauto_download_png', {
+preset: state.preset,
+theme: state.cardTheme,
+layout: state.layout,
+demo: state.isDemo
+});
 showToast(isEn ? '[re:auto] PNG downloaded!' : 'Zapisano kartę [re:auto] PNG!');
 });
 }

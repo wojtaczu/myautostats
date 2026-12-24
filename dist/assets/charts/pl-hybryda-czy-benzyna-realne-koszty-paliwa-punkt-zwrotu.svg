@@ -4,25 +4,27 @@
   <rect x="80" y="76" width="44" height="4" rx="2" fill="#C84B28"/>
   <text x="138" y="83" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" letter-spacing="2">HYBRYDA VS BENZYNA</text>
   <text x="1120" y="83" text-anchor="end" fill="#78716C" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" letter-spacing="1.4">MYAUTOSTATS · RAPORT REDAKCYJNY · 2026-12-20</text>
-  <text x="80" y="164" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8">Hybryda czy benzyna? Realne koszty</text>
-  <text x="80" y="218" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8">paliwa i punkt zwrotu po 10, 15 i 25</text>
-  <text x="80" y="272" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8">tys. km</text>
-  <rect x="80" y="356" width="330" height="156" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
-  <rect x="80" y="356" width="330" height="5" rx="2.5" fill="#5F6E2A"/>
-  <text x="102" y="396" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="0.8">W MIEŚCIE HYBRYDA PALI MNIEJ O</text>
-  <text x="102" y="448" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">−2,5 l/100</text>
-  <text x="102" y="486" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14">hybryda 6,0 vs benzyna 8,5 l · zw…</text>
-  <rect x="435" y="356" width="330" height="156" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
-  <rect x="435" y="356" width="330" height="5" rx="2.5" fill="#C84B28"/>
-  <text x="457" y="396" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="0.8">W JEŹDZIE MIESZANEJ MNIEJ O</text>
-  <text x="457" y="448" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">−1,6 l/100</text>
-  <text x="457" y="486" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14">hybryda 5,4 vs benzyna 7,0 l · zw…</text>
-  <rect x="790" y="356" width="330" height="156" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
-  <rect x="790" y="356" width="330" height="5" rx="2.5" fill="#9A6B16"/>
-  <text x="812" y="396" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" letter-spacing="0.8">NA TRASACH SZYBKICH MNIEJ O</text>
-  <text x="812" y="448" fill="#9A6B16" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">−1,1 l/100</text>
-  <text x="812" y="486" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14">hybryda 5,5 vs benzyna 6,6 l · zw…</text>
+  <text x="80" y="194" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="38" font-weight="700" letter-spacing="-0.6">Hybryda czy benzyna? Realne koszty paliwa i</text>
+  <text x="80" y="242" fill="#1C1917" font-family="IBM Plex Sans, system-ui, -apple-system, sans-serif" font-size="38" font-weight="700" letter-spacing="-0.6">punkt zwrotu po 10, 15 i 25 tys. km</text>
+  <rect x="80" y="336" width="330" height="178" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="80" y="336" width="330" height="5" rx="2.5" fill="#5F6E2A"/>
+  <text x="102" y="368" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="0.5">W MIEŚCIE HYBRYDA PALI MNIEJ O</text>
+  <text x="102" y="424" fill="#5F6E2A" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">−2,5 l/100</text>
+  <text x="102" y="468" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">hybryda 6,0 vs benzyna 8,5 l · zwrot 10</text>
+  <text x="102" y="486" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">tys. zł po ~65 tys. km</text>
+  <rect x="435" y="336" width="330" height="178" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="435" y="336" width="330" height="5" rx="2.5" fill="#C84B28"/>
+  <text x="457" y="368" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="0.5">W JEŹDZIE MIESZANEJ MNIEJ O</text>
+  <text x="457" y="424" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">−1,6 l/100</text>
+  <text x="457" y="468" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">hybryda 5,4 vs benzyna 7,0 l · zwrot 10</text>
+  <text x="457" y="486" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">tys. zł po ~101 tys. km</text>
+  <rect x="790" y="336" width="330" height="178" rx="14" fill="#F6F4EE" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="790" y="336" width="330" height="5" rx="2.5" fill="#9A6B16"/>
+  <text x="812" y="368" fill="#57534E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="0.5">NA TRASACH SZYBKICH MNIEJ O</text>
+  <text x="812" y="424" fill="#9A6B16" font-family="JetBrains Mono, ui-monospace, monospace" font-size="32" font-weight="700">−1,1 l/100</text>
+  <text x="812" y="468" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">hybryda 5,5 vs benzyna 6,6 l · zwrot 10</text>
+  <text x="812" y="486" fill="#57534E" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13.5">tys. zł po ~147 tys. km</text>
   <line x1="80" y1="542" x2="1120" y2="542" stroke="#1C1917" stroke-opacity="0.12" stroke-width="1"/>
-  <text x="80" y="572" fill="#44403C" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" font-weight="600">Wojciech Łatacz · MyAutoStats</text>
+  <text x="80" y="572" fill="#44403C" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="16" font-weight="600">Wojciech Latacz · MyAutoStats</text>
   <text x="1120" y="572" text-anchor="end" fill="#C84B28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700">myautostats.com</text>
 </svg>
