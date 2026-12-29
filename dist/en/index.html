@@ -37,7 +37,7 @@
 <meta name="theme-color" content="#1C1917">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=3ab77920">
+<link rel="stylesheet" href="../assets/style.css?v=bb365755">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -363,6 +363,11 @@
         <span id="i-tab-blog">Blog &amp; Reports</span>
         <span class="tab-ext-arrow" aria-hidden="true">↗</span>
       </a>
+      <a class="tab tab-ext" id="tab-guide-link" data-guide-link href="./pl/instrukcja/" style="text-decoration:none">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span data-guide-txt>Instrukcja</span>
+        <span class="tab-ext-arrow" aria-hidden="true">↗</span>
+      </a>
       <a class="tab tab-ext" id="tab-faq-link" data-faq-link href="../en/faq/" style="text-decoration:none">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
         <span>FAQ</span>
@@ -433,15 +438,6 @@
         <span id="i-btn-mask">Hide addresses</span>
       </button>
 
-      <button type="button" class="tbtn icon-only hints-toggle-btn on desktop-only" data-hint-key="hintsToggle" data-onclick="MyAutoStats.app.toggleHints()" aria-label="Toggle hint tooltips" aria-pressed="true" title="Toggle hint tooltips">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 8h.01"/><path d="M12 11v2"/></svg>
-      </button>
-
-      <button type="button" class="tbtn icon-only theme-toggle-btn" data-hint-key="themeToggle" data-onclick="MyAutoStats.app.toggleTheme()" aria-label="Toggle theme" title="Light / dark theme">
-        <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-      </button>
-
       <div class="unit-wrap desktop-only" id="unitWrap">
         <button type="button" class="tbtn unit-btn" id="unitBtn" data-onclick="MyAutoStats.app.toggleUnitMenu()" aria-haspopup="true" aria-expanded="false" title="Units &amp; currency">
           <span id="unitBtnTxt">l/100 · km</span>
@@ -484,9 +480,14 @@
         <button type="button" class="lang-btn on" data-lang="en" data-onclick="MyAutoStats.app.switchLang('en')">EN</button>
       </div>
 
-      <a class="tbtn icon-only desktop-only" id="i-btn-help" data-guide-link data-hint-key="helpApp" href="https://myautostats.com/pl/instrukcja/" target="_blank" rel="noopener noreferrer" title="Instrukcja" aria-label="Help" style="text-decoration:none">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
-      </a>
+      <button type="button" class="tbtn icon-only hints-toggle-btn on desktop-only" data-hint-key="hintsToggle" data-onclick="MyAutoStats.app.toggleHints()" aria-label="Toggle hint tooltips" aria-pressed="true" title="Toggle hint tooltips">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 8h.01"/><path d="M12 11v2"/></svg>
+      </button>
+
+      <button type="button" class="tbtn icon-only theme-toggle-btn" data-hint-key="themeToggle" data-onclick="MyAutoStats.app.toggleTheme()" aria-label="Toggle theme" title="Light / dark theme">
+        <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
 
       <button type="button" class="tbtn danger-ghost desktop-only" id="i-btn-reset" data-hint-key="resetDb" data-onclick="MyAutoStats.app.clearAllDatabase()" title="Clear database" aria-label="Clear database">
         <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
