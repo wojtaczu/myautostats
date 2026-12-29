@@ -373,6 +373,15 @@
 
   var tripsCsvOut = R.exp.buildTripsExcelCSV(m12.trips, 'pl');
   assert(tripsCsvOut.csv.charCodeAt(0) === 0xFEFF && tripsCsvOut.count === m12.trips.length, 'Trips CSV starts with UTF-8 BOM and matches count');
+  assert(tripsCsvOut.csv.indexOf('Licznik start') === -1 && tripsCsvOut.csv.indexOf('Licznik koniec') === -1, 'Trips CSV omits odometer columns when trips have no odometer data');
+  var odoTrip = Object.assign({}, m12.trips[0], { startOdo: 12000, endOdo: 12015.5 });
+  var odoCsvPl = R.exp.buildTripsExcelCSV([odoTrip], 'pl').csv;
+  assert(odoCsvPl.indexOf('Licznik start (km);Licznik koniec (km)') !== -1 && odoCsvPl.indexOf('12000,0;12015,5') !== -1, 'Trips CSV (PL) includes start/end odometer columns when present');
+  var odoCsvEnMi = R.exp.buildTripsExcelCSV([odoTrip], 'en', { units: { fuelUnit: 'mpg_us', distUnit: 'mi' } }).csv;
+  assert(odoCsvEnMi.indexOf('Start odometer (mi);End odometer (mi)') !== -1 && odoCsvEnMi.indexOf('7456,5;7466,1') !== -1, 'Trips CSV (EN/mi) includes converted odometer columns when present');
+  var mapperOdoOnlyTrip = Object.assign({}, m12.trips[0], { startOdo: null, endOdo: 50000 });
+  var odoCsvPartial = R.exp.buildTripsExcelCSV([mapperOdoOnlyTrip], 'en').csv;
+  assert(odoCsvPartial.indexOf('Start odometer (km);End odometer (km)') !== -1 && odoCsvPartial.indexOf(';50000,0') !== -1, 'Trips CSV includes odometer columns when only endOdo is present');
   var monCsvOut = R.exp.buildMonthlyExcelCSV(rawStats, 'pl');
   assert(monCsvOut.csv.charCodeAt(0) === 0xFEFF && monCsvOut.count === rawStats.monthly.length, 'Monthly CSV starts with UTF-8 BOM and matches count');
 

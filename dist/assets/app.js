@@ -2721,9 +2721,19 @@ const dLbl = NS.utils.distUnitLabel(u.distUnit);
 const fLbl = NS.utils.fuelUnitLabel(u.fuelUnit);
 const vLbl = NS.utils.volUnitShort(u.fuelUnit);
 const sLbl = NS.utils.speedUnitLabel(u.distUnit);
+const hasOdo = list.some(tr =>
+(typeof tr.startOdo === 'number' && Number.isFinite(tr.startOdo)) ||
+(typeof tr.endOdo === 'number' && Number.isFinite(tr.endOdo))
+);
 const headers = isEn
 ? ['Date', 'Start', 'End', 'From', 'To', `Distance (${dLbl})`, `Fuel (${fLbl})`, `Fuel (${vLbl})`, 'Drive time (min)', `Avg speed (${sLbl})`, 'Segments', 'Category']
 : ['Data', 'Start', 'Koniec', 'Wyjazd', 'Cel', `Dystans (${dLbl})`, `Spalanie (${fLbl})`, `Paliwo (${vLbl})`, 'Czas jazdy (min)', `Śr. prędkość (${sLbl})`, 'Odcinki', 'Kategoria'];
+if (hasOdo) {
+headers.push(
+isEn ? `Start odometer (${dLbl})` : `Licznik start (${dLbl})`,
+isEn ? `End odometer (${dLbl})` : `Licznik koniec (${dLbl})`
+);
+}
 const lines = [headers.join(';')];
 for (const tr of list) {
 const mins = tr.dms > 0 ? Math.round(tr.dms / 60000) : 0;
@@ -2747,6 +2757,14 @@ spdVal > 0 ? fmtNumComma(spdVal, 1) : '',
 String(tr.segmentCount || 1),
 csvCell(tr.cat || '')
 ];
+if (hasOdo) {
+const sOdo = typeof tr.startOdo === 'number' && Number.isFinite(tr.startOdo) ? NS.utils.convertDist(tr.startOdo, u.distUnit) : null;
+const eOdo = typeof tr.endOdo === 'number' && Number.isFinite(tr.endOdo) ? NS.utils.convertDist(tr.endOdo, u.distUnit) : null;
+row.push(
+sOdo !== null ? fmtNumComma(sOdo, 1) : '',
+eOdo !== null ? fmtNumComma(eOdo, 1) : ''
+);
+}
 lines.push(row.join(';'));
 }
 return {
