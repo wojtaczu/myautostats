@@ -3,6 +3,7 @@
 from content.articles_expansion import EXPANSION_ARTICLES
 from content.articles_data_act import DATA_ACT_ARTICLES
 from content.articles_multibrand import MULTIBRAND_ARTICLES, BRANDS_PAGES
+from content.articles_business import BUSINESS_ARTICLES
 from content.guide import GUIDE_PAGES
 
 BLOG_TAGS = {
@@ -48,7 +49,7 @@ BLOG_TAGS = {
     },
 }
 
-ARTICLES = MULTIBRAND_ARTICLES + DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
+ARTICLES = BUSINESS_ARTICLES + MULTIBRAND_ARTICLES + DATA_ACT_ARTICLES + EXPANSION_ARTICLES + [
     {
         "id": "hybrid-vs-petrol-real-fuel-cost-break-even",
         "is_csv_study": True,
@@ -7831,6 +7832,26 @@ _EXT_LINKS = {
         "pl": "Fuelio (Sygic) — oficjalna strona aplikacji do dziennika tankowań i kosztów paliwa",
         "en": "Fuelio (Sygic) — official website for the fill-up log and fuel-cost app",
     },
+    "biznes_vat26": {
+        "url": "https://www.biznes.gov.pl/pl/portal/ou862",
+        "pl": "Biznes.gov.pl — Informacja o pojazdach wykorzystywanych wyłącznie do działalności gospodarczej (VAT-26)",
+        "en": "Biznes.gov.pl — VAT-26 vehicle filing guide (Poland)",
+    },
+    "irs_mileage": {
+        "url": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
+        "pl": "IRS — oficjalne stawki standard mileage rates (USA, 2026)",
+        "en": "IRS — Standard Mileage Rates (official 2026 US rates)",
+    },
+    "irs_pub463": {
+        "url": "https://www.irs.gov/publications/p463",
+        "pl": "IRS Publication 463 — wymagania dla dziennika przejazdów (Travel, Gift, and Car Expenses)",
+        "en": "IRS Publication 463 — Travel, Gift, and Car Expenses (mileage log requirements)",
+    },
+    "hmrc_mileage": {
+        "url": "https://www.gov.uk/expenses-and-benefits-business-travel-mileage/rules-for-tax",
+        "pl": "GOV.UK / HMRC — zasady i stawki rozliczania przebiegu służbowego (UK)",
+        "en": "GOV.UK / HMRC — Expenses and benefits: business travel mileage rules and rates",
+    },
 }
 
 _SOURCES_TEXT = {
@@ -7887,6 +7908,10 @@ _SOURCES_BY_ARTICLE = {
         "wltp",
     ],
     "spritmonitor-fuelio-vs-excel-vs-local-cockpit": ["spritmonitor", "fuelio"],
+    "car-app-csv-mileage-log-guide": {
+        "pl": ["biznes_vat26", "toyota_eda", "volvo_data_portal"],
+        "en": ["irs_mileage", "irs_pub463", "hmrc_mileage", "toyota_eda", "volvo_data_portal"],
+    },
 }
 
 
@@ -8322,6 +8347,8 @@ for _art in ARTICLES:
                 raise RuntimeError(f"chart anchor missing: {_art['id']} [{_lang}]")
             _loc["body_html"] = _loc["body_html"].replace(_anchor, _fn(_lang) + "\n" + _anchor, 1)
         _keys = _SOURCES_BY_ARTICLE.get(_art["id"])
+        if isinstance(_keys, dict):
+            _keys = _keys.get(_lang)
         if _keys:
             _loc["body_html"] = (
                 _loc["body_html"].rstrip()

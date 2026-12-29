@@ -41,6 +41,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/"/>
   </url>
   <url>
+    <loc>https://myautostats.com/pl/analizy/kilometrowka-ewidencja-przebiegu-z-aplikacji-auta-csv/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/kilometrowka-ewidencja-przebiegu-z-aplikacji-auta-csv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/car-app-csv-mileage-log-irs-hmrc-guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/kilometrowka-ewidencja-przebiegu-z-aplikacji-auta-csv/"/>
+  </url>
+  <url>
+    <loc>https://myautostats.com/en/insights/car-app-csv-mileage-log-irs-hmrc-guide/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/kilometrowka-ewidencja-przebiegu-z-aplikacji-auta-csv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myautostats.com/en/insights/car-app-csv-mileage-log-irs-hmrc-guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/analizy/kilometrowka-ewidencja-przebiegu-z-aplikacji-auta-csv/"/>
+  </url>
+  <url>
     <loc>https://myautostats.com/pl/analizy/volvo-cars-csv-spalanie-kwh-phev-ev-poradnik/</loc>
     <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/analizy/volvo-cars-csv-spalanie-kwh-phev-ev-poradnik/"/>
