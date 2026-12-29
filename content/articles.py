@@ -3,6 +3,7 @@
 from content.articles_expansion import EXPANSION_ARTICLES
 from content.articles_data_act import DATA_ACT_ARTICLES
 from content.articles_multibrand import MULTIBRAND_ARTICLES, BRANDS_PAGES
+from content.guide import GUIDE_PAGES
 
 BLOG_TAGS = {
     "toyota-corolla-hybrid": {
@@ -7216,43 +7217,67 @@ LANDING_EDITORIAL = {
         "faq": [
             {
                 "q": "Czy moje pliki CSV i adresy przejazdów są wysyłane na jakiś serwer?",
-                "a": "Nie. Wszystkie pliki CSV są odczytywane i przeliczane wyłącznie lokalnie w pamięci Twojej przeglądarki (FileReader). Dane zapisują się jedynie w lokalnej bazie IndexedDB na Twoim urządzeniu, żeby nie trzeba było wgrywać ich ponownie po odświeżeniu, a przycisk „Wyczyść bazę” usuwa je natychmiast."
+                "a": "Nie. Wszystkie pliki CSV są odczytywane i przeliczane wyłącznie lokalnie w pamięci Twojej przeglądarki (FileReader). Dane zapisują się jedynie w lokalnej bazie IndexedDB na Twoim urządzeniu (pliki CSV, dziennik tankowań, zapamiętane profile mappera i ustawienia), a przycisk „Usuń CSV” / „Wyczyść bazę” usuwa je natychmiast."
             },
             {
-                "q": "Dlaczego średnie spalanie w MyAutoStats różni się od zwykłej średniej z kolumny w Excelu?",
-                "a": "MyAutoStats liczy średnią ważoną dystansem (łączne spalone litry podzielone przez łączne kilometry), natomiast zwykła funkcja ŚREDNIA() w Excelu nadaje identyczną wagę krótkim, 1-kilometrowym dojazdom i długim trasom pozamiejskim. W praktyce średnia ważona jest znacznie bliższa realnemu spalaniu z dystrybutora."
+                "q": "Dlaczego średnie spalanie w MyAutoStats różni się od zwykłej średniej w Excelu?",
+                "a": "MyAutoStats liczy średnią ważoną dystansem (ΣL / Σkm × 100 — łączne litry podzielone przez łączne kilometry), natomiast zwykła funkcja ŚREDNIA() w Excelu daje identyczną wagę krótkim odcinkom 1 km i długim trasom 180 km. Średnia ważona odzwierciedla realne spalanie z dystrybutora."
             },
             {
                 "q": "Czy mogę wgrać kilka plików CSV z różnych miesięcy naraz?",
-                "a": "Tak. Możesz przeciągnąć wiele plików jednocześnie lub dogrywać kolejne eksporty co kilka miesięcy. MyAutoStats automatycznie wykrywa nakładające się przejazdy, usuwa duplikaty i zachowuje wariant o większej precyzji zapisu (np. 2 miejsca po przecinku zamiast 1)."
+                "a": "Tak. Możesz przeciągnąć wiele plików jednocześnie albo dogrywać kolejne przyciskiem „Dodaj CSV”. MyAutoStats automatycznie wykrywa nakładające się przejazdy, usuwa duplikaty i zachowuje wariant o wyższej precyzji zapisu (np. 2 miejsca po przecinku zamiast 1)."
             },
             {
-                "q": "Czy narzędzie działa tylko z hybrydami Toyoty, czy również z innymi modelami i markami?",
-                "a": "Kokpit obsługuje od ręki eksporty CSV z MyToyota, Lexus Link+ (hybrydy i wersje spalinowe Toyoty oraz Lexusa) oraz Volvo Cars (dziennik podróży PHEV/EV/ICE, w tym kWh/100 km). Jeśli jeździsz inną marką (np. Skoda, VW, Hyundai, Kia, BMW, Renault), możesz podesłać zanonimizowany plik CSV na info@myautostats.com — dodajemy wsparcie dla kolejnych formatów."
+                "q": "Jakie marki aut obsługuje kokpit? Czy działa z innymi niż Toyota?",
+                "a": "Od ręki działają natywne parsery dla MyToyota, Lexus Link+ (hybrydy i spalinowe) oraz Volvo Cars (dziennik podróży PHEV/EV/ICE, w tym dual-fuel kWh/100 km). Dla dowolnej innej marki (VW, Škoda, Audi, BMW, Hyundai, Kia, Renault, Tesla, Spritmonitor, Fuelio) wbudowany jest Universal CSV Mapper — mapujesz kolumny raz i możesz zapamiętać schemat w przeglądarce."
             },
             {
-                "q": "Jak udostępnić podsumowanie spalania bez pokazywania adresu domu i numeru VIN?",
-                "a": "W górnym pasku kokpitu znajduje się przycisk „Ukryj adresy”, który maskuje nazwy ulic, numery domów, kody pocztowe i VIN (zostawiając tylko miasta). Dodatkowo pionowa roczna karta podsumowania PNG ([re:auto]) ma prywatność wymuszoną z góry — nigdy nie wyświetla ulic, numerów domów, VIN ani dokładnych dat."
+                "q": "Jak działa sklejanie krótkich postojów (Stop Stitching)?",
+                "a": "Krótki postój na tankowanie albo kawę dzieli w aplikacji auta jedną trasę na dwa wiersze. W panelu „Filtry” możesz wybrać sklejanie przerw (wyłączone, ≤ 5, 10, 15 lub 30 min — domyślnie ≤ 10 min) oraz warunek „Ten sam rejon postoju”. Kilometry i litry zawsze sumują się dokładnie, a średnia prędkość nie jest zaniżana."
             },
             {
-                "q": "Nie mam teraz pliku CSV pod ręką — czy mogę przetestować kokpit?",
-                "a": "Tak. Na stronie głównej kokpitu kliknij przycisk „Zobacz Demo” obok pola wgrywania plików CSV. Aplikacja wygeneruje w pamięci RAM zestaw przykładowych przejazdów (w tym trasy z krótkimi postojami do przetestowania sklejania), dzięki czemu sprawdzisz wszystkie wykresy, filtry i eksporty bez własnego pliku."
+                "q": "Jak porównać spalanie z komputera z dystrybutorem i policzyć CO₂?",
+                "a": "W kokpicie służy do tego zakładka „Tankowania” (dziennik tankowań komputer vs dystrybutor). Wpisuj tankowania lokalnie (IndexedDB), żeby wyznaczyć błąd komputera pokładowego, opcjonalnie włączyć globalną korektę spalania (%) na wszystkich wykresach (automatyczną lub ręczną) oraz policzyć emisję CO₂ (Pb95/E10: 2,31 kg/L, Diesel: 2,68 kg/L, LPG: 1,61 kg/L)."
             },
             {
-                "q": "Czy wynik z MyAutoStats zgadza się ze spalaniem z dystrybutora?",
-                "a": "Prawie. Eksport z MyToyota zawiera spalanie zapisane przez komputer pokładowy, które zwykle jest niższe od wyniku liczonego z tankowania pod korek o kilka procent (ok. 0,1–0,3 l/100 km). MyAutoStats dokładnie przelicza to, co zapisał komputer, więc żeby porównać wynik z dystrybutorem, zestaw go z kilkoma kolejnymi tankowaniami. W artykule o opłacalności hybrydy dla ostrożności dodaję do wyników zapas +5%."
+                "q": "Czy mogę zrobić kopię zapasową i przenieść dane na inny komputer?",
+                "a": "Tak. W zakładce „Pliki i porównanie” znajdziesz sekcję „Backup i przenośność lokalnej bazy (.json)”. Jednym kliknięciem pobierzesz cały lokalny stan (pliki CSV, dziennik tankowań, zapamiętane profile CSV Mappera i ustawienia) i przywrócisz go w innej przeglądarce — bez chmury. Możesz też pobrać przypomnienie kalendarza .ics na za 90 dni."
             },
             {
-                "q": "Jak wyeksportować plik CSV z aplikacji MyToyota?",
-                "a": "Otwórz aplikację MyToyota, w sekcji „Przewodnik jazdy hybrydowej” wejdź w „Szczegóły”, kliknij ikonę pobierania w prawym górnym rogu, wybierz zakres dat i „Eksportuj do Excela”. Zapisany plik CSV wrzucasz do kokpitu — możesz dodać kilka plików z nakładającymi się datami. Zrzuty ekranu każdego kroku znajdziesz w poradniku w sekcji Analizy."
+                "q": "Jak zmienić jednostki (MPG UK/US, mile) i walutę?",
+                "a": "W górnym pasku kokpitu kliknij przełącznik jednostek (l/100 · km). Przełączysz spalanie między l/100, MPG UK i MPG US, dystans między km i mi, walutę (PLN, EUR, GBP, USD) oraz wpiszesz opcjonalną cenę paliwa za litr. Do przeliczania km/l służy osobny kalkulator przelicznikowy."
             },
             {
-                "q": "Czego nie pokazuje eksport z MyToyota i jakie są ograniczenia analiz?",
-                "a": "Eksport zawiera pojedyncze przejazdy (czas, dystans, spalanie z komputera, adresy), ale nie zapisuje temperatury zewnętrznej ani pozycji lewarka (D/B). Dlatego „zimę” i „lato” wyznaczamy po miesiącach kalendarzowych. Wnioski z naszych raportów dotyczą jednego auta (Toyota Corolla Hybrid kombi 2024) — to studium przypadku, a nie statystyka całego rynku."
+                "q": "Co mogę wyeksportować z kokpitu po wgraniu plików?",
+                "a": "Menu „Eksportuj” oferuje 5 opcji: Drukuj / Zapisz PDF (aktywna zakładka na jasnym tle), Karta statystyk PNG (offline), Przejazdy do Excela (.csv z ochroną przed CSV Formula Injection), Raport miesięczny (.csv) oraz Kopiuj podsumowanie tekstowe. Dodatkowo w zakładce „Pliki i porównanie” porównasz dwa pliki CSV obok siebie."
+            },
+            {
+                "q": "Jak udostępnić wyniki bez adresu domu i numeru VIN?",
+                "a": "W górnym pasku włącz „Ukryj adresy” — maskuje ulice, numery domów, kody pocztowe i 17-znakowy VIN (zostają same miasta). Roczna karta [re:auto] ma prywatność wymuszoną automatycznie (zero ulic, VIN i dokładnych dat) i dostępna jest w formacie 4:5 (1080×1350) oraz Story 9:16 (1080×1920), w 3 układach i 4 paletach."
+            },
+            {
+                "q": "Nie mam pliku CSV — czy mogę bezpiecznie przetestować kokpit?",
+                "a": "Tak. Kliknij „Zobacz Demo” na stronie głównej kokpitu. Zestaw fikcyjnych tras (również z krótkimi postojami) powstaje wyłącznie w pamięci RAM i jest odizolowany od zapisanych plików CSV oraz dziennika tankowań — znika po odświeżeniu strony."
+            },
+            {
+                "q": "Jak wyeksportować dane z auta (MyToyota i EU Data Act)?",
+                "a": "W MyToyota / Lexus Link+ wejdź w „Przewodnik jazdy hybrydowej” → „Szczegóły” → ikona pobierania → wybierz zakres dat i „Eksportuj do Excela”. W Volvo Cars pobierz dziennik podróży do CSV. Dla aut z UE (VW Group, BMW CarData, Toyota/Lexus, Volvo) masz też prawo do bezpłatnego eksportu danych w ramach EU Data Act (2023/2854) — opisy znajdziesz w sekcji Analizy."
+            },
+            {
+                "q": "Czy MyAutoStats działa offline i można go zainstalować jako aplikację?",
+                "a": "Tak. Witryna działa jako PWA („Zainstaluj aplikację” / „Dodaj do ekranu głównego”), a Service Worker buforuje wyłącznie powłokę aplikacji — nigdy nie zapisuje w cache Twoich plików CSV ani backupów .json. Dostępna jest też jednoplikowa wersja offline (myautostats.html) z twardą blokadą sieci connect-src 'none'."
+            },
+            {
+                "q": "Czy są narzędzia dostępne bez wgrywania pliku CSV?",
+                "a": "Tak — w sekcji Kalkulatory działa 6 darmowych narzędzi: opłacalność hybryda vs benzyna, 120 vs 140 km/h (czas vs koszt), przelicznik l/100 km ↔ MPG (UK/US) ↔ km/l + koszt trasy, TCO na 5 lat (5 napędów), błąd komputera vs dystrybutor oraz koszt zimy i krótkich tras. Każdy wynik można udostępnić linkiem."
+            },
+            {
+                "q": "Czego nie zawiera eksport z MyToyota i jakie są ograniczenia raportów?",
+                "a": "Plik CSV zapisuje przejazdy (daty, dystans, spalanie z komputera, adresy), ale nie zapisuje temperatury zewnętrznej ani trybu D/B — dlatego sezony wyznaczamy po miesiącach. Nasze studia CSV opisują konkretny samochód (Toyota Corolla Hybrid kombi 2024) jako studium przypadku, a nie średnią dla całego rynku."
             },
             {
                 "q": "Czy MyAutoStats jest darmowy i z czego się utrzymuje?",
-                "a": "Tak. Kokpit i wszystkie raporty są darmowe i nie wymagają konta. Koszty domeny i hostingu pokrywają oznaczone linki polecające, dobrowolne wsparcie czytelników oraz reklamy na wybranych stronach redakcyjnych (szczegóły w Polityce prywatności)."
+                "a": "Tak. Kokpit, [re:auto], kalkulatory i wszystkie raporty są darmowe i nie wymagają konta. Utrzymanie pokrywają wyraźnie oznaczone linki polecające (rel=\"sponsored\"), dobrowolne wsparcie czytelników (buycoffee.to) oraz reklamy na wybranych stronach redakcyjnych — nigdy w kokpicie CSV ani w [re:auto]."
             }
         ]
     },
@@ -7282,43 +7307,67 @@ LANDING_EDITORIAL = {
         "faq": [
             {
                 "q": "Are my CSV files or trip addresses ever uploaded to a server?",
-                "a": "No. Every CSV file is parsed and analyzed strictly inside your browser memory (FileReader). Files are stored only in your device's local IndexedDB so you do not have to re-upload after refreshing, and “Clear database” wipes them immediately."
+                "a": "No. Every CSV file is parsed and analyzed strictly inside your browser memory (FileReader). Files, refuel entries, saved CSV Mapper schemas, and preferences stay inside your device's local IndexedDB, and “Delete CSV” / “Clear database” wipes them immediately."
             },
             {
-                "q": "Why does MyAutoStats show different average fuel consumption than a plain Excel AVERAGE()?",
-                "a": "MyAutoStats computes true distance-weighted fuel consumption (total liters divided by total kilometers), whereas a plain arithmetic average weights 1 km cold-start hops equally with 200 km road trips. Distance-weighted figures track real fuel-pump spending far more accurately."
+                "q": "Why does MyAutoStats differ from a plain Excel AVERAGE()?",
+                "a": "MyAutoStats computes true distance-weighted fuel consumption (ΣL / Σkm × 100 — total liters divided by total kilometers), whereas a plain arithmetic average weights 1 km cold-start hops equally with 180 km road trips. Distance-weighted math matches real pump spending."
             },
             {
                 "q": "Can I upload multiple CSV exports with overlapping date ranges?",
-                "a": "Yes. Drop several CSV files at once or append newer months later. MyAutoStats automatically detects overlapping journeys, removes duplicates, and keeps the version with higher decimal precision."
+                "a": "Yes. Drop several CSV files at once or append newer months via “Add CSV”. Overlapping journeys are deduplicated automatically while keeping the higher-precision record (e.g. 2 decimals over 1)."
             },
             {
-                "q": "Does it only work with Toyota hybrids, or also other models and brands?",
-                "a": "The cockpit works out of the box with MyToyota, Lexus Link+ (hybrid and conventional Toyota & Lexus models), and Volvo Cars (PHEV/EV/ICE driving journals, including kWh/100 km). If you drive another brand (Skoda, VW, Hyundai, Kia, BMW, Renault, etc.), send an anonymized sample CSV to info@myautostats.com so we can add support."
+                "q": "Which car brands are supported? Does it work beyond Toyota?",
+                "a": "Native parsers support MyToyota, Lexus Link+ (hybrid and conventional), and Volvo Cars (PHEV/EV/ICE driving journals, including dual-fuel kWh/100 km). For any other brand (VW, Škoda, Audi, BMW, Hyundai, Kia, Renault, Tesla, Spritmonitor, Fuelio), use the built-in Universal CSV Mapper and save your column layout locally."
             },
             {
-                "q": "How can I share my stats without revealing my home address or VIN?",
-                "a": "Toggle “Hide addresses” in the top bar to mask street names, house numbers, postal codes, and VINs down to city names. The vertical annual PNG summary card ([re:auto]) enforces privacy automatically and never includes addresses, cities, VINs, or specific dates."
+                "q": "How does short-stop stitching work?",
+                "a": "A quick fuel or coffee stop splits one real journey into two CSV rows. Inside “Filters”, pick a stitching gap (Off, ≤ 5, 10, 15, or 30 min — default ≤ 10 min) and toggle “Same stop area”. Distance and fuel totals remain exact while average speed stays realistic."
             },
             {
-                "q": "Can I try the cockpit without uploading my own CSV file?",
-                "a": "Yes. On the cockpit home page, click “Try Demo” next to the CSV upload box to generate synthetic trips in RAM (including split-stop trips to test stop stitching) and explore every chart, filter, and export right away."
+                "q": "How do I compare dashboard figures against pump receipts and calculate CO₂?",
+                "a": "Open the “Fuel Log” tab. Add tank-to-tank fill-ups locally (IndexedDB) to compute on-board computer error, toggle global correction (%) across all charts (auto or manual), and track CO₂ emissions (Petrol/E10: 2.31 kg/L, Diesel: 2.68 kg/L, LPG: 1.61 kg/L)."
             },
             {
-                "q": "Does the result match the fuel consumption I see at the pump?",
-                "a": "Close, but not exactly. A MyToyota export contains the consumption logged by the on-board computer, which is usually a few percent lower than a brim-to-brim refuelling calculation (roughly 0.1–0.3 l/100 km). MyAutoStats recalculates exactly what the computer logged, so to compare with the pump, check the result against several consecutive refuels. In the hybrid-vs-petrol article I add a +5% safety margin to the results."
+                "q": "Can I back up my data or move it to another computer?",
+                "a": "Yes. Under “Files & compare”, click “Download backup (.json)” to export your entire local database (CSVs, refuel log, saved mapper profiles, and settings) as one portable file and restore it anywhere — zero cloud sync. You can also download a 90-day .ics calendar reminder."
             },
             {
-                "q": "How do I export a CSV file from the MyToyota app?",
-                "a": "Open the MyToyota app, go to “Hybrid Coaching”, tap “Details”, tap the download icon in the top-right corner, select a date range and tap “Export to Excel”. Drop the saved CSV into the cockpit — you can add several files with overlapping dates. Screenshots of every step are in the guide in the Insights section."
+                "q": "How do I switch units (MPG UK/US, miles) and currency?",
+                "a": "Click the unit switcher (l/100 · km) in the top bar to switch between l/100, MPG UK, and MPG US, distance (km / mi), currency (PLN, EUR, GBP, USD), and optional fuel price per liter. For km/l conversions, use the dedicated converter calculator."
             },
             {
-                "q": "What does the MyToyota export not contain, and what are the limits of these analyses?",
-                "a": "The export holds individual trips (time, distance, computer-logged consumption, addresses) but not the outside temperature or the gear-selector position (D/B). That is why “winter” and “summer” are defined by calendar months. The conclusions in our reports describe a single car (a 2024 Toyota Corolla Hybrid Touring Sports) — a case study, not a statistic for the whole market."
+                "q": "What export formats are built into the cockpit?",
+                "a": "The “Export” menu offers 5 options: Print / Save PDF (active tab on light background), Stats card PNG (offline), Trips to Excel (.csv with formula-injection protection), Monthly report (.csv), and Copy text summary. You can also compare two CSV files side by side under “Files & compare”."
+            },
+            {
+                "q": "How can I share stats without revealing my home address or VIN?",
+                "a": "Toggle “Hide addresses” in the top bar to mask street names, house numbers, postal codes, and 17-character VINs down to city names. The [re:auto] annual card enforces privacy automatically (zero streets, VINs, or exact dates) in both 4:5 (1080×1350) and Story 9:16 (1080×1920), with 3 layouts and 4 palettes."
+            },
+            {
+                "q": "Can I try the cockpit safely without uploading my own CSV file?",
+                "a": "Yes. Click “Try Demo” on the cockpit home page to generate synthetic trips (including split-stop trips) strictly in RAM. Demo mode stays isolated from your saved CSV files and refuel log and clears on refresh."
+            },
+            {
+                "q": "How do I export data from my car (MyToyota & EU Data Act)?",
+                "a": "In MyToyota / Lexus Link+, go to Hybrid Coaching → Details → download icon → pick a date range and “Export to Excel”. In Volvo Cars, export your Driving Journal to CSV. Under the EU Data Act (2023/2854), drivers in the EU can also request connected-car data free from VW Group, BMW CarData, Toyota/Lexus, and Volvo — see our Insights guides."
+            },
+            {
+                "q": "Does MyAutoStats work offline and install as an app?",
+                "a": "Yes. It works as a PWA (“Install app” / “Add to Home Screen”). The Service Worker caches only the app shell and never stores CSV files or .json backups. A standalone offline single-file bundle (myautostats.html) also enforces connect-src 'none'."
+            },
+            {
+                "q": "Are there tools that work without uploading a CSV file?",
+                "a": "Yes — the Calculators section hosts 6 free tools: hybrid vs. petrol break-even, 120 vs. 140 km/h (time vs. cost), l/100km ↔ MPG (UK/US) ↔ km/l + trip cost, 5-year TCO (5 powertrains), pump vs. dashboard error, and winter/short-trip cost. Every result generates a shareable URL."
+            },
+            {
+                "q": "What does the MyToyota export omit, and what are the study limits?",
+                "a": "It holds trips (times, distance, computer fuel burn, addresses) but omits outside temperature and gear-selector position (D/B), so seasons follow calendar months. Our CSV studies document one real car (2024 Toyota Corolla Hybrid Touring Sports) as a case study, not a market-wide average."
             },
             {
                 "q": "Is MyAutoStats free, and how is it funded?",
-                "a": "Yes. The cockpit and all reports are free and need no account. Domain and hosting costs are covered by clearly labelled referral links, voluntary reader support, and ads on selected editorial pages (see the Privacy Policy)."
+                "a": "Yes. The cockpit, [re:auto], calculators, and all guides are free with no account required. Hosting is covered by clearly labeled referral links (rel=\"sponsored\"), voluntary reader support (buycoffee.to), and ads on selected editorial pages — never inside the CSV cockpit or [re:auto]."
             }
         ]
     }

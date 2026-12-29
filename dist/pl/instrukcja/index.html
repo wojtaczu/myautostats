@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://cdn.jsdelivr.net &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://partner.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fundingchoicesmessages.google.com https://*.googlesyndication.com https://*.gstatic.com; font-src &#x27;self&#x27; data: https://*.gstatic.com; img-src &#x27;self&#x27; data: blob: https:; connect-src &#x27;self&#x27; https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; frame-src &#x27;self&#x27; https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://www.google.com https://*.google.com https://www.googletagmanager.com; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27; https:">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('set','url_passthrough',true);gtag('set','ads_data_redaction',true);</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MB9KRK4Z');</script>
+<title>Instrukcja obsługi kokpitu CSV — MyAutoStats</title>
+<meta name="description" content="Kompletna instrukcja MyAutoStats: co zrobić po wgraniu CSV, opis 5 zakładek, sklejania postojów, tankowań, backupu JSON, eksportów i [re:auto].">
+<meta name="google-adsense-account" content="ca-pub-6500847782092181">
+<link rel="canonical" href="https://myautostats.com/pl/instrukcja/">
+<link rel="alternate" hreflang="pl" href="https://myautostats.com/pl/instrukcja/">
+<link rel="alternate" hreflang="en" href="https://myautostats.com/en/guide/">
+<link rel="alternate" hreflang="x-default" href="https://myautostats.com/pl/instrukcja/">
+<meta property="og:site_name" content="MyAutoStats">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Instrukcja obsługi kokpitu CSV — MyAutoStats">
+<meta property="og:description" content="Kompletna instrukcja MyAutoStats: co zrobić po wgraniu CSV, opis 5 zakładek, sklejania postojów, tankowań, backupu JSON, eksportów i [re:auto].">
+<meta property="og:url" content="https://myautostats.com/pl/instrukcja/">
+<meta property="og:image" content="https://myautostats.com/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Instrukcja obsługi kokpitu CSV — MyAutoStats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Instrukcja obsługi kokpitu CSV — MyAutoStats">
+<meta name="twitter:description" content="Kompletna instrukcja MyAutoStats: co zrobić po wgraniu CSV, opis 5 zakładek, sklejania postojów, tankowań, backupu JSON, eksportów i [re:auto].">
+<meta name="twitter:image" content="https://myautostats.com/assets/og-cover.png">
+<meta name="twitter:image:alt" content="Instrukcja obsługi kokpitu CSV — MyAutoStats">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Instrukcja obsługi kokpitu MyAutoStats", "description": "Kompletna instrukcja MyAutoStats: co zrobić po wgraniu CSV, opis 5 zakładek, sklejania postojów, tankowań, backupu JSON, eksportów i [re:auto].", "dateModified": "2026-12-29", "inLanguage": "pl", "author": {"@type": "Person", "name": "Wojciech Latacz", "url": "https://latacz.online", "sameAs": ["https://www.linkedin.com/in/wlatacz"]}, "publisher": {"@type": "Organization", "name": "MyAutoStats", "url": "https://myautostats.com", "email": "info@myautostats.com"}, "mainEntityOfPage": "https://myautostats.com/pl/instrukcja/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kokpit CSV", "item": "https://myautostats.com/pl/"}, {"@type": "ListItem", "position": 2, "name": "Instrukcja obsługi", "item": "https://myautostats.com/pl/instrukcja/"}]}</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231C1917'/%3E%3Cpath d='M16 42 A18 18 0 1 1 48 42' fill='none' stroke='%23C84B28' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M22 44 V26 L32 36 L42 26 V44' fill='none' stroke='%23EAE8E1' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='21' r='3.5' fill='%23C84B28'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1C1917">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/style.css?v=3ab77920">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="../../pl/" class="tbl" style="text-decoration:none">
+      <div class="tlogo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="22" height="22" fill="none">
+          <path d="M8 27 A13 13 0 1 1 32 27" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+          <path d="M12.5 29 V15.5 L20 23 L27.5 15.5 V29" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="12" r="2.8" fill="#bd4a28"/>
+        </svg>
+      </div>
+      <div class="tbl-text">
+        <div class="ttitle">MyAutoStats</div>
+        <div class="tsub">myautostats.com · info@myautostats.com</div>
+      </div>
+    </a>
+
+    <nav class="topbar-actions" aria-label="Nawigacja główna">
+      <a href="../../pl/re-auto/" class="tbtn tbtn-wrapped" style="text-decoration:none">[re:auto]</a>
+      <a href="../../pl/kalkulatory/" class="tbtn" style="text-decoration:none">Kalkulatory</a>
+      <a href="../../pl/analizy/" class="tbtn tbtn-blog" style="text-decoration:none">Blog i raporty</a>
+      <a href="../../pl/faq/" class="tbtn" style="text-decoration:none">FAQ</a>
+      <a href="../../pl/" class="tbtn primary" style="text-decoration:none">Otwórz kokpit CSV →</a>
+      <button type="button" class="tbtn icon-only theme-toggle-btn" data-theme-toggle="1" aria-label="Toggle theme" title="Motyw jasny / ciemny">
+        <svg class="ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <div class="lang-switch">
+        <a href="../../pl/instrukcja/" class="lang-btn on" style="text-decoration:none">PL</a>
+        <a href="../../en/guide/" class="lang-btn" style="text-decoration:none">EN</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="content-wrap">
+
+  <article class="article-layout">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../pl/">Kokpit CSV</a>
+      <span>/</span>
+      <span>Instrukcja obsługi</span>
+    </nav>
+    <header class="art-header">
+      <div class="art-meta">
+        <span class="art-tag">INSTRUKCJA KOKPITU</span>
+        <span>Aktualizacja: 2026-12-29</span>
+      </div>
+      <h1 class="art-h1">Instrukcja obsługi kokpitu MyAutoStats</h1>
+      <p class="art-lead">Krok po kroku: jak wgrać plik CSV (albo uruchomić Demo), co dokładnie możesz sprawdzić w każdej z 5 zakładek kokpitu, jak skalibrować spalanie z dystrybutorem i jak bezpiecznie zapisać lub udostępnić wyniki — 100% lokalnie w przeglądarce.</p>
+    </header>
+    <div class="prose">
+
+<div class="method-box">
+  <div class="method-box-title">Szybki start (30 sekund)</div>
+  <ol style="margin:6px 0 0;padding-left:18px">
+    <li>Masz plik? Upuść jeden lub kilka plików <strong>.csv</strong> (MyToyota, Lexus Link+, Volvo Cars albo dowolny inny arkusz przez Universal CSV Mapper) na <a href="/pl/"><strong>stronie głównej kokpitu</strong></a>.</li>
+    <li>Nie masz jeszcze pliku? Kliknij <strong>„Zobacz Demo”</strong> — fikcyjne trasy powstaną wyłącznie w pamięci RAM (nie nadpiszą Twoich zapisanych danych).</li>
+    <li>Chcesz najpierw pobrać eksport z auta? Zobacz <a href="/pl/analizy/jak-wyeksportowac-przejazdy-mytoyota-csv/">poradnik eksportu MyToyota krok po kroku</a>, <a href="/pl/marki/">listę obsługiwanych marek</a> albo <a href="/pl/analizy/eu-data-act-jak-bezplatnie-pobrac-dane-z-auta-csv/">przewodnik EU Data Act</a>.</li>
+  </ol>
+</div>
+
+<h2>1. Wgrywanie plików CSV i inne marki (Universal CSV Mapper)</h2>
+<ul>
+  <li><strong>Wiele plików naraz i brak duplikatów:</strong> możesz wrzucić kilka miesięcznych lub rocznych eksportów jednocześnie albo dogrywać nowe pliki przyciskiem <strong>„Dodaj CSV”</strong> w górnym pasku. Nakładające się przejazdy są automatycznie scalane z zachowaniem wariantu o większej precyzji zapisu (np. 2 miejsca po przecinku zamiast 1).</li>
+  <li><strong>Volvo Cars (PHEV / EV / ICE):</strong> po wgraniu dziennika podróży CSV z kolumną energii kokpit automatycznie aktywuje metryki dual-fuel (<code>L/100 km</code> + <code>kWh/100 km</code>).</li>
+  <li><strong>Dowolna inna marka (Universal CSV Mapper):</strong> jeśli struktura kolumn nie jest formatem MyToyota, Lexus Link+ ani Volvo Cars, pojawi się przycisk <strong>„Mapuj kolumny ręcznie →”</strong>. Wskaż separator (<code>;</code>, <code>,</code> lub <code>Tab</code>), datę startu, dystans oraz opcjonalnie paliwo, energię (<code>kWh</code>), przebieg i adresy. Zaznacz <em>„Zapamiętaj ten układ kolumn w przeglądarce”</em>, żeby kolejne eksporty z tej samej aplikacji wczytywały się jednym kliknięciem.</li>
+  <li><strong>Gdzie trafiają dane?</strong> Wyłącznie do lokalnej bazy <code>IndexedDB</code> w Twojej przeglądarce. Żaden plik CSV, adres ani VIN nie jest wysyłany na serwer.</li>
+</ul>
+
+<h2>2. Co możesz zrobić po wgraniu plików? (Przegląd 5 zakładek)</h2>
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr><th>Zakładka</th><th>Co tam znajdziesz</th><th>Do czego użyć</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="Zakładka"><strong>Przegląd</strong></td>
+        <td data-label="Co tam znajdziesz">Karty KPI (ważone spalanie, dystans, litry), <em>Aktywność miesięczna</em>, <em>Udział spalania i sezony</em>, <em>Godziny wyjazdu (0–23)</em>, <em>Aktywność wg dnia tygodnia</em>, <em>Najczęstsze korytarze (Tam ↔ Z powrotem)</em>.</td>
+        <td data-label="Do czego użyć">Szybka diagnoza, ile naprawdę palisz w roku, w które miesiące i pory dnia zużywasz najwięcej paliwa oraz jak wypada trasa w obie strony.</td>
+      </tr>
+      <tr>
+        <td data-label="Zakładka"><strong>Przejazdy i trasy</strong></td>
+        <td data-label="Co tam znajdziesz">Zgrupowane powtarzalne trasy oraz tabela <em>Wszystkie przejazdy</em> z wyszukiwaniem, sortowaniem i szczegółami każdego odcinka.</td>
+        <td data-label="Do czego użyć">Porównanie spalania na tej samej trasie (np. praca ↔ dom), wyłapanie najdroższych przejazdów i kontrola sklejonych postojów.</td>
+      </tr>
+      <tr>
+        <td data-label="Zakładka"><strong>Analizy</strong></td>
+        <td data-label="Co tam znajdziesz"><em>Rekordy</em>, wykres rozrzutu (<em>Spalanie według długości trasy</em>), <em>Długość trasy a ważone spalanie</em>, <em>Średnia prędkość a ważone spalanie</em>, <em>Trend ważonego spalania w czasie</em>, <em>Mapa aktywności (dzień × pełna doba)</em> oraz <em>Kalendarz aktywności</em>.</td>
+        <td data-label="Do czego użyć">Sprawdzenie efektu zimnego silnika (&lt; 3–5 km), znalezienie „krzywej U” prędkości i ocena, czy jazda staje się oszczędniejsza w czasie.</td>
+      </tr>
+      <tr>
+        <td data-label="Zakładka"><strong>Pliki i porównanie</strong></td>
+        <td data-label="Co tam znajdziesz">Lista zaimportowanych plików CSV, <em>Porównywarka plików CSV</em> (dwa okresy/auta obok siebie), <em>Backup i przenośność lokalnej bazy (.json)</em> oraz <em>Przypomnij za 90 dni (.ics)</em>.</td>
+        <td data-label="Do czego użyć">Porównanie zimy z latem lub dwóch aut, przeniesienie danych między komputerami/przeglądarkami i regularna archiwizacja.</td>
+      </tr>
+      <tr>
+        <td data-label="Zakładka"><strong>Tankowania</strong></td>
+        <td data-label="Co tam znajdziesz"><em>Dziennik tankowań — komputer vs dystrybutor</em>, przełącznik globalnej korekty spalania na wszystkich wykresach (automatyczna z tankowań lub ręczna %) oraz wybór paliwa dla CO₂ (<code>Pb95/E10: 2,31 kg/L</code>, <code>Diesel: 2,68 kg/L</code>, <code>LPG: 1,61 kg/L</code>).</td>
+        <td data-label="Do czego użyć">Wyznaczenie realnego błędu komputera pokładowego, policzenie faktycznego kosztu z paragonów i przeliczenie emisji CO₂.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>3. Filtry i sklejanie krótkich postojów</h2>
+<p>Kliknij <strong>„Filtry”</strong> w kokpicie, aby rozwinąć pasek ustawień — wszystkie wykresy, KPI i eksporty przeliczą się natychmiast na bieżącym podzbiorze:</p>
+<ul>
+  <li><strong>Sklejanie postojów:</strong> domyślnie ustawione na <strong>Przerwa ≤ 10 min</strong> (możesz wybrać: <em>Wyłączone</em>, <em>≤ 5 min</em>, <em>≤ 10 min</em>, <em>≤ 15 min</em> lub <em>≤ 30 min</em>). Opcja <strong>„Ten sam rejon postoju”</strong> pilnuje, by łączyć tylko realne krótkie przerwy (np. tankowanie lub kawa), a kilometry i litry zawsze sumują się dokładnie.</li>
+  <li><strong>Zakres dat i przedziały:</strong> pola <em>Od / Do</em>, filtr dystansu (<code>&lt; 5 km</code>, <code>5–20 km</code>, <code>20–50 km</code>, <code>&gt; 50 km</code>) oraz filtr spalania (<em>Eco &lt; 5.5</em>, <em>Średnie 5.5–8</em>, <em>Wysokie &gt; 8</em>).</li>
+  <li><strong>Szybkie przełączniki:</strong> <strong>„Ukryj &lt; 0.5 km”</strong> (odcina przeparkowania spod bloku i myjni) oraz <strong>„Rok / Miesiąc / Dzień”</strong> do precyzyjnego wyboru konkretnych miesięcy czy dni tygodnia.</li>
+</ul>
+
+<h2>4. Jednostki, waluta i cena paliwa</h2>
+<p>W górnym pasku kokpitu (przycisk <code>l/100 · km</code>) zmienisz sposób wyświetlania w całym narzędziu:</p>
+<ul>
+  <li><strong>Spalanie:</strong> <code>l/100</code>, <code>MPG UK</code> lub <code>MPG US</code>.</li>
+  <li><strong>Dystans:</strong> <code>km</code> lub <code>mi</code>.</li>
+  <li><strong>Waluta:</strong> <code>PLN</code>, <code>EUR</code>, <code>GBP</code> lub <code>USD</code>.</li>
+  <li><strong>Cena paliwa (opc. / L):</strong> wpisz średnią cenę litra, aby kokpit pokazał przybliżone koszty tras i okresów także bez wprowadzania pełnych paragonów.</li>
+</ul>
+<p>Jeśli potrzebujesz też szybkiego przeliczania <code>km/l</code> albo symulacji kosztów zakupu auta bez pliku CSV, sprawdź <a href="/pl/kalkulatory/">6 kalkulatorów spalania i TCO</a> (każdy wynik zapiszesz jako link do udostępnienia).</p>
+
+<h2>5. Menu „Eksportuj”, backup JSON i przypomnienie co kwartał</h2>
+<ul>
+  <li><strong>Drukuj / Zapisz PDF</strong> — aktywna zakładka przygotowana do druku na jasnym tle.</li>
+  <li><strong>Karta statystyk (PNG)</strong> — grafika podsumowania generowana lokalnie (offline) do szybkiego wrzucenia na forum lub czat.</li>
+  <li><strong>Przejazdy do Excela (.csv)</strong> — aktualnie odfiltrowane trasy z lokalnym czasem (z ochroną przed CSV Formula Injection).</li>
+  <li><strong>Raport miesięczny (.csv)</strong> — zbiorcze zestawienie kilometrów, spalonych litrów i średniej ważonej <code>l/100</code> dla każdego miesiąca.</li>
+  <li><strong>Kopiuj podsumowanie</strong> — gotowy tekstowy raport ze statystykami, sezonami i trasami do schowka.</li>
+  <li><strong>Backup bazy (.json) i przywracanie:</strong> w zakładce <em>Pliki i porównanie</em> pobierzesz <strong>jeden plik <code>.json</code></strong> zawierający wszystkie Twoje CSV, wpisy z dziennika tankowań, zapamiętane profile CSV Mappera i ustawienia — idealne do przeniesienia na inne urządzenie lub archiwum na dysku.</li>
+  <li><strong>Przypomnij za 90 dni (.ics):</strong> pobiera plik kalendarza, który co kwartał przypomni o dograniu świeżego eksportu CSV zanim aplikacja producenta skasuje starszą historię.</li>
+</ul>
+
+<h2>6. Prywatność, „Ukryj adresy” i generator [re:auto]</h2>
+<ul>
+  <li><strong>„Ukryj adresy”</strong> (przycisk w górnym pasku) — jednym kliknięciem maskuje nazwy ulic, numery domów, kody pocztowe i 17-znakowe numery VIN w widokach i eksportach (zostają same nazwy miast).</li>
+  <li><strong>Karta roczna <a href="/pl/re-auto/">[re:auto]</a></strong> — tworzy podsumowanie roku z archetypem kierowcy i wykresami w formacie <strong>4:5 (<code>1080×1350</code>)</strong> oraz <strong>Story 9:16 (<code>1080×1920</code>)</strong>, w 3 układach (<em>Chronograf</em>, <em>Licznik</em>, <em>Plakat</em>) i 4 paletach (<em>Neon</em>, <em>Obsidian</em>, <em>Acid</em>, <em>Jasna</em>). Prywatność jest wymuszona automatycznie — zero ulic, VIN i dokładnych dat.</li>
+  <li><strong>„Usuń CSV” / „Wyczyść bazę”</strong> — natychmiast kasuje lokalną bazę <code>IndexedDB</code> (pliki CSV i dziennik tankowań).</li>
+</ul>
+
+<h2>7. Instalacja PWA i tryb 100% offline</h2>
+<p>MyAutoStats działa jako aplikacja <strong>PWA</strong> — w przeglądarce możesz wybrać <em>„Zainstaluj aplikację” / „Dodaj do ekranu głównego”</em>. Service Worker buforuje wyłącznie powłokę aplikacji (HTML, CSS, JS, lokalne czcionki i ikony) i <strong>nigdy nie zapisuje w cache plików CSV ani backupów <code>.json</code></strong>. Dla maksymalnej izolacji dostępna jest też jednoplikowa wersja offline (<code>myautostats.html</code>) z blokadą sieci <code>connect-src 'none'</code>.</p>
+
+<h2>8. Najczęstsze problemy (szybka checklista)</h2>
+<ul>
+  <li><strong>Plik CSV się nie rozpoznaje:</strong> użyj <strong>Universal CSV Mapper</strong> (wskazując separator i kolumny) albo podeślij zanonimizowany nagłówek + 10–15 wierszy bez VIN przez stronę <a href="/pl/kontakt/">Kontakt</a>.</li>
+  <li><strong>Średnia jest inna niż w Excelu:</strong> Excelowa funkcja <code>=ŚREDNIA()</code> traktuje odcinek 1 km tak samo jak trasę 180 km. Kokpit liczy <code>ΣL / Σkm × 100</code> (średnią ważoną dystansem) — szczegóły w <a href="/pl/analizy/srednia-arytmetyczna-vs-wazona-spalanie-blad-excela/">artykule o błędzie średniej arytmetycznej</a>.</li>
+  <li><strong>Dwa tankowania dają dziwny błąd komputera:</strong> użyj co najmniej 3–4 tankowań pod korek i upewnij się, że daty wpisów pokrywają ten sam okres co wgrane pliki CSV.</li>
+  <li><strong>Chcesz wyczyścić dane po teście:</strong> tryb <em>Zobacz Demo</em> nie zapisuje się do bazy i znika po odświeżeniu; prawdziwe pliki usuniesz przyciskiem <strong>„Usuń CSV”</strong> (zalecamy wcześniej pobrać backup <code>.json</code>).</li>
+</ul>
+
+<div class="cta-banner" style="margin-top:26px">
+  <div>
+    <div class="cta-banner-title">Masz więcej pytań albo chcesz od razu przetestować kokpit?</div>
+    <div class="cta-banner-sub">Przejdź do aktualnego FAQ lub uruchom kokpit na własnym pliku CSV albo w Trybie Demo.</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="dbtn" href="/pl/" style="text-decoration:none">Otwórz kokpit CSV →</a>
+    <a class="tbtn" href="/pl/faq/" style="text-decoration:none">Zobacz FAQ →</a>
+    <a class="tbtn" href="/pl/prywatnosc/" style="text-decoration:none">Prywatność i RODO →</a>
+  </div>
+</div>
+
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top-row">
+    <div class="footer-credit">Created by <strong>Wojciech Latacz</strong></div>
+    <div class="footer-support-actions">
+      <a class="footer-support-btn" data-cta-loc="footer" href="https://buycoffee.to/autostats" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg><span>Wesprzyj projekt · postaw kawę</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="footer-links">
+    <a href="../../pl/"><span>MyAutoStats CSV</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../pl/re-auto/"><span>[re:auto]</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../pl/kalkulatory/"><span>Kalkulatory</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../pl/marki/"><span>Marki CSV</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../pl/analizy/"><span>Blog i raporty</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../pl/faq/"><span>FAQ</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../pl/instrukcja/"><span>Instrukcja</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../pl/o-projekcie/"><span>O projekcie</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../pl/kontakt/"><span>Kontakt</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../pl/prywatnosc/"><span>Prywatność</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="../../pl/regulamin/"><span>Regulamin</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a data-cta-loc="footer" href="https://polecam.mubi.pl/id-CZJV3E" target="_blank" rel="sponsored noopener noreferrer"><span>Porównaj OC/AC (Mubi · link polecający)</span><span class="footer-ext" aria-hidden="true">↗</span></a><span class="footer-sep" aria-hidden="true">•</span>
+    <a href="mailto:info@myautostats.com"><span>info@myautostats.com</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://www.linkedin.com/in/wlatacz" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="https://github.com/wojtaczu" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="footer-ext" aria-hidden="true">↗</span></a>
+  </div>
+</footer>
+<script defer src="../../assets/theme-toggle.js?v=a45ff55b"></script>
+</body>
+</html>

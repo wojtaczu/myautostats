@@ -345,7 +345,7 @@
         <button type="button" class="lang-btn" data-lang="en" data-onclick="MyAutoStats.app.switchLang('en')">EN</button>
       </div>
 
-      <a class="tbtn icon-only desktop-only" id="i-btn-help" data-priv-link data-hint-key="helpApp" href="https://myautostats.com/pl/prywatnosc/" target="_blank" rel="noopener noreferrer" title="Instrukcja i prywatność" aria-label="Help" style="text-decoration:none">
+      <a class="tbtn icon-only desktop-only" id="i-btn-help" data-guide-link data-hint-key="helpApp" href="https://myautostats.com/pl/instrukcja/" target="_blank" rel="noopener noreferrer" title="Instrukcja" aria-label="Help" style="text-decoration:none">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
       </a>
 
@@ -425,7 +425,7 @@
           <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
           <span>FAQ</span>
         </a>
-        <a class="tbtn" data-priv-link href="https://myautostats.com/pl/prywatnosc/" target="_blank" rel="noopener noreferrer" data-onclick="MyAutoStats.app.closeMobileMenu()" style="text-decoration:none">
+        <a class="tbtn" data-guide-link href="https://myautostats.com/pl/instrukcja/" target="_blank" rel="noopener noreferrer" data-onclick="MyAutoStats.app.closeMobileMenu()" style="text-decoration:none">
           <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
           <span id="i-mob-help">Instrukcja</span>
         </a>
@@ -11643,6 +11643,9 @@ const wrappedHref = multi
 const privHref = multi
 ? (lang === 'en' ? `${prefix}en/privacy/` : `${prefix}pl/prywatnosc/`)
 : (lang === 'en' ? 'https://myautostats.com/en/privacy/' : 'https://myautostats.com/pl/prywatnosc/');
+const guideHref = multi
+? (lang === 'en' ? `${prefix}en/guide/` : `${prefix}pl/instrukcja/`)
+: (lang === 'en' ? 'https://myautostats.com/en/guide/' : 'https://myautostats.com/pl/instrukcja/');
 const aboutHref = multi
 ? (lang === 'en' ? `${prefix}en/about/` : `${prefix}pl/o-projekcie/`)
 : (lang === 'en' ? 'https://myautostats.com/en/about/' : 'https://myautostats.com/pl/o-projekcie/');
@@ -11653,7 +11656,8 @@ const termsHref = multi
 ? (lang === 'en' ? `${prefix}en/terms/` : `${prefix}pl/regulamin/`)
 : (lang === 'en' ? 'https://myautostats.com/en/terms/' : 'https://myautostats.com/pl/regulamin/');
 const blogTxt = NS.i18n.t('tabBlog');
-const privTxt = lang === 'en' ? 'Privacy & guide' : 'Prywatność i instrukcja';
+const privTxt = lang === 'en' ? 'Privacy' : 'Prywatność';
+const guideTxt = lang === 'en' ? 'User guide' : 'Instrukcja';
 const aboutTxt = lang === 'en' ? 'About' : 'O projekcie';
 const contactTxt = lang === 'en' ? 'Contact' : 'Kontakt';
 const termsTxt = lang === 'en' ? 'Terms' : 'Regulamin';
@@ -11668,6 +11672,8 @@ document.querySelectorAll('[data-blog-txt]').forEach(el => { el.textContent = bl
 document.querySelectorAll('[data-wrapped-link]').forEach(el => el.setAttribute('href', wrappedHref));
 document.querySelectorAll('[data-priv-link]').forEach(el => el.setAttribute('href', privHref));
 document.querySelectorAll('[data-priv-txt]').forEach(el => { el.textContent = privTxt; });
+document.querySelectorAll('[data-guide-link]').forEach(el => el.setAttribute('href', guideHref));
+document.querySelectorAll('[data-guide-txt]').forEach(el => { el.textContent = guideTxt; });
 document.querySelectorAll('[data-about-link]').forEach(el => el.setAttribute('href', aboutHref));
 document.querySelectorAll('[data-about-txt]').forEach(el => { el.textContent = aboutTxt; });
 document.querySelectorAll('[data-contact-link]').forEach(el => el.setAttribute('href', contactHref));

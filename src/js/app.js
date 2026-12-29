@@ -1635,6 +1635,9 @@
     const privHref = multi
       ? (lang === 'en' ? `${prefix}en/privacy/` : `${prefix}pl/prywatnosc/`)
       : (lang === 'en' ? 'https://myautostats.com/en/privacy/' : 'https://myautostats.com/pl/prywatnosc/');
+    const guideHref = multi
+      ? (lang === 'en' ? `${prefix}en/guide/` : `${prefix}pl/instrukcja/`)
+      : (lang === 'en' ? 'https://myautostats.com/en/guide/' : 'https://myautostats.com/pl/instrukcja/');
     const aboutHref = multi
       ? (lang === 'en' ? `${prefix}en/about/` : `${prefix}pl/o-projekcie/`)
       : (lang === 'en' ? 'https://myautostats.com/en/about/' : 'https://myautostats.com/pl/o-projekcie/');
@@ -1645,7 +1648,8 @@
       ? (lang === 'en' ? `${prefix}en/terms/` : `${prefix}pl/regulamin/`)
       : (lang === 'en' ? 'https://myautostats.com/en/terms/' : 'https://myautostats.com/pl/regulamin/');
     const blogTxt = NS.i18n.t('tabBlog');
-    const privTxt = lang === 'en' ? 'Privacy & guide' : 'Prywatność i instrukcja';
+    const privTxt = lang === 'en' ? 'Privacy' : 'Prywatność';
+    const guideTxt = lang === 'en' ? 'User guide' : 'Instrukcja';
     const aboutTxt = lang === 'en' ? 'About' : 'O projekcie';
     const contactTxt = lang === 'en' ? 'Contact' : 'Kontakt';
     const termsTxt = lang === 'en' ? 'Terms' : 'Regulamin';
@@ -1662,6 +1666,8 @@
       document.querySelectorAll('[data-wrapped-link]').forEach(el => el.setAttribute('href', wrappedHref));
       document.querySelectorAll('[data-priv-link]').forEach(el => el.setAttribute('href', privHref));
       document.querySelectorAll('[data-priv-txt]').forEach(el => { el.textContent = privTxt; });
+      document.querySelectorAll('[data-guide-link]').forEach(el => el.setAttribute('href', guideHref));
+      document.querySelectorAll('[data-guide-txt]').forEach(el => { el.textContent = guideTxt; });
       document.querySelectorAll('[data-about-link]').forEach(el => el.setAttribute('href', aboutHref));
       document.querySelectorAll('[data-about-txt]').forEach(el => { el.textContent = aboutTxt; });
       document.querySelectorAll('[data-contact-link]').forEach(el => el.setAttribute('href', contactHref));

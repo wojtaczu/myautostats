@@ -15,7 +15,7 @@ SRC_DIR = ROOT / "src"
 DIST_DIR = ROOT / "dist"
 sys.path.insert(0, str(ROOT))
 
-from content.articles import ABOUT_PAGES, ARTICLES, BLOG_TAGS, BRANDS_PAGES, CONTACT_PAGES, LANDING_EDITORIAL, LANDING_OVERVIEW, PRIVACY_PAGES, TERMS_PAGES, WRAPPED_PAGES  # noqa: E402
+from content.articles import ABOUT_PAGES, ARTICLES, BLOG_TAGS, BRANDS_PAGES, CONTACT_PAGES, GUIDE_PAGES, LANDING_EDITORIAL, LANDING_OVERVIEW, PRIVACY_PAGES, TERMS_PAGES, WRAPPED_PAGES  # noqa: E402
 from content.calculators import CALCULATORS, CALC_HUB  # noqa: E402
 
 FAVICON_DATA_URI = (
@@ -749,6 +749,10 @@ def faq_url(lang: str) -> str:
     return "/pl/faq/" if lang == "pl" else "/en/faq/"
 
 
+def guide_url(lang: str) -> str:
+    return "/pl/instrukcja/" if lang == "pl" else "/en/guide/"
+
+
 def brands_url(lang: str) -> str:
     return "/pl/marki/" if lang == "pl" else "/en/brands/"
 
@@ -978,6 +982,8 @@ def render_editorial_shell(
     hub_href = rel_href(hub_url(lang), depth)
     calc_href = rel_href(calc_hub_url(lang), depth)
     faq_href = rel_href(faq_url(lang), depth)
+    guide_href = rel_href(guide_url(lang), depth)
+    guide_lbl = "Instrukcja" if lang == "pl" else "User guide"
     brands_href = rel_href(brands_url(lang), depth)
     brands_lbl = "Marki CSV" if lang == "pl" else "Brands"
     wrapped_href = rel_href(wrapped_url(lang), depth)
@@ -997,7 +1003,7 @@ def render_editorial_shell(
     calc_lbl = "Kalkulatory" if lang == "pl" else "Calculators"
     about_lbl = "O projekcie" if lang == "pl" else "About"
     contact_lbl = "Kontakt" if lang == "pl" else "Contact"
-    priv_lbl = "Prywatność i instrukcja" if lang == "pl" else "Privacy & guide"
+    priv_lbl = "Prywatność" if lang == "pl" else "Privacy"
     terms_lbl = "Regulamin" if lang == "pl" else "Terms"
     pl_on = " on" if lang == "pl" else ""
     en_on = " on" if lang == "en" else ""
@@ -1113,6 +1119,8 @@ def render_editorial_shell(
     <a href="{esc(hub_href)}"><span>{esc(hub_lbl)}</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
     <a href="{esc(faq_href)}"><span>FAQ</span></a>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <a href="{esc(guide_href)}"><span>{esc(guide_lbl)}</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
     <a href="{esc(about_href)}"><span>{esc(about_lbl)}</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
@@ -1418,7 +1426,8 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
         blog_lbl = "Blog i raporty"
         about_lbl = "O projekcie"
         contact_lbl = "Kontakt"
-        priv_lbl = "Prywatność i instrukcja"
+        priv_lbl = "Prywatność"
+        guide_lbl = "Instrukcja"
         terms_lbl = "Regulamin"
     else:
         title = "MyAutoStats — Real Fuel Economy From Car CSV Logs"
@@ -1427,7 +1436,8 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
         blog_lbl = "Blog & Reports"
         about_lbl = "About"
         contact_lbl = "Contact"
-        priv_lbl = "Privacy & guide"
+        priv_lbl = "Privacy"
+        guide_lbl = "User guide"
         terms_lbl = "Terms"
 
     base = cfg["baseUrl"].rstrip("/")
@@ -1527,6 +1537,7 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
     calc_nav_lbl = "Kalkulatory" if lang == "pl" else "Calculators"
     rel_brands = rel_href(brands_url(lang), 0 if is_root else depth)
     brands_nav_lbl = "Marki CSV" if lang == "pl" else "Brands"
+    rel_guide = rel_href(guide_url(lang), 0 if is_root else depth)
     top_blog_btn = (
         f'<a data-calc-link href="{esc(rel_calc_hub)}" class="tbtn" style="text-decoration:none"><span>{esc(calc_nav_lbl)}</span></a>'
         f'<a data-blog-link data-hint-key="tabBlog" href="{esc(rel_blog)}" class="tbtn tbtn-blog" style="text-decoration:none">'
@@ -1543,13 +1554,13 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
         pv_cta = "Uruchom interaktywne demo →"
         pv_alt = "Podgląd kokpitu MyAutoStats w Trybie Demo: licznik dystansu, wskaźnik ważonego spalania, 5 kart KPI i wykresy miesięczne"
         pv_cap = "Tak wygląda gotowa analiza 1 sekundę po wrzuceniu CSV — bez konta i bez reklam w kokpicie."
-        pv_links = f'<a href="{esc(rel_faq)}">FAQ</a> · <a href="{esc(rel_priv)}">Instrukcja i prywatność →</a>'
+        pv_links = f'<a href="{esc(rel_guide)}">Instrukcja obsługi →</a> · <a href="{esc(rel_faq)}">FAQ</a> · <a href="{esc(rel_priv)}">Prywatność</a>'
     else:
         pv_bar = "LIVE COCKPIT PREVIEW · DEMO MODE (SYNTHETIC TRIPS)"
         pv_cta = "Launch interactive demo →"
         pv_alt = "MyAutoStats cockpit preview in Demo Mode showing odometer, distance-weighted fuel gauge, 5 KPI sparkline cards, and monthly charts"
         pv_cap = "What your analysis looks like 1 second after dropping a CSV — zero account, zero cockpit ads."
-        pv_links = f'<a href="{esc(rel_faq)}">FAQ</a> · <a href="{esc(rel_priv)}">Guide &amp; privacy →</a>'
+        pv_links = f'<a href="{esc(rel_guide)}">User guide →</a> · <a href="{esc(rel_faq)}">FAQ</a> · <a href="{esc(rel_priv)}">Privacy</a>'
     preview_block = (
         '<section class="landing-preview-row" aria-label="Cockpit preview">'
         '<div class="landing-preview-frame">'
@@ -1589,6 +1600,8 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
         f'<a data-blog-link href="{esc(rel_blog)}"><span data-blog-txt>{esc(blog_lbl)}</span></a>'
         f'<span class="footer-sep" aria-hidden="true">•</span>'
         f'<a data-faq-link href="{esc(rel_faq)}"><span>FAQ</span></a>'
+        f'<span class="footer-sep" aria-hidden="true">•</span>'
+        f'<a data-guide-link href="{esc(rel_guide)}"><span data-guide-txt>{esc(guide_lbl)}</span></a>'
         f'<span class="footer-sep" aria-hidden="true">•</span>'
         f'<a data-about-link href="{esc(rel_about)}"><span data-about-txt>{esc(about_lbl)}</span></a>'
         f'<span class="footer-sep" aria-hidden="true">•</span>'
@@ -2447,6 +2460,88 @@ def build_contact_pages(cfg: dict) -> list[tuple[str, str, str]]:
     return _build_static_info_pages(cfg, CONTACT_PAGES, contact_url("pl"), contact_url("en"))
 
 
+def build_guide_pages(cfg: dict) -> list[tuple[str, str, str]]:
+    base = cfg["baseUrl"].rstrip("/")
+    urls = []
+    pl_path = guide_url("pl")
+    en_path = guide_url("en")
+    for lang in ("pl", "en"):
+        pg = GUIDE_PAGES[lang]
+        cur_path = pl_path if lang == "pl" else en_path
+        app_href = rel_href("/pl/" if lang == "pl" else "/en/", 2)
+        home_lbl = "Kokpit CSV" if lang == "pl" else "CSV Cockpit"
+        crumb = "Instrukcja obsługi" if lang == "pl" else "User guide"
+        badge = "INSTRUKCJA KOKPITU" if lang == "pl" else "COCKPIT GUIDE"
+        upd_lbl = "Aktualizacja" if lang == "pl" else "Updated"
+        body = f"""
+  <article class="article-layout">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{esc(app_href)}">{esc(home_lbl)}</a>
+      <span>/</span>
+      <span>{esc(crumb)}</span>
+    </nav>
+    <header class="art-header">
+      <div class="art-meta">
+        <span class="art-tag">{esc(badge)}</span>
+        <span>{esc(upd_lbl)}: {esc(pg["updated"])}</span>
+      </div>
+      <h1 class="art-h1">{esc(pg["h1"])}</h1>
+      <p class="art-lead">{esc(pg["lead"])}</p>
+    </header>
+    <div class="prose">
+{pg["body_html"]}
+    </div>
+  </article>
+"""
+        ld_list = [
+            {
+                "@context": "https://schema.org",
+                "@type": "TechArticle",
+                "headline": pg["h1"],
+                "description": pg["meta_desc"],
+                "dateModified": pg["updated"],
+                "inLanguage": lang,
+                "author": {
+                    "@type": "Person",
+                    "name": "Wojciech Latacz",
+                    "url": "https://latacz.online",
+                    "sameAs": ["https://www.linkedin.com/in/wlatacz"],
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "MyAutoStats",
+                    "url": base,
+                    "email": "info@myautostats.com",
+                },
+                "mainEntityOfPage": f"{base}{cur_path}",
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": home_lbl, "item": f"{base}{'/pl/' if lang == 'pl' else '/en/'}"},
+                    {"@type": "ListItem", "position": 2, "name": crumb, "item": f"{base}{cur_path}"},
+                ],
+            },
+        ]
+        html_out = render_editorial_shell(
+            cfg,
+            lang=lang,
+            depth=2,
+            title=pg["title"],
+            desc=pg["meta_desc"],
+            canonical_path=cur_path,
+            alt_pl_path=pl_path,
+            alt_en_path=en_path,
+            body_inner_html=body,
+            json_ld=ld_list,
+            include_adsense=False,
+        )
+        write_text(DIST_DIR / cur_path.strip("/") / "index.html", html_out)
+        urls.append((cur_path, pl_path, en_path))
+    return urls
+
+
 def build_brands_pages(cfg: dict) -> list[tuple[str, str, str]]:
     """Build bilingual supported-brands hub (/pl/marki/, /en/brands/) with CollectionPage + FAQPage schema."""
     base = cfg["baseUrl"].rstrip("/")
@@ -2577,6 +2672,8 @@ def build_faq_pages(cfg: dict) -> list[tuple[str, str, str]]:
             else "Drop one or multiple CSV files (MyToyota, Lexus Link+, Volvo Cars) — all calculations run 100% locally in your browser with no account."
         )
         cta_b = "Otwórz kokpit CSV →" if lang == "pl" else "Open CSV Cockpit →"
+        guide_href = rel_href(guide_url(lang), 2)
+        guide_link_lbl = "Instrukcja obsługi →" if lang == "pl" else "User guide →"
         priv_link_lbl = "Polityka prywatności →" if lang == "pl" else "Privacy policy →"
 
         faq_items_html = "\n".join(
@@ -2636,6 +2733,7 @@ def build_faq_pages(cfg: dict) -> list[tuple[str, str, str]]:
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <a class="dbtn" href="{esc(app_href)}" style="text-decoration:none">{esc(cta_b)}</a>
+          <a class="tbtn" href="{esc(guide_href)}" style="text-decoration:none">{esc(guide_link_lbl)}</a>
           <a class="tbtn" href="{esc(priv_href)}" style="text-decoration:none">{esc(priv_link_lbl)}</a>
         </div>
       </div>
@@ -3231,7 +3329,7 @@ def build_404_page(cfg: dict) -> None:
     <span class="footer-sep" aria-hidden="true">•</span>
     <a href="/pl/kontakt/"><span>Kontakt</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
-    <a href="/pl/prywatnosc/"><span>Prywatność i instrukcja</span></a>
+    <a href="/pl/prywatnosc/"><span>Prywatność</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
     <a href="/pl/regulamin/"><span>Regulamin</span></a>
     <span class="footer-sep" aria-hidden="true">•</span>
@@ -3548,6 +3646,7 @@ def build() -> Path:
     sitemap_triples.extend(build_privacy_pages(cfg))
     sitemap_triples.extend(build_terms_pages(cfg))
     sitemap_triples.extend(build_faq_pages(cfg))
+    sitemap_triples.extend(build_guide_pages(cfg))
     sitemap_triples.extend(build_brands_pages(cfg))
     sitemap_triples.extend(build_calculator_pages(cfg))
     build_404_page(cfg)
@@ -3572,6 +3671,10 @@ def build() -> Path:
     sitemap_lastmod[calc_hub_url("en")] = "2026-12-24"
     sitemap_lastmod[brands_url("pl")] = "2026-12-24"
     sitemap_lastmod[brands_url("en")] = "2026-12-24"
+    sitemap_lastmod[guide_url("pl")] = GUIDE_PAGES["pl"]["updated"]
+    sitemap_lastmod[guide_url("en")] = GUIDE_PAGES["en"]["updated"]
+    sitemap_lastmod[faq_url("pl")] = "2026-12-29"
+    sitemap_lastmod[faq_url("en")] = "2026-12-29"
     build_sitemap_and_robots(cfg, sitemap_triples, lastmod_map=sitemap_lastmod)
     # Generate a minimal valid 32x32 PNG-in-ICO favicon.ico so /favicon.ico returns 200 instead of 404
     import struct, zlib
