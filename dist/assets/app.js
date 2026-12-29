@@ -10527,7 +10527,7 @@ const termsHref = multi
 : (lang === 'en' ? 'https://myautostats.com/en/terms/' : 'https://myautostats.com/pl/regulamin/');
 const blogTxt = NS.i18n.t('tabBlog');
 const privTxt = lang === 'en' ? 'Privacy' : 'Prywatność';
-const guideTxt = lang === 'en' ? 'User guide' : 'Instrukcja';
+const guideTxt = lang === 'en' ? 'Guide' : 'Instrukcja';
 const aboutTxt = lang === 'en' ? 'About' : 'O projekcie';
 const contactTxt = lang === 'en' ? 'Contact' : 'Kontakt';
 const termsTxt = lang === 'en' ? 'Terms' : 'Regulamin';

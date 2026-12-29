@@ -983,7 +983,7 @@ def render_editorial_shell(
     calc_href = rel_href(calc_hub_url(lang), depth)
     faq_href = rel_href(faq_url(lang), depth)
     guide_href = rel_href(guide_url(lang), depth)
-    guide_lbl = "Instrukcja" if lang == "pl" else "User guide"
+    guide_lbl = "Instrukcja" if lang == "pl" else "Guide"
     brands_href = rel_href(brands_url(lang), depth)
     brands_lbl = "Marki CSV" if lang == "pl" else "Brands"
     wrapped_href = rel_href(wrapped_url(lang), depth)
@@ -992,6 +992,8 @@ def render_editorial_shell(
     priv_href = rel_href(privacy_url(lang), depth)
     terms_href = rel_href(terms_url(lang), depth)
     faq_on = " on" if canonical_path == faq_url(lang) else ""
+    guide_on = " on" if canonical_path == guide_url(lang) else ""
+    guide_nav_lbl = "Instrukcja" if lang == "pl" else "Guide"
     calc_on = " on" if canonical_path.startswith(calc_hub_url(lang)) else ""
     alt_pl_rel = rel_href(alt_pl_path, depth)
     alt_en_rel = rel_href(alt_en_path, depth)
@@ -1082,6 +1084,7 @@ def render_editorial_shell(
       <a href="{esc(wrapped_href)}" class="tbtn tbtn-wrapped" style="text-decoration:none">[re:auto]</a>
       <a href="{esc(calc_href)}" class="tbtn{calc_on}" style="text-decoration:none">{esc(calc_lbl)}</a>
       <a href="{esc(hub_href)}" class="tbtn tbtn-blog" style="text-decoration:none">{esc(hub_lbl)}</a>
+      <a href="{esc(guide_href)}" class="tbtn{guide_on}" style="text-decoration:none">{esc(guide_nav_lbl)}</a>
       <a href="{esc(faq_href)}" class="tbtn{faq_on}" style="text-decoration:none">FAQ</a>
       <a href="{esc(app_href)}" class="tbtn primary" style="text-decoration:none">{esc(open_app_lbl)} →</a>
       <button type="button" class="tbtn icon-only theme-toggle-btn" data-theme-toggle="1" aria-label="Toggle theme" title="{esc('Motyw jasny / ciemny' if lang == 'pl' else 'Light / dark theme')}">
@@ -1437,7 +1440,7 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
         about_lbl = "About"
         contact_lbl = "Contact"
         priv_lbl = "Privacy"
-        guide_lbl = "User guide"
+        guide_lbl = "Guide"
         terms_lbl = "Terms"
 
     base = cfg["baseUrl"].rstrip("/")
@@ -1538,8 +1541,10 @@ def build_app_page(template_html: str, cfg: dict, lang: str, depth: int = 1, is_
     rel_brands = rel_href(brands_url(lang), 0 if is_root else depth)
     brands_nav_lbl = "Marki CSV" if lang == "pl" else "Brands"
     rel_guide = rel_href(guide_url(lang), 0 if is_root else depth)
+    guide_nav_lbl = "Instrukcja" if lang == "pl" else "Guide"
     top_blog_btn = (
         f'<a data-calc-link href="{esc(rel_calc_hub)}" class="tbtn" style="text-decoration:none"><span>{esc(calc_nav_lbl)}</span></a>'
+        f'<a data-guide-link href="{esc(rel_guide)}" class="tbtn" style="text-decoration:none"><span data-guide-txt>{esc(guide_nav_lbl)}</span></a>'
         f'<a data-blog-link data-hint-key="tabBlog" href="{esc(rel_blog)}" class="tbtn tbtn-blog" style="text-decoration:none">'
         f'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>'
         f'<span data-blog-txt>{esc(blog_lbl)}</span>'

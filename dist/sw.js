@@ -1,6 +1,6 @@
 /* MyAutoStats Service Worker — caches app shell ONLY (zero user CSV/DB caching, zero ad/analytics caching) */
-const CACHE_NAME = 'myautostats-shell-c771be50b1';
-const PRECACHE_URLS = ["/pl/", "/en/", "/pl/re-auto/", "/en/re-auto/", "/manifest.webmanifest", "/manifest-en.webmanifest", "/assets/style.css?v=3ab77920", "/assets/app.js?v=e7853fcb", "/assets/wrapped.js?v=677e74e8", "/assets/fonts/ibm-plex-sans-latin-ext.woff2", "/assets/fonts/ibm-plex-sans-latin.woff2", "/assets/fonts/jetbrains-mono-latin-ext.woff2", "/assets/fonts/jetbrains-mono-latin.woff2", "/assets/icons/apple-touch-icon.png", "/assets/icons/icon-192.png", "/assets/icons/icon-512.png"];
+const CACHE_NAME = 'myautostats-shell-3597cd5511';
+const PRECACHE_URLS = ["/pl/", "/en/", "/pl/re-auto/", "/en/re-auto/", "/manifest.webmanifest", "/manifest-en.webmanifest", "/assets/style.css?v=3ab77920", "/assets/app.js?v=6a6dea7e", "/assets/wrapped.js?v=677e74e8", "/assets/fonts/ibm-plex-sans-latin-ext.woff2", "/assets/fonts/ibm-plex-sans-latin.woff2", "/assets/fonts/jetbrains-mono-latin-ext.woff2", "/assets/fonts/jetbrains-mono-latin.woff2", "/assets/icons/apple-touch-icon.png", "/assets/icons/icon-192.png", "/assets/icons/icon-512.png"];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
