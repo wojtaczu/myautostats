@@ -7744,17 +7744,67 @@ _EXT_LINKS = {
         "pl": "Wikipedia — Hybrid Synergy Drive (układ hybrydowy stosowany w Toyotach)",
         "en": "Wikipedia — Hybrid Synergy Drive (the hybrid system used in Toyota hybrids)",
     },
+    "eu_data_act": {
+        "url": {
+            "pl": "https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32023R2854",
+            "en": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R2854",
+        },
+        "pl": "EUR-Lex — Rozporządzenie (UE) 2023/2854 (EU Data Act, tekst oficjalny)",
+        "en": "EUR-Lex — Regulation (EU) 2023/2854 (EU Data Act, official text)",
+    },
+    "vw_data_act": {
+        "url": "https://eu-data-act.vwgroup-datahub.com/",
+        "pl": "Volkswagen Group EU Data Act Portal — oficjalny portal dostępu do danych pojazdów (VW, Škoda, Audi, SEAT, Cupra)",
+        "en": "Volkswagen Group EU Data Act Portal — official vehicle data access portal (VW, Škoda, Audi, SEAT, Cupra)",
+    },
+    "bmw_cardata": {
+        "url": "https://bmw-cardata.bmwgroup.com/customer/public/home",
+        "pl": "BMW CarData — oficjalny portal klienta i dokumentacja danych telematycznych BMW Group",
+        "en": "BMW CarData — official BMW Group customer portal and telematics documentation",
+    },
+    "toyota_eda": {
+        "url": "https://eda.toyota-europe.com/",
+        "pl": "Toyota Motor Europe — portal EDA / My Data Act (Toyota i Lexus)",
+        "en": "Toyota Motor Europe — EDA / My Data Act portal (Toyota & Lexus)",
+    },
+    "volvo_data_portal": {
+        "url": "https://data.volvocars.com/",
+        "pl": "Volvo Data Portal — oficjalny portal danych pojazdu dla właścicieli (Volvo ID)",
+        "en": "Volvo Data Portal — official vehicle data portal for owners (Volvo ID)",
+    },
+    "volvo_dev_portal": {
+        "url": "https://developer.volvocars.com/",
+        "pl": "Volvo Cars Developer Portal — dokumentacja API dla upoważnionych odbiorców danych",
+        "en": "Volvo Cars Developer Portal — API documentation for authorized data recipients",
+    },
+    "fuelio": {
+        "url": "https://fuel.io/",
+        "pl": "Fuelio (Sygic) — oficjalna strona aplikacji do dziennika tankowań i kosztów paliwa",
+        "en": "Fuelio (Sygic) — official website for the fill-up log and fuel-cost app",
+    },
 }
 
 _SOURCES_TEXT = {
-    "pl": (
-        "Źródła i dalsza lektura",
-        "Liczby w tym artykule pochodzą z moich własnych logów CSV; poniższe linki to materiały uzupełniające.",
-    ),
-    "en": (
-        "Sources & further reading",
-        "The figures in this article come from my own CSV logs; the links below are supplementary material.",
-    ),
+    "pl": {
+        "study": (
+            "Źródła i dalsza lektura",
+            "Liczby w tym artykule pochodzą z moich własnych logów CSV; poniższe linki to materiały uzupełniające.",
+        ),
+        "guide": (
+            "Źródła i dokumentacja",
+            "Materiał oparto na oficjalnych portalach, aktach prawnych i publicznej dokumentacji technicznej:",
+        ),
+    },
+    "en": {
+        "study": (
+            "Sources & further reading",
+            "The figures in this article come from my own CSV logs; the links below are supplementary material.",
+        ),
+        "guide": (
+            "Sources & documentation",
+            "This guide references official portals, legislation, and public technical documentation:",
+        ),
+    },
 }
 
 _SOURCES_BY_ARTICLE = {
@@ -7767,11 +7817,33 @@ _SOURCES_BY_ARTICLE = {
     "corolla-hybrid-annual-fuel-cost": ["epetrol", "spritmonitor"],
     "corolla-hybrid-highway-120-vs-140": ["adac", "wltp"],
     "hybrid-winter-vs-summer": ["wltp", "hsd"],
+    "eu-data-act-car-data-download-guide": [
+        "eu_data_act",
+        "vw_data_act",
+        "bmw_cardata",
+        "toyota_eda",
+        "volvo_data_portal",
+    ],
+    "eu-data-act-vw-group-skoda-audi-cupra-guide": ["eu_data_act", "vw_data_act"],
+    "eu-data-act-bmw-cardata-guide": ["eu_data_act", "bmw_cardata"],
+    "eu-data-act-toyota-lexus-volvo-guide": [
+        "eu_data_act",
+        "toyota_eda",
+        "volvo_data_portal",
+        "volvo_dev_portal",
+    ],
+    "volvo-cars-csv-phev-ev-dual-fuel-guide": [
+        "volvo_data_portal",
+        "volvo_dev_portal",
+        "wltp",
+    ],
+    "spritmonitor-fuelio-vs-excel-vs-local-cockpit": ["spritmonitor", "fuelio"],
 }
 
 
-def _sources_box(lang, keys):
-    title, note = _SOURCES_TEXT[lang]
+def _sources_box(lang, keys, is_csv_study=True):
+    kind = "study" if is_csv_study else "guide"
+    title, note = _SOURCES_TEXT[lang][kind]
     items = []
     for k in keys:
         d = _EXT_LINKS[k]
@@ -8202,4 +8274,8 @@ for _art in ARTICLES:
             _loc["body_html"] = _loc["body_html"].replace(_anchor, _fn(_lang) + "\n" + _anchor, 1)
         _keys = _SOURCES_BY_ARTICLE.get(_art["id"])
         if _keys:
-            _loc["body_html"] = _loc["body_html"].rstrip() + "\n" + _sources_box(_lang, _keys)
+            _loc["body_html"] = (
+                _loc["body_html"].rstrip()
+                + "\n"
+                + _sources_box(_lang, _keys, is_csv_study=_art.get("is_csv_study", True))
+            )

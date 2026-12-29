@@ -106,6 +106,19 @@ BRANDS_PAGES = {
   <li>Interesuje Cię, jak wymóc darmowy eksport danych ze starszego lub leasingowanego auta? Zobacz dział <a href="/pl/analizy/eu-data-act-jak-bezplatnie-pobrac-dane-z-auta-csv/">EU Data Act dla kierowców →</a></li>
   <li>Chcesz stworzyć roczną grafikę do wrzucenia na FB / IG Stories? Sprawdź generator <a href="/pl/re-auto/">[re:auto] →</a></li>
 </ul>
+
+<div class="method-box">
+  <div class="method-box-title">Oficjalne portale danych i dokumentacja</div>
+  <p style="margin:6px 0 4px">Bezpośrednie linki do oficjalnych portali dostępu do danych (EU Data Act) oraz narzędzi wymienionych w tabeli:</p>
+  <ul style="margin:6px 0 0;padding-left:18px">
+    <li><a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32023R2854" target="_blank" rel="noopener noreferrer">EUR-Lex — Rozporządzenie (UE) 2023/2854 (EU Data Act)</a></li>
+    <li><a href="https://eda.toyota-europe.com/" target="_blank" rel="noopener noreferrer">Toyota Motor Europe — EDA / My Data Act (Toyota i Lexus)</a></li>
+    <li><a href="https://data.volvocars.com/" target="_blank" rel="noopener noreferrer">Volvo Data Portal (Volvo ID)</a></li>
+    <li><a href="https://eu-data-act.vwgroup-datahub.com/" target="_blank" rel="noopener noreferrer">Volkswagen Group EU Data Act Portal</a></li>
+    <li><a href="https://bmw-cardata.bmwgroup.com/customer/public/home" target="_blank" rel="noopener noreferrer">BMW CarData — oficjalny portal BMW Group</a></li>
+    <li><a href="https://www.spritmonitor.de/en/" target="_blank" rel="noopener noreferrer">Spritmonitor.de</a> · <a href="https://fuel.io/" target="_blank" rel="noopener noreferrer">Fuelio</a> · <a href="https://docs.teslamate.org/" target="_blank" rel="noopener noreferrer">Dokumentacja TeslaMate</a></li>
+  </ul>
+</div>
 """,
         "faq": [
             {
@@ -226,6 +239,19 @@ BRANDS_PAGES = {
   <li>Want free vehicle data from a leased or EU-registered car? Read the <a href="/en/insights/eu-data-act-how-to-download-your-car-data-free/">EU Data Act guide →</a></li>
   <li>Ready for a shareable year-in-review graphic? Generate your <a href="/en/re-auto/">[re:auto] card →</a></li>
 </ul>
+
+<div class="method-box">
+  <div class="method-box-title">Official data portals &amp; documentation</div>
+  <p style="margin:6px 0 4px">Direct links to official vehicle data portals (EU Data Act) and third-party tools referenced above:</p>
+  <ul style="margin:6px 0 0;padding-left:18px">
+    <li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R2854" target="_blank" rel="noopener noreferrer">EUR-Lex — Regulation (EU) 2023/2854 (EU Data Act)</a></li>
+    <li><a href="https://eda.toyota-europe.com/" target="_blank" rel="noopener noreferrer">Toyota Motor Europe — EDA / My Data Act (Toyota &amp; Lexus)</a></li>
+    <li><a href="https://data.volvocars.com/" target="_blank" rel="noopener noreferrer">Volvo Data Portal (Volvo ID)</a></li>
+    <li><a href="https://eu-data-act.vwgroup-datahub.com/" target="_blank" rel="noopener noreferrer">Volkswagen Group EU Data Act Portal</a></li>
+    <li><a href="https://bmw-cardata.bmwgroup.com/customer/public/home" target="_blank" rel="noopener noreferrer">BMW CarData — official BMW Group portal</a></li>
+    <li><a href="https://www.spritmonitor.de/en/" target="_blank" rel="noopener noreferrer">Spritmonitor.de</a> · <a href="https://fuel.io/" target="_blank" rel="noopener noreferrer">Fuelio</a> · <a href="https://docs.teslamate.org/" target="_blank" rel="noopener noreferrer">TeslaMate documentation</a></li>
+  </ul>
+</div>
 """,
         "faq": [
             {
@@ -254,7 +280,7 @@ MULTIBRAND_ARTICLES = [
         "id": "volvo-cars-csv-phev-ev-dual-fuel-guide",
         "is_csv_study": False,
         "published": "2026-12-24",
-        "updated": "2026-12-24",
+        "updated": "2026-12-29",
         "tags": ["poradnik-csv", "koszty-paliwa", "eu-data-act"],
         "pl": {
             "slug": "volvo-cars-csv-spalanie-kwh-phev-ev-poradnik",
@@ -411,7 +437,7 @@ MULTIBRAND_ARTICLES = [
         "id": "spritmonitor-fuelio-vs-excel-vs-local-cockpit",
         "is_csv_study": False,
         "published": "2026-12-24",
-        "updated": "2026-12-24",
+        "updated": "2026-12-29",
         "tags": ["poradnik-csv", "koszty-paliwa"],
         "pl": {
             "slug": "spritmonitor-fuelio-vs-excel-vs-lokalny-kokpit",

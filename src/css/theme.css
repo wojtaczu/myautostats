@@ -30,29 +30,29 @@
   --support-bg: #E3E0D7;
   --support-brd: #A8A29E;
 
-  /* Brand & earth annotations (Brick Terracotta & Olive) */
-  --accent: #C84B28;
-  --accentdk: #A63B1E;
+  /* Brand & earth annotations (Brick Terracotta & Olive — WCAG AA >=4.5:1 on Warm Paper surfaces) */
+  --accent: #A83A1C;
+  --accentdk: #882E16;
   --accent-ink: #FAF9F6;
-  --accent-grad: #C84B28;
+  --accent-grad: #A83A1C;
   --accent-btn: #1C1917;
   --accent-btn-hover: #332E2A;
-  --accent-soft: rgba(200, 75, 40, .10);
-  --accent-soft2: rgba(200, 75, 40, .16);
-  --accent-brd: rgba(200, 75, 40, .40);
+  --accent-soft: rgba(168, 58, 28, .10);
+  --accent-soft2: rgba(168, 58, 28, .16);
+  --accent-brd: rgba(168, 58, 28, .40);
   --accent-glow: transparent;
 
-  --gold: #C84B28;
-  --gold-soft: rgba(200, 75, 40, .10);
-  --gold-brd: rgba(200, 75, 40, .34);
+  --gold: #A83A1C;
+  --gold-soft: rgba(168, 58, 28, .10);
+  --gold-brd: rgba(168, 58, 28, .34);
 
   /* Semantic telemetry colors (earth-toned editorial register, WCAG-readable on #EFEDE6) */
-  --red: #C84B28;
+  --red: #A83A1C;
   --grn: #5F6E2A;
   --ylw: #9A6416;
   --blu: #355C70;
   --pur: #645272;
-  --org: #C84B28;
+  --org: #A83A1C;
 
   /* 5-step discrete activity heatmap (ink-on-paper editorial scale) */
   --hm-empty: rgba(28, 25, 23, .06);

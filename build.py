@@ -381,8 +381,19 @@ def gtm_head_snippet(cfg: dict) -> str:
     gtm_id = (cfg.get("gtmId") or "").strip()
     if not gtm_id:
         return ""
+    # Google Consent Mode v2 (Advanced): default denied for EEA/UK/CH before GTM loads.
+    # Funding Choices CMP (AdSense EU GDPR) updates these signals on pages with adsbygoogle.js.
+    consent_v2 = (
+        "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+        "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',"
+        "analytics_storage:'denied',wait_for_update:500,"
+        "region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT',"
+        "'LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});"
+        "gtag('set','url_passthrough',true);gtag('set','ads_data_redaction',true);</script>\n"
+    )
     return (
-        "<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':"
+        consent_v2
+        + "<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':"
         "new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],"
         "j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src="
         "'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);"
@@ -871,12 +882,13 @@ def render_landing_overview_section(lang: str) -> str:
 
 
 def render_app_recent_reports_section(lang: str, depth: int = 1) -> str:
-    heading = "Ostatnie analizy i raporty" if lang == "pl" else "Latest Telemetry Studies & Reports"
+    heading = "Warto przeczytać przy analizie CSV" if lang == "pl" else "Recommended Reading for Your CSV Analysis"
     all_lbl = "Wszystkie raporty →" if lang == "pl" else "All reports →"
     read_lbl = "Czytaj raport →" if lang == "pl" else "Read report →"
     hub_href = rel_href(hub_url(lang), depth)
     items = []
-    for art in ARTICLES[:3]:
+    # Show distinct evergreen articles not already rendered in the landing grid (ARTICLES[:6]).
+    for art in ARTICLES[6:9]:
         loc = art[lang]
         href = rel_href(article_url(lang, loc["slug"]), depth)
         items.append(f"""          <article class="recent-report-item">

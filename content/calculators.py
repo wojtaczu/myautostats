@@ -957,7 +957,7 @@ CALCULATORS.extend([
     {
         "id": "unit-trip-cost",
         "published": "2026-12-24",
-        "updated": "2026-12-24",
+        "updated": "2026-12-29",
         "pl": {
             "slug": "przelicznik-l100km-mpg-uk-us-koszt-trasy",
             "card_tag": "Przelicznik",
@@ -965,7 +965,7 @@ CALCULATORS.extend([
             "card_desc": "Natychmiastowe przeliczanie między normami spalania w Europie, Wielkiej Brytanii, USA i Japonii oraz dokładny koszt wyjazdu.",
             "seo_title": "Przelicznik l/100 km ↔ MPG i koszt trasy — MyAutoStats",
             "title": "Przelicznik spalania: l/100 km ↔ MPG (UK / US) ↔ km/l + kalkulator kosztu trasy",
-            "meta_desc": "Przelicznik l/100 km, MPG (UK), MPG (US) i km/l z kalkulatorem kosztu trasy w PLN, EUR, GBP i USD.",
+            "meta_desc": "Darmowy przelicznik spalania l/100 km, MPG (UK), MPG (US) i km/l z kalkulatorem kosztu trasy w PLN, EUR, GBP i USD, dokładnymi wzorami i tabelą.",
             "lead": "Czytasz angielskie lub amerykańskie testy aut i nie wiesz, czy „50 MPG” to oszczędny diesel, zwykła benzyna, czy świetna hybryda? Wpisz wartość w dowolne z 4 pól, a przelicznik natychmiast pokaże odpowiednik w pozostałych standardach — plus wyliczy realny koszt paliwa na Twoją trasę.",
             "body_html": f"""{_unit_conv_widget("pl")}
 <p class="calc-note"><strong>Dlaczego UK MPG i US MPG się różnią?</strong> Brytyjski galon imperialny ma dokładnie <strong>4,54609 L</strong>, a amerykański galon US tylko <strong>3,78541 L</strong>. Dlatego dokładnie ten sam samochód zawsze pokazuje w USA wynik MPG niższy o ok. 16,7% niż w Wielkiej Brytanii.</p>

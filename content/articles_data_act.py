@@ -5,7 +5,7 @@ DATA_ACT_ARTICLES = [
         "id": "eu-data-act-car-data-download-guide",
         "is_csv_study": False,
         "published": "2026-12-24",
-        "updated": "2026-12-24",
+        "updated": "2026-12-29",
         "tags": ["eu-data-act", "poradnik-csv", "koszty-paliwa"],
         "pl": {
             "slug": "eu-data-act-jak-bezplatnie-pobrac-dane-z-auta-csv",
@@ -195,7 +195,7 @@ DATA_ACT_ARTICLES = [
         "id": "eu-data-act-vw-group-skoda-audi-cupra-guide",
         "is_csv_study": False,
         "published": "2026-12-24",
-        "updated": "2026-12-24",
+        "updated": "2026-12-29",
         "tags": ["eu-data-act", "poradnik-csv", "koszty-paliwa"],
         "pl": {
             "slug": "eu-data-act-vw-group-skoda-audi-seat-cupra-dane-auta",
@@ -364,7 +364,7 @@ DATA_ACT_ARTICLES = [
         "id": "eu-data-act-bmw-cardata-guide",
         "is_csv_study": False,
         "published": "2026-12-24",
-        "updated": "2026-12-24",
+        "updated": "2026-12-29",
         "tags": ["eu-data-act", "poradnik-csv", "koszty-paliwa"],
         "pl": {
             "slug": "eu-data-act-bmw-cardata-jak-pobrac-dane-telematyczne",
@@ -514,7 +514,7 @@ DATA_ACT_ARTICLES = [
         "id": "eu-data-act-toyota-lexus-volvo-guide",
         "is_csv_study": False,
         "published": "2026-12-24",
-        "updated": "2026-12-24",
+        "updated": "2026-12-29",
         "tags": ["eu-data-act", "poradnik-csv", "mytoyota-csv", "spalanie-hybrydy"],
         "pl": {
             "slug": "eu-data-act-toyota-lexus-volvo-dane-auta-csv",

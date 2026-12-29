@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://cdn.jsdelivr.net &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagservices.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://partner.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fundingchoicesmessages.google.com https://*.googlesyndication.com https://*.gstatic.com; font-src &#x27;self&#x27; data: https://*.gstatic.com; img-src &#x27;self&#x27; data: blob: https:; connect-src &#x27;self&#x27; https://pagead2.googlesyndication.com https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://adservice.google.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googleadservices.com https://*.gstatic.com https://www.google.com https://*.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; frame-src &#x27;self&#x27; https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://www.google.com https://*.google.com https://www.googletagmanager.com; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27; https:">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('set','url_passthrough',true);gtag('set','ads_data_redaction',true);</script>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MB9KRK4Z');</script>
 <title>Volvo Cars CSV: analiza L i kWh (PHEV/EV) — MyAutoStats</title>
 <meta name="description" content="Jak przeanalizować dziennik podróży Volvo Cars CSV (L/100 km + kWh/100 km dla PHEV/EV) bez chmury: obsługiwane kolumny, koszt 100 km i pułapki WLTP.">
@@ -16,7 +17,7 @@
 <meta property="og:site_name" content="MyAutoStats">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-12-24">
-<meta property="article:modified_time" content="2026-12-24">
+<meta property="article:modified_time" content="2026-12-29">
 <meta property="article:section" content="Volvo Cars CSV">
 <meta property="article:author" content="Wojciech Latacz">
 <meta property="og:locale" content="pl_PL">
@@ -33,7 +34,7 @@
 <meta name="twitter:description" content="Jak przeanalizować dziennik podróży Volvo Cars CSV (L/100 km + kWh/100 km dla PHEV/EV) bez chmury: obsługiwane kolumny, koszt 100 km i pułapki WLTP.">
 <meta name="twitter:image" content="https://myautostats.com/assets/og/pl-volvo-cars-csv-spalanie-kwh-phev-ev-poradnik.png">
 <meta name="twitter:image:alt" content="Volvo Cars CSV: analiza L i kWh (PHEV/EV) — MyAutoStats">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Volvo Cars CSV (PHEV, EV i spalinowe): jak analizować paliwo i kWh/100 km lokalnie w przeglądarce", "description": "Jak przeanalizować dziennik podróży Volvo Cars CSV (L/100 km + kWh/100 km dla PHEV/EV) bez chmury: obsługiwane kolumny, koszt 100 km i pułapki WLTP.", "image": "https://myautostats.com/assets/og/pl-volvo-cars-csv-spalanie-kwh-phev-ev-poradnik.png", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "inLanguage": "pl", "wordCount": 767, "articleSection": "Volvo Cars CSV", "keywords": "Poradnik CSV, Koszty paliwa, EU Data Act", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".art-h1", ".art-lead", ".key-findings"]}, "author": {"@type": "Person", "name": "Wojciech Latacz", "url": "https://latacz.online", "sameAs": ["https://www.linkedin.com/in/wlatacz"]}, "publisher": {"@type": "Organization", "name": "MyAutoStats", "url": "https://myautostats.com", "email": "info@myautostats.com"}, "mainEntityOfPage": "https://myautostats.com/pl/analizy/volvo-cars-csv-spalanie-kwh-phev-ev-poradnik/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Volvo Cars CSV (PHEV, EV i spalinowe): jak analizować paliwo i kWh/100 km lokalnie w przeglądarce", "description": "Jak przeanalizować dziennik podróży Volvo Cars CSV (L/100 km + kWh/100 km dla PHEV/EV) bez chmury: obsługiwane kolumny, koszt 100 km i pułapki WLTP.", "image": "https://myautostats.com/assets/og/pl-volvo-cars-csv-spalanie-kwh-phev-ev-poradnik.png", "datePublished": "2026-12-24", "dateModified": "2026-12-29", "inLanguage": "pl", "wordCount": 812, "articleSection": "Volvo Cars CSV", "keywords": "Poradnik CSV, Koszty paliwa, EU Data Act", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".art-h1", ".art-lead", ".key-findings"]}, "author": {"@type": "Person", "name": "Wojciech Latacz", "url": "https://latacz.online", "sameAs": ["https://www.linkedin.com/in/wlatacz"]}, "publisher": {"@type": "Organization", "name": "MyAutoStats", "url": "https://myautostats.com", "email": "info@myautostats.com"}, "mainEntityOfPage": "https://myautostats.com/pl/analizy/volvo-cars-csv-spalanie-kwh-phev-ev-poradnik/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kokpit CSV", "item": "https://myautostats.com/pl/"}, {"@type": "ListItem", "position": 2, "name": "Analizy", "item": "https://myautostats.com/pl/analizy/"}, {"@type": "ListItem", "position": 3, "name": "Volvo Cars CSV (PHEV, EV i spalinowe): jak analizować paliwo i kWh/100 km lokalnie w przeglądarce", "item": "https://myautostats.com/pl/analizy/volvo-cars-csv-spalanie-kwh-phev-ev-poradnik/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy w Volvo PHEV kokpit pokazuje jednocześnie l/100 km i kWh/100 km?", "acceptedAnswer": {"@type": "Answer", "text": "Tak. Gdy w pliku CSV wykryta zostanie kolumna energii/baterii (np. Battery consumption (kWh)), natywny parser Volvo uruchamia tryb dual-fuel i oblicza ważone zużycie paliwa oraz energii kWh osobno."}}, {"@type": "Question", "name": "Czy mogę wgrać kilka plików Volvo CSV z różnych miesięcy bez duplikatów?", "acceptedAnswer": {"@type": "Answer", "text": "Tak. Mechanizm deduplikacji porównuje przejazdy w nakładających się zakresach dat i zachowuje spójną, ważoną historię — możesz spokojnie dorzucać kolejne miesięczne lub kwartalne eksporty."}}, {"@type": "Question", "name": "Czy moje adresy domowe i służbowe z dziennika podróży trafiają na serwer?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Całe parsowanie i analiza odbywają się lokalnie w pamięci przeglądarki (FileReader + IndexedDB), a przycisk „Ukryj adresy” maskuje ulice, kody pocztowe i VIN przed zrobieniem zrzutu ekranu."}}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6500847782092181" crossorigin="anonymous"></script>
@@ -41,7 +42,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1C1917">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="../../../assets/style.css?v=e8c37b2f">
+<link rel="stylesheet" href="../../../assets/style.css?v=3ab77920">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9KRK4Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -99,7 +100,7 @@
         <span>Autor: <strong>Wojciech Latacz</strong></span>
         <span>·</span><span>Obsługa natywna: <strong>Volvo Cars CSV (dual-fuel L + kWh)</strong> · Separatory: <strong><code>;</code> <code>,</code> tab</strong> · Prywatność: <strong>100% lokalnie</strong></span>
         <span>·</span>
-        <span>Aktualizacja: 2026-12-24</span>
+        <span>Aktualizacja: 2026-12-29</span>
       </div>
     </header>
     <figure class="art-hero-visual">
@@ -170,6 +171,16 @@
 
 <h2 id="najczestsze-roznice-miedzy-plikami-volvo-w">4. Najczęstsze różnice między plikami Volvo w różnych krajach<a class="h2-anchor" href="#najczestsze-roznice-miedzy-plikami-volvo-w" aria-label="Link do sekcji">#</a></h2>
 <p>W zależności od wersji językowej aplikacji Volvo Cars nagłówki potrafią się różnić (np. <code>Fuel consumption (litres)</code> vs <code>Fuel consumption (l)</code> vs polskie <code>Zużycie paliwa</code>). Jeśli Twój eksport ma nietypowy układ kolumn i parser nie uruchomi się automatycznie, użyj <strong>Universal CSV Mapper</strong> — wskaż kolumnę dystansu, paliwa i baterii <code>kWh</code> i zapisz profil lokalnie. A jeśli chcesz, żebyśmy dopisali wariant na stałe, zobacz instrukcję na stronie <a href="/pl/marki/">Obsługiwane marki i formaty CSV</a>.</p>
+
+<div class="method-box">
+  <div class="method-box-title">Źródła i dokumentacja</div>
+  <p style="margin:6px 0 4px">Materiał oparto na oficjalnych portalach, aktach prawnych i publicznej dokumentacji technicznej:</p>
+  <ul style="margin:6px 0 0;padding-left:18px">
+    <li><a href="https://data.volvocars.com/" target="_blank" rel="noopener noreferrer">Volvo Data Portal — oficjalny portal danych pojazdu dla właścicieli (Volvo ID)</a></li>
+    <li><a href="https://developer.volvocars.com/" target="_blank" rel="noopener noreferrer">Volvo Cars Developer Portal — dokumentacja API dla upoważnionych odbiorców danych</a></li>
+    <li><a href="https://www.wltpfacts.eu/" target="_blank" rel="noopener noreferrer">WLTP Facts — jak mierzone jest katalogowe zużycie paliwa (procedura WLTP)</a></li>
+  </ul>
+</div>
 
         <div class="cta-banner">
           <div>
